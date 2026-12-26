@@ -1,10 +1,11 @@
 import copy
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 import json
 
 from scripts.check_links import (
-    BOT, Checker, Response, audit, classify, markdown, parse_robots, valid_url,
+    AUTOMATED_HOSTS, MANUAL_ONLY_HOSTS, BOT, Checker, Response, audit, classify, markdown, parse_robots, request, valid_url,
 )
 
 DC = "https://gall.dcinside.com"
@@ -128,18 +129,47 @@ Crawl-delay: 5
         self.assertEqual(len(fake.calls), 2)
         self.assertIn("Guide &#124; &lt;test&gt;", markdown(report))
 
+    def test_official_domains_no_network(self):
+        fake = Fake({})
+        checker = fake.checker()
+        for host in ("marvelsnap.com", "marvelsnap.helpshift.com"):
+            url = "https://" + host + "/test"
+            self.assertIsNotNone(valid_url(url))
+            result = checker.check(url)
+            self.assertEqual(result["status"], "manual_only")
+            self.assertIsNone(result["httpStatus"])
+            self.assertIsNone(result["httpReachedAt"])
+            self.assertIsNone(checker.policy(host))
+            with self.assertRaises(ValueError):
+                checker.paced_fetch(host, url, 10)
+            with patch("scripts.check_links.http.client.HTTPSConnection") as connection:
+                with self.assertRaises(ValueError):
+                    request(url, 10)
+                connection.assert_not_called()
+        self.assertEqual(fake.calls, [])
+        self.assertEqual(checker.hosts, {})
+
     def test_repository_catalog(self):
         catalog = json.loads(Path("data/guides.json").read_text(encoding="utf-8"))
         urls = {g["url"] for g in catalog["guides"]}
         self.assertTrue(urls)
         self.assertTrue(all(valid_url(u) for u in urls))
-        responses = {u:Response(200, b"<title>Guide</title>") for u in urls}
-        responses.update({f"https://{valid_url(u).hostname}/robots.txt":Response(404) for u in urls})
+        automatic = {u for u in urls if valid_url(u).hostname in AUTOMATED_HOSTS}
+        manual = {u for u in urls if valid_url(u).hostname in MANUAL_ONLY_HOSTS}
+        self.assertEqual(automatic | manual, urls)
+        responses = {u:Response(200, b"<title>Guide</title>") for u in automatic}
+        responses.update({f"https://{valid_url(u).hostname}/robots.txt":Response(404) for u in automatic})
         fake = Fake(responses)
         snapshot = copy.deepcopy(catalog)
         report = audit(catalog, fake.checker())
         self.assertEqual(report["uniqueUrlCount"], len(urls))
-        self.assertEqual(report["counts"], {"http_reachable":len(urls)})
+        self.assertEqual(report["counts"].get("http_reachable", 0), len(automatic))
+        self.assertEqual(report["counts"].get("manual_only", 0), len(manual))
+        self.assertTrue(all(valid_url(u).hostname in AUTOMATED_HOSTS for u, _ in fake.calls))
+        self.assertTrue(all(r["httpStatus"] is None and r["httpReachedAt"] is None
+                            for r in report["results"] if r["url"] in manual))
+        self.assertEqual(set(report["robots"]), {valid_url(u).hostname for u in automatic})
+        self.assertIn("공식 사이트 수동 확인 대상", markdown(report))
         self.assertEqual(catalog, snapshot)
 
 

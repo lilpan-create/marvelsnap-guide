@@ -20,7 +20,7 @@
 
 [Check guide links](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/link-check.yml)는 매주 월요일 09:20 KST(UTC 00:20)에 예약 실행되며 수동 실행 및 관련 파일 변경 시 실행할 수 있습니다. 예약 실행은 GitHub 운영 상황에 따라 지연 또는 중단될 수 있습니다. `python -m unittest discover -s tests -p test_check_links.py -v`로 모의 응답 테스트를 실행합니다.
 
-검사 대상은 `data/guides.json`의 고유 URL입니다. 지정된 세 도메인에서 robots.txt를 먼저 확인하고 호스트당 최소 3초 간격으로 요청합니다(더 긴 crawl-delay/request-rate는 준수하거나 해당 호스트를 건너뜁니다). 리디렉션은 따라가지 않으며, 요청 제한·접근 제한·오류 응답 시 해당 호스트의 후속 요청을 중단합니다. 접근 정책을 확인할 수 없는 경우 건너뜁니다.
+보고서 대상은 `data/guides.json`의 모든 고유 URL입니다. 자동 HTTP 검사는 디시 도메인(`gall.dcinside.com`, 현재 29개 링크)에서만 진행합니다. 공식 도메인(`marvelsnap.com`, `marvelsnap.helpshift.com`, 현재 5개 링크)은 이용약관의 자동 수집 제한을 고려하여 HTTP 및 robots.txt 요청 없이 `manual_only`(공식 사이트 수동 확인 대상)로 분류합니다. 이는 링크 상태의 판정이 아니며 링크 자체는 유지합니다. 디시 도메인에서 robots.txt를 먼저 확인하고 호스트당 최소 3초 간격으로 요청합니다(더 긴 crawl-delay/request-rate는 준수하거나 해당 호스트를 건너뜁니다). 리디렉션은 따라가지 않으며, 요청 제한·접근 제한·오류 응답 시 해당 호스트의 후속 요청을 중단합니다. 접근 정책을 확인할 수 없는 경우 건너뜁니다.
 
 Actions 실행 요약 및 30일 보존되는 `guide-link-check` 아티팩트(JSON/Markdown)에서 검사 시각(KST), 결과 분류, HTTP 상태, 기존 수동 검증일을 확인합니다. 성공한 실행은 보고서가 생성되었다는 의미로, 모든 링크가 정상이라는 뜻은 아닙니다. HTTP 200 응답은 원문 일치·최신성의 증거가 아니며 404/410·리디렉션·접근 제한은 수동 검토 대상으로 남깁니다. 검사 스크립트는 기존 공략 URL·게시일·verifiedAt·freshness를 수정하지 않습니다. 시즌·패치 자동 수집은 별도 후속 작업입니다.
 

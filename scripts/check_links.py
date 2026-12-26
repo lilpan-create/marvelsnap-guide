@@ -12,7 +12,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlsplit
 
-HOSTS = {"gall.dcinside.com", "marvelsnap.helpshift.com", "marvelsnap.com"}
+AUTOMATED_HOSTS = frozenset({"gall.dcinside.com"})
+MANUAL_ONLY_HOSTS = frozenset({"marvelsnap.helpshift.com", "marvelsnap.com"})
+HOSTS = AUTOMATED_HOSTS | MANUAL_ONLY_HOSTS
 BOT = "MarvelSnapGuideLinkCheck"
 UA = BOT + "/1.0 (+https://lilpan-create.github.io/marvelsnap-guide/)"
 KST = dt.timezone(dt.timedelta(hours=9))
@@ -33,6 +35,7 @@ LABELS = {
     "robots_unavailable": "robots.txt 확인 불가",
     "skipped_host_restricted": "호스트 검사 중단",
     "invalid_url": "URL 검토",
+    "manual_only": "공식 사이트 수동 확인 대상",
 }
 
 
@@ -66,6 +69,8 @@ def request(url, limit):
     p = valid_url(url)
     if p is None:
         raise ValueError("URL outside approved scope")
+    if p.hostname not in AUTOMATED_HOSTS:
+        raise ValueError("Host excluded from automated requests")
     conn = http.client.HTTPSConnection(p.hostname, timeout=10)
     target = (p.path or "/") + ("?" + p.query if p.query else "")
     try:
@@ -198,12 +203,17 @@ class Checker:
         self.hosts = {}
 
     def paced_fetch(self, host, url, limit, delay=MIN_DELAY):
+        p = valid_url(url)
+        if p is None or p.hostname != host or host not in AUTOMATED_HOSTS:
+            raise ValueError("Host excluded from automated requests")
         if host in self.last:
             self.sleep(max(0, delay - (self.monotonic() - self.last[host])))
         self.last[host] = self.monotonic()
         return self.fetch(url, limit)
 
     def policy(self, host):
+        if host not in AUTOMATED_HOSTS:
+            return None
         if host not in self.policies:
             record = {"checkedAt": now(), "httpStatus": None}
             try:
@@ -230,6 +240,9 @@ class Checker:
         if p is None:
             return result
         host = p.hostname
+        if host in MANUAL_ONLY_HOSTS:
+            result.update(status="manual_only", reason="official_site_manual_only")
+            return result
         policy = self.policy(host)
         if policy is None:
             result["status"] = "robots_unavailable"
@@ -279,6 +292,7 @@ def markdown(report):
              f"검사 완료 시각(KST): {report['checkedAt']}",
              f"공략 {report['guideCount']}개 · 배치 {report['placementCount']}개 · 고유 URL {report['uniqueUrlCount']}개",
              "", "HTTP 응답 검사이며 원문 일치·게시일·최신성 확인이 아닙니다. 기존 데이터는 변경하지 않습니다.",
+             "공식 사이트 수동 확인 대상은 HTTP/robots.txt 요청을 하지 않았으며 링크 상태를 판정하지 않습니다.",
              "", "| 상태 | 건수 |", "|---|---:|"]
     for status, count in report["counts"].items():
         lines.append(f"| {LABELS[status]} | {count} |")
