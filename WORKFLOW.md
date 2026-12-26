@@ -54,4 +54,4 @@
 | 홈 배너 이미지 적용 | 6/6 | 완료 | [V.105 배포](https://github.com/lilpan-create/marvelsnap-guide/actions/runs/51952160886), 1280px·390px·320px와 검색 회귀 검증 |
 | 홈 검색과 바로가기 배치 개선 | 6/6 | 완료 | [V.104 배포](https://github.com/lilpan-create/marvelsnap-guide/actions/runs/51951767193), 320px·390px·데스크톱 및 공개 검색·분류 검증 |
 | 공략 카드·분류 필터 개선 | 6/6 | 완료 | [V.106 배포](https://github.com/lilpan-create/marvelsnap-guide/actions/runs/51953728931), 분류 수·선택 상태·검색·원문 링크 및 1280px·390px·320px 확인 |
-| 공략 34개 원문 검증 | 2/6 | 진행 중 | 변경 중: 34/34 원문 열람, 디시 29개 게시일 확인, 공식 문서 4개 정확한 게시일 미표기. 링크와 최신성 구분 기록 |
+| 공략 34개 원문 검증 | 3/6 | 진행 중 | 검증 중: 검증 데이터와 원문 검증 기록 작성, 기존 34개 ID·35개 배치·제목·URL·검색어 보존 대조 |
