@@ -4,14 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>마블스냅 통합 가이드</title>
-<link rel="stylesheet" href="./css/site.css?v=104">
+<link rel="stylesheet" href="./css/site.css?v=105">
 <script type="module" src="./js/app.js?v=104"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 이동</a>
 <header class="bar"><div class="wrap"><a href="./">MARVEL SNAP GUIDE</a><nav aria-label="주 메뉴"><a href="#guides">전체 공략</a><a href="#feedback">제보</a></nav></div></header>
 <main id="main" class="wrap">
-<section class="hero"><h1>마블스냅 통합 가이드</h1><p>뉴비·복귀 가이드부터 카드 획득, 덱 전략, 게임 모드까지.</p></section>
+<section class="hero" aria-labelledby="home-title">
+<picture class="hero-art">
+<source media="(max-width: 38rem)" srcset="./assets/banners/home-banner-compact.jpg" width="560" height="420">
+<img src="./assets/banners/home-banner-wide.jpg" alt="" width="1920" height="640" fetchpriority="high">
+</picture>
+<div class="hero-copy">
+<h1 id="home-title">마블스냅 통합 가이드</h1>
+<p>뉴비·복귀 가이드부터 카드 획득, 덱 전략, 게임 모드까지.</p>
+</div>
+</section>
 <form role="search" id="search-form"><label for="query">공략 검색</label><input id="query" type="search" placeholder="제목, 카드 이름, 약칭으로 검색" autocomplete="off" aria-controls="results"></form>
 <p role="status" id="load-status">공략 데이터를 불러오는 중입니다.</p>
 <div id="discovery">
@@ -44,6 +53,6 @@
 <section id="feedback"><h2>링크 추가 및 수정 제보</h2><a href="https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&amp;no=666672">갤러리 제보 글 ↗</a></section>
 <noscript><p>검색과 목록을 표시하려면 JavaScript가 필요합니다. <a href="https://m.dcinside.com/board/marvelsnap/666675">디시 가이드 모음 보기</a></p></noscript>
 </main>
-<footer class="wrap"><a id="source" href="https://m.dcinside.com/board/marvelsnap/666675">가이드 모음 원문 ↗</a><span>V.104 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
+<footer class="wrap"><a id="source" href="https://m.dcinside.com/board/marvelsnap/666675">가이드 모음 원문 ↗</a><span>V.105 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
 </body>
 </html>
