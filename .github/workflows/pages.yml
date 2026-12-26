@@ -31,8 +31,8 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Test calculator, preferences and guide disclosures
-        run: node --test tests/currency.test.mjs tests/preferences.test.mjs tests/disclosures.test.mjs
+      - name: Test calculator, preferences, guide disclosures and tones
+        run: node --test tests/currency.test.mjs tests/preferences.test.mjs tests/disclosures.test.mjs tests/tones.test.mjs
   deploy:
     needs: validate
     runs-on: ubuntu-latest

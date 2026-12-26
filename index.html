@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>마블스냅 통합 가이드</title>
 <script>try { if (JSON.parse(localStorage.getItem('marvelsnap-guide:v1:preferences'))?.theme === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
-<link rel="stylesheet" href="./css/site.css?v=116">
-<script type="module" src="./js/app.js?v=116"></script>
+<link rel="stylesheet" href="./css/site.css?v=117">
+<script type="module" src="./js/app.js?v=117"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 이동</a>
@@ -29,19 +29,19 @@
 <nav class="home-tools" aria-labelledby="shortcuts-title">
 <div class="section-heading"><h2 id="shortcuts-title">주요 기능</h2><button class="section-toggle" type="button" data-fold-key="shortcuts" data-fold-title="주요 기능" aria-controls="shortcuts-body" aria-expanded="true" hidden>접기</button></div><div id="shortcuts-body">
 <ul class="primary-shortcuts" id="shortcuts">
-<li><a href="#guides=beginner">뉴비 가이드</a></li>
-<li><a href="https://snap-deck-maker.longberyl1.chatgpt.site/">주간 덱 메이커 <span aria-hidden="true">↗</span></a></li>
-<li><a data-guide="dc-664671">카드 획득 티어표</a></li>
-<li><a href="#season">시즌 캘린더</a></li>
+<li><a href="#guides=beginner" data-tone="beginner">뉴비 가이드</a></li>
+<li><a href="https://snap-deck-maker.longberyl1.chatgpt.site/" data-tone="strategy">주간 덱 메이커 <span aria-hidden="true">↗</span></a></li>
+<li><a data-guide="dc-664671" data-tone="economy">카드 획득 티어표</a></li>
+<li><a href="#season" data-tone="updates">시즌 캘린더</a></li>
 </ul>
 <ul class="shortcuts more-shortcuts" aria-label="공략·도구·상점">
-<li><a data-guide="dc-665234">덱 메이커 시리즈</a></li>
-<li><a href="#guides=modes">게임 모드별 공략</a></li>
-<li><a href="https://shop.marvelsnap.com/ko-KR">공식 웹상점 ↗</a></li>
-<li><a data-guide="dc-665458">리딤코드</a></li>
-<li><a href="./currency.html?v=116">재화 계산기</a></li>
+<li><a data-guide="dc-665234" data-tone="strategy">덱 메이커 시리즈</a></li>
+<li><a href="#guides=modes" data-tone="modes">게임 모드별 공략</a></li>
+<li><a href="https://shop.marvelsnap.com/ko-KR" data-tone="economy">공식 웹상점 ↗</a></li>
+<li><a data-guide="dc-665458" data-tone="beginner">리딤코드</a></li>
+<li><a href="./currency.html?v=117" data-tone="economy">재화 계산기</a></li>
 </ul>
-<div class="tool-links">
+<div class="tool-links" data-tone="tools">
 <h3>카드 도감과 덱 통계</h3>
 <ul class="shortcuts" id="tool-shortcuts"></ul>
 <a href="#external">외부 사이트 전체 보기</a>
@@ -57,15 +57,15 @@
 </div>
 </div>
 </section>
-<section aria-labelledby="starter-title"><div class="section-heading"><h2 id="starter-title">뉴비·복귀 필독 가이드</h2><button class="section-toggle" type="button" data-fold-key="starter" data-fold-title="뉴비·복귀 필독 가이드" aria-controls="starter-body" aria-expanded="true" hidden>접기</button></div><div id="starter-body"><div class="grid" id="starter"></div></div></section>
+<section aria-labelledby="starter-title" data-tone="beginner"><div class="section-heading"><h2 id="starter-title">뉴비·복귀 필독 가이드</h2><button class="section-toggle" type="button" data-fold-key="starter" data-fold-title="뉴비·복귀 필독 가이드" aria-controls="starter-body" aria-expanded="true" hidden>접기</button></div><div id="starter-body"><div class="grid" id="starter"></div></div></section>
 </div>
 <section id="guides" aria-labelledby="guides-title"><div class="section-heading"><h2 id="guides-title">전체 공략</h2><button class="section-toggle" type="button" data-fold-key="guides" data-fold-title="전체 공략" aria-controls="guides-body" aria-expanded="true" hidden>접기</button></div><div id="guides-body"><div id="filters" role="group" aria-label="공략 분류"></div><p id="count" role="status"></p><div id="results" class="grid"></div></div></section>
-<section id="season"><div class="section-heading"><h2>현재 시즌 및 이벤트 일정</h2><button class="section-toggle" type="button" data-fold-key="season" data-fold-title="현재 시즌 및 이벤트 일정" aria-controls="season-body" aria-expanded="true" hidden>접기</button></div><div id="season-body"><div id="season-content"><p role="status">시즌 일정을 불러오는 중입니다.</p></div><ul id="season-links" class="shortcuts"></ul></div></section>
-<section id="updates"><div class="section-heading"><h2>최신 업데이트 및 패치</h2><button class="section-toggle" type="button" data-fold-key="updates" data-fold-title="최신 업데이트 및 패치" aria-controls="updates-body" aria-expanded="true" hidden>접기</button></div><div id="updates-body"><div id="update-content"><p role="status">패치 정보를 불러오는 중입니다.</p></div><ul id="update-links" class="shortcuts"></ul></div></section>
-<section id="external"><div class="section-heading"><h2>외부 통계 사이트</h2><button class="section-toggle" type="button" data-fold-key="external" data-fold-title="외부 통계 사이트" aria-controls="external-body" aria-expanded="true" hidden>접기</button></div><div id="external-body"><ul class="shortcuts" id="external-links"></ul></section>
+<section id="season" data-tone="updates"><div class="section-heading"><h2>현재 시즌 및 이벤트 일정</h2><button class="section-toggle" type="button" data-fold-key="season" data-fold-title="현재 시즌 및 이벤트 일정" aria-controls="season-body" aria-expanded="true" hidden>접기</button></div><div id="season-body"><div id="season-content"><p role="status">시즌 일정을 불러오는 중입니다.</p></div><ul id="season-links" class="shortcuts"></ul></div></section>
+<section id="updates" data-tone="updates"><div class="section-heading"><h2>최신 업데이트 및 패치</h2><button class="section-toggle" type="button" data-fold-key="updates" data-fold-title="최신 업데이트 및 패치" aria-controls="updates-body" aria-expanded="true" hidden>접기</button></div><div id="updates-body"><div id="update-content"><p role="status">패치 정보를 불러오는 중입니다.</p></div><ul id="update-links" class="shortcuts"></ul></div></section>
+<section id="external" data-tone="tools"><div class="section-heading"><h2>외부 통계 사이트</h2><button class="section-toggle" type="button" data-fold-key="external" data-fold-title="외부 통계 사이트" aria-controls="external-body" aria-expanded="true" hidden>접기</button></div><div id="external-body"><ul class="shortcuts" id="external-links"></ul></section>
 <section id="feedback"><div class="section-heading"><h2>링크 추가 및 수정 제보</h2><button class="section-toggle" type="button" data-fold-key="feedback" data-fold-title="링크 추가 및 수정 제보" aria-controls="feedback-body" aria-expanded="true" hidden>접기</button></div><div id="feedback-body"><a href="https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&amp;no=666672">갤러리 제보 글 ↗</a></div></section>
 <noscript><p>검색과 목록을 표시하려면 JavaScript가 필요합니다. <a href="https://m.dcinside.com/board/marvelsnap/666675">디시 가이드 모음 보기</a></p></noscript>
 </main>
-<footer class="wrap"><a id="source" href="https://m.dcinside.com/board/marvelsnap/666675">가이드 모음 원문 ↗</a><span>V.116 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
+<footer class="wrap"><a id="source" href="https://m.dcinside.com/board/marvelsnap/666675">가이드 모음 원문 ↗</a><span>V.117 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
 </body>
 </html>

@@ -1,4 +1,5 @@
 import { matches } from './search.js';
+import { scheduleTone } from './tones.js?v=117';
 import { createFoldState, bindFold, bindDescription } from './disclosures.js?v=116';
 import { STORAGE_KEY, readPreferences, writePreferences, toggleBookmark, recordRecent } from './preferences.js?v=110';
 
@@ -174,6 +175,7 @@ function card(item) {
   const category = catalog.categories.find(value => value.id === id);
   const node = make('article', '', 'card');
   node.style.setProperty('--category', category.color);
+  node.dataset.tone = id;
   const label = make('div', (item.categories ?? [id]).map(value => categoryNames.get(value)).join(' · '), 'category');
   const heading = make('h3', '');
   const link = make('a', item.title);
@@ -213,6 +215,7 @@ function card(item) {
 function categoryGroup(category, items) {
   const group = make('section', '', 'guide-group');
   group.style.setProperty('--category', category.color);
+  group.dataset.tone = category.id;
   const head = make('div', '', 'section-heading group-heading');
   const title = make('h3', category.name, 'group-title');
   title.id = 'guide-category-title-' + category.id;
@@ -304,6 +307,7 @@ function eventDate(item) {
 
 function scheduleRow(item, date) {
   const row = make('li', '', 'schedule-row');
+  row.dataset.tone = scheduleTone(item.kind);
   const value = make('div', date, 'schedule-date');
   const body = make('div', '', 'schedule-body');
   const kind = make('span', item.kind, 'schedule-kind');
@@ -387,7 +391,10 @@ async function initialize() {
     const count = id ? categoryCounts.get(id) ?? 0 : catalog.placements.length;
     const button = make('button', '', 'category-filter');
     button.append(make('span', name), make('span', String(count), 'filter-count'));
-    if (color) button.style.setProperty('--category', color);
+    if (color) {
+      button.style.setProperty('--category', color);
+      button.dataset.tone = id;
+    }
     button.type = 'button';
     button.dataset.category = id;
     button.addEventListener('click', () => { expandSection('guides'); location.hash = id ? 'guides=' + id : 'guides'; });

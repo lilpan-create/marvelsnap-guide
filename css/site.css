@@ -362,3 +362,110 @@
   .card .description-toggle { padding-inline: .4rem; }
   .section-heading h2 { font-size: 1.18rem; }
 }
+
+/* Functional accents share the seven authoritative data/categories.json colors.
+   Tests check these fallback tokens against the catalogue. Neutral content,
+   focus, bookmark and error colors keep their own meaning. */
+:root {
+  --tone-beginner: #154FC4;
+  --tone-economy: #087A46;
+  --tone-tools: #703AC4;
+  --tone-strategy: #A65E00;
+  --tone-updates: #007D87;
+  --tone-modes: #A21F86;
+  --tone-lore: #B32B30;
+}
+[data-tone="beginner"] { --category: var(--tone-beginner); }
+[data-tone="economy"] { --category: var(--tone-economy); }
+[data-tone="tools"] { --category: var(--tone-tools); }
+[data-tone="strategy"] { --category: var(--tone-strategy); }
+[data-tone="updates"] { --category: var(--tone-updates); }
+[data-tone="modes"] { --category: var(--tone-modes); }
+[data-tone="lore"] { --category: var(--tone-lore); }
+[data-tone] {
+  --tone-accent: var(--category, var(--muted));
+  --tone-ink: var(--muted);
+  --tone-surface: var(--panel);
+  --tone-hover: var(--panel);
+  --tone-label: var(--panel);
+  --tone-card: var(--panel);
+}
+@supports (color: color-mix(in srgb, black, white)) {
+  [data-tone] {
+    --tone-accent: color-mix(in srgb, var(--category) 58%, #fff);
+    --tone-ink: color-mix(in srgb, var(--category) 46%, #fff);
+    --tone-surface: color-mix(in srgb, var(--category) 25%, var(--panel));
+    --tone-hover: color-mix(in srgb, var(--category) 33%, var(--panel));
+    --tone-label: color-mix(in srgb, var(--category) 24%, var(--panel));
+    --tone-card: color-mix(in srgb, var(--category) 7%, var(--panel));
+  }
+  :root[data-theme="light"] [data-tone] {
+    --tone-accent: color-mix(in srgb, var(--category) 83%, #000);
+    --tone-ink: color-mix(in srgb, var(--category) 72%, #000);
+    --tone-surface: color-mix(in srgb, var(--category) 12%, var(--panel));
+    --tone-hover: color-mix(in srgb, var(--category) 18%, var(--panel));
+    --tone-label: color-mix(in srgb, var(--category) 15%, var(--panel));
+    --tone-card: color-mix(in srgb, var(--category) 5%, var(--panel));
+  }
+}
+:root .primary-shortcuts a[data-tone],
+.shortcuts a[data-tone],
+[data-tone] > .shortcuts a,
+[data-tone] > div > .shortcuts a {
+  background: var(--tone-surface);
+  color: inherit;
+  border-color: var(--tone-accent);
+}
+:root .primary-shortcuts a[data-tone]:hover,
+.shortcuts a[data-tone]:hover,
+[data-tone] > .shortcuts a:hover,
+[data-tone] > div > .shortcuts a:hover {
+  background: var(--tone-hover);
+  text-decoration: underline;
+}
+:root .primary-shortcuts a[data-tone] { border-inline-start-width: 4px; }
+.tool-links[data-tone] {
+  background: var(--tone-card);
+  border-color: var(--tone-accent);
+}
+.tool-links[data-tone] > h3 { color: var(--tone-ink); }
+section[data-tone] > .section-heading:not(.group-heading) {
+  border-inline-start: 4px solid var(--tone-accent);
+  padding-inline-start: .65rem;
+}
+#filters .category-filter[data-tone] {
+  background: var(--tone-card);
+  border-color: var(--line);
+  color: inherit;
+}
+#filters .category-filter[data-tone]::before {
+  background: var(--tone-accent);
+  border-color: var(--tone-accent);
+}
+#filters .category-filter[data-tone]:hover { border-color: var(--tone-accent); }
+:root #filters .category-filter[data-tone][aria-pressed="true"] {
+  border-color: var(--tone-accent);
+  box-shadow: inset 0 0 0 1px var(--tone-accent);
+  color: inherit;
+  background: var(--tone-hover);
+}
+.guide-group[data-tone] .group-heading {
+  border-inline-start-color: var(--tone-accent);
+  background: var(--tone-surface);
+}
+.guide-group[data-tone] .group-title { color: var(--tone-ink); }
+.card[data-tone] {
+  background: var(--tone-card);
+  border-inline-start-color: var(--tone-accent);
+}
+:root .card[data-tone] .category {
+  color: var(--tone-ink);
+  background: var(--tone-label);
+}
+:root .card[data-tone] .card-link-indicator { color: var(--tone-accent); }
+.card[data-tone] .description-preview { border-color: var(--tone-accent); }
+.schedule-row[data-tone] {
+  background: var(--tone-card);
+  border-inline-start: 3px solid var(--tone-accent);
+}
+.schedule-row[data-tone] .schedule-kind { color: var(--tone-ink); }
