@@ -294,3 +294,71 @@
 :root[data-theme='light'] .card h3 a { color: #203c69; }
 :root[data-theme='light'] .card-link-indicator { color: #416298; }
 :root[data-theme='light'] .bookmark-toggle:hover { background: #edf1f8; }
+
+/* Guide disclosures: preserve headings and keep the hover preview out of flow. */
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  margin-bottom: .85rem;
+}
+.section-heading h2,
+.section-heading h3 { margin: 0; min-width: 0; }
+.section-toggle,
+.description-toggle {
+  flex: none;
+  min-height: 44px;
+  padding: .25rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  color: inherit;
+  background: var(--panel);
+  font-size: .85rem;
+  white-space: nowrap;
+}
+.section-toggle:hover,
+.description-toggle:hover { border-color: var(--accent); }
+.section-toggle::after { content: ' ▴'; color: var(--muted); }
+.section-toggle[aria-expanded="false"]::after { content: ' ▾'; }
+.grouped-results { display: block; }
+.guide-group { margin: 0 0 1.3rem; min-width: 0; }
+.guide-group:last-child { margin-bottom: 0; }
+.group-heading {
+  padding: .35rem .55rem .35rem .75rem;
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--category);
+  border-radius: .55rem;
+  background: var(--panel);
+  margin-bottom: .6rem;
+}
+.group-title { font-size: 1rem; line-height: 1.45; }
+.group-count { color: var(--muted); font-size: .85rem; font-weight: 500; white-space: nowrap; }
+.card { position: relative; }
+.card-actions { display: flex; align-items: center; flex: none; gap: .25rem; }
+.card .description-toggle { padding-inline: .5rem; }
+.card .guide-description {
+  padding: .7rem .85rem;
+  background: var(--panel);
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.card.has-description-preview { z-index: 5; }
+.card .description-preview {
+  position: absolute;
+  z-index: 6;
+  inset-inline: .5rem;
+  top: calc(100% - .35rem);
+  box-shadow: 0 .5rem 1.3rem #0005;
+  border-color: var(--category);
+}
+.card .description-pinned { margin-top: .25rem; }
+@media (max-width: 23rem) {
+  .card { padding-inline: .8rem; }
+  .card-actions { gap: 0; }
+  .card .description-toggle { padding-inline: .4rem; }
+  .section-heading h2 { font-size: 1.18rem; }
+}

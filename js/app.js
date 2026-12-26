@@ -1,4 +1,5 @@
 import { matches } from './search.js';
+import { createFoldState, bindFold, bindDescription } from './disclosures.js?v=116';
 import { STORAGE_KEY, readPreferences, writePreferences, toggleBookmark, recordRecent } from './preferences.js?v=110';
 
 const byId = id => document.getElementById(id);
@@ -9,6 +10,36 @@ let catalog;
 let categoryNames;
 let guides;
 let placementsByGuide;
+const foldState = createFoldState();
+const sectionFolds = new Map();
+const descriptionControllers = new WeakMap();
+let descriptionSerial = 0;
+
+function expandSection(key) {
+  sectionFolds.get(key)?.setClosed(false);
+}
+
+function initializeFolds() {
+  for (const button of document.querySelectorAll('[data-fold-key]')) {
+    const key = button.dataset.foldKey;
+    const panel = byId(button.getAttribute('aria-controls'));
+    sectionFolds.set(key, bindFold(button, panel, foldState, key, button.dataset.foldTitle));
+  }
+  // Same-hash clicks do not emit hashchange. Ensure they also reveal the target.
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href^="#"]');
+    if (!link) return;
+    const hash = link.getAttribute('href');
+    const key = hash.startsWith('#guides=') ? 'guides' : hash.slice(1);
+    expandSection(key);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    for (const card of document.querySelectorAll('.has-description-preview')) {
+      descriptionControllers.get(card)?.dismiss();
+    }
+  });
+}
 
 function make(tag, text, className) {
   const node = document.createElement(tag);
@@ -156,10 +187,48 @@ function card(item) {
   wireGuideLink(link, item.id);
   heading.append(link);
   const meta = make('div', '', 'card-meta');
-  meta.append(label, bookmarkButton(item.id));
+  const actions = make('div', '', 'card-actions');
+  let detail;
+  if (item.description) {
+    const id = 'guide-description-' + (++descriptionSerial);
+    const button = make('button', '설명', 'description-toggle');
+    button.type = 'button';
+    button.setAttribute('aria-label', '세부 설명: ' + item.title);
+    button.setAttribute('aria-controls', id);
+    button.setAttribute('aria-expanded', 'false');
+    detail = make('p', item.description, 'guide-description');
+    detail.id = id;
+    detail.hidden = true;
+    link.setAttribute('aria-describedby', id);
+    actions.append(button);
+    descriptionControllers.set(node, bindDescription(node, link, button, detail, item.title));
+  }
+  actions.append(bookmarkButton(item.id));
+  meta.append(label, actions);
   node.append(meta, heading);
-  if (item.description) node.append(make('p', item.description));
+  if (detail) node.append(detail);
   return node;
+}
+
+function categoryGroup(category, items) {
+  const group = make('section', '', 'guide-group');
+  group.style.setProperty('--category', category.color);
+  const head = make('div', '', 'section-heading group-heading');
+  const title = make('h3', category.name, 'group-title');
+  title.id = 'guide-category-title-' + category.id;
+  group.setAttribute('aria-labelledby', title.id);
+  title.append(make('span', ' · ' + items.length + '건', 'group-count'));
+  const button = make('button', '접기', 'section-toggle');
+  button.type = 'button';
+  const body = make('div', '', 'grid group-body');
+  body.id = 'guide-category-' + category.id;
+  button.setAttribute('aria-controls', body.id);
+  button.dataset.categoryFold = category.id;
+  head.append(title, button);
+  body.append(...items.map(card));
+  group.append(head, body);
+  bindFold(button, body, foldState, 'category:' + category.id, category.name + ' 공략');
+  return group;
 }
 
 function render() {
@@ -176,12 +245,23 @@ function render() {
     button.setAttribute('aria-pressed', String(button.dataset.category === selected));
   }
   byId('discovery').hidden = Boolean(query);
+  if (query) expandSection('guides');
   byId('count').textContent = shown.length ? `${shown.length}건` : '조건에 맞는 공략이 없습니다.';
-  result.replaceChildren(...shown.map(card));
+  // Keep search results unique and filtered results flat, as before. The
+  // unfiltered catalogue exposes its existing seven contiguous categories.
+  const grouped = !query && !selected;
+  result.classList.toggle('grouped-results', grouped);
+  if (grouped) {
+    result.replaceChildren(...catalog.categories.map(category => ({
+      category, items: shown.filter(item => item.category === category.id)
+    })).filter(({items}) => items.length).map(({category,items}) => categoryGroup(category,items)));
+  } else result.replaceChildren(...shown.map(card));
 }
 
 function navigate() {
   if (location.hash === '#personal') search.value = '';
+  const key = location.hash.startsWith('#guides=') ? 'guides' : location.hash.slice(1);
+  expandSection(key);
   render();
   if (location.hash.startsWith('#guides=')) byId('guides').scrollIntoView();
   if (location.hash === '#personal') byId('personal').scrollIntoView();
@@ -310,7 +390,7 @@ async function initialize() {
     if (color) button.style.setProperty('--category', color);
     button.type = 'button';
     button.dataset.category = id;
-    button.addEventListener('click', () => { location.hash = id ? 'guides=' + id : 'guides'; });
+    button.addEventListener('click', () => { expandSection('guides'); location.hash = id ? 'guides=' + id : 'guides'; });
     filters.append(button);
   }
   byId('starter').replaceChildren(...catalog.placements
@@ -328,6 +408,7 @@ async function initialize() {
   search.addEventListener('input', render);
   byId('search-form').addEventListener('submit', event => {
     event.preventDefault();
+    expandSection('guides');
     byId('guides').scrollIntoView();
   });
   window.addEventListener('hashchange', navigate);
@@ -335,6 +416,7 @@ async function initialize() {
   navigate();
 }
 
+initializeFolds();
 initializePreferences();
 const initialHash = location.hash;
 const supplementaryReady = loadSupplementary();
