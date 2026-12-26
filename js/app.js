@@ -99,7 +99,10 @@ async function initialize() {
   for (const [id, file] of [
     ['season-links', 'season'], ['update-links', 'updates'], ['external-links', 'external-links']
   ]) {
-    loadData(file).then(data => showLinks(id, data.links)).catch(() => {
+    loadData(file).then(data => {
+      showLinks(id, data.links);
+      if (data.shortcuts) showLinks('tool-shortcuts', data.shortcuts);
+    }).catch(() => {
       byId(id).replaceChildren(make('li', '링크를 불러오지 못했습니다.'));
     });
   }

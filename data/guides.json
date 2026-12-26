@@ -44,7 +44,12 @@
       "publishedAt": null,
       "updatedAt": null,
       "verifiedAt": null,
-      "status": "unverified"
+      "status": "unverified",
+      "aliases": [
+        "쿠폰",
+        "교환 코드",
+        "리딤 코드"
+      ]
     },
     {
       "id": "dc-665878",
@@ -59,7 +64,13 @@
       "publishedAt": null,
       "updatedAt": null,
       "verifiedAt": null,
-      "status": "unverified"
+      "status": "unverified",
+      "aliases": [
+        "스냅컴플",
+        "스냅컴플리트",
+        "SnapComplete",
+        "컬렉션 덱"
+      ]
     },
     {
       "id": "dc-659354",
@@ -105,7 +116,14 @@
       "publishedAt": null,
       "updatedAt": null,
       "verifiedAt": null,
-      "status": "unverified"
+      "status": "unverified",
+      "aliases": [
+        "4풀",
+        "5풀",
+        "시리즈 4",
+        "시리즈 5",
+        "토큰 우선순위"
+      ]
     },
     {
       "id": "dc-630891",
@@ -165,7 +183,12 @@
       "publishedAt": null,
       "updatedAt": null,
       "verifiedAt": null,
-      "status": "unverified"
+      "status": "unverified",
+      "aliases": [
+        "5풀",
+        "시리즈 5",
+        "페이백"
+      ]
     },
     {
       "id": "dc-644309",
@@ -195,7 +218,15 @@
       "publishedAt": null,
       "updatedAt": null,
       "verifiedAt": null,
-      "status": "unverified"
+      "status": "unverified",
+      "aliases": [
+        "언탭",
+        "Untapped.gg",
+        "스냅팬",
+        "Snap.fan",
+        "쿠폰",
+        "교환 코드"
+      ]
     },
     {
       "id": "dc-643754",
@@ -394,7 +425,11 @@
       "publishedAt": null,
       "updatedAt": null,
       "verifiedAt": null,
-      "status": "unverified"
+      "status": "unverified",
+      "aliases": [
+        "Draft",
+        "드래프트 모드"
+      ]
     },
     {
       "id": "helpshift-697",
@@ -409,7 +444,10 @@
       "publishedAt": null,
       "updatedAt": null,
       "verifiedAt": null,
-      "status": "unverified"
+      "status": "unverified",
+      "aliases": [
+        "Sanctum Showdown"
+      ]
     },
     {
       "id": "dc-639770",
@@ -424,7 +462,10 @@
       "publishedAt": null,
       "updatedAt": null,
       "verifiedAt": null,
-      "status": "unverified"
+      "status": "unverified",
+      "aliases": [
+        "생텀 서지"
+      ]
     },
     {
       "id": "dc-637055",
@@ -439,7 +480,11 @@
       "publishedAt": null,
       "updatedAt": null,
       "verifiedAt": null,
-      "status": "unverified"
+      "status": "unverified",
+      "aliases": [
+        "Deadpool's Diner",
+        "데드풀식당"
+      ]
     },
     {
       "id": "helpshift-578",
@@ -454,7 +499,11 @@
       "publishedAt": null,
       "updatedAt": null,
       "verifiedAt": null,
-      "status": "unverified"
+      "status": "unverified",
+      "aliases": [
+        "High Voltage",
+        "하이볼티지"
+      ]
     },
     {
       "id": "dc-635591",
