@@ -28,6 +28,11 @@ jobs:
         run: python -m unittest discover -s tests -p test_validate_data.py -v
       - name: Validate catalog and references
         run: python scripts/validate_data.py
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Test calculator and browser-local preferences
+        run: node --test tests/currency.test.mjs tests/preferences.test.mjs
   deploy:
     needs: validate
     runs-on: ubuntu-latest

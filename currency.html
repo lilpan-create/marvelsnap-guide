@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>재화 계산기 · 마블스냅 통합 가이드</title>
+<script>try { if (JSON.parse(localStorage.getItem('marvelsnap-guide:v1:preferences'))?.theme === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="./css/site.css?v=110">
+<link rel="stylesheet" href="./css/currency.css?v=114">
+<script type="module" src="./js/currency.js?v=114"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="bar"><div class="wrap"><a href="./">MARVEL SNAP GUIDE</a><nav aria-label="주 메뉴"><a href="./#guides=economy">재화 공략</a><a href="./">가이드 홈</a></nav></div></header>
+<main id="main" class="wrap calculator">
+<header class="calculator-heading">
+<h1>재화 계산기</h1>
+<p>기간 동안 모을 재화와 예정 지출을 입력해 구매 후 잔액을 계산합니다.</p>
+</header>
+<noscript><p>계산기를 사용하려면 JavaScript를 활성화해 주세요.</p></noscript>
+<form id="resource-form" novalidate hidden>
+<div class="calc-layout">
+<div class="calc-panel">
+<div class="calc-panel-head">
+<h2>계산 조건</h2>
+<button type="button" id="calc-reset" class="calc-reset">현재 재화 초기화</button>
+</div>
+<div class="calc-fields">
+<div class="calc-field"><label for="currency-select">재화 종류</label>
+<select id="currency-select" name="currency">
+<option value="credit">크레딧</option>
+<option value="gold">골드</option>
+<option value="token">토큰</option>
+</select></div>
+<div class="calc-field"><label for="days">계산 기간 (일)</label><input id="days" name="days" value="30" type="text" inputmode="numeric" maxlength="3" pattern="[0-9]*" autocomplete="off" required aria-describedby="calc-help"></div>
+<div class="calc-field calc-wide"><label for="balance">현재 보유 재화</label><input id="balance" name="balance" type="text" inputmode="numeric" maxlength="10" pattern="[0-9]*" autocomplete="off" placeholder="0" aria-describedby="calc-help"></div>
+<div class="calc-field"><label for="dailyIncome">일일 획득 평균</label><input id="dailyIncome" name="dailyIncome" type="text" inputmode="numeric" maxlength="10" pattern="[0-9]*" autocomplete="off" placeholder="0" aria-describedby="calc-help"></div>
+<div class="calc-field"><label for="dailyExpense">일일 사용 평균</label><input id="dailyExpense" name="dailyExpense" type="text" inputmode="numeric" maxlength="10" pattern="[0-9]*" autocomplete="off" placeholder="0" aria-describedby="calc-help"></div>
+<div class="calc-field"><label for="bonus">추가 획득 합계</label><input id="bonus" name="bonus" type="text" inputmode="numeric" maxlength="10" pattern="[0-9]*" autocomplete="off" placeholder="0" aria-describedby="calc-help"></div>
+<div class="calc-field"><label for="purchase">예정 구매·일회 지출 합계</label><input id="purchase" name="purchase" type="text" inputmode="numeric" maxlength="10" pattern="[0-9]*" autocomplete="off" placeholder="0" aria-describedby="calc-help"></div>
+</div>
+<p id="calc-help" class="calc-note">기간 0–365일, 재화 수치는 0–10억의 정수(쉼표 없이). 재화 입력란이 비어 있으면 0으로 계산합니다. 추가 획득·일회 지출은 기간 전체의 합계입니다.</p>
+<p id="calc-error" role="alert" hidden></p>
+</div>
+<section class="calc-panel calc-result" aria-labelledby="result-title">
+<h2 id="result-title">계산 결과</h2>
+<p class="calc-period" id="calc-period">30일 · 크레딧</p>
+<div class="calc-total" id="calc-total" aria-live="polite" aria-atomic="true">
+<span id="calc-result-label">예상 잔액</span>
+<strong id="calc-result-value">—</strong>
+<span id="calc-unit">크레딧</span>
+</div>
+<dl class="calc-breakdown">
+<div><dt>현재 보유</dt><dd id="calc-start">—</dd></div>
+<div><dt>총 예상 획득</dt><dd id="calc-income">—</dd></div>
+<div><dt>총 예정 사용</dt><dd id="calc-expense">—</dd></div>
+</dl>
+<p id="calc-message" class="calc-note">총 예상 획득과 예정 사용으로 기간 말 잔액을 계산합니다.</p>
+</section>
+</div>
+</form>
+<section class="calc-reference" aria-labelledby="calc-reference-title">
+<h2 id="calc-reference-title">계산 기준</h2>
+<p class="calc-formula">현재 보유 + (일일 획득 − 일일 사용) × 기간 + 추가 획득 − 일회 지출</p>
+<p class="calc-note">일일 평균은 일정하다고 가정합니다. 기간 말 합계의 예측이며 중간 시점의 구매 가능 여부는 계산하지 않습니다. 실제 보상·가격·재화 간 변환율은 자동으로 가정하지 않습니다. 입력은 현재 페이지에서만 유지됩니다.</p>
+<a href="./#guides=economy">카드 획득·재화 관리 공략 보기</a>
+</section>
+</main>
+<footer class="wrap"><a href="./">가이드 홈</a><span>V.114 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
+</body>
+</html>
