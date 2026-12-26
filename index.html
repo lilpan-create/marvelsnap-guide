@@ -4,29 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>마블스냅 통합 가이드</title>
-<link rel="stylesheet" href="./css/site.css">
-<script type="module" src="./js/app.js?v=103"></script>
+<link rel="stylesheet" href="./css/site.css?v=104">
+<script type="module" src="./js/app.js?v=104"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 이동</a>
 <header class="bar"><div class="wrap"><a href="./">MARVEL SNAP GUIDE</a><nav aria-label="주 메뉴"><a href="#guides">전체 공략</a><a href="#feedback">제보</a></nav></div></header>
 <main id="main" class="wrap">
 <section class="hero"><h1>마블스냅 통합 가이드</h1><p>뉴비·복귀 가이드부터 카드 획득, 덱 전략, 게임 모드까지.</p></section>
-<form role="search" id="search-form"><label for="query">공략 검색</label><input id="query" type="search" placeholder="제목, 설명, 분류로 검색" autocomplete="off" aria-controls="results"></form>
+<form role="search" id="search-form"><label for="query">공략 검색</label><input id="query" type="search" placeholder="제목, 카드 이름, 약칭으로 검색" autocomplete="off" aria-controls="results"></form>
 <p role="status" id="load-status">공략 데이터를 불러오는 중입니다.</p>
 <div id="discovery">
-<section aria-labelledby="starter-title"><h2 id="starter-title">뉴비·복귀 필독 가이드</h2><div class="grid" id="starter"></div></section>
-<section aria-labelledby="shortcuts-title"><h2 id="shortcuts-title">주요 기능 바로가기</h2><ul class="shortcuts" id="shortcuts">
+<nav class="home-tools" aria-labelledby="shortcuts-title">
+<h2 id="shortcuts-title">주요 기능</h2>
+<ul class="primary-shortcuts" id="shortcuts">
 <li><a href="#guides=beginner">뉴비 가이드</a></li>
-<li><a href="https://snap-deck-maker.longberyl1.chatgpt.site/">주간 덱 메이커 ↗</a></li>
-<li><a data-guide="dc-665234">덱 메이커 시리즈</a></li>
+<li><a href="https://snap-deck-maker.longberyl1.chatgpt.site/">주간 덱 메이커 <span aria-hidden="true">↗</span></a></li>
 <li><a data-guide="dc-664671">카드 획득 티어표</a></li>
 <li><a href="#season">시즌 캘린더</a></li>
-<li><a href="https://shop.marvelsnap.com/ko-KR">공식 웹상점 ↗</a> <a data-guide="dc-665458">리딤코드</a></li>
-<li><a href="#external">외부 통계 사이트</a></li>
-<li><a href="#guides=modes">게임 모드별 공략</a></li>
 </ul>
-<ul class="shortcuts" id="tool-shortcuts" aria-label="카드 도감과 덱 통계"></ul></section>
+<ul class="shortcuts more-shortcuts" aria-label="공략과 상점">
+<li><a data-guide="dc-665234">덱 메이커 시리즈</a></li>
+<li><a href="#guides=modes">게임 모드별 공략</a></li>
+<li><a href="https://shop.marvelsnap.com/ko-KR">공식 웹상점 ↗</a></li>
+<li><a data-guide="dc-665458">리딤코드</a></li>
+</ul>
+<div class="tool-links">
+<h3>카드 도감과 덱 통계</h3>
+<ul class="shortcuts" id="tool-shortcuts"></ul>
+<a href="#external">외부 사이트 전체 보기</a>
+</div>
+</nav>
+<section aria-labelledby="starter-title"><h2 id="starter-title">뉴비·복귀 필독 가이드</h2><div class="grid" id="starter"></div></section>
 </div>
 <section id="guides" aria-labelledby="guides-title"><h2 id="guides-title">전체 공략</h2><div id="filters" aria-label="공략 분류"></div><p id="count" role="status"></p><div id="results" class="grid"></div></section>
 <section id="season"><h2>현재 시즌 및 이벤트 일정</h2><p>확인된 일정이 아직 등록되지 않았습니다.</p><ul id="season-links" class="shortcuts"></ul></section>
@@ -35,6 +44,6 @@
 <section id="feedback"><h2>링크 추가 및 수정 제보</h2><a href="https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&amp;no=666672">갤러리 제보 글 ↗</a></section>
 <noscript><p>검색과 목록을 표시하려면 JavaScript가 필요합니다. <a href="https://m.dcinside.com/board/marvelsnap/666675">디시 가이드 모음 보기</a></p></noscript>
 </main>
-<footer class="wrap"><a id="source" href="https://m.dcinside.com/board/marvelsnap/666675">가이드 모음 원문 ↗</a><span>V.103 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
+<footer class="wrap"><a id="source" href="https://m.dcinside.com/board/marvelsnap/666675">가이드 모음 원문 ↗</a><span>V.104 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
 </body>
 </html>
