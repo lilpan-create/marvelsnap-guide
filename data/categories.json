@@ -1,0 +1,37 @@
+[
+  {
+    "id": "beginner",
+    "name": "뉴비·복귀 유저",
+    "color": "#154FC4"
+  },
+  {
+    "id": "economy",
+    "name": "카드 획득·재화 관리",
+    "color": "#087A46"
+  },
+  {
+    "id": "tools",
+    "name": "통합 정보·편의 기능",
+    "color": "#703AC4"
+  },
+  {
+    "id": "strategy",
+    "name": "덱·메타·전략",
+    "color": "#A65E00"
+  },
+  {
+    "id": "updates",
+    "name": "업데이트·신규 콘텐츠",
+    "color": "#007D87"
+  },
+  {
+    "id": "modes",
+    "name": "이벤트·게임 모드",
+    "color": "#A21F86"
+  },
+  {
+    "id": "lore",
+    "name": "마블 캐릭터·세계관",
+    "color": "#B32B30"
+  }
+]

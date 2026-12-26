@@ -1,3 +1,18 @@
 # MARVEL SNAP GUIDE
 
-마블스냅 갤러리 통합 공략 사이트입니다.
+정적 마블스냅 공략 모음입니다. 저장소 루트를 HTTP로 제공해 열거나 GitHub Pages에서 열 수 있습니다. 예를 들어 Python이 설치되어 있다면 루트에서 `python -m http.server 8000`을 실행하고 `http://localhost:8000`을 엽니다.
+
+## 데이터
+
+`data/guides.json`에는 고유 공략 34개와 분류별 배치 35개가 있습니다. `guides`의 ID는 유지하고 원문 순서는 `placements`에서 관리합니다. 분류는 `data/categories.json`에서 관리합니다. 시즌·패치·외부 링크는 별도 JSON으로 관리합니다. 확인된 일정이나 패치가 없을 때는 원문으로 이동할 수 있습니다. 날짜와 링크 검증 상태는 확인 후 기록합니다. 검색은 제목, 설명, 분류와 등록된 태그·별칭을 대상으로 합니다. 카드 이름과 커뮤니티 약칭 사전은 확보 후 등록합니다.
+
+## GitHub Pages
+
+공개 GitHub 저장소에 푸시하고 Settings → Pages에서 GitHub Actions를 소스로 지정합니다. 기본 브랜치가 main이면 다음 푸시에서 배포하며, Actions에서 수동으로도 실행할 수 있습니다. 배포 후 프로젝트 주소에서 검색, 분류, 모바일 화면, 외부 링크를 확인합니다.
+
+## 출처
+
+- [마블스냅 가이드 모음](https://m.dcinside.com/board/marvelsnap/666675)
+- [주간 덱 메이커](https://snap-deck-maker.longberyl1.chatgpt.site/)
+- [Pretendard](https://github.com/orioncactus/pretendard). CDN이 불가하면 로컬에서 사용 가능한 글꼴을 사용합니다.
+
