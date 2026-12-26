@@ -1,4 +1,5 @@
 import { matches } from './search.js';
+import { STORAGE_KEY, readPreferences, writePreferences, toggleBookmark, recordRecent } from './preferences.js?v=110';
 
 const byId = id => document.getElementById(id);
 const search = byId('query');
@@ -16,6 +17,127 @@ function make(tag, text, className) {
   return node;
 }
 
+const initialPreferences = readPreferences();
+let preferences = initialPreferences.state;
+let storageAvailable = initialPreferences.available;
+
+function showStorageStatus() {
+  const status = byId('personal-status');
+  status.hidden = storageAvailable;
+  status.textContent = storageAvailable ? '' : '브라우저 저장 공간을 사용할 수 없습니다. 새로고침하면 변경 사항이 사라질 수 있습니다.';
+}
+
+function savePreferences() {
+  storageAvailable = writePreferences(preferences);
+  showStorageStatus();
+}
+
+function setTheme() {
+  document.documentElement.dataset.theme = preferences.theme;
+  byId('theme-toggle').textContent = preferences.theme === 'light' ? '어두운 테마' : '밝은 테마';
+}
+
+function updateBookmarkButton(button) {
+  const id = button.dataset.bookmarkId;
+  const picked = preferences.bookmarks.includes(id);
+  const title = guides.get(id)?.title ?? '';
+  button.textContent = picked ? '★' : '☆';
+  button.setAttribute('aria-pressed', String(picked));
+  button.setAttribute('aria-label', '즐겨찾기: ' + title);
+  button.title = picked ? '즐겨찾기 해제' : '즐겨찾기 추가';
+}
+
+function syncBookmarkButtons() {
+  for (const button of document.querySelectorAll('[data-bookmark-id]')) updateBookmarkButton(button);
+}
+
+function bookmarkButton(id) {
+  const button = make('button', '', 'bookmark-toggle');
+  button.type = 'button';
+  button.dataset.bookmarkId = id;
+  updateBookmarkButton(button);
+  button.addEventListener('click', () => {
+    preferences = toggleBookmark(preferences, id);
+    savePreferences();
+    syncBookmarkButtons();
+    // A rebuilt personal list may remove the focused entry; return focus to its heading.
+    const panel = button.closest('.personal-panel');
+    renderPersonal();
+    if (panel) {
+      const replacement = panel.querySelector('[data-bookmark-id="' + id + '"]');
+      (replacement ?? byId('personal-title')).focus({ preventScroll: true });
+    }
+  });
+  return button;
+}
+
+function wireGuideLink(link, id) {
+  const opened = event => {
+    if (event.defaultPrevented || (event.type === 'auxclick' && event.button !== 1)) return;
+    preferences = recordRecent(preferences, id);
+    savePreferences();
+    // Keep the activated anchor in place until the native navigation has started.
+    setTimeout(renderPersonal, 0);
+  };
+  link.addEventListener('click', opened);
+  link.addEventListener('auxclick', opened);
+}
+
+function personalItem(id) {
+  const guide = guides.get(id);
+  const item = make('li', '', 'personal-item');
+  const link = make('a', guide.title);
+  link.href = guide.url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.setAttribute('aria-label', guide.title + ' (원문, 새 탭)');
+  wireGuideLink(link, id);
+  item.append(link, bookmarkButton(id));
+  return item;
+}
+
+function renderPersonal() {
+  if (!guides) return;
+  const saved = preferences.bookmarks.filter(id => guides.has(id));
+  const recent = preferences.recent.filter(id => guides.has(id));
+  byId('bookmarks-list').replaceChildren(...saved.map(personalItem));
+  byId('recent-list').replaceChildren(...recent.map(personalItem));
+  byId('bookmarks-empty').hidden = saved.length > 0;
+  byId('recent-empty').hidden = recent.length > 0;
+  byId('bookmark-count').textContent = String(saved.length);
+  byId('recent-count').textContent = String(recent.length);
+  byId('clear-recent').disabled = recent.length === 0;
+}
+
+function initializePreferences() {
+  setTheme();
+  byId('theme-toggle').hidden = false;
+  showStorageStatus();
+  byId('theme-toggle').addEventListener('click', () => {
+    preferences = { ...preferences, theme: preferences.theme === 'light' ? 'dark' : 'light' };
+    setTheme();
+    savePreferences();
+  });
+  byId('clear-recent').addEventListener('click', () => {
+    preferences = { ...preferences, recent: [] };
+    savePreferences();
+    renderPersonal();
+  });
+  window.addEventListener('storage', event => {
+    if (event.key !== STORAGE_KEY && event.key !== null) return;
+    const loaded = readPreferences();
+    if (!loaded.available) return;
+    preferences = loaded.state;
+    storageAvailable = true;
+    setTheme();
+    showStorageStatus();
+    if (guides) {
+      syncBookmarkButtons();
+      renderPersonal();
+    }
+  });
+}
+
 function card(item) {
   const id = item.category ?? item.categories[0];
   const category = catalog.categories.find(value => value.id === id);
@@ -31,8 +153,11 @@ function card(item) {
   const indicator = make('span', '↗', 'card-link-indicator');
   indicator.setAttribute('aria-hidden', 'true');
   link.append(indicator);
+  wireGuideLink(link, item.id);
   heading.append(link);
-  node.append(label, heading);
+  const meta = make('div', '', 'card-meta');
+  meta.append(label, bookmarkButton(item.id));
+  node.append(meta, heading);
   if (item.description) node.append(make('p', item.description));
   return node;
 }
@@ -56,8 +181,10 @@ function render() {
 }
 
 function navigate() {
+  if (location.hash === '#personal') search.value = '';
   render();
   if (location.hash.startsWith('#guides=')) byId('guides').scrollIntoView();
+  if (location.hash === '#personal') byId('personal').scrollIntoView();
 }
 
 async function loadData(name) {
@@ -190,7 +317,14 @@ async function initialize() {
     .filter(item => item.category === 'beginner').map(card));
   for (const link of document.querySelectorAll('[data-guide]')) {
     link.href = guides.get(link.dataset.guide).url;
+    wireGuideLink(link, link.dataset.guide);
   }
+  renderPersonal();
+  byId('personal-link').addEventListener('click', () => {
+    search.value = '';
+    render();
+    if (location.hash === '#personal') byId('personal').scrollIntoView();
+  });
   search.addEventListener('input', render);
   byId('search-form').addEventListener('submit', event => {
     event.preventDefault();
@@ -201,6 +335,7 @@ async function initialize() {
   navigate();
 }
 
+initializePreferences();
 const initialHash = location.hash;
 const supplementaryReady = loadSupplementary();
 const guidesReady = initialize().catch(() => {
@@ -209,7 +344,7 @@ const guidesReady = initialize().catch(() => {
 
 // Initial deep links must wait for the asynchronous list heights to settle.
 Promise.all([supplementaryReady, guidesReady]).then(() => {
-  if (initialHash === location.hash && ['#season', '#updates'].includes(initialHash)) {
+  if (initialHash === location.hash && ['#season', '#updates', '#personal'].includes(initialHash)) {
     byId(initialHash.slice(1)).scrollIntoView();
   }
 });

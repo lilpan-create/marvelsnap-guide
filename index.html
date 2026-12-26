@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>마블스냅 통합 가이드</title>
-<link rel="stylesheet" href="./css/site.css?v=108">
-<script type="module" src="./js/app.js?v=109"></script>
+<script>try { if (JSON.parse(localStorage.getItem('marvelsnap-guide:v1:preferences'))?.theme === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="./css/site.css?v=110">
+<script type="module" src="./js/app.js?v=110"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 이동</a>
-<header class="bar"><div class="wrap"><a href="./">MARVEL SNAP GUIDE</a><nav aria-label="주 메뉴"><a href="#guides">전체 공략</a><a href="#feedback">제보</a></nav></div></header>
+<header class="bar"><div class="wrap"><a href="./">MARVEL SNAP GUIDE</a><nav aria-label="주 메뉴"><a href="#guides">전체 공략</a><a href="#personal" id="personal-link">내 공략</a><a href="#feedback">제보</a><button type="button" id="theme-toggle" hidden>밝은 테마</button></nav></div></header>
 <main id="main" class="wrap">
 <section class="hero" aria-labelledby="home-title">
 <picture class="hero-art">
@@ -23,6 +24,7 @@
 </section>
 <form role="search" id="search-form"><label for="query">공략 검색</label><input id="query" type="search" placeholder="제목, 카드 이름, 약칭으로 검색" autocomplete="off" aria-controls="results"></form>
 <p role="status" id="load-status">공략 데이터를 불러오는 중입니다.</p>
+<p id="personal-status" role="status" hidden></p>
 <div id="discovery">
 <nav class="home-tools" aria-labelledby="shortcuts-title">
 <h2 id="shortcuts-title">주요 기능</h2>
@@ -44,6 +46,14 @@
 <a href="#external">외부 사이트 전체 보기</a>
 </div>
 </nav>
+<section id="personal" aria-labelledby="personal-title">
+<h2 id="personal-title" tabindex="-1">내 공략</h2>
+<p class="personal-note">이 브라우저에 저장됩니다. 최근 열람은 원문 링크를 연 최근 10개 공략입니다.</p>
+<div class="personal-grid">
+<div class="personal-panel"><h3>즐겨찾기 <span id="bookmark-count" class="personal-count"></span></h3><p id="bookmarks-empty" class="personal-empty">즐겨찾기한 공략이 없습니다.</p><ul id="bookmarks-list" class="personal-list"></ul></div>
+<div class="personal-panel"><div class="personal-panel-head"><h3>최근 열람 <span id="recent-count" class="personal-count"></span></h3><button type="button" id="clear-recent" disabled>기록 지우기</button></div><p id="recent-empty" class="personal-empty">아직 열어 본 공략이 없습니다.</p><ul id="recent-list" class="personal-list"></ul></div>
+</div>
+</section>
 <section aria-labelledby="starter-title"><h2 id="starter-title">뉴비·복귀 필독 가이드</h2><div class="grid" id="starter"></div></section>
 </div>
 <section id="guides" aria-labelledby="guides-title"><h2 id="guides-title">전체 공략</h2><div id="filters" role="group" aria-label="공략 분류"></div><p id="count" role="status"></p><div id="results" class="grid"></div></section>
@@ -53,6 +63,6 @@
 <section id="feedback"><h2>링크 추가 및 수정 제보</h2><a href="https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&amp;no=666672">갤러리 제보 글 ↗</a></section>
 <noscript><p>검색과 목록을 표시하려면 JavaScript가 필요합니다. <a href="https://m.dcinside.com/board/marvelsnap/666675">디시 가이드 모음 보기</a></p></noscript>
 </main>
-<footer class="wrap"><a id="source" href="https://m.dcinside.com/board/marvelsnap/666675">가이드 모음 원문 ↗</a><span>V.109 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
+<footer class="wrap"><a id="source" href="https://m.dcinside.com/board/marvelsnap/666675">가이드 모음 원문 ↗</a><span>V.110 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
 </body>
 </html>
