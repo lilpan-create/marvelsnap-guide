@@ -116,5 +116,5 @@ test('homepage link and calculator controls, resources and verification frames e
   for(const resource of ['../css/currency.css','../js/currency.js'])assert.ok(readFileSync(new URL(resource,import.meta.url),'utf8').length>0);
   assert.match(viewport,/width="320" src="\.\.\/currency\.html\?qa=320"/);
   assert.match(viewport,/width="390" src="\.\.\/currency\.html\?qa=390"/);
-  assert.match(page,/V\.114/); assert.match(home,/V\.114/);
+  assert.match(page,/V\.115/); assert.match(home,/V\.115/);
 });

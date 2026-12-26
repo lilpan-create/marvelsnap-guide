@@ -48,3 +48,11 @@
   #resource-form label { font-size: .85rem; }
   .calc-panel { padding: .85rem; }
 }
+
+@media (max-width: 23rem) {
+  .calc-fields .calc-field:nth-child(n+3) { grid-column: 1 / -1; }
+  .calc-total { padding: .8rem; }
+  #calc-result-value { font-size: 1.35rem; }
+  .calc-breakdown > div { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .calc-breakdown dd { font-size: .9rem; }
+}
