@@ -1,0 +1,37 @@
+name: Check guide links
+on:
+  schedule:
+    - cron: '20 0 * * 1' # Monday 09:20 KST
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'data/guides.json'
+      - 'scripts/check_links.py'
+      - 'tests/test_check_links.py'
+      - '.github/workflows/link-check.yml'
+permissions:
+  contents: read
+concurrency:
+  group: guide-link-check
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test checker
+        run: python -m unittest discover -s tests -p test_check_links.py -v
+      - name: Audit guide URLs
+        run: python scripts/check_links.py
+      - name: Preserve report
+        uses: actions/upload-artifact@v4
+        with:
+          name: guide-link-check
+          path: link-check-report/
+          if-no-files-found: error
+          retention-days: 30
