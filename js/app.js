@@ -28,6 +28,9 @@ function card(item) {
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   link.setAttribute('aria-label', item.title + ' (원문, 새 탭)');
+  const indicator = make('span', '↗', 'card-link-indicator');
+  indicator.setAttribute('aria-hidden', 'true');
+  link.append(indicator);
   heading.append(link);
   node.append(label, heading);
   if (item.description) node.append(make('p', item.description));
@@ -84,8 +87,15 @@ async function initialize() {
   categoryNames = new Map(catalog.categories.map(category => [category.id, category.name]));
   placementsByGuide = new Map(catalog.guides.map(guide => [guide.id, []]));
   for (const item of catalog.placements) placementsByGuide.get(item.id).push(item);
-  for (const { id, name } of [{ id: '', name: '전체' }, ...catalog.categories]) {
-    const button = make('button', name);
+  const categoryCounts = new Map();
+  for (const { category } of catalog.placements) {
+    categoryCounts.set(category, (categoryCounts.get(category) ?? 0) + 1);
+  }
+  for (const { id, name, color } of [{ id: '', name: '전체' }, ...catalog.categories]) {
+    const count = id ? categoryCounts.get(id) ?? 0 : catalog.placements.length;
+    const button = make('button', '', 'category-filter');
+    button.append(make('span', name), make('span', String(count), 'filter-count'));
+    if (color) button.style.setProperty('--category', color);
     button.type = 'button';
     button.dataset.category = id;
     button.addEventListener('click', () => { location.hash = id ? 'guides=' + id : 'guides'; });

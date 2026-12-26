@@ -53,3 +53,4 @@
 | 공략 10건 검색어 및 카드 도구 링크 3개 | 6/6 | 완료 | [V.103 배포](https://github.com/lilpan-create/marvelsnap-guide/actions/runs/51951248904) |
 | 홈 배너 이미지 적용 | 6/6 | 완료 | [V.105 배포](https://github.com/lilpan-create/marvelsnap-guide/actions/runs/51952160886), 1280px·390px·320px와 검색 회귀 검증 |
 | 홈 검색과 바로가기 배치 개선 | 6/6 | 완료 | [V.104 배포](https://github.com/lilpan-create/marvelsnap-guide/actions/runs/51951767193), 320px·390px·데스크톱 및 공개 검색·분류 검증 |
+| 공략 카드·분류 필터 개선 | 3/6 | 진행 중 | V.106 변경 반영, 공개 검증 예정 |
