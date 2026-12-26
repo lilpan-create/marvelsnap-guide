@@ -4,7 +4,7 @@
 
 ## 데이터
 
-`data/guides.json`에는 고유 공략 34개와 분류별 배치 35개가 있습니다. `guides`의 ID는 유지하고 원문 순서는 `placements`에서 관리합니다. 분류는 `data/categories.json`에서 관리합니다. 시즌·패치·외부 링크는 별도 JSON으로 관리합니다. 확인된 일정이나 패치가 없을 때는 원문으로 이동할 수 있습니다. 날짜와 링크 검증 상태는 확인 후 기록합니다. 검색은 제목, 설명, 분류와 등록된 태그·별칭을 대상으로 합니다. 카드 이름과 커뮤니티 약칭 사전은 확보 후 등록합니다.
+`data/guides.json`에는 고유 공략 34개와 분류별 배치 35개가 있습니다. `guides`의 ID는 유지하고 원문 순서는 `placements`에서 관리합니다. 분류는 `data/categories.json`에서 관리합니다. 시즌·패치·외부 링크는 별도 JSON으로 관리합니다. 확인된 일정이나 패치가 없을 때는 원문으로 이동할 수 있습니다. 날짜와 링크 검증 상태는 확인 후 기록합니다. 검색은 제목, 설명, 분류와 등록된 태그·별칭을 대상으로 합니다. 카드 이름과 약칭은 출처를 확인한 공략부터 등록합니다.
 
 ## GitHub Pages
 
@@ -16,3 +16,10 @@
 - [주간 덱 메이커](https://snap-deck-maker.longberyl1.chatgpt.site/)
 - [Pretendard](https://github.com/orioncactus/pretendard). CDN이 불가하면 로컬에서 사용 가능한 글꼴을 사용합니다.
 
+
+## 카드 검색 출처
+
+- [유기농탕노스 덱 공략 원문](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=663005)
+- [Untapped.gg 한글 카드명](https://snap.untapped.gg/ko/meta/cards/thanos-fractured-frontier)
+- Snap.Fan 영문 카드명 [Thanos Fractured Frontier](https://snap.fan/cards/ThanosFracturedFrontier/), [Iceman](https://snap.fan/cards/Iceman/), [Scarlet Witch](https://snap.fan/cards/ScarletWitch/), [Shadow King](https://snap.fan/cards/ShadowKing/), [Stardust](https://snap.fan/cards/Stardust/)
+- [SnapComplete 영문 약칭](https://snapcomplete.com/cards/thanos-fractured-frontier)
