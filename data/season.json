@@ -1,10 +1,290 @@
 {
-  "verifiedAt": null,
-  "events": [],
+  "verifiedAt": "2026-12-26",
+  "events": [
+    {
+      "id": "release-duo",
+      "kind": "신규 카드",
+      "title": "Invisible Woman & Namor Doomsday",
+      "startDate": "2026-12-01",
+      "note": "5풀",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "location-throne",
+      "kind": "구역",
+      "title": "Throne of Doom",
+      "startDate": "2026-12-02",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "arena",
+      "kind": "게임 모드",
+      "title": "그랜드 아레나",
+      "startDate": "2026-12-04",
+      "endDate": "2026-12-11",
+      "note": "4풀 보상: Doom Witch",
+      "url": "https://marvelsnap.helpshift.com/hc/en/3-marvel-snap/faq/715-limited-time-game-mode-grand-arena-1796500866/",
+      "startsAt": "2026-12-05T04:00:00+09:00",
+      "endsAt": "2026-12-12T03:59:00+09:00"
+    },
+    {
+      "id": "rush-1207",
+      "kind": "미니 이벤트",
+      "title": "Hyper Cube Rush",
+      "startDate": "2026-12-07",
+      "endDate": "2026-12-09",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "release-yelena",
+      "kind": "신규 카드",
+      "title": "Yelena Belova Doomsday",
+      "startDate": "2026-12-08",
+      "note": "5풀",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "system",
+      "kind": "앨범·상점",
+      "title": "System Overload 앨범 / System Studios 테이크오버",
+      "startDate": "2026-12-08",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "steampunk",
+      "kind": "상점",
+      "title": "Steampunk 피처드 세트",
+      "startDate": "2026-12-10",
+      "endDate": "2026-12-14",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "tournament",
+      "kind": "대회",
+      "title": "Snowball Showdown: Double Trouble",
+      "startDate": "2026-12-12",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "arena-shop",
+      "kind": "이벤트 상점",
+      "title": "그랜드 아레나 상점 종료",
+      "startDate": "2026-12-13",
+      "url": "https://marvelsnap.helpshift.com/hc/en/3-marvel-snap/faq/715-limited-time-game-mode-grand-arena-1796500866/",
+      "endsAt": "2026-12-14T03:59:00+09:00"
+    },
+    {
+      "id": "team-clash",
+      "kind": "게임 모드",
+      "title": "3일 팀 클래시",
+      "startDate": "2026-12-14",
+      "endDate": "2026-12-17",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "release-professor",
+      "kind": "신규 카드",
+      "title": "Professor X Doomsday",
+      "startDate": "2026-12-15",
+      "note": "5풀",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "winterverse",
+      "kind": "출석 보상",
+      "title": "Winterverse 로그인 캘린더",
+      "startDate": "2026-12-15",
+      "endDate": "2027-01-10",
+      "note": "총 21개 보상",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "rush-1216",
+      "kind": "미니 이벤트",
+      "title": "Hyper Cube Rush",
+      "startDate": "2026-12-16",
+      "endDate": "2026-12-18",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "draft",
+      "kind": "게임 모드",
+      "title": "드래프트",
+      "startDate": "2026-12-17",
+      "endDate": "2027-01-02",
+      "note": "모듈 추가 · 4풀 보상: Incursion Event",
+      "url": "https://marvelsnap.helpshift.com/hc/en/3-marvel-snap/faq/723-limited-time-game-mode-draft/",
+      "startsAt": "2026-12-18T05:00:00+09:00",
+      "endsAt": "2027-01-03T04:59:00+09:00"
+    },
+    {
+      "id": "twitch",
+      "kind": "보상",
+      "title": "Twitch Drops",
+      "startDate": "2026-12-17",
+      "endDate": "2026-12-23",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "tournament-set",
+      "kind": "상점",
+      "title": "Winterverse Tournament 피처드 세트",
+      "startDate": "2026-12-17",
+      "endDate": "2026-12-21",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "sprint-1218",
+      "kind": "미니 이벤트",
+      "title": "XP Sprint",
+      "startDate": "2026-12-18",
+      "endDate": "2026-12-20",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "draft-xp-1220",
+      "kind": "미니 이벤트",
+      "title": "Draft XP Collection Event",
+      "startDate": "2026-12-20",
+      "endDate": "2026-12-22",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "release-fantastic",
+      "kind": "신규 카드",
+      "title": "Mister Fantastic & Beast Doomsday",
+      "startDate": "2026-12-22",
+      "note": "5풀",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "winter-album",
+      "kind": "앨범·상점",
+      "title": "Yule Be Sorry 앨범 / Winter 테이크오버",
+      "startDate": "2026-12-22",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "sprint-1222",
+      "kind": "미니 이벤트",
+      "title": "XP Sprint",
+      "startDate": "2026-12-22",
+      "endDate": "2026-12-24",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "location-mansion",
+      "kind": "구역",
+      "title": "X-Mansion Ruins",
+      "startDate": "2026-12-23",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "rush-1224",
+      "kind": "미니 이벤트",
+      "title": "Christmas Eve Hyper Cube Rush",
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-25",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "snowbird",
+      "kind": "상점",
+      "title": "Snowbird 피처드 세트",
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-28",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "draft-xp-1225",
+      "kind": "미니 이벤트",
+      "title": "Draft XP Collection Event",
+      "startDate": "2026-12-25",
+      "endDate": "2026-12-26",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "sprint-1226",
+      "kind": "미니 이벤트",
+      "title": "XP Sprint",
+      "startDate": "2026-12-26",
+      "endDate": "2026-12-28",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "draft-xp-1228",
+      "kind": "미니 이벤트",
+      "title": "Draft XP Collection Event",
+      "startDate": "2026-12-28",
+      "endDate": "2026-12-30",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "release-cyclops",
+      "kind": "신규 카드",
+      "title": "Cyclops Doomsday",
+      "startDate": "2026-12-29",
+      "note": "5풀",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "draft-xp-1230",
+      "kind": "미니 이벤트",
+      "title": "Draft XP Collection Event",
+      "startDate": "2026-12-30",
+      "endDate": "2027-01-01",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "new-year",
+      "kind": "미니 이벤트",
+      "title": "New Year’s Day Mini-Event",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-03",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "rush-0103",
+      "kind": "미니 이벤트",
+      "title": "Hyper Cube Rush",
+      "startDate": "2027-01-03",
+      "endDate": "2027-01-05",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "draft-shop",
+      "kind": "이벤트 상점",
+      "title": "드래프트 상점 종료",
+      "startDate": "2027-01-04",
+      "url": "https://marvelsnap.helpshift.com/hc/en/3-marvel-snap/faq/723-limited-time-game-mode-draft/",
+      "endsAt": "2027-01-05T04:59:00+09:00"
+    }
+  ],
   "links": [
+    {
+      "title": "공식 시즌 공지",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
     {
       "title": "갤러리 시즌 안내",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=662855&exception_mode=notice&page=1"
+    }
+  ],
+  "title": "2026년 12월 · Doomsday: Unleashed",
+  "passCards": [
+    {
+      "title": "Doctor Doom Doomsday",
+      "kind": "프리미엄 패스"
+    },
+    {
+      "title": "Gambit & Shang-Chi Doomsday",
+      "kind": "슈퍼 프리미엄 패스"
+    }
+  ],
+  "otherCards": [
+    {
+      "title": "Doom Guard",
+      "note": "공식 웹상점 무료 카드로 발표 (기간 미표기)"
     }
   ]
 }

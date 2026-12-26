@@ -78,6 +78,93 @@ function showLinks(id, links) {
   }));
 }
 
+
+function sourceDate(value) {
+  return value.replaceAll('-', '.');
+}
+
+// Explicit timestamps are stored in KST; date-only notices remain source dates.
+function koreaTime(value) {
+  return value.slice(0, 10).replaceAll('-', '.') + ' ' + value.slice(11, 16);
+}
+
+function eventDate(item) {
+  if (item.startsAt || item.endsAt) {
+    return [item.startsAt, item.endsAt].filter(Boolean).map(koreaTime).join(' ~ ') + ' (KST)';
+  }
+  return [item.startDate, item.endDate].filter(Boolean).map(sourceDate).join(' ~ ');
+}
+
+function scheduleRow(item, date) {
+  const row = make('li', '', 'schedule-row');
+  const value = make('div', date, 'schedule-date');
+  const body = make('div', '', 'schedule-body');
+  const kind = make('span', item.kind, 'schedule-kind');
+  const title = make('a', item.title, 'schedule-title');
+  title.href = item.url;
+  body.append(kind, title);
+  if (item.note) body.append(make('p', item.note));
+  row.append(value, body);
+  return row;
+}
+
+function scheduleList(items, dateFor) {
+  const list = make('ul', '', 'schedule-list');
+  list.append(...items.map(item => scheduleRow(item, dateFor(item))));
+  return list;
+}
+
+function showSeason(data) {
+  const target = byId('season-content');
+  if (!data.events?.length) {
+    target.replaceChildren(make('p', '확인된 일정이 아직 등록되지 않았습니다.'));
+    return;
+  }
+  target.replaceChildren(make('h3', data.title, 'schedule-heading'),
+    make('p', '확인일 ' + sourceDate(data.verifiedAt) + ' · KST 표시 일정 외에는 공식 공지 날짜입니다. 시간 미표기 일정은 한국 시각으로 환산하지 않았습니다.', 'schedule-meta'));
+  const cards = make('ul', '', 'season-cards');
+  for (const item of data.passCards ?? []) cards.append(make('li', item.kind + ': ' + item.title));
+  for (const item of data.otherCards ?? []) cards.append(make('li', item.title + ' · ' + item.note));
+  if (cards.children.length) target.append(cards);
+  const sorted = [...data.events].sort((a, b) => a.startDate.localeCompare(b.startDate));
+  const lastDate = item => item.endsAt?.slice(0, 10) ?? item.startsAt?.slice(0, 10) ?? item.endDate ?? item.startDate;
+  const remaining = sorted.filter(item => lastDate(item) >= data.verifiedAt);
+  const earlier = sorted.filter(item => lastDate(item) < data.verifiedAt);
+  if (remaining.length) target.append(make('h4', '확인일 이후까지 이어지는 일정', 'schedule-subheading'), scheduleList(remaining, eventDate));
+  if (earlier.length) {
+    const details = make('details', '', 'schedule-history');
+    details.append(make('summary', '이전 일정 ' + earlier.length + '건'), scheduleList(earlier, eventDate));
+    target.append(details);
+  }
+}
+
+function showUpdates(data) {
+  const target = byId('update-content');
+  if (!data.entries?.length) {
+    target.replaceChildren(make('p', '등록된 업데이트가 없습니다.'));
+    return;
+  }
+  target.replaceChildren(make('p', '확인일 ' + sourceDate(data.verifiedAt) + ' · 공식 패치 공지 날짜 기준', 'schedule-meta'),
+    scheduleList([...data.entries].sort((a, b) => b.date.localeCompare(a.date)), item => sourceDate(item.date)));
+}
+
+function loadSupplementary() {
+  for (const [id, file] of [
+    ['season-links', 'season'], ['update-links', 'updates'], ['external-links', 'external-links']
+  ]) {
+    loadData(file).then(data => {
+      showLinks(id, data.links);
+      if (data.shortcuts) showLinks('tool-shortcuts', data.shortcuts);
+      if (file === 'season') showSeason(data);
+      if (file === 'updates') showUpdates(data);
+    }).catch(() => {
+      byId(id).replaceChildren(make('li', '링크를 불러오지 못했습니다.'));
+      if (file === 'season') byId('season-content').replaceChildren(make('p', '시즌 일정을 불러오지 못했습니다.'));
+      if (file === 'updates') byId('update-content').replaceChildren(make('p', '패치 정보를 불러오지 못했습니다.'));
+    });
+  }
+}
+
 async function initialize() {
   const [data, categories] = await Promise.all([
     loadData('guides'), loadData('categories')
@@ -106,16 +193,6 @@ async function initialize() {
   for (const link of document.querySelectorAll('[data-guide]')) {
     link.href = guides.get(link.dataset.guide).url;
   }
-  for (const [id, file] of [
-    ['season-links', 'season'], ['update-links', 'updates'], ['external-links', 'external-links']
-  ]) {
-    loadData(file).then(data => {
-      showLinks(id, data.links);
-      if (data.shortcuts) showLinks('tool-shortcuts', data.shortcuts);
-    }).catch(() => {
-      byId(id).replaceChildren(make('li', '링크를 불러오지 못했습니다.'));
-    });
-  }
   search.addEventListener('input', render);
   byId('search-form').addEventListener('submit', event => {
     event.preventDefault();
@@ -126,6 +203,7 @@ async function initialize() {
   navigate();
 }
 
+loadSupplementary();
 initialize().catch(() => {
   byId('load-status').textContent = '공략 데이터를 불러오지 못했습니다. 새로고침하거나 하단의 가이드 모음 원문을 이용해 주세요.';
 });

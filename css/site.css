@@ -208,3 +208,33 @@
   margin: 0;
   line-height: 1.55;
 }
+
+/* Season and patch lists: dates stay visible and the row stacks on narrow screens. */
+.schedule-heading { margin: 0 0 .4rem; font-size: 1.18rem; }
+.schedule-meta { color: var(--muted); font-size: .875rem; margin: .4rem 0 .85rem; }
+.season-cards {
+  margin: .75rem 0 1rem; padding: .75rem 1rem .75rem 2.2rem;
+  background: var(--panel); border: 1px solid var(--line); border-radius: .65rem;
+  overflow-wrap: anywhere;
+}
+.schedule-subheading { margin: 1rem 0 .5rem; font-size: 1rem; }
+.schedule-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.schedule-row {
+  display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  gap: .6rem; align-items: baseline;
+  padding: .7rem .9rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--panel);
+  overflow-wrap: anywhere;
+}
+.schedule-date { font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.schedule-body { min-width: 0; }
+.schedule-kind { display: inline-block; color: var(--accent); font-size: .78rem; margin-inline-end: .65rem; }
+.schedule-title { font-weight: 700; }
+.schedule-body p { margin: .15rem 0 0; color: var(--muted); font-size: .875rem; }
+.schedule-history { margin-top: .8rem; }
+.schedule-history summary { cursor: pointer; padding: .65rem .8rem; border: 1px solid var(--line); border-radius: .55rem; }
+.schedule-history summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.schedule-history[open] .schedule-list { margin-top: .45rem; }
+@media (max-width: 38rem) {
+  .schedule-row { grid-template-columns: minmax(0, 1fr); gap: .25rem; padding: .65rem .75rem; }
+  .schedule-date { font-size: .82rem; }
+}

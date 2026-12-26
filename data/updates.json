@@ -1,7 +1,36 @@
 {
-  "verifiedAt": null,
-  "entries": [],
+  "verifiedAt": "2026-12-26",
+  "entries": [
+    {
+      "id": "ota-2026-12-17",
+      "date": "2026-12-17",
+      "kind": "밸런스 조정 (OTA)",
+      "title": "Balance Update – December 17, 2026",
+      "note": "스타더스트 4/6→4/5, 아이언 래드 4/7→4/6, 좀비 갤럭타이 7/5→7/4 등 카드 밸런스 조정.",
+      "url": "https://marvelsnap.com/balance-update-december-17-2026/"
+    },
+    {
+      "id": "patch-2026-12-15",
+      "date": "2026-12-15",
+      "kind": "클라이언트 패치",
+      "title": "Patch Notes – December 15, 2026",
+      "note": "동맹 검색 개선, 커스텀 카드 슬롯 구매, 덱 슬롯 초과 시 교체·우편함 기능 및 오류 수정.",
+      "url": "https://marvelsnap.com/patch-notes-december-15-2026/"
+    },
+    {
+      "id": "ota-2026-12-03",
+      "date": "2026-12-03",
+      "kind": "밸런스 조정 (OTA)",
+      "title": "Balance Update – December 03, 2026",
+      "note": "Anti-Polar Magneto 6/8→6/6, Vampire Killmonger 2/2→2/1 등 카드 밸런스 조정.",
+      "url": "https://marvelsnap.com/balance-update-december-03-2026/"
+    }
+  ],
   "links": [
+    {
+      "title": "공식 패치 기록",
+      "url": "https://marvelsnap.helpshift.com/hc/en/3-marvel-snap/section/28-patch-notes-1768313763/?p=ios"
+    },
     {
       "title": "공식 홈페이지",
       "url": "https://marvelsnap.com/"
