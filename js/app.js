@@ -58,7 +58,9 @@ function navigate() {
 }
 
 async function loadData(name) {
-  const response = await fetch(new URL('../data/' + name + '.json', import.meta.url));
+  const url = new URL('../data/' + name + '.json', import.meta.url);
+  url.search = new URL(import.meta.url).search;
+  const response = await fetch(url);
   if (!response.ok) throw new Error(name + ': HTTP ' + response.status);
   return response.json();
 }
