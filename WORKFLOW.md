@@ -16,7 +16,7 @@
 | 3. 데이터 자동화 | 패치·시즌·링크 검증 | 대기 | 접근 조건 확인, 수집 실패 시 기존 데이터 보존, 정상 갱신 시각 기록 |
 | 4. 확장 | 덱 메이커 연계, 카드 도감, 재화 계산기, 메타 기록 | 대기 | 기능별 요구사항과 공개 검증 기준 확정 |
 
-현재 공개 버전은 [V.107](https://lilpan-create.github.io/marvelsnap-guide/)이다. [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/runs/51956121186)
+현재 공개 버전은 [V.108](https://lilpan-create.github.io/marvelsnap-guide/)이다. [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/runs/51957456585)
 
 ## 각 작업의 진행 단계
 
@@ -55,4 +55,4 @@
 | 홈 검색과 바로가기 배치 개선 | 6/6 | 완료 | [V.104 배포](https://github.com/lilpan-create/marvelsnap-guide/actions/runs/51951767193), 320px·390px·데스크톱 및 공개 검색·분류 검증 |
 | 공략 카드·분류 필터 개선 | 6/6 | 완료 | [V.106 배포](https://github.com/lilpan-create/marvelsnap-guide/actions/runs/51953728931), 분류 수·선택 상태·검색·원문 링크 및 1280px·390px·320px 확인 |
 | 공략 34개 원문 검증 | 5/6 | 일부 완료 | [V.107 배포 성공](https://github.com/lilpan-create/marvelsnap-guide/actions/runs/51956121186), [검증 기록](SOURCE-AUDIT.md). 공개 JSON 34개·35개 배치 기준본과 일치(TinyFish), 공개 PC 화면 V.107·35건·영문 약칭 검색·게임 모드 필터 8건 확인. 모바일 재렌더링은 실행 환경의 브라우저 바이너리 누락 및 원격 뷰포트 변경 미지원으로 미확인. 실제 인게임 최신성과 FAQ 정확 게시일 4건은 별도 재확인 필요. |
-| 시즌·이벤트 및 패치 수동 등록 | 3/6 | 진행 중 | 검증 중: JS 구문·JSON 파싱, 모의 DOM에서 일정 32건/패치 3건/이전 21건/검색·분류·빈 데이터·실패 처리 통과, KST 변환 6개 일치. 로컬 Chromium 실행 파일 누락으로 실제 모바일 화면 미확인. 공개 배포 후 PC 화면 확인 예정 |
+| 시즌·이벤트 및 패치 수동 등록 | 3/6 | 진행 중 | V.108 배포 성공 및 공개 PC 1363px에서 일정 32건·패치 3건·접기/펼치기·공략 35건·TFF 검색·게임 모드 8건 확인. 직접 #season 접속 시 비동기 로드 전 위치 이동 문제 발견, V.109 수정안 테스트 통과. 모바일 미확인, 수정안 반영 예정 |
