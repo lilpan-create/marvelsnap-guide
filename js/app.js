@@ -149,10 +149,9 @@ function showUpdates(data) {
 }
 
 function loadSupplementary() {
-  for (const [id, file] of [
+  return Promise.all([
     ['season-links', 'season'], ['update-links', 'updates'], ['external-links', 'external-links']
-  ]) {
-    loadData(file).then(data => {
+  ].map(([id, file]) => loadData(file).then(data => {
       showLinks(id, data.links);
       if (data.shortcuts) showLinks('tool-shortcuts', data.shortcuts);
       if (file === 'season') showSeason(data);
@@ -161,8 +160,7 @@ function loadSupplementary() {
       byId(id).replaceChildren(make('li', '링크를 불러오지 못했습니다.'));
       if (file === 'season') byId('season-content').replaceChildren(make('p', '시즌 일정을 불러오지 못했습니다.'));
       if (file === 'updates') byId('update-content').replaceChildren(make('p', '패치 정보를 불러오지 못했습니다.'));
-    });
-  }
+    })));
 }
 
 async function initialize() {
@@ -203,7 +201,15 @@ async function initialize() {
   navigate();
 }
 
-loadSupplementary();
-initialize().catch(() => {
+const initialHash = location.hash;
+const supplementaryReady = loadSupplementary();
+const guidesReady = initialize().catch(() => {
   byId('load-status').textContent = '공략 데이터를 불러오지 못했습니다. 새로고침하거나 하단의 가이드 모음 원문을 이용해 주세요.';
+});
+
+// Initial deep links must wait for the asynchronous list heights to settle.
+Promise.all([supplementaryReady, guidesReady]).then(() => {
+  if (initialHash === location.hash && ['#season', '#updates'].includes(initialHash)) {
+    byId(initialHash.slice(1)).scrollIntoView();
+  }
 });
