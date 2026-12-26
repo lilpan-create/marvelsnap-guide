@@ -9,14 +9,14 @@
 | 0. 조사 | 기준 게시글과 참고 사이트 조사 | 완료 | 7개 분류·35개 배치와 참고 구현 확인 |
 | 1. 기본 사이트 | 공략 목록, 분류, 기본 검색, GitHub Pages | 완료 | 공개 사이트에서 공략 35개 배치와 검색·분류 확인 |
 | 1. 기본 사이트 | 카드명·영문명·약칭 검색어 확대 | 일부 완료 | 카드 5종과 공략 검색어 공개 검증. 추가 항목은 원문과 카드명 출처 확인 후 등록 |
-| 1. 기본 사이트 | 홈 배너 이미지 적용 | 진행 중 | 출처 기록, 이미지 최적화, 데스크톱·모바일 확인 |
+| 1. 기본 사이트 | 홈 배너 이미지 적용 | 완료 | 출처 기록, 이미지 최적화, 데스크톱·모바일 확인 |
 | 1. 콘텐츠 | 개별 링크·게시일·최신성 확인 | 대기 | 링크 접속, 게시일, 내용 최신성 각각 기록 |
 | 1. 콘텐츠 | 시즌·이벤트 및 패치 수동 등록 | 대기 | 공식 제목·날짜·링크 확인 후 게시 |
 | 2. 편의 기능 | 책갈피, 최근 열람, 테마 | 대기 | 저장·해제 및 새로고침 후 유지 확인 |
 | 3. 데이터 자동화 | 패치·시즌·링크 검증 | 대기 | 접근 조건 확인, 수집 실패 시 기존 데이터 보존, 정상 갱신 시각 기록 |
 | 4. 확장 | 덱 메이커 연계, 카드 도감, 재화 계산기, 메타 기록 | 대기 | 기능별 요구사항과 공개 검증 기준 확정 |
 
-현재 공개 버전은 [V.104](https://lilpan-create.github.io/marvelsnap-guide/)이다. [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/runs/51951767193)
+현재 공개 버전은 [V.105](https://lilpan-create.github.io/marvelsnap-guide/)이다. [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/runs/51952160886)
 
 ## 각 작업의 진행 단계
 
@@ -51,5 +51,5 @@
 | 기본 가이드 사이트 배포 | 6/6 | 완료 | [V.101 배포](https://github.com/lilpan-create/marvelsnap-guide/actions/runs/51950324531) |
 | 카드 5종의 검색어 추가 | 6/6 | 완료 | [V.102 배포](https://github.com/lilpan-create/marvelsnap-guide/actions/runs/51950788836) |
 | 공략 10건 검색어 및 카드 도구 링크 3개 | 6/6 | 완료 | [V.103 배포](https://github.com/lilpan-create/marvelsnap-guide/actions/runs/51951248904) |
-| 홈 배너 이미지 적용 | 3/6 | 진행 중 | V.105 배너 적용, 공개 검증 예정 |
+| 홈 배너 이미지 적용 | 6/6 | 완료 | [V.105 배포](https://github.com/lilpan-create/marvelsnap-guide/actions/runs/51952160886), 1280px·390px·320px와 검색 회귀 검증 |
 | 홈 검색과 바로가기 배치 개선 | 6/6 | 완료 | [V.104 배포](https://github.com/lilpan-create/marvelsnap-guide/actions/runs/51951767193), 320px·390px·데스크톱 및 공개 검색·분류 검증 |
