@@ -26,3 +26,9 @@ export function matches(guide, placements, categoryNames, query) {
   if (spacedInitialism) return hasCompact(q);
   return hasCompact(q) || terms.every(term => text.includes(term) || hasCompact(term));
 }
+
+// State shown alongside results; the query is inserted as text, not HTML.
+export function searchContext(query, categoryName) {
+  const q = query.trim();
+  return [q && '검색어: ' + q, categoryName && '분류: ' + categoryName].filter(Boolean).join(' · ');
+}

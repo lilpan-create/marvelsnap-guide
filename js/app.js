@@ -1,4 +1,4 @@
-import { matches } from './search.js?v=121';
+import { matches, searchContext } from './search.js?v=123';
 import { guideDisplay } from './presentation.js?v=118';
 import { scheduleTone } from './tones.js?v=117';
 import { createFoldState, bindFold, bindDescription } from './disclosures.js?v=116';
@@ -264,6 +264,10 @@ function render() {
   for (const button of filters.children) {
     button.setAttribute('aria-pressed', String(button.dataset.category === selected));
   }
+  const context = searchContext(query, categoryNames.get(selected));
+  byId('search-context').textContent = context;
+  byId('search-context').hidden = !context;
+  byId('reset-search').hidden = !context;
   byId('discovery').hidden = Boolean(query);
   if (query) expandSection('guides');
   byId('count').textContent = shown.length ? `${shown.length}건` : '조건에 맞는 공략이 없습니다.';
@@ -428,6 +432,14 @@ async function initialize() {
     search.value = '';
     render();
     if (location.hash === '#personal') byId('personal').scrollIntoView();
+  });
+  byId('reset-search').addEventListener('click', () => {
+    search.value = '';
+    if (location.hash !== '#guides') location.hash = 'guides';
+    expandSection('guides');
+    render();
+    byId('guides-title').focus({ preventScroll: true });
+    byId('guides').scrollIntoView();
   });
   search.addEventListener('input', render);
   byId('search-form').addEventListener('submit', event => {

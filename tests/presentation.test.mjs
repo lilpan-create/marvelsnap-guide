@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { guideDisplay } from '../js/presentation.js';
-import { matches } from '../js/search.js';
+import { matches, searchContext } from '../js/search.js';
 
 const catalog=JSON.parse(readFileSync(new URL('../data/guides.json', import.meta.url)));
 const categories=JSON.parse(readFileSync(new URL('../data/categories.json', import.meta.url)));
@@ -74,5 +74,22 @@ test('narrow home typography uses scoped word wrapping and nonshrinking link ind
   assert.match(mobile,/\.hero-copy h1,\s*\.hero-copy p,\s*\.primary-shortcuts a,\s*\.more-shortcuts a\s*\{\s*word-break: keep-all;/);
   assert.match(mobile,/\.hero-art\s*\{\s*inset-inline-start: 64%;/);
   assert.match(mobile,/\.primary-shortcuts a > span\[aria-hidden="true"\]\s*\{\s*flex: none;/);
-  assert.match(home,/site\.css\?v=122/);
+  assert.match(home,/site\.css\?v=123/);
+});
+
+test('active result conditions distinguish query, category, both and cleared state',()=>{
+  assert.equal(searchContext('  T.F.F  ',undefined),'검색어: T.F.F');
+  assert.equal(searchContext('', '덱·메타·전략'),'분류: 덱·메타·전략');
+  assert.equal(searchContext('T.F.F','덱·메타·전략'),'검색어: T.F.F · 분류: 덱·메타·전략');
+  assert.equal(searchContext('  ',undefined),'');
+});
+test('result reset is initially hidden and clears both query and category',()=>{
+  const home=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  const app=readFileSync(new URL('../js/app.js',import.meta.url),'utf8');
+  assert.match(home,/id="reset-search" type="button" aria-controls="results" hidden/);
+  assert.match(home,/id="guides-title" tabindex="-1"/);
+  assert.match(app,/byId\('search-context'\)\.textContent = context/);
+  assert.match(app,/byId\('reset-search'\)\.hidden = !context/);
+  const action=app.slice(app.indexOf("byId('reset-search').addEventListener"),app.indexOf("search.addEventListener('input'"));
+  for(const snippet of ["search.value = ''","location.hash = 'guides'","render()","focus({ preventScroll: true })"]) assert.ok(action.includes(snippet),snippet);
 });

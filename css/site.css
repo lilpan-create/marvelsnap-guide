@@ -535,3 +535,27 @@ section[data-tone] > .section-heading:not(.group-heading) {
     gap: .25rem;
   }
 }
+
+/* Home search results: keep active conditions and reset in view. */
+.search-result-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  flex-wrap: wrap;
+  margin-block: .5rem 1rem;
+}
+.search-result-bar > div { flex: 1 1 8rem; min-width: 0; }
+#search-context { margin: 0 0 .25rem; font-size: .85rem; color: var(--muted); overflow-wrap: anywhere; }
+.search-result-bar #count { margin: 0; }
+#reset-search {
+  flex: none;
+  min-height: 44px;
+  padding: .45rem .75rem;
+  color: inherit;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  font-size: .85rem;
+}
+#reset-search:hover { border-color: var(--accent); }
