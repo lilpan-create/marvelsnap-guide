@@ -11,7 +11,7 @@ export const evalKey=r=>JSON.stringify([r.periodStart,r.periodEnd,r.mode,r.arche
 export const evaluationData=records=>({schemaVersion:1,author:'lilpan',records});
 export function validateEvaluations(d,now=evalToday()){
  const errors=[];
- if(!exact(d,['schemaVersion','author','records'])||d.schemaVersion!==1||d.author!=='lilpan'||!Array.isArray(d.records))return ['저자 lilpan 및 schemaVersion 1, records 배열 필요'];
+ if(!exact(d,['schemaVersion','author','records'])||d.schemaVersion!==1||d.author!=='lilpan'||!Array.isArray(d.records))return ['기존 작성자 식별자와 schemaVersion 1, records 배열 필요'];
  if(d.records.length>5000)return ['최대 5000개 평가'];
  const used=new Set();
  d.records.forEach((r,i)=>{

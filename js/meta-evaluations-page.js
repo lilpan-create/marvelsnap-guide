@@ -1,4 +1,4 @@
-import {EVAL_MODES,evalToday,evalKey,evaluationData,validateEvaluations,previousEvaluation,sortEvaluations,mergeEvaluations} from './meta-evaluations.js?v=134';
+import {EVAL_MODES,evalToday,evalKey,evaluationData,validateEvaluations,previousEvaluation,sortEvaluations,mergeEvaluations} from './meta-evaluations.js?v=135';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const form=$('eval-form'),status=$('eval-status');
@@ -22,7 +22,7 @@ function recordCard(r,records,draft){
 function renderPublished(){
  const query=$('eval-query').value.normalize('NFKC').toLowerCase().trim(),mode=$('eval-mode-filter').value;
  const visible=sortEvaluations(published).filter(r=>(!mode||r.mode===mode)&&(!query||r.archetype.normalize('NFKC').toLowerCase().includes(query)));
- $('eval-count').textContent=published.length?visible.length+'건 / 전체 '+published.length+'건':'등록된 lilpan 평가가 없습니다.';
+ $('eval-count').textContent=published.length?visible.length+'건 / 전체 '+published.length+'건':'등록된 주간 메타 평가가 없습니다.';
  $('eval-public').replaceChildren(...visible.map(r=>recordCard(r,published,false)));
 }
 function renderDrafts(){
@@ -52,7 +52,7 @@ $('eval-file').addEventListener('change',async e=>{
 $('eval-download').addEventListener('click',()=>{
  const data=evaluationData(sortEvaluations(drafts));const errors=validateEvaluations(data);if(errors.length){note(errors.join(' / '));return;}
  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));
- const a=el('a');a.href=url;a.download='lilpan-meta-evaluations-'+evalToday()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ const a=el('a');a.href=url;a.download='meta-evaluations-'+evalToday()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
  note('초안 JSON 다운로드를 요청했습니다. 공개 등록은 별도 검토가 필요합니다.');
 });
 $('eval-query').addEventListener('input',renderPublished);$('eval-mode-filter').addEventListener('change',renderPublished);
