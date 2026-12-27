@@ -49,7 +49,7 @@ function refreshFilters(){
 function render(){
   const p=$('meta-period').value,s=$('meta-source').value,m=$('meta-mode').value,q=$('meta-query').value.normalize('NFKC').toLowerCase().trim();
   const a=sortRecords(state.active).filter(r=>(!p||period(r)===p)&&(!s||JSON.stringify([r.sourceId,r.sourceName])===s)&&(!m||r.mode===m)&&(!q||r.archetype.normalize('NFKC').toLowerCase().includes(q)));
-  $('records-title').textContent=state.preview?'로컬 미리보기':'공개 기록';$('record-origin').textContent=state.preview?'비공개 · 미저장':'공개 데이터';
+  $('records-title').textContent=state.preview?'로컬 미리보기':'공개 통계 기록';$('record-origin').textContent=state.preview?'비공개 · 미저장':'공개 데이터';
   $('record-count').textContent=state.active.length?a.length+'건 / 전체 '+state.active.length+'건':state.preview?'미리보기 기록 없음':'등록된 공개 통계가 아직 없습니다. 사용 권한 및 원자료 확인 후 등록합니다.';
   $('meta-records').replaceChildren(...a.map(card));if(state.active.length&&!a.length)$('meta-records').append(node('p','검색 조건에 맞는 기록이 없습니다.','meta-muted'));
 }
@@ -63,7 +63,7 @@ async function init(){
     try{const raw=$('meta-input').value;if(raw.length>3000000)throw new Error('입력 최대 3MB');const d=JSON.parse(raw),errs=validateMeta(d);if(errs.length)throw new Error(errs.slice(0,8).join(' / '));setRecords(d.records,true);$('preview-status').textContent='검증 완료: '+d.records.length+'개. 입력 근거의 진위는 별도 확인이 필요합니다.';}
     catch(e){$('preview-status').textContent='입력 오류: '+e.message+' (이전 기록 유지)';}
   });
-  $('preview-reset').addEventListener('click',()=>{if(state.ready)setRecords(state.published,false);else{state.active=[];state.preview=false;$('record-count').textContent='공개 데이터 로드 실패';$('meta-records').replaceChildren();$('meta-filters').hidden=true;$('records-title').textContent='공개 기록';$('record-origin').textContent='공개 데이터';}$('meta-input').value='';$('preview-status').textContent='미리보기를 종료했습니다.';});
+  $('preview-reset').addEventListener('click',()=>{if(state.ready)setRecords(state.published,false);else{state.active=[];state.preview=false;$('record-count').textContent='공개 데이터 로드 실패';$('meta-records').replaceChildren();$('meta-filters').hidden=true;$('records-title').textContent='공개 통계 기록';$('record-origin').textContent='공개 데이터';}$('meta-input').value='';$('preview-status').textContent='미리보기를 종료했습니다.';});
   try{const d=await get('meta');const errs=validateMeta(d);if(errs.length)throw new Error(errs[0]);state.published=d.records;state.ready=true;if(!state.preview)setRecords(d.records,false);}catch(e){error('공개 기록 로드 또는 검증 실패: '+e.message);if(!state.preview)$('record-count').textContent='공개 데이터 로드 실패';}
   try{const d=await get('guides');for(const id of ['dc-659445','dc-644938','dc-663005','dc-665234']){const g=d.guides.find(x=>x.id===id);if(!g)throw new Error('기존 공략 참조 누락: '+id);const item=node('li');item.append(objLink(g.display?.title??g.title,g.url),node('small',g.display?.context??g.freshnessNote));$('meta-references').append(item);}}catch(e){error('기존 자료 로드 실패: '+e.message);}
 }

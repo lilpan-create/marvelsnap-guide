@@ -38,6 +38,10 @@ test('qualitative evaluation places full rationale and tier alongside provenance
  const css=readFileSync(new URL('../css/meta.css',import.meta.url),'utf8');
  assert.match(page,/class="eval-caution"><strong>잠정 등급은 실측 순위가 아닙니다\.<\/strong>/);
  assert.match(page,/id="records-title">공개 통계 기록<\/h2>/);
+ const recordsApp=readFileSync(new URL('../js/meta-page.js',import.meta.url),'utf8');
+ assert.equal([...recordsApp.matchAll(/'공개 통계 기록'/g)].length,2);
+ assert.doesNotMatch(recordsApp,/'공개 기록'/);
+
  assert.match(page,/id="records-title"[\s\S]*?다른 출처의 통계는 합산하지 않습니다\. 평균 큐브는 경기당 값입니다/);
  assert.match(app,/el\('span',r\.tier,'eval-tier'\)/);
  assert.match(app,/line\(card,'평가 근거:',display\.rationale,'rationale'\)/);
