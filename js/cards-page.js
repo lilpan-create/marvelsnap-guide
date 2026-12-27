@@ -1,4 +1,4 @@
-import {parseCatalog,parseLocal,selectCards,filterOptions,displayValue,roleTitle,paginateCards} from './cards.js?v=208';
+import {parseCatalog,parseLocal,selectCards,filterOptions,displayValue,roleTitle,paginateCards} from './cards.js?v=209';
 const $=id=>document.getElementById(id);
 const keys=['cost','power','series','tag','role'];
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node;};

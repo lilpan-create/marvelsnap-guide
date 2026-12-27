@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {evaluationData,validateEvaluations,previousEvaluation,sortEvaluations,mergeEvaluations,splitEvaluationAttribution} from '../js/meta-evaluations.js';
+import {evaluationData,validateEvaluations,previousEvaluation,sortEvaluations,mergeEvaluations,splitEvaluationAttribution,mergeDraftBackup,serializeDraftBackup,importDraftBackup,DRAFT_BACKUP_MAX_BYTES} from '../js/meta-evaluations.js';
 const now='2026-12-27';
 const record=(o={})=>({periodStart:'2026-12-21',periodEnd:'2026-12-27',mode:'ranked',archetypeId:'fixture',archetype:'Synthetic fixture',tier:'A',rationale:'Synthetic test only',core:null,tech:null,patch:null,...o});
 const prev=record({periodStart:'2026-12-14',periodEnd:'2026-12-20',tier:'B'});
@@ -10,7 +10,7 @@ test('public evaluation records and synthetic valid record accepted',()=>{assert
 test('reject invalid dates, modes, duplicate slots, unapproved schema or missing text',()=>{for(const o of [{periodEnd:'2026-12-28'},{periodStart:'2026-12-20'},{periodStart:'2026-02-30'},{mode:'invalid'},{archetypeId:'Invalid ID'},{rationale:''},{tier:''},{winRate:90}])assert.ok(validate(record(o)).length);assert.ok(validate(record(),record({tier:'B'})).length);assert.ok(validateEvaluations({...evaluationData([]),author:'unknown'},now).length);});
 test('same mode/id and exact prior week only',()=>{assert.equal(previousEvaluation(record(),[prev]),prev);for(const p of [{...prev,mode:'other'},{...prev,archetypeId:'other'},{...prev,periodEnd:'2026-12-19'}])assert.equal(previousEvaluation(record(),[p]),null);assert.deepEqual(sortEvaluations([prev,record()]).map(r=>r.tier),['A','B']);});
 test('merge rejects duplicate or invalid batch without changing original draft',()=>{const old=[prev];const copy=JSON.stringify(old);assert.ok(mergeEvaluations(old,[prev],now).errors.length);assert.ok(mergeEvaluations(old,[record({tier:''})],now).errors.length);assert.deepEqual(mergeEvaluations(old,[record()],now).records,[prev,record()]);assert.equal(JSON.stringify(old),copy);});
-test('public and draft lists separate and statistics schema not changed',()=>{const page=readFileSync(new URL('../meta.html',import.meta.url),'utf8');for(const id of ['eval-public','eval-drafts','eval-form','eval-download','meta-records'])assert.match(page,new RegExp('id="'+id+'"'));const app=readFileSync(new URL('../js/meta-evaluations-page.js',import.meta.url),'utf8');assert.doesNotMatch(app,/localStorage|sessionStorage|fetch\([^)]*,/);assert.match(app,/mergeEvaluations\(drafts,data.records\)/);});
+test('public and draft lists separate and statistics schema not changed',()=>{const page=readFileSync(new URL('../meta.html',import.meta.url),'utf8');for(const id of ['eval-public','eval-drafts','eval-form','eval-download','meta-records'])assert.match(page,new RegExp('id="'+id+'"'));const app=readFileSync(new URL('../js/meta-evaluations-page.js',import.meta.url),'utf8');assert.doesNotMatch(app,/localStorage|sessionStorage|fetch\([^)]*,/);assert.match(app,/importDraftBackup\(drafts,raw\)/);});
 
 test('weekly evaluation naming is generic while legacy author schema stays compatible',()=>{
  const page=readFileSync(new URL('../meta.html',import.meta.url),'utf8');
@@ -49,4 +49,50 @@ test('qualitative evaluation places full rationale and tier alongside provenance
  assert.match(app,/line\(card,'테크 변화:',r\.tech,'tech'\)/);
  assert.match(css,/#eval-public\s*\{\s*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
  assert.match(css,/\.eval-record \.eval-attribution\s*\{[^}]*font-size:\s*\.8rem/);
+});
+
+test('backup round trip preserves legacy author, Korean text, newlines, nulls and every field',()=>{
+ const records=[record({archetype:'가상 검사 덱',core:'첫째\n둘째',rationale:'한글 ✦ "인용" \\ 테스트',tech:'테크',patch:'테스트 패치'}),prev];
+ const copy=JSON.stringify(records),backup=serializeDraftBackup(records,now);
+ assert.deepEqual(backup.errors,[]);
+ assert.deepEqual(JSON.parse(backup.text),evaluationData(sortEvaluations(records)));
+ const restored=importDraftBackup([],backup.text,now);
+ assert.equal(restored.added,2);assert.deepEqual(restored.records,sortEvaluations(records));assert.equal(JSON.stringify(records),copy);
+ assert.deepEqual(importDraftBackup([], '\uFEFF'+backup.text,now).records,restored.records);
+});
+test('backup import rejects entire duplicate/conflicting or invalid batch and keeps original drafts',()=>{
+ const old=[prev],before=JSON.stringify(old);
+ for(const raw of ['{',JSON.stringify(evaluationData([record({tier:''})])), JSON.stringify(evaluationData([record(),prev])), JSON.stringify(evaluationData([record(),{...prev,tier:'S'}])), JSON.stringify({...evaluationData([record()]),author:'other'})]){
+  const result=importDraftBackup(old,raw,now);assert.ok(result.errors.length);assert.equal(result.records,undefined);assert.equal(JSON.stringify(old),before);
+ }
+ assert.deepEqual(importDraftBackup(old,JSON.stringify(evaluationData([])),now),{records:old,errors:[],added:0});
+ assert.deepEqual(importDraftBackup(old,JSON.stringify(evaluationData([record()])),now).records,[prev,record()]);
+});
+test('UTF-8 byte limit prevents unimportable full backups without overwriting earlier drafts',()=>{
+ const large=Array.from({length:320},(_,i)=>record({archetypeId:'large-'+i,rationale:'가'.repeat(1500),core:'나'.repeat(1000),tech:'다'.repeat(1000)}));
+ const old=large.slice(0,160),incoming=large.slice(160),before=JSON.stringify(old);
+ const a=serializeDraftBackup(old,now),b=serializeDraftBackup(incoming,now);
+ assert.deepEqual(a.errors,[]);assert.deepEqual(b.errors,[]);
+ assert.ok(new TextEncoder().encode(a.text).length<DRAFT_BACKUP_MAX_BYTES);
+ assert.ok(serializeDraftBackup(large,now).errors.length);
+ assert.ok(mergeDraftBackup(old,incoming,now).errors.length);
+ assert.ok(importDraftBackup(old,b.text,now).errors.length);
+ assert.equal(JSON.stringify(old),before);
+ const raw='한'.repeat(1000001);assert.ok(raw.length<DRAFT_BACKUP_MAX_BYTES);assert.match(importDraftBackup([],raw,now).errors[0],/3MB/);
+ assert.ok(serializeDraftBackup([record({rationale:''})],now).errors.length);
+});
+test('editor guards pending input, destructive controls, stale backup display and private-only data',()=>{
+ const app=readFileSync(new URL('../js/meta-evaluations-page.js',import.meta.url),'utf8');
+ const page=readFileSync(new URL('../meta.html',import.meta.url),'utf8');
+ for(const id of ['eval-import-text','eval-import-apply','eval-show-backup','eval-copy-backup','eval-backup-status'])assert.match(page,new RegExp('id="'+id+'"'));
+ assert.match(page,/id="eval-backup-text"[^>]*readonly/);
+ assert.match(app,/drafts.length\|\|formDirty\(\)\|\|importText.value.trim\(\)/);
+ assert.match(app,/addEventListener\('beforeunload',warnOnLeave\)/);
+ assert.match(app,/removeEventListener\('beforeunload',warnOnLeave\)/);
+ assert.match(app,/window.confirm\('이 초안을 제거/);
+ assert.match(app,/if\(!discardForm\(\)\)return/);
+ assert.match(app,/drafts=records;invalidateBackup\(\);renderDrafts\(\);updateGuard\(\)/);
+ assert.match(app,/if\(addBackup\(importText.value\)\)/);
+ assert.match(app,/serializeDraftBackup\(drafts\)/);
+ assert.doesNotMatch(app,/localStorage|sessionStorage|fetch\([^)]*,/);
 });

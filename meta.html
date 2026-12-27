@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>주차별 메타 기록 · 마블스냅 통합 가이드</title>
 <script>try { if (JSON.parse(localStorage.getItem('marvelsnap-guide:v1:preferences'))?.theme === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
-<link rel="stylesheet" href="./css/site.css?v=208">
-<link rel="stylesheet" href="./css/meta.css?v=205">
+<link rel="stylesheet" href="./css/site.css?v=209">
+<link rel="stylesheet" href="./css/meta.css?v=209">
 <script type="module" src="./js/meta-page.js?v=205"></script>
-<script type="module" src="./js/meta-evaluations-page.js?v=205"></script>
+<script type="module" src="./js/meta-evaluations-page.js?v=209"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 이동</a>
@@ -30,7 +30,7 @@
 <p id="eval-count" role="status">평가 불러오는 중…</p>
 <div id="eval-public" class="meta-records"></div>
 <details class="eval-editor"><summary>주간 평가 작성 · 비공개 초안</summary>
-<p class="meta-muted">직접 작성한 평가만 입력하세요. 초안은 브라우저 메모리에만 남고 새로고침하면 사라집니다. 공개 등록은 별도 승인 후 진행합니다.</p>
+<p class="meta-muted">직접 작성한 평가만 입력하세요. 초안은 현재 탭에만 남습니다. 새로고침·탭 닫기 전 JSON으로 백업하세요. 공개 등록은 별도 승인 후 진행합니다.</p>
 <form id="eval-form" class="eval-form">
 <label>집계 시작일<input name="periodStart" type="date" required></label>
 <label>집계 종료일<input name="periodEnd" type="date" required></label>
@@ -47,8 +47,20 @@
 <p id="eval-status" role="status" class="meta-muted"></p>
 <div class="eval-draft-tools">
 <h3 id="eval-draft-count">비공개 초안 0건</h3>
-<label>기존 초안 JSON 추가<input id="eval-file" type="file" accept=".json,application/json"></label>
-<button id="eval-download" type="button" disabled>초안 JSON 내보내기</button>
+<label>초안 JSON 파일 추가<input id="eval-file" type="file" accept=".json,application/json"></label>
+<details class="eval-backup-input"><summary>JSON 붙여넣기</summary>
+<label for="eval-import-text">백업 JSON</label>
+<textarea id="eval-import-text" rows="4" spellcheck="false" placeholder="백업한 JSON을 붙여넣으세요"></textarea>
+<button id="eval-import-apply" type="button">붙여넣은 기록 추가</button>
+</details>
+<div class="meta-actions"><button id="eval-download" type="button" disabled>초안 JSON 내보내기</button><button id="eval-show-backup" type="button" disabled>복사용 JSON 보기</button></div>
+<div id="eval-backup-panel" hidden>
+<label for="eval-backup-text">저장된 전체 초안 JSON (읽기 전용)</label>
+<textarea id="eval-backup-text" rows="5" readonly spellcheck="false"></textarea>
+<button id="eval-copy-backup" type="button">JSON 복사</button>
+</div>
+<p class="meta-muted eval-backup-note" id="eval-backup-note">파일·텍스트와 전체 초안 백업은 각각 UTF-8 3MB까지입니다. 중복·오류가 있으면 기존 초안은 유지됩니다.</p>
+<p id="eval-backup-status" role="status" class="meta-muted"></p>
 </div>
 <div id="eval-drafts" class="meta-records"></div>
 </details>
@@ -82,6 +94,6 @@
 <a href="./META-RECORDS.md">등록 형식 및 검증 기준 ↗</a>
 </section>
 </main>
-<footer class="wrap"><a href="./">가이드 홈</a><span>V.208 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
+<footer class="wrap"><a href="./">가이드 홈</a><span>V.209 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
 </body>
 </html>

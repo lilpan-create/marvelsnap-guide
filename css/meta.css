@@ -125,3 +125,12 @@
   .eval-record .eval-tier { max-width: 6rem; font-size: .9rem; }
   .eval-record .eval-period { font-size: .8rem; }
 }
+
+/* V.209 — private draft backup controls. */
+.eval-backup-input{min-width:0;border-top:1px solid var(--line);padding-top:.25rem}
+.eval-backup-input textarea,#eval-backup-panel textarea{display:block;margin:.35rem 0 .6rem}
+.eval-draft-tools .meta-actions{margin:0}
+.eval-backup-note,#eval-backup-status{margin:0;font-size:.88rem;overflow-wrap:anywhere}
+#eval-backup-status:empty{display:none}
+#eval-backup-panel{min-width:0}
+.eval-draft-tools button:disabled{opacity:.55;cursor:not-allowed}

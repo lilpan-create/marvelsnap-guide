@@ -46,3 +46,29 @@ export function splitEvaluationAttribution(rationale){
  const body=[parts[0].trimEnd(),parts[1].trimStart()].filter(Boolean).join(' ');
  return body?{rationale:body,attribution:true}:{rationale,attribution:false};
 }
+
+// A backup exported by the editor must be accepted by the same import path.
+export const DRAFT_BACKUP_MAX_BYTES=3000000;
+const backupBytes=raw=>new TextEncoder().encode(raw).byteLength;
+export function serializeDraftBackup(records,now=evalToday()){
+ const errors=validateEvaluations(evaluationData(records),now);
+ if(errors.length)return {errors};
+ const text=JSON.stringify(evaluationData(sortEvaluations(records)),null,2)+'\n';
+ if(backupBytes(text)>DRAFT_BACKUP_MAX_BYTES)return {errors:['전체 초안 백업은 UTF-8 기준 최대 3MB입니다. 기존 초안을 백업하고 일부 제거한 뒤 계속 작성하세요.']};
+ return {text,errors:[]};
+}
+export function mergeDraftBackup(existing,incoming,now=evalToday()){
+ const result=mergeEvaluations(existing,incoming,now);
+ if(result.errors.length)return result;
+ const backup=serializeDraftBackup(result.records,now);
+ return backup.errors.length?{errors:backup.errors}:result;
+}
+export function importDraftBackup(existing,raw,now=evalToday()){
+ if(typeof raw!=='string'||backupBytes(raw)>DRAFT_BACKUP_MAX_BYTES)return {errors:['JSON 파일 또는 텍스트 최대 3MB']};
+ let data;
+ try{data=JSON.parse(raw.replace(/^\uFEFF/,''));}catch{return {errors:['JSON 형식 오류']};}
+ const errors=validateEvaluations(data,now);
+ if(errors.length)return {errors};
+ const merged=mergeDraftBackup(existing,data.records,now);
+ return merged.errors.length?merged:{...merged,added:data.records.length};
+}
