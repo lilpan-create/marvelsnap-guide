@@ -1,0 +1,68 @@
+const text = value => typeof value === 'string' ? value.trim() : '';
+const number = value => Number.isSafeInteger(value) ? value : null;
+const list = value => Array.isArray(value) ? [...new Set(value.map(text).filter(Boolean))] : [];
+const idKey = value => text(value).toLowerCase();
+const date = value => /^\d{4}-\d{2}-\d{2}$/.test(text(value)) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0,10)===value ? value : null;
+const roleLabels = {power:'파워',utility:'유틸',tech:'테크'};
+export const roleTitle = value => roleLabels[value] || value;
+const label = (v,k) => typeof v === 'string' && v.length <= k;
+function checkRecord(r, published) {
+  if(!r || typeof r !== 'object' || Array.isArray(r) || !/^[a-z0-9][a-z0-9_-]*$/i.test(text(r.id))) throw Error('카드 ID 형식을 확인해 주세요.');
+  for(const k of ['nameKo','nameEn','series','effectSummary','synergies','constraints','counter','tier','observedDate'])
+    if(r[k]!=null && !label(r[k], 20000)) throw Error('카드 문자열 형식을 확인해 주세요.');
+  if(!text(r.nameKo) && !text(r.nameEn)) throw Error('카드 이름을 입력해 주세요.');
+  for(const k of ['cost','power']) if(r[k]!=null && number(r[k])===null) throw Error('비용과 파워는 정수 또는 null이어야 합니다.');
+  for(const k of ['aliases','tags','roles','archetypes']) if(r[k]!=null && (!Array.isArray(r[k])||r[k].length>100||!r[k].every(x=>label(x,500)))) throw Error('카드 분류 형식을 확인해 주세요.');
+  if(r.observedDate!=null && !date(r.observedDate)) throw Error('기준일 형식을 확인해 주세요.');
+  if(published){
+    const s=r.rights;
+    if(!s || !['own','licensed'].includes(s.basis)||!text(s.evidence)||!date(s.verifiedAt) || !text(r.source) || !date(r.observedDate)) throw Error('공개 카드 출처 및 권한 정보를 확인해 주세요.');
+  }
+  return {
+    id:text(r.id), nameKo:text(r.nameKo),nameEn:text(r.nameEn),aliases:list(r.aliases),cost:number(r.cost),power:number(r.power),series:text(r.series),
+    effectSummary:text(r.effectSummary),tags:list(r.tags),roles:list(r.roles),archetypes:list(r.archetypes),synergies:text(r.synergies),constraints:text(r.constraints),counter:text(r.counter),tier:text(r.tier),
+    observedDate:date(r.observedDate)
+  };
+}
+export function parseCatalog(input, {published=false}={}) {
+  if(!input || typeof input!=='object' || Array.isArray(input) || input.schemaVersion!==1 || !Array.isArray(input.cards) || input.cards.length>2000) throw Error('카드 도감 JSON 형식을 확인해 주세요.');
+  if(published ? input.kind!=='published-card-catalog' : !['private-card-catalog','published-card-catalog'].includes(input.kind)) throw Error('카드 도감 파일을 선택해 주세요.');
+  const cards=input.cards.map(r=>checkRecord(r,published));
+  const seen=new Set();
+  for(const r of cards){const k=idKey(r.id);if(seen.has(k))throw Error('중복 카드 ID가 있습니다.');seen.add(k);}
+  return {cards,analysisDate:date(input.analysisDate),snapshotDate:date(input.snapshotDate),namesDate:date(input.namesDate)};
+}
+export function parseLocal(input) {
+  if(input?.kind) return parseCatalog(input);
+  if(input?.status!=='private_reconciliation_not_publishable'||!Array.isArray(input.cards)) throw Error('카드 도감 또는 개인 대조 JSON을 선택해 주세요.');
+  const cards=input.cards.map(r=>{
+    const b=Array.isArray(r.baselineRows)&&r.baselineRows.length===1?r.baselineRows[0]?.fields||{}:{};
+    const optional=v=>['미확인','미평가'].includes(text(v))?'':text(v);
+    return {id:r.cardId,nameEn:text(b['카드명 EN'])||text(r.displayNameAlias)||text(r.cardId),aliases:[text(r.cardId)],cost:number(b['비용']),power:number(b['파워']),
+      effectSummary:optional(b['기준본 효과 요약']),tags:text(b['효과 분류']).split(',').map(x=>x.trim()).filter(Boolean),synergies:optional(b['유리한 연계 후보(확정 승률 아님)']),
+      constraints:optional(b['숨은 제약·처리상 주의']),counter:optional(b['카운터·실패 조건']),tier:optional(b['기존 성능 티어']),observedDate:b['카드명 EN']?'2026-10-31':null};
+  });
+  return parseCatalog({schemaVersion:1,kind:'private-card-catalog',cards,snapshotDate:input.sources?.[1]?.date,analysisDate:input.sources?.[0]?.date});
+}
+const normalize = value => String(value??'').normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+export function selectCards(cards, filters={}) {
+  const query=normalize(filters.query);
+  const selected=cards.filter(c=>{
+    if(query && ![c.id,c.nameKo,c.nameEn,c.effectSummary,...c.aliases,...c.tags,...c.roles,...c.roles.map(roleTitle)].some(v=>normalize(v).includes(query))) return false;
+    if(filters.cost && (c.cost===null||String(c.cost)!==filters.cost)) return false;
+    if(filters.power && (c.power===null||String(c.power)!==filters.power)) return false;
+    if(filters.series && c.series!==filters.series) return false;
+    if(filters.tag && !c.tags.includes(filters.tag)) return false;
+    if(filters.role && !c.roles.includes(filters.role)) return false;
+    return true;
+  });
+  const cmp=(a,b)=>(a.nameKo||a.nameEn).localeCompare(b.nameKo||b.nameEn,'ko')||a.id.localeCompare(b.id);
+  const compareNumeric=(a,b,k)=>a[k]===null?(b[k]===null?cmp(a,b):1):b[k]===null?-1:(a[k]-b[k]||cmp(a,b));
+  return selected.sort((a,b)=>filters.sort==='cost'?compareNumeric(a,b,'cost'):filters.sort==='power'?compareNumeric(a,b,'power'):cmp(a,b));
+}
+export function filterOptions(cards){
+  const strings=values=>[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'));
+  const nums=values=>[...new Set(values.filter(v=>v!==null))].sort((a,b)=>a-b).map(String);
+  return {cost:nums(cards.map(c=>c.cost)),power:nums(cards.map(c=>c.power)),series:strings(cards.map(c=>c.series)),tag:strings(cards.flatMap(c=>c.tags)),role:strings(cards.flatMap(c=>c.roles))};
+}
+export const displayValue = v => v==null?'':String(v);

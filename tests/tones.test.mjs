@@ -30,12 +30,12 @@ test('primary and secondary function shortcuts, external tools and calendar shar
   const mappings=[
     ['href="#guides=beginner"','beginner'],['href="https://snap-deck-maker.longberyl1.chatgpt.site/"','strategy'],
     ['href="#season"','updates'],['href="#guides=modes"','modes'],
-    ['href="https://shop.marvelsnap.com/ko-KR"','economy'],['href="./currency.html?v=119"','economy'],['href="./meta.html?v=119"','strategy'],
+    ['href="https://shop.marvelsnap.com/ko-KR"','economy'],['href="./currency.html?v=120"','economy'],['href="./meta.html?v=120"','strategy'],['href="./cards.html?v=120"','tools'],
     ['class="tool-links"','tools'],['aria-labelledby="starter-title"','beginner'],
     ['id="season"','updates'],['id="updates"','updates'],['id="external"','tools']
   ];
   for(const [part,tone] of mappings) assert.ok(home.includes(part+' data-tone="'+tone+'"'),part);
-  assert.equal([...home.matchAll(/<a [^>]+data-tone="/g)].length,10);
+  assert.equal([...home.matchAll(/<a [^>]+data-tone="/g)].length,11);
   assert.ok(currency.includes('class="wrap calculator" data-tone="economy"'));
 });
 test('season row tones preserve event, shop/reward and new-content distinctions',()=>{
