@@ -109,3 +109,15 @@ test('event stripes are keyboard-accessible buttons sharing event selection, wit
  assert.match(app,/showDate\(selected\);\s+grid\.querySelector/);
  assert.match(app,/stripe\.setAttribute\('aria-controls',detail.id\)/);
 });
+
+test('V.202 calendar keeps the timing disclosure and 44px mobile day controls',()=>{
+ const app=readFileSync(new URL('../js/app.js',import.meta.url),'utf8');
+ const css=readFileSync(new URL('../css/site.css',import.meta.url),'utf8').split('/* V.202')[1];
+ assert.match(app,/KST · 점선: 시각 미확인/);
+ assert.match(app,/일정 표시 및 시각 기준/);
+ assert.match(app,/등록 일정은 실제 운영 상태가 아닙니다/);
+ assert.match(app,/calendarGrid\.append\(header, typeFilters, calendarHint, weekdays, grid, calendarHelp\)/);
+ assert.match(css,/\.calendar-day \{ min-height: 44px/);
+ assert.match(css,/\.calendar-filter \{ min-height: 44px/);
+ assert.doesNotMatch(css,/line-clamp|text-overflow|overflow:\s*hidden/);
+});

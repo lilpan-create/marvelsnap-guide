@@ -532,7 +532,11 @@ function seasonCalendar(events, verifiedAt, mainIds=[]) {
   prev.addEventListener('click', () => { if (index > 0) { index--; showMonth(); if (prev.disabled) next.focus(); } });
   next.addEventListener('click', () => { if (index < months.length - 1) { index++; showMonth(); if (next.disabled) prev.focus(); } });
   const calendarGrid = make('div', '', 'calendar-grid-panel');
-  calendarGrid.append(header, typeFilters, make('p','날짜 또는 이벤트 띠를 선택하세요. 한국 표준시(KST). 시각 미확인 일정은 원문 날짜로, 해당 메인 이벤트는 점선 띠로 표시합니다. 등록 일정은 실제 운영 상태가 아닙니다.', 'schedule-meta'), weekdays, grid);
+  const calendarHint = make('p', '날짜·띠 선택: 상세 보기 · KST · 점선: 시각 미확인', 'calendar-hint');
+  const calendarHelp = make('details', '', 'calendar-help');
+  calendarHelp.append(make('summary', '일정 표시 및 시각 기준'),
+    make('p', '날짜 또는 이벤트 띠를 선택하세요. 한국 표준시(KST). 시각 미확인 일정은 원문 날짜로, 해당 메인 이벤트는 점선 띠로 표시합니다. 등록 일정은 실제 운영 상태가 아닙니다. 리셋/주간 교체 환산 및 시각 미확인 일정은 구분합니다.', 'schedule-meta'));
+  calendarGrid.append(header, typeFilters, calendarHint, weekdays, grid, calendarHelp);
   const detailPanel = make('div', '', 'calendar-day-panel');
   detailPanel.append(detailHeading, detail);
   panel.append(calendarGrid, detailPanel);
@@ -548,7 +552,7 @@ function showSeason(data) {
     return;
   }
   target.replaceChildren(make('h3', data.title, 'schedule-heading'),
-    make('p', '일정 확인일 ' + sourceDate(data.verifiedAt) + (data.timingVerifiedAt ? ' · 시각 근거 확인일 '+sourceDate(data.timingVerifiedAt) : '') + ' · 한국 표준시(KST). 리셋/주간 교체 환산 및 시각 미확인 일정은 구분합니다.', 'schedule-meta'));
+    make('p', '일정 확인일 ' + sourceDate(data.verifiedAt) + (data.timingVerifiedAt ? ' · 시각 근거 확인일 '+sourceDate(data.timingVerifiedAt) : '') + ' · KST', 'schedule-meta'));
   const cards = make('ul', '', 'season-cards');
   for (const item of data.passCards ?? []) cards.append(make('li', item.kind + ': ' + item.title));
   for (const item of data.otherCards ?? []) cards.append(make('li', item.title + ' · ' + item.note));

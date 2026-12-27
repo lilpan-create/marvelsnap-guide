@@ -995,3 +995,51 @@ body { line-height: 1.6; }
   .card .guide-description { padding: .75rem; }
   .shortcut-copy small { font-size: .8rem; }
 }
+
+/* V.202 — calendar density, scoped to the season view. */
+#season-content > .schedule-meta {
+  font-size: .85rem;
+  line-height: 1.45;
+  margin-block: .35rem .4rem;
+  font-variant-numeric: tabular-nums;
+}
+.season-calendar { margin-block: .55rem .7rem; }
+.season-calendar > summary {
+  padding: .55rem .65rem;
+  line-height: 1.4;
+}
+.calendar-hint {
+  margin: .25rem 0 .45rem;
+  font-size: .8rem;
+  line-height: 1.4;
+  color: var(--muted);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.calendar-help { margin-top: .45rem; border-top: 1px solid var(--line); }
+.calendar-help > summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: .65rem;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 650;
+}
+.calendar-help > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.calendar-help .schedule-meta { margin: 0 0 .5rem; line-height: 1.55; }
+.calendar-day { min-height: 48px; line-height: 1.2; gap: .08rem; padding-block: .15rem; }
+.calendar-days { gap: .35rem; }
+.calendar-event-band { min-height: 24px; line-height: 1.25; }
+.calendar-detail-heading { margin-top: .65rem; }
+@media (max-width: 38rem) {
+  #page-home > #season { padding-inline: .5rem; }
+  .season-calendar { margin-inline: -.25rem; }
+  .calendar-panel { padding: .4rem .3rem; }
+  .calendar-filters { gap: .25rem; margin-block: .4rem .25rem; }
+  .calendar-filter { min-height: 44px; line-height: 1.25; }
+  .calendar-week, .calendar-weekdays { gap: 2px; }
+  .calendar-day { min-height: 44px; line-height: 1.15; }
+  .calendar-event-band { padding-inline: 1px; font-size: .7rem; }
+  .calendar-event-band.band-compact { font-size: .65rem; }
+  .calendar-detail .schedule-row { padding: .55rem .65rem; }
+}
