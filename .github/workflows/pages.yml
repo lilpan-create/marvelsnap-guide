@@ -33,10 +33,12 @@ jobs:
           node-version: '24'
       - name: Validate authorized meta records
         run: node scripts/validate_meta.mjs
+      - name: Validate qualitative author evaluations
+        run: node scripts/validate_evaluations.mjs
       - name: Validate authorized public card catalog
         run: node scripts/validate_public_cards.mjs
       - name: Test calculator, preferences, disclosures, tones, titles and meta
-        run: node --test tests/currency.test.mjs tests/preferences.test.mjs tests/disclosures.test.mjs tests/tones.test.mjs tests/presentation.test.mjs tests/meta.test.mjs tests/cards.test.mjs tests/calendar.test.mjs tests/navigation.test.mjs
+        run: node --test tests/currency.test.mjs tests/preferences.test.mjs tests/disclosures.test.mjs tests/tones.test.mjs tests/presentation.test.mjs tests/meta.test.mjs tests/cards.test.mjs tests/calendar.test.mjs tests/navigation.test.mjs tests/meta-evaluations.test.mjs
   deploy:
     needs: validate
     runs-on: ubuntu-latest

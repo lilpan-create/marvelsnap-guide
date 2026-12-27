@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>주차별 메타 기록 · 마블스냅 통합 가이드</title>
 <script>try { if (JSON.parse(localStorage.getItem('marvelsnap-guide:v1:preferences'))?.theme === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
-<link rel="stylesheet" href="./css/site.css?v=119">
-<link rel="stylesheet" href="./css/meta.css?v=119">
+<link rel="stylesheet" href="./css/site.css?v=134">
+<link rel="stylesheet" href="./css/meta.css?v=134">
 <script type="module" src="./js/meta-page.js?v=119"></script>
+<script type="module" src="./js/meta-evaluations-page.js?v=134"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 이동</a>
@@ -16,6 +17,39 @@
 <header class="meta-heading"><h1>주차별 메타 기록</h1><p>자체 수집 또는 재공개가 허가된 자료의 주차별 기록입니다. 다른 출처의 통계는 합산하지 않습니다. 평균 큐브는 경기당 값입니다.</p></header>
 <noscript><p>기록을 보려면 JavaScript를 활성화해 주세요.</p></noscript>
 <div id="meta-error" role="alert" class="meta-error" hidden></div>
+<section class="meta-panel" aria-labelledby="eval-title">
+<div class="meta-panel-head"><h2 id="eval-title">lilpan 주간 메타 평가</h2><span class="meta-tag">작성자 평가</span></div>
+<p class="meta-muted">아키타입의 경쟁력과 덱 구성에 대한 정성 평가입니다. 실측 승률·사용률·평균 큐브와 구분합니다.</p>
+<div class="eval-filters">
+<label>게임 모드<select id="eval-mode-filter"><option value="">전체 모드</option><option value="ranked">랭크</option><option value="conquest">정복전</option><option value="other">기타</option></select></label>
+<label>아키타입 검색<input type="search" id="eval-query" placeholder="덱 이름"></label>
+</div>
+<p id="eval-count" role="status">평가 불러오는 중…</p>
+<div id="eval-public" class="meta-records"></div>
+<details class="eval-editor"><summary>주간 평가 작성 · 비공개 초안</summary>
+<p class="meta-muted">직접 작성한 평가만 입력하세요. 초안은 브라우저 메모리에만 남고 새로고침하면 사라집니다. 공개 등록은 별도 승인 후 진행합니다.</p>
+<form id="eval-form" class="eval-form">
+<label>집계 시작일<input name="periodStart" type="date" required></label>
+<label>집계 종료일<input name="periodEnd" type="date" required></label>
+<label>게임 모드<select name="mode" required><option value="ranked">랭크</option><option value="conquest">정복전</option><option value="other">기타</option></select></label>
+<label>패치 (선택)<input name="patch" maxlength="100" placeholder="패치 버전"></label>
+<label>아키타입 이름<input name="archetype" required maxlength="100"></label>
+<label>아키타입 ID<input name="archetypeId" required maxlength="60" pattern="[a-z0-9][a-z0-9\-]{0,59}" placeholder="영문 소문자·숫자·하이픈"></label>
+<label>작성자 티어<input name="tier" required maxlength="30" placeholder="직접 지정"></label>
+<label class="eval-wide">평가 근거<textarea name="rationale" required maxlength="1500" rows="4" placeholder="강점·약점·메타 적합성"></textarea></label>
+<label class="eval-wide">덱 코어 (선택)<textarea name="core" maxlength="1000" rows="3"></textarea></label>
+<label class="eval-wide">테크 변화 (선택)<textarea name="tech" maxlength="1000" rows="3"></textarea></label>
+<div class="meta-actions eval-wide"><button id="eval-save" type="submit">초안 추가</button><button id="eval-cancel" type="button" hidden>수정 취소</button></div>
+</form>
+<p id="eval-status" role="status" class="meta-muted"></p>
+<div class="eval-draft-tools">
+<h3 id="eval-draft-count">비공개 초안 0건</h3>
+<label>기존 초안 JSON 추가<input id="eval-file" type="file" accept=".json,application/json"></label>
+<button id="eval-download" type="button" disabled>초안 JSON 내보내기</button>
+</div>
+<div id="eval-drafts" class="meta-records"></div>
+</details>
+</section>
 <section class="meta-panel" aria-labelledby="records-title">
 <div class="meta-panel-head"><h2 id="records-title">공개 기록</h2><span id="record-origin" class="meta-tag">공개 데이터</span></div>
 <div class="meta-filters" id="meta-filters" hidden>
@@ -44,6 +78,6 @@
 <a href="./META-RECORDS.md">등록 형식 및 검증 기준 ↗</a>
 </section>
 </main>
-<footer class="wrap"><a href="./">가이드 홈</a><span>V.133 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
+<footer class="wrap"><a href="./">가이드 홈</a><span>V.134 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
 </body>
 </html>

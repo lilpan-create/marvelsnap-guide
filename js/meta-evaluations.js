@@ -1,0 +1,39 @@
+// Qualitative author evaluations, deliberately independent of measured statistics.
+export const EVAL_MODES={ranked:'랭크',conquest:'정복전',other:'기타'};
+const DAY=86400000;
+const fields=['periodStart','periodEnd','mode','archetypeId','archetype','tier','rationale','core','tech','patch'];
+const exact=(v,keys)=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
+const txt=(v,max)=>typeof v==='string'&&v===v.trim()&&v.length>0&&v.length<=max;
+const optional=(v,max)=>v===null||txt(v,max);
+const day=v=>{if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return NaN;const n=Date.parse(v+'T00:00:00Z');return Number.isFinite(n)&&new Date(n).toISOString().slice(0,10)===v?n:NaN;};
+export const evalToday=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'});
+export const evalKey=r=>JSON.stringify([r.periodStart,r.periodEnd,r.mode,r.archetypeId]);
+export const evaluationData=records=>({schemaVersion:1,author:'lilpan',records});
+export function validateEvaluations(d,now=evalToday()){
+ const errors=[];
+ if(!exact(d,['schemaVersion','author','records'])||d.schemaVersion!==1||d.author!=='lilpan'||!Array.isArray(d.records))return ['저자 lilpan 및 schemaVersion 1, records 배열 필요'];
+ if(d.records.length>5000)return ['최대 5000개 평가'];
+ const used=new Set();
+ d.records.forEach((r,i)=>{
+  const err=m=>errors.push('평가 '+(i+1)+': '+m);
+  if(!exact(r,fields)){err('필드 누락 또는 지원하지 않는 필드');return;}
+  const a=day(r.periodStart),b=day(r.periodEnd);
+  if(!Number.isFinite(a)||!Number.isFinite(b)||a>b||b-a>6*DAY||r.periodEnd>now)err('한국 날짜 기준 1~7일, 종료일은 오늘까지');
+  if(!Object.hasOwn(EVAL_MODES,r.mode))err('게임 모드');
+  if(typeof r.archetypeId!=='string'||!/^[a-z0-9][a-z0-9-]{0,59}$/.test(r.archetypeId)||!txt(r.archetype,100))err('아키타입 ID 및 이름');
+  if(!txt(r.tier,30)||!txt(r.rationale,1500))err('티어 및 평가 근거 필수');
+  if(!optional(r.core,1000)||!optional(r.tech,1000)||!optional(r.patch,100))err('코어/테크/패치 형식');
+  const key=evalKey(r);if(used.has(key))err('동일 기간·모드·아키타입 중복');used.add(key);
+ });
+ return errors;
+}
+export function previousEvaluation(r,all){
+ return all.find(x=>x.mode===r.mode&&x.archetypeId===r.archetypeId&&day(r.periodStart)-day(x.periodStart)===7*DAY&&day(r.periodEnd)-day(x.periodEnd)===7*DAY)??null;
+}
+export function sortEvaluations(records){
+ return [...records].sort((a,b)=>b.periodEnd.localeCompare(a.periodEnd)||b.periodStart.localeCompare(a.periodStart)||a.mode.localeCompare(b.mode)||a.archetype.localeCompare(b.archetype,'ko'));
+}
+export function mergeEvaluations(existing,incoming,now=evalToday()){
+ const records=[...existing,...incoming],errors=validateEvaluations(evaluationData(records),now);
+ return errors.length?{errors}:{records,errors:[]};
+}
