@@ -703,3 +703,82 @@ section[data-tone] > .section-heading:not(.group-heading) {
 .calendar-detail-heading:focus { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: .2rem; }
 .calendar-detail-back { min-height: 44px; max-width:100%; margin-top:.6rem; padding:.35rem .65rem; background:var(--panel); color:inherit; border:1px solid var(--line); border-radius:.45rem; font-size:.85rem; cursor:pointer; }
 .calendar-detail-back:hover, .calendar-detail-back:focus-visible { border-color:var(--accent); }
+
+/* V.138: shared design scale. Preserve semantic category colors and layouts. */
+:root {
+  --type-page: clamp(1.65rem, 4vw, 2.35rem);
+  --type-section: clamp(1.2rem, 3vw, 1.55rem);
+  --type-card: 1.1rem;
+  --type-note: .875rem;
+  --space-section: clamp(1.25rem, 3vw, 1.75rem);
+  --space-panel: clamp(.85rem, 2vw, 1.25rem);
+  --radius-panel: .75rem;
+  --radius-control: .55rem;
+  --icon-size: 1em;
+}
+body { line-height: 1.6; }
+.page-title, #tools-title h1, .meta-page .meta-heading h1,
+.book-page .book-heading h1, .calculator .calculator-heading h1 {
+  font-size: var(--type-page); font-weight: 800; line-height: 1.25;
+  letter-spacing: -.025em; word-break: keep-all; overflow-wrap: anywhere;
+}
+.section-heading h2, .meta-page .meta-panel h2, .calculator .calc-panel h2 {
+  font-size: var(--type-section); font-weight: 750; line-height: 1.35;
+  letter-spacing: -.015em; word-break: keep-all; overflow-wrap: anywhere;
+}
+#page-home > section:not(.hero), #page-tools > section, #page-guides > section,
+#page-guides #discovery > section, .home-tools { margin-block: var(--space-section); }
+#page-home > #season { margin-top: .85rem; }
+.section-heading { margin-bottom: .7rem; }
+.bar .wrap { padding-block: .65rem; }
+.bar .wrap > a { letter-spacing: .045em; font-size: .875rem; }
+.page-nav a { font-weight: 650; }
+.page-nav a[aria-current="page"] { font-weight: 800; }
+.page-nav a[data-tone][aria-current="page"] {
+  color: var(--tone-ink, var(--accent)); box-shadow: inset 0 -2px var(--tone-accent, var(--accent));
+}
+.card, .personal-panel, .season-calendar, .tool-links,
+.meta-page .meta-panel, .book-page .book-controls, .calculator .calc-panel {
+  border-radius: var(--radius-panel);
+}
+.card, .personal-panel, .meta-page .meta-record, .book-page .book-card {
+  padding: var(--space-panel);
+}
+.card h3, .meta-page .meta-record h3, .book-page .book-name h2 {
+  font-size: var(--type-card); font-weight: 750; line-height: 1.4;
+}
+.card-link-indicator, .primary-shortcuts a > span[aria-hidden="true"],
+.meta-page .eval-attribution-icon { font-size: var(--icon-size); flex: none; }
+.section-toggle, .description-toggle, #reset-search, #theme-toggle,
+.calendar-nav, .calendar-detail-back, .book-page button, .meta-page button,
+.calculator .calc-reset { border-radius: var(--radius-control); }
+.section-toggle, .description-toggle, #theme-toggle, #reset-search { font-size: var(--type-note); }
+.schedule-meta, .schedule-date, .schedule-body p, .calendar-detail > p,
+.meta-page .meta-muted, .meta-page .meta-record p, .meta-page .meta-heading p,
+.book-page .book-help, .calculator .calc-note, .calculator .calculator-heading p,
+.card .guide-description, .personal-note {
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.schedule-meta, .schedule-date, .book-page .book-help, .calculator .calc-note,
+.meta-page .meta-muted { font-size: var(--type-note); }
+.schedule-body .schedule-time-source { font-size: .78rem; }
+.schedule-title { line-height: 1.4; }
+.meta-page .eval-attribution { font-size: .8rem; }
+.meta-page .eval-tier { line-height: 1.3; }
+.meta-page .meta-heading, .book-page .book-heading, .calculator .calculator-heading {
+  border-inline-start: 4px solid var(--tone-accent);
+  padding-inline-start: .75rem;
+}
+.meta-page .meta-panel-head h2 { margin-bottom: 0; }
+.meta-page .meta-panel-head { margin-bottom: .65rem; }
+.tool-links[data-tone] { border-color: var(--line); border-inline-start: 3px solid var(--tone-accent); }
+@media (max-width: 38rem) {
+  .bar .wrap { padding-block: .4rem; }
+  .section-heading h2 { font-size: 1.2rem; }
+  .card, .personal-panel, .book-page .book-card, .meta-page .meta-record { padding: .8rem; }
+}
+@media (max-width: 23rem) {
+  .section-heading h2 { font-size: 1.12rem; }
+  .card .description-toggle { padding-inline: .4rem; }
+  .meta-page .meta-panel, .calculator .calc-panel { padding: .75rem; }
+}
