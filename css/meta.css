@@ -45,4 +45,6 @@
 .eval-draft-tools h3{margin:0;font-size:1rem}
 .eval-draft-tools button{justify-self:start;max-width:100%}
 .eval-record p{white-space:pre-wrap}
+.eval-attribution{display:flex;align-items:center;gap:.35rem;margin-top:.7rem;color:var(--muted);font-size:.8rem;line-height:1.5;font-weight:400;word-break:keep-all;overflow-wrap:anywhere}
+.eval-attribution-icon{flex:none;font-size:1em;line-height:1;color:var(--tone-ink,var(--accent))}
 @media(max-width:38rem){.eval-filters,.eval-form{grid-template-columns:minmax(0,1fr)}}

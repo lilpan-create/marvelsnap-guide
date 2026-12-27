@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {evaluationData,validateEvaluations,previousEvaluation,sortEvaluations,mergeEvaluations} from '../js/meta-evaluations.js';
+import {evaluationData,validateEvaluations,previousEvaluation,sortEvaluations,mergeEvaluations,splitEvaluationAttribution} from '../js/meta-evaluations.js';
 const now='2026-12-27';
 const record=(o={})=>({periodStart:'2026-12-21',periodEnd:'2026-12-27',mode:'ranked',archetypeId:'fixture',archetype:'Synthetic fixture',tier:'A',rationale:'Synthetic test only',core:null,tech:null,patch:null,...o});
 const prev=record({periodStart:'2026-12-14',periodEnd:'2026-12-20',tier:'B'});
@@ -23,3 +23,11 @@ test('weekly evaluation naming is generic while legacy author schema stays compa
 });
 
 test('first provisional records preserve provenance and do not copy stats',()=>{const d=JSON.parse(readFileSync(new URL('../data/meta-evaluations.json',import.meta.url)));const expected=['fin-fang-foom-big','anti-polar-magneto-four-cost'];const r=d.records.filter(x=>x.periodStart==='2026-12-21'&&x.periodEnd==='2026-12-27');assert.deepEqual(r.map(x=>x.archetypeId),expected);for(const x of r){assert.equal(x.tier,'S (잠정)');assert.equal(x.mode,'ranked');assert.match(x.rationale,/AI 작성·운영자 승인/);assert.match(x.rationale,/혼합 기록/);assert.equal(previousEvaluation(x,d.records),null);}const page=readFileSync(new URL('../meta.html',import.meta.url),'utf8');assert.match(page,/snapcomplete.com\/play\/decks/);assert.match(page,/잠정 등급은 실측 순위가 아닙니다/);});
+
+ test('explicit published AI attribution separates from rationale without modifying data',()=>{
+ const data=JSON.parse(readFileSync(new URL('../data/meta-evaluations.json',import.meta.url)));const before=JSON.stringify(data);
+ const first=data.records.filter(r=>r.periodStart==='2026-12-21'&&r.periodEnd==='2026-12-27'&&['fin-fang-foom-big','anti-polar-magneto-four-cost'].includes(r.archetypeId));assert.equal(first.length,2);
+ for(const r of first){const result=splitEvaluationAttribution(r.rationale);assert.equal(result.attribution,true);assert.equal(result.rationale,r.rationale.replace('AI 작성·운영자 승인 정성 평가. ',''));assert.match(result.rationale,/혼합 기록/);}
+ assert.equal(JSON.stringify(data),before);assert.deepEqual(splitEvaluationAttribution('직접 작성한 평가'),{rationale:'직접 작성한 평가',attribution:false});assert.deepEqual(splitEvaluationAttribution('AI 작성·운영자 승인 정성 평가.'),{rationale:'AI 작성·운영자 승인 정성 평가.',attribution:false});
+ const app=readFileSync(new URL('../js/meta-evaluations-page.js',import.meta.url),'utf8');assert.match(app,/eval-attribution/);assert.match(app,/AI 작성 · 운영자 승인/);assert.match(app,/aria-hidden/);
+ });

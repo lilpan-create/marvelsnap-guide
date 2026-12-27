@@ -1,4 +1,4 @@
-import {EVAL_MODES,evalToday,evalKey,evaluationData,validateEvaluations,previousEvaluation,sortEvaluations,mergeEvaluations} from './meta-evaluations.js?v=136';
+import {EVAL_MODES,evalToday,evalKey,evaluationData,validateEvaluations,previousEvaluation,sortEvaluations,mergeEvaluations,splitEvaluationAttribution} from './meta-evaluations.js?v=137';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const form=$('eval-form'),status=$('eval-status');
@@ -15,7 +15,9 @@ function recordCard(r,records,draft){
  card.append(header,el('p',r.periodStart+' ~ '+r.periodEnd+' · '+EVAL_MODES[r.mode]+(r.patch?' · '+r.patch:''),'meta-muted'));
  const previous=previousEvaluation(r,records);
  if(previous)line(card,'직전 주차 티어:',previous.tier+' → '+r.tier);
- line(card,'평가 근거:',r.rationale);line(card,'덱 코어:',r.core);line(card,'테크 변화:',r.tech);
+ const display=draft?{rationale:r.rationale,attribution:false}:splitEvaluationAttribution(r.rationale);
+ line(card,'평가 근거:',display.rationale);line(card,'덱 코어:',r.core);line(card,'테크 변화:',r.tech);
+ if(display.attribution){const label=el('small',undefined,'eval-attribution'),icon=el('span','✦','eval-attribution-icon');icon.setAttribute('aria-hidden','true');label.append(icon,document.createTextNode('AI 작성 · 운영자 승인'));card.append(label);}
  if(draft){const actions=el('div',undefined,'meta-actions');actions.append(button('수정',()=>edit(r)),button('제거',()=>{drafts=drafts.filter(x=>evalKey(x)!==evalKey(r));if(editing===evalKey(r))clearForm();renderDrafts();note('초안에서 제거했습니다.');}));card.append(actions);}
  return card;
 }
@@ -58,5 +60,5 @@ $('eval-download').addEventListener('click',()=>{
 $('eval-query').addEventListener('input',renderPublished);$('eval-mode-filter').addEventListener('change',renderPublished);
 for(const key of ['periodStart','periodEnd'])control(key).max=evalToday();
 renderDrafts();
-try{const res=await fetch('./data/meta-evaluations.json?v=136');if(!res.ok)throw new Error('HTTP '+res.status);const data=await res.json(),errors=validateEvaluations(data);if(errors.length)throw new Error(errors[0]);published=data.records;renderPublished();}
+try{const res=await fetch('./data/meta-evaluations.json?v=137');if(!res.ok)throw new Error('HTTP '+res.status);const data=await res.json(),errors=validateEvaluations(data);if(errors.length)throw new Error(errors[0]);published=data.records;renderPublished();}
 catch(e){$('eval-count').textContent='평가 기록을 불러오지 못했습니다: '+e.message;}

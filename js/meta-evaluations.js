@@ -37,3 +37,12 @@ export function mergeEvaluations(existing,incoming,now=evalToday()){
  const records=[...existing,...incoming],errors=validateEvaluations(evaluationData(records),now);
  return errors.length?{errors}:{records,errors:[]};
 }
+
+// Separate only explicitly recorded AI provenance; never infer authorship.
+export function splitEvaluationAttribution(rationale){
+ const marker='AI 작성·운영자 승인 정성 평가.';
+ const parts=rationale.split(marker);
+ if(parts.length!==2||(!/\s$/.test(parts[0])&&parts[0])||(!/^\s/.test(parts[1])&&parts[1]))return {rationale,attribution:false};
+ const body=[parts[0].trimEnd(),parts[1].trimStart()].filter(Boolean).join(' ');
+ return body?{rationale:body,attribution:true}:{rationale,attribution:false};
+}
