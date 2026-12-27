@@ -56,7 +56,7 @@ test('sort returns newest first without mutating input',()=>{
 });
 test('home link, semantic tone, separate preview and references present',()=>{
  const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
- assert.match(read('../index.html'),/href="\.\/meta\.html\?v=206" data-tone="strategy"/);
+ assert.match(read('../index.html'),/href="\.\/meta\.html\?v=207" data-tone="strategy"/);
  const page=read('../meta.html');for(const k of ['meta-records','meta-references','meta-input','preview-apply','preview-reset'])assert.match(page,new RegExp('id="'+k+'"'));
  const guide=JSON.parse(read('../data/guides.json'));for(const id of ['dc-659445','dc-644938','dc-663005','dc-665234'])assert.ok(guide.guides.some(g=>g.id===id));
 });

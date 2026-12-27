@@ -54,7 +54,7 @@ test('all invalid fields reported and valid numbers with leading zeros accepted'
 function fakeDOM() {
   const ids = ['resource-form','currency-select','calc-reset','calc-error','calc-total','calc-unit',
     'calc-period','calc-result-label','calc-result-value','calc-start','calc-income','calc-expense',
-    'calc-message',...FIELDS];
+    'calc-message','calc-mobile-summary','calc-mobile-label','calc-mobile-value','calc-mobile-unit',...FIELDS];
   const els = Object.fromEntries(ids.map(id=>[id,{
     id,value:'',textContent:'',hidden:false,dataset:{},attrs:{},events:{},
     addEventListener(name,func){this.events[name]=func;},
@@ -106,15 +106,48 @@ test('form submit prevents navigation, unknown currency cannot replace tracked s
   assert.equal(prevented,true);
   choose('unknown');assert.equal(els['currency-select'].value,'credit');
 });
+test('mobile summary mirrors live result and currency for balance, shortfall, errors, switch and reset',()=>{
+  const {els,input,choose}=fakeDOM();
+  const verify=()=>{
+    for (const [original,compact] of [
+      ['calc-result-label','calc-mobile-label'],
+      ['calc-result-value','calc-mobile-value'],
+      ['calc-unit','calc-mobile-unit']
+    ]) assert.equal(els[compact].textContent,els[original].textContent);
+    assert.equal(els['calc-mobile-summary'].dataset.state,els['calc-total'].dataset.state);
+  };
+  verify();
+  input('balance','1000');input('dailyIncome','175');input('dailyExpense','25');input('bonus','500');input('purchase','4000');
+  verify();assert.equal(els['calc-mobile-value'].textContent,'2,000');
+  choose('gold');input('days','7');input('balance','500');input('dailyIncome','20');input('dailyExpense','100');input('purchase','2000');
+  verify();assert.equal(els['calc-mobile-value'].textContent,'2,060');assert.equal(els['calc-mobile-label'].textContent,'예상 부족량');
+  input('days','366');verify();assert.equal(els['calc-mobile-value'].textContent,'—');
+  input('days','7');verify();assert.equal(els['calc-mobile-value'].textContent,'2,060');
+  choose('token');input('balance','900');verify();els['calc-reset'].emit('click');verify();assert.equal(els['calc-mobile-value'].textContent,'0');
+  choose('credit');verify();assert.equal(els['calc-mobile-value'].textContent,'2,000');
+  choose('gold');verify();assert.equal(els['calc-mobile-value'].textContent,'2,060');
+});
+test('mobile summary is visual-only, has an accessible detail link and is hidden on desktop',()=>{
+  const page=readFileSync(new URL('../currency.html',import.meta.url),'utf8');
+  const css=readFileSync(new URL('../css/currency.css',import.meta.url),'utf8');
+  assert.match(page,/id="calc-mobile-summary" class="calc-mobile-summary"/);
+  assert.match(page,/class="calc-mobile-copy" aria-hidden="true"/);
+  assert.match(page,/href="#result-title" aria-label="계산 상세 결과로 이동"/);
+  assert.match(page,/id="calc-total" aria-live="polite" aria-atomic="true"/);
+  assert.equal((page.match(/aria-live=/g)||[]).length,1);
+  assert.match(css,/\.calc-mobile-summary \{ display: none; \}/);
+  assert.match(css,/@media \(max-width: 46rem\) \{\s*\.calc-mobile-summary \{[\s\S]*?position: sticky;/);
+  assert.match(css,/#resource-form :is\(input, select, button\), #result-title \{ scroll-margin-block-start: 6rem; \}/);
+});
 test('homepage link and calculator controls, resources and verification frames exist',()=>{
   const home=readFileSync(new URL('../index.html',import.meta.url),'utf8');
   const page=readFileSync(new URL('../currency.html',import.meta.url),'utf8');
   const viewport=readFileSync(new URL('./currency-viewport.html',import.meta.url),'utf8');
   assert.ok(page.includes('<form id="resource-form" novalidate hidden>'));
-  assert.match(home,/href="\.\/currency\.html\?v=206" data-tone="economy"><strong>재화 계산기<\/strong>/);
+  assert.match(home,/href="\.\/currency\.html\?v=207" data-tone="economy"><strong>재화 계산기<\/strong>/);
   for(const id of FIELDS) {assert.ok(page.includes('for="'+id+'"'));assert.ok(page.includes('id="'+id+'"'));}
   for(const resource of ['../css/currency.css','../js/currency.js'])assert.ok(readFileSync(new URL(resource,import.meta.url),'utf8').length>0);
-  assert.match(viewport,/width="320" src="\.\.\/currency\.html\?qa=320&amp;v=206"/);
-  assert.match(viewport,/width="390" src="\.\.\/currency\.html\?qa=390&amp;v=206"/);
-  assert.match(page,/V\.206/); assert.match(home,/V\.206/);
+  assert.match(viewport,/width="320" src="\.\.\/currency\.html\?qa=320&amp;v=207"/);
+  assert.match(viewport,/width="390" src="\.\.\/currency\.html\?qa=390&amp;v=207"/);
+  assert.match(page,/V\.207/); assert.match(home,/V\.207/);
 });

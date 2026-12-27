@@ -49,7 +49,23 @@ export function mountCalculator(doc) {
   const fill = plan => {
     for (const field of FIELDS) fields[field].value = plan[field];
   };
-  const set = (id, text) => { el(id).textContent = text; };
+  // Use the same rendered output for the compact mobile summary and the
+  // existing live region. The mirror has no separate live announcement.
+  const mirror = {
+    'calc-result-label': 'calc-mobile-label',
+    'calc-result-value': 'calc-mobile-value',
+    'calc-unit': 'calc-mobile-unit',
+  };
+  const set = (id, text) => {
+    el(id).textContent = text;
+    const compact = mirror[id] && el(mirror[id]);
+    if (compact) compact.textContent = text;
+  };
+  const setResultState = state => {
+    el('calc-total').dataset.state = state;
+    const compact = el('calc-mobile-summary');
+    if (compact) compact.dataset.state = state;
+  };
 
   function render() {
     const plan = capture();
@@ -64,7 +80,7 @@ export function mountCalculator(doc) {
     set('calc-error', result.ok ? '' : '입력값 확인: ' + invalid.map(field => LABELS[field]).join(', '));
     set('calc-unit', CURRENCIES[active]);
     if (!result.ok) {
-      el('calc-total').dataset.state = 'invalid';
+      setResultState('invalid');
       set('calc-period', CURRENCIES[active]);
       set('calc-result-label', '입력값 확인 필요');
       for (const id of ['calc-result-value', 'calc-start', 'calc-income', 'calc-expense']) set(id, '—');
@@ -72,7 +88,7 @@ export function mountCalculator(doc) {
       return;
     }
     const short = result.shortfall > 0;
-    el('calc-total').dataset.state = short ? 'shortfall' : 'balance';
+    setResultState(short ? 'shortfall' : 'balance');
     set('calc-period', numberFormat.format(result.days) + '일 · ' + CURRENCIES[active]);
     set('calc-result-label', short ? '예상 부족량' : '예상 잔액');
     set('calc-result-value', numberFormat.format(short ? result.shortfall : result.remaining));

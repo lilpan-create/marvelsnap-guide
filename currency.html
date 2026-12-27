@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>재화 계산기 · 마블스냅 통합 가이드</title>
 <script>try { if (JSON.parse(localStorage.getItem('marvelsnap-guide:v1:preferences'))?.theme === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
-<link rel="stylesheet" href="./css/site.css?v=206">
-<link rel="stylesheet" href="./css/currency.css?v=117">
-<script type="module" src="./js/currency.js?v=114"></script>
+<link rel="stylesheet" href="./css/site.css?v=207">
+<link rel="stylesheet" href="./css/currency.css?v=207">
+<script type="module" src="./js/currency.js?v=207"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 이동</a>
@@ -19,6 +19,13 @@
 </header>
 <noscript><p>계산기를 사용하려면 JavaScript를 활성화해 주세요.</p></noscript>
 <form id="resource-form" novalidate hidden>
+<div id="calc-mobile-summary" class="calc-mobile-summary">
+  <div class="calc-mobile-copy" aria-hidden="true">
+    <span id="calc-mobile-label">예상 잔액</span>
+    <div class="calc-mobile-number"><strong id="calc-mobile-value">—</strong><span id="calc-mobile-unit">크레딧</span></div>
+  </div>
+  <a class="calc-mobile-detail" href="#result-title" aria-label="계산 상세 결과로 이동">상세</a>
+</div>
 <div class="calc-layout">
 <div class="calc-panel">
 <div class="calc-panel-head">
@@ -66,6 +73,6 @@
 <a href="./#guides=economy">카드 획득·재화 관리 공략 보기</a>
 </section>
 </main>
-<footer class="wrap"><a href="./">가이드 홈</a><span>V.206 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
+<footer class="wrap"><a href="./">가이드 홈</a><span>V.207 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
 </body>
 </html>
