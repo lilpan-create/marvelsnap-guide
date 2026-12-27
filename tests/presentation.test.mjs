@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { guideDisplay } from '../js/presentation.js';
-import { matches, searchContext } from '../js/search.js';
+import { matches, searchContext, filterGuideResults } from '../js/search.js';
 
 const catalog=JSON.parse(readFileSync(new URL('../data/guides.json', import.meta.url)));
 const categories=JSON.parse(readFileSync(new URL('../data/categories.json', import.meta.url)));
@@ -74,7 +74,7 @@ test('narrow home typography uses scoped word wrapping and nonshrinking link ind
   assert.match(mobile,/\.hero-copy h1,\s*\.hero-copy p,\s*\.primary-shortcuts a,\s*\.more-shortcuts a\s*\{\s*word-break: keep-all;/);
   assert.match(mobile,/\.hero-art\s*\{\s*inset-inline-start: 64%;/);
   assert.match(mobile,/\.primary-shortcuts a > span\[aria-hidden="true"\]\s*\{\s*flex: none;/);
-  assert.match(home,/site\.css\?v=123/);
+  assert.match(home,/site\.css\?v=123\.1/);
 });
 
 test('active result conditions distinguish query, category, both and cleared state',()=>{
@@ -97,4 +97,34 @@ test('result reset is initially hidden and clears both query and category',()=>{
 test('search context preserves Korean word boundaries on narrow screens',()=>{
   const css=readFileSync(new URL('../css/site.css',import.meta.url),'utf8');
   assert.match(css,/#search-context\s*\{[^}]*word-break: keep-all;[^}]*overflow-wrap: anywhere;/);
+});
+
+const placementMap=new Map(catalog.guides.map(g=>[g.id,catalog.placements.filter(p=>p.id===g.id)]));
+const filter=(q,selected='')=>filterGuideResults(catalog,placementMap,names,q,selected);
+test('filter counts retain 35 placements and the seven original category totals when cleared',()=>{
+  const {shown,counts}=filter('');
+  assert.deepEqual(shown,catalog.placements);
+  assert.deepEqual([...counts.entries()],[['',35],['beginner',6],['economy',6],['tools',3],['strategy',6],['updates',4],['modes',8],['lore',2]]);
+  assert.equal(filter('','modes').shown.length,8);
+});
+test('search counts and results agree, independently of selected category',()=>{
+  const all=filter('T.F.F'), strategy=filter('T.F.F','strategy'), modes=filter('T.F.F','modes');
+  assert.deepEqual(all.shown.map(x=>x.id),['dc-663005']);
+  assert.deepEqual(strategy.shown.map(x=>x.id),['dc-663005']);
+  assert.equal(modes.shown.length,0);
+  assert.deepEqual([...all.counts],[['',1],['strategy',1]]);
+  assert.deepEqual([...strategy.counts],[...all.counts]);
+  assert.deepEqual([...modes.counts],[...all.counts]);
+});
+test('a guide in two categories remains one global search result and one in each category',()=>{
+  const r=filter('3풀 이하 추천 덱');
+  assert.deepEqual(r.shown.map(x=>x.id),['dc-644250']);
+  assert.deepEqual([...r.counts],[['',1],['beginner',1],['strategy',1]]);
+  for (const id of ['beginner','strategy']) assert.equal(filter('3풀 이하 추천 덱',id).shown.length,1);
+});
+test('empty search results and clearing restore correct counts',()=>{
+  const r=filter('실재하지않는카드명XYZ','strategy');
+  assert.deepEqual(r.shown,[]);
+  assert.deepEqual([...r.counts],[['',0]]);
+  assert.equal(filter(' ').counts.get(''),35);
 });

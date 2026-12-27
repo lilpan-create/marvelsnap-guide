@@ -1,4 +1,4 @@
-import { matches, searchContext } from './search.js?v=123';
+import { filterGuideResults, searchContext } from './search.js?v=124';
 import { guideDisplay } from './presentation.js?v=118';
 import { scheduleTone } from './tones.js?v=117';
 import { createFoldState, bindFold, bindDescription } from './disclosures.js?v=116';
@@ -255,14 +255,11 @@ function render() {
   const query = search.value.trim();
   const active = location.hash.startsWith('#guides=') ? location.hash.slice(8) : '';
   const selected = categoryNames.has(active) ? active : '';
-  const items = selected
-    ? catalog.placements.filter(item => item.category === selected)
-    : query ? catalog.guides : catalog.placements;
-  const shown = items.filter(item => matches(
-    guides.get(item.id), placementsByGuide.get(item.id), categoryNames, query
-  ));
+  const { shown, counts } = filterGuideResults(catalog, placementsByGuide, categoryNames, query, selected);
   for (const button of filters.children) {
-    button.setAttribute('aria-pressed', String(button.dataset.category === selected));
+    const id = button.dataset.category;
+    button.setAttribute('aria-pressed', String(id === selected));
+    button.querySelector('.filter-count').textContent = String(counts.get(id) ?? 0);
   }
   const context = searchContext(query, categoryNames.get(selected));
   byId('search-context').textContent = context;
@@ -404,14 +401,9 @@ async function initialize() {
   categoryNames = new Map(catalog.categories.map(category => [category.id, category.name]));
   placementsByGuide = new Map(catalog.guides.map(guide => [guide.id, []]));
   for (const item of catalog.placements) placementsByGuide.get(item.id).push(item);
-  const categoryCounts = new Map();
-  for (const { category } of catalog.placements) {
-    categoryCounts.set(category, (categoryCounts.get(category) ?? 0) + 1);
-  }
   for (const { id, name, color } of [{ id: '', name: '전체' }, ...catalog.categories]) {
-    const count = id ? categoryCounts.get(id) ?? 0 : catalog.placements.length;
     const button = make('button', '', 'category-filter');
-    button.append(make('span', name), make('span', String(count), 'filter-count'));
+    button.append(make('span', name), make('span', '', 'filter-count'));
     if (color) {
       button.style.setProperty('--category', color);
       button.dataset.tone = id;

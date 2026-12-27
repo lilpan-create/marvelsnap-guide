@@ -32,3 +32,19 @@ export function searchContext(query, categoryName) {
   const q = query.trim();
   return [q && '검색어: ' + q, categoryName && '분류: ' + categoryName].filter(Boolean).join(' · ');
 }
+
+// Use a single set of matching IDs for both the results and the filter counts.
+// In the default view, the total includes placements; searching deduplicates it.
+export function filterGuideResults(catalog, placementsByGuide, categoryNames, query, selected) {
+  const q = query.trim();
+  const matching = q ? catalog.guides.filter(guide =>
+    matches(guide, placementsByGuide.get(guide.id), categoryNames, q)
+  ) : catalog.guides;
+  const ids = new Set(matching.map(guide => guide.id));
+  const placements = catalog.placements.filter(item => ids.has(item.id));
+  const counts = new Map([['', q ? matching.length : placements.length]]);
+  for (const { category } of placements) counts.set(category, (counts.get(category) ?? 0) + 1);
+  const shown = selected ? placements.filter(item => item.category === selected)
+    : q ? matching : placements;
+  return { shown, counts };
+}
