@@ -1,6 +1,6 @@
-import { categoryTitleIcon, guideTitleIcon, scheduleTitleIcon, serviceTitleIcon, withTitleIcon } from './title-icons.js?v=211';
+import { categoryTitleIcon, guideTitleIcon, scheduleTitleIcon, serviceTitleIcon, withTitleIcon } from './title-icons.js?v=212';
 import { pageRoute } from './navigation.js?v=129';
-import { filterGuideResults, searchContext } from './search.js?v=203';
+import { filterGuideResults, searchContext, searchRecovery } from './search.js?v=212';
 import { calendarMonths, monthWeeks, calendarDay, calendarRange, weekBands, koreaDate } from './calendar.js?v=131';
 import { guideDisplay } from './presentation.js?v=203';
 import { scheduleTone } from './tones.js?v=117';
@@ -294,7 +294,13 @@ function render() {
   byId('reset-search').hidden = !context;
   byId('discovery').hidden = Boolean(query);
   if (query) expandSection('guides');
-  byId('count').textContent = shown.length ? `${shown.length}건` : '조건에 맞는 공략이 없습니다.';
+  const recovery = searchRecovery(query, selected, shown.length, counts.get('') ?? 0);
+  byId('count').textContent = shown.length ? `${shown.length}건` : recovery?.count || '조건에 맞는 공략이 없습니다.';
+  const recoveryButton = byId('search-recovery');
+  recoveryButton.hidden = !recovery;
+  recoveryButton.textContent = recovery?.label || '';
+  recoveryButton.dataset.action = recovery?.action || '';
+  // Keep the announced result and the visible recovery action in sync.
   // Keep search results unique and filtered results flat, as before. The
   // unfiltered catalogue exposes its existing seven contiguous categories.
   const grouped = !query && !selected;
@@ -654,6 +660,19 @@ async function initialize() {
     render();
     byId('guides-title').focus({ preventScroll: true });
     byId('guides').scrollIntoView();
+  });
+  byId('search-recovery').addEventListener('click', () => {
+    const action = byId('search-recovery').dataset.action;
+    if (action === 'all') {
+      location.hash = 'guides';
+      expandSection('guides');
+      render();
+      byId('guides-title').focus({preventScroll: true});
+      byId('guides').scrollIntoView();
+    } else if (action === 'edit') {
+      search.focus({preventScroll: true});
+      byId('search-form').scrollIntoView({block:'nearest'});
+    }
   });
   search.addEventListener('input', render);
   byId('search-form').addEventListener('submit', event => {

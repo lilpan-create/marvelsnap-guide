@@ -48,3 +48,18 @@ export function filterGuideResults(catalog, placementsByGuide, categoryNames, qu
     : q ? matching : placements;
   return { shown, counts };
 }
+
+// Only offer recovery when a non-empty query has no results in the current view.
+export function searchRecovery(query, selected, shownCount, allCount) {
+  if (!query.trim() || shownCount > 0) return null;
+  if (selected && allCount > 0) return {
+    action: 'all',
+    count: '선택한 분류에 검색 결과가 없습니다.',
+    label: '전체 분류에서 ' + allCount + '건 보기'
+  };
+  return {
+    action: 'edit',
+    count: '전체 분류에 검색 결과가 없습니다.',
+    label: '검색어 수정'
+  };
+}

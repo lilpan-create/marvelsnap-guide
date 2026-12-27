@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { guideDisplay } from '../js/presentation.js';
-import { matches, searchContext, filterGuideResults } from '../js/search.js';
+import { matches, searchContext, filterGuideResults, searchRecovery } from '../js/search.js';
 
 const catalog=JSON.parse(readFileSync(new URL('../data/guides.json', import.meta.url)));
 const categories=JSON.parse(readFileSync(new URL('../data/categories.json', import.meta.url)));
@@ -76,7 +76,7 @@ test('narrow home typography uses scoped word wrapping and nonshrinking link ind
   assert.match(mobile,/\.hero-copy h1,\s*\.hero-copy p,\s*\.primary-shortcuts a,\s*\.more-shortcuts a\s*\{\s*word-break: keep-all;/);
   assert.match(mobile,/\.hero-art\s*\{\s*inset-inline-start: 64%;/);
   assert.match(mobile,/\.primary-shortcuts a > span\[aria-hidden="true"\]\s*\{\s*flex: none;/);
-  assert.match(home,/site\.css\?v=211/);
+  assert.match(home,/site\.css\?v=212/);
 });
 
 test('active result conditions distinguish query, category, both and cleared state',()=>{
@@ -177,7 +177,7 @@ test('data tools separate local tool destinations from external service links wi
   const external = html.match(/<ul class="shortcuts service-destinations">([\s\S]*?)<\/ul>/)?.[1];
   assert.ok(local && external);
   assert.deepEqual([...local.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
-    ['./currency.html?v=211', './meta.html?v=211', './cards.html?v=211']);
+    ['./currency.html?v=212', './meta.html?v=212', './cards.html?v=212']);
   assert.equal([...local.matchAll(/<small>[^<]+<\/small>/g)].length, 3);
   assert.deepEqual([...external.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
     ['https://shop.marvelsnap.com/ko-KR', 'https://snap-deck-maker.longberyl1.chatgpt.site/']);
@@ -249,4 +249,27 @@ test('V.210 icon decoration stays separate from title data, compact calendar str
  assert.match(app,/link.setAttribute\('aria-label', view.title \+ ' \(원문, 새 탭\)'\)/);
  assert.doesNotMatch(app,/withTitleIcon\(make\('button'/);
  assert.match(read('js/meta-page.js'),/guideTitleIcon\(g\)/);
+});
+
+test('search recovery preserves the query and distinguishes category misses from global misses',()=>{
+  const mode=filter('T.F.F','modes');
+  assert.deepEqual(searchRecovery('T.F.F','modes',mode.shown.length,mode.counts.get('')),{action:'all',count:'선택한 분류에 검색 결과가 없습니다.',label:'전체 분류에서 1건 보기'});
+  const duplicate=filter('3풀 이하 추천 덱','modes');
+  assert.equal(searchRecovery('3풀 이하 추천 덱','modes',duplicate.shown.length,duplicate.counts.get('')).label,'전체 분류에서 1건 보기');
+  const miss=filter('실재하지않는카드명XYZ','strategy');
+  assert.deepEqual(searchRecovery('실재하지않는카드명XYZ','strategy',0,miss.counts.get('')),{action:'edit',count:'전체 분류에 검색 결과가 없습니다.',label:'검색어 수정'});
+  assert.equal(searchRecovery('XYZ','',0,0).action,'edit');
+  assert.equal(searchRecovery('T.F.F','strategy',1,1),null);
+  assert.equal(searchRecovery('  ','',35,35),null);
+});
+test('recovery action is conditional and neither category recovery nor query editing clears input',()=>{
+  const home=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  const app=readFileSync(new URL('../js/app.js',import.meta.url),'utf8');
+  assert.match(home,/id="search-recovery" type="button" aria-controls="results" hidden/);
+  assert.match(app,/recoveryButton.hidden = !recovery/);
+  assert.match(app,/recoveryButton.textContent = recovery\?\.label/);
+  const action=app.slice(app.indexOf("byId('search-recovery').addEventListener"),app.indexOf("search.addEventListener('input'"));
+  assert.match(action,/location.hash = 'guides'/);
+  assert.match(action,/search.focus\(/);
+  assert.doesNotMatch(action,/search.value\s*=/);
 });

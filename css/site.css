@@ -1166,3 +1166,24 @@ body { line-height: 1.6; }
 [data-title-icon="library"]::before { content: "📚\2060"; content: "📚\2060" / ""; }
 /* The linked title is a single flex child; prefix and text wrap together. */
 .card h3 a > .guide-title-text { min-width: 0; overflow-wrap: anywhere; word-break: keep-all; }
+
+/* Guide search recovery: only present when the active query has no results. */
+#search-recovery {
+  max-width: 100%;
+  min-height: 44px;
+  margin: 0 0 1rem;
+  padding: .5rem .85rem;
+  color: inherit;
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-control);
+  font-size: var(--type-note);
+  font-weight: 650;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#search-recovery:hover { background: var(--tone-fill, var(--panel)); }
+@media (max-width: 38rem) {
+  #search-recovery { width: 100%; }
+}
