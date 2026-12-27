@@ -47,7 +47,9 @@ test('existing aliases and duplicate guide identity are preserved in search',()=
 });
 test('past and undated sources have explicit context without inventing publication dates',()=>{
   assert.match(catalog.guides.find(g=>g.id==='dc-630891').display.context,/2026\.02.*과거/);
-  assert.match(catalog.guides.find(g=>g.id==='helpshift-551').display.context,/게시일 미확인/);
+  const official=catalog.guides.find(g=>g.id==='helpshift-551');
+  assert.equal(official.display.context,'공식 한글 FAQ');
+  assert.equal(official.publishedAt,null);
 });
 
 test('spacing and punctuation variations still find the same guide',()=>{
@@ -74,7 +76,7 @@ test('narrow home typography uses scoped word wrapping and nonshrinking link ind
   assert.match(mobile,/\.hero-copy h1,\s*\.hero-copy p,\s*\.primary-shortcuts a,\s*\.more-shortcuts a\s*\{\s*word-break: keep-all;/);
   assert.match(mobile,/\.hero-art\s*\{\s*inset-inline-start: 64%;/);
   assert.match(mobile,/\.primary-shortcuts a > span\[aria-hidden="true"\]\s*\{\s*flex: none;/);
-  assert.match(home,/site\.css\?v=205/);
+  assert.match(home,/site\.css\?v=206/);
 });
 
 test('active result conditions distinguish query, category, both and cleared state',()=>{
@@ -175,7 +177,7 @@ test('data tools separate local tool destinations from external service links wi
   const external = html.match(/<ul class="shortcuts service-destinations">([\s\S]*?)<\/ul>/)?.[1];
   assert.ok(local && external);
   assert.deepEqual([...local.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
-    ['./currency.html?v=205', './meta.html?v=205', './cards.html?v=205']);
+    ['./currency.html?v=206', './meta.html?v=206', './cards.html?v=206']);
   assert.equal([...local.matchAll(/<small>[^<]+<\/small>/g)].length, 3);
   assert.deepEqual([...external.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
     ['https://shop.marvelsnap.com/ko-KR', 'https://snap-deck-maker.longberyl1.chatgpt.site/']);
@@ -183,4 +185,17 @@ test('data tools separate local tool destinations from external service links wi
   assert.match(html, /id="external-links"/);
   assert.match(html, /aria-controls="external-body"/);
   assert.match(html, /href="#external"/);
+});
+
+test('detailed public descriptions explain the guide without internal audit notes',()=>{
+  const audit=/미확인|미검증|재확인|확인 요망|별도 확인 필요|변경 가능|일부 교차 확인|일부 검토/;
+  for (const guide of catalog.guides) {
+    const view=guideDisplay(guide);
+    assert.ok(view.description.length>view.preview.length,guide.id);
+    assert.doesNotMatch(view.description,audit,guide.id);
+    assert.doesNotMatch(view.context,audit,guide.id);
+  }
+  assert.equal(catalog.guides.find(g=>g.id==='dc-644950').display.context.includes('미확정 자료'),true);
+  assert.match(catalog.guides.find(g=>g.id==='dc-630891').freshnessNote,/재계산 필요/);
+  assert.deepEqual(search('컬렉션 레벨').map(g=>g.id),['dc-665549']);
 });
