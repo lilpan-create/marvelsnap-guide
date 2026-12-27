@@ -652,3 +652,39 @@ section[data-tone] > .section-heading:not(.group-heading) {
     justify-self: end;
   }
 }
+
+/* One aligned seven-column grid per week; event names live inside spanning bands. */
+.calendar-days { display: flex; flex-direction: column; gap: .45rem; }
+.calendar-week { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: .2rem; align-items: stretch; }
+.calendar-event-band {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  padding: .15rem .25rem;
+  color: var(--tone-ink);
+  background: var(--tone-surface);
+  border: 1px solid var(--tone-accent);
+  border-radius: .35rem;
+  font-size: .76rem;
+  font-weight: 750;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.calendar-event-band[data-uncertain="true"] { border-style: dashed; }
+.calendar-event-band.continues-before { border-start-start-radius: 0; border-end-start-radius: 0; }
+.calendar-event-band.continues-after { border-start-end-radius: 0; border-end-end-radius: 0; }
+.calendar-event-band .band-short { display: none; }
+.calendar-event-band.band-compact .band-full { display: none; }
+.calendar-event-band.band-compact .band-short { display: inline; }
+.calendar-day[aria-current="date"] > span:first-child { text-decoration: underline; text-underline-offset: .15em; }
+.calendar-detail .schedule-row { grid-template-columns: minmax(0,1fr); gap: .2rem; }
+.schedule-time-note, .schedule-time-source { font-size: .78rem; }
+@media (max-width: 38rem) {
+  .calendar-event-band { font-size: .68rem; padding-inline: .1rem; }
+  .calendar-event-band .band-full { display: none; }
+  .calendar-event-band .band-short { display: inline; }
+}

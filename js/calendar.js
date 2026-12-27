@@ -47,3 +47,42 @@ export function calendarDay(events, day, tone = '') {
   const present = new Set(items.map(item => scheduleTone(item.kind)));
   return { items, tones: ['updates','modes','economy'].filter(key => present.has(key)) };
 }
+
+// Calendar is displayed in Korean civil dates; explicit unknown source dates
+// remain distinct and are never silently shifted.
+export function koreaDate(now = new Date()) {
+  const fields = new Intl.DateTimeFormat('en-CA', {
+    timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'
+  }).formatToParts(now);
+  const value = key => fields.find(field => field.type === key)?.value;
+  return [value('year'),value('month'),value('day')].join('-');
+}
+
+export function monthWeeks(month) {
+  const { blanks, days } = monthDays(month);
+  const slots = [...Array(blanks).fill(null), ...days];
+  while (slots.length % 7) slots.push(null);
+  return Array.from({length:slots.length / 7}, (_,i) => slots.slice(i*7,i*7+7));
+}
+
+// Each stripe is clipped at the week and month boundaries. Independent
+// nonoverlapping ranges reuse lanes; overlapping ranges never cover each other.
+export function weekBands(events, week, mainIds, tone = '') {
+  const allowed = new Set(mainIds);
+  const first = week.find(Boolean), last = week.filter(Boolean).at(-1);
+  if (!first || !last) return [];
+  const bands = events.filter(e=>allowed.has(e.id) && (!tone || scheduleTone(e.kind)===tone))
+    .map(item=>{
+      const [start,end]=calendarRange(item);
+      return {item,start,end};
+    }).filter(b=>b.start<=last && b.end>=first)
+    .map(b=>({...b,from:week.indexOf(b.start<first?first:b.start)+1,to:week.indexOf(b.end>last?last:b.end)+1}))
+    .sort((a,b)=>a.start.localeCompare(b.start)||b.end.localeCompare(a.end)||a.item.id.localeCompare(b.item.id));
+  const laneEnds=[];
+  return bands.map(b=>{
+    let lane=laneEnds.findIndex(end=>end<b.from);
+    if(lane<0)lane=laneEnds.length;
+    laneEnds[lane]=b.to;
+    return {...b,lane,continuesBefore:b.start<first,continuesAfter:b.end>last};
+  });
+}

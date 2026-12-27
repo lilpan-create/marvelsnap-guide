@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {calendarRange,calendarMonths,monthDays,eventsOnDay,calendarDay} from '../js/calendar.js';
+import {calendarRange,calendarMonths,monthDays,eventsOnDay,calendarDay,monthWeeks,weekBands,koreaDate} from '../js/calendar.js';
 const season=JSON.parse(readFileSync(new URL('../data/season.json',import.meta.url)));
 const events=season.events;
 const item=id=>events.find(e=>e.id===id);
@@ -30,32 +30,60 @@ test('date-only periods stay inclusive on published dates; one-day entries do no
  assert.deepEqual(calendarRange(item('winterverse')),['2026-12-15','2027-01-10']);
  assert.ok(ids('2027-01-10').includes('winterverse'));
  assert.ok(!ids('2027-01-11').includes('winterverse'));
- assert.ok(ids('2026-12-29').includes('release-cyclops'));
- assert.ok(!ids('2026-12-30').includes('release-cyclops'));
+ assert.ok(!ids('2026-12-29').includes('release-cyclops'));
+ assert.ok(ids('2026-12-30').includes('release-cyclops'));
+ assert.deepEqual(calendarRange(item('release-cyclops')),['2026-12-30','2026-12-30']);
 });
 test('selected dates: overlap, cross-month, empty day, no mutation',()=>{
  const before=JSON.stringify(events);
- assert.deepEqual(ids('2026-12-27'),['winterverse','draft','snowbird','sprint-1226']);
- assert.deepEqual(ids('2027-01-03'),['winterverse','draft','new-year','rush-0103']);
+ assert.deepEqual(ids('2026-12-27'),['winterverse','draft','snowbird','draft-xp-1225','sprint-1226']);
+ assert.deepEqual(ids('2027-01-03'),['winterverse','draft','new-year']);
  assert.deepEqual(ids('2027-01-31'),[]);
  assert.equal(JSON.stringify(events),before);
 });
 
 test('calendar filter and color indicators use the same matched event set',()=>{
  const before=JSON.stringify(events);
- const r=calendarDay(events,'2026-12-29');
+ const r=calendarDay(events,'2026-12-30');
  assert.equal(r.items.length,4);
  assert.deepEqual(r.tones,['updates','modes','economy']);
- assert.deepEqual(calendarDay(events,'2026-12-29','updates').items.map(e=>e.id),['release-cyclops']);
- assert.deepEqual(calendarDay(events,'2026-12-29','updates').tones,['updates']);
- assert.equal(calendarDay(events,'2026-12-29','modes').items.length,2);
- assert.equal(calendarDay(events,'2026-12-29','economy').items.length,1);
+ assert.deepEqual(calendarDay(events,'2026-12-30','updates').items.map(e=>e.id),['release-cyclops']);
+ assert.deepEqual(calendarDay(events,'2026-12-30','updates').tones,['updates']);
+ assert.equal(calendarDay(events,'2026-12-30','modes').items.length,2);
+ assert.equal(calendarDay(events,'2026-12-30','economy').items.length,1);
  assert.equal(JSON.stringify(events),before);
 });
 test('filters persist by type across month boundaries without altering calendar coverage',()=>{
- assert.equal(calendarDay(events,'2027-01-03','modes').items.length,3);
+ assert.equal(calendarDay(events,'2027-01-03','modes').items.length,2);
  assert.equal(calendarDay(events,'2027-01-03','economy').items.length,1);
  assert.deepEqual(calendarDay(events,'2027-01-03','updates'),{items:[],tones:[]});
  assert.deepEqual(calendarDay(events,'2027-01-31'),{items:[],tones:[]});
  assert.deepEqual(calendarMonths(events),['2026-12','2027-01']);
+});
+
+test('KST civil day changes at 15:00 UTC; date-only unknown remains a source date',()=>{
+ assert.equal(koreaDate(new Date('2026-12-29T14:59:59Z')),'2026-12-29');
+ assert.equal(koreaDate(new Date('2026-12-29T15:00:00Z')),'2026-12-30');
+ assert.equal(item('team-clash').startsAt,'2026-12-15T04:00:00+09:00');
+ assert.equal(item('twitch').endsAt,'2026-12-24T03:59:00+09:00');
+ assert.equal(item('winterverse').startsAt,undefined);
+ assert.equal(events.filter(e=>e.startsAt||e.endsAt).length,28);
+ assert.equal(events.filter(e=>e.timeBasis==='server-reset').length,18);
+});
+test('approved 5 events only; spans clip at weeks and overlap without collisions',()=>{
+ assert.deepEqual(season.mainEventIds,['arena','team-clash','draft','winterverse','twitch']);
+ const weeks=monthWeeks('2026-12');
+ assert.equal(weeks[0][0],null);
+ assert.equal(weeks.flat().filter(Boolean).length,31);
+ const all=weeks.flatMap(w=>weekBands(events,w,season.mainEventIds));
+ assert.deepEqual(new Set(all.map(b=>b.item.id)),new Set(season.mainEventIds));
+ const overlap=weekBands(events,weeks[2],season.mainEventIds);
+ assert.equal(overlap.length,4);
+ for(const a of overlap)for(const b of overlap)if(a!==b&&a.lane===b.lane)assert.ok(a.to<b.from||b.to<a.from);
+ assert.deepEqual(weekBands(events,weeks[0],season.mainEventIds).map(b=>[b.item.id,b.from,b.to,b.continuesAfter]),[['arena',7,7,true]]);
+ const january=monthWeeks('2027-01');
+ assert.ok(weekBands(events,january[0],season.mainEventIds).some(b=>b.item.id==='draft'&&b.continuesBefore&&b.continuesAfter));
+ assert.equal(weekBands(events,january[2],season.mainEventIds)[0].item.id,'winterverse');
+ assert.equal(weekBands(events,weeks[2],season.mainEventIds,'updates').length,0);
+ assert.deepEqual(new Set(weekBands(events,weeks[2],season.mainEventIds,'economy').map(b=>b.item.id)),new Set(['winterverse','twitch']));
 });

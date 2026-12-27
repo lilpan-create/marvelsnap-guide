@@ -258,6 +258,8 @@ class Validator:
         rows = self.array(data.get("events"), path + ".events")
         self.string(data.get("title"), path + ".title", empty=not rows)
         self.date(data.get("verifiedAt", MISSING), path + ".verifiedAt", nullable=not rows)
+        if "timingVerifiedAt" in data:
+            self.date(data["timingVerifiedAt"], path + ".timingVerifiedAt")
         self.links(data.get("links"), path + ".links")
         ids = set()
         for i, row in enumerate(rows):
@@ -278,6 +280,21 @@ class Validator:
             if times.get("startsAt") and times.get("endsAt") and times["endsAt"] < times["startsAt"]:
                 self.error(p + ".endsAt", "before startsAt")
             # Source date and KST date can differ; never equate them artificially.
+            if "timeBasis" in row:
+                if row["timeBasis"] not in ("server-reset", "weekly-reset", "reported-utc"):
+                    self.error(p + ".timeBasis", "unknown time basis")
+                if not times:
+                    self.error(p + ".timeBasis", "requires KST timestamp")
+                self.url(row.get("timeSource"), p + ".timeSource")
+            if "timeNote" in row:
+                self.string(row["timeNote"], p + ".timeNote")
+        main_ids = set()
+        for i, value in enumerate(self.array(data.get("mainEventIds", []), path + ".mainEventIds")):
+            q = f"{path}.mainEventIds[{i}]"
+            event_id = self.identifier(value, q)
+            self.unique(event_id, main_ids, q)
+            if event_id not in ids:
+                self.error(q, "unknown event ID")
         for key, fields in (("passCards", ("title", "kind")), ("otherCards", ("title", "note"))):
             if key in data:
                 for i, row in enumerate(self.array(data[key], path + "." + key)):

@@ -1,5 +1,6 @@
 {
   "verifiedAt": "2026-12-26",
+  "timingVerifiedAt": "2026-12-27",
   "events": [
     {
       "id": "release-duo",
@@ -7,7 +8,10 @@
       "title": "Invisible Woman & Namor Doomsday",
       "startDate": "2026-12-01",
       "note": "5풀",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "startsAt": "2026-12-02T04:00:00+09:00",
+      "timeBasis": "weekly-reset",
+      "timeSource": "https://marvelsnapzone.com/packs/"
     },
     {
       "id": "location-throne",
@@ -33,7 +37,11 @@
       "title": "Hyper Cube Rush",
       "startDate": "2026-12-07",
       "endDate": "2026-12-09",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "startsAt": "2026-12-08T04:00:00+09:00",
+      "endsAt": "2026-12-10T04:00:00+09:00",
+      "timeBasis": "server-reset",
+      "timeSource": "https://marvelsnapzone.com/events/"
     },
     {
       "id": "release-yelena",
@@ -41,14 +49,21 @@
       "title": "Yelena Belova Doomsday",
       "startDate": "2026-12-08",
       "note": "5풀",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "startsAt": "2026-12-09T04:00:00+09:00",
+      "timeBasis": "weekly-reset",
+      "timeSource": "https://marvelsnapzone.com/packs/"
     },
     {
       "id": "system",
       "kind": "앨범·상점",
       "title": "System Overload 앨범 / System Studios 테이크오버",
       "startDate": "2026-12-08",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "startsAt": "2026-12-09T04:00:00+09:00",
+      "timeBasis": "server-reset",
+      "timeSource": "https://marvelsnapzone.com/events/",
+      "timeNote": "상점 테이크오버 리셋 기준. 앨범 자체 출시 시각은 별도 확인되지 않음."
     },
     {
       "id": "steampunk",
@@ -56,7 +71,11 @@
       "title": "Steampunk 피처드 세트",
       "startDate": "2026-12-10",
       "endDate": "2026-12-14",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "startsAt": "2026-12-11T04:00:00+09:00",
+      "endsAt": "2026-12-15T04:00:00+09:00",
+      "timeBasis": "server-reset",
+      "timeSource": "https://marvelsnapzone.com/events/"
     },
     {
       "id": "tournament",
@@ -79,7 +98,12 @@
       "title": "3일 팀 클래시",
       "startDate": "2026-12-14",
       "endDate": "2026-12-17",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "startsAt": "2026-12-15T04:00:00+09:00",
+      "endsAt": "2026-12-18T04:00:00+09:00",
+      "timeBasis": "server-reset",
+      "timeSource": "https://marvelsnapzone.com/events/",
+      "timeNote": "공식 시즌 공지의 예정 기간을 환산한 값이며 실제 운영 기간은 별도 확인되지 않음."
     },
     {
       "id": "release-professor",
@@ -87,7 +111,10 @@
       "title": "Professor X Doomsday",
       "startDate": "2026-12-15",
       "note": "5풀",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "startsAt": "2026-12-16T04:00:00+09:00",
+      "timeBasis": "weekly-reset",
+      "timeSource": "https://marvelsnapzone.com/packs/"
     },
     {
       "id": "winterverse",
@@ -104,7 +131,11 @@
       "title": "Hyper Cube Rush",
       "startDate": "2026-12-16",
       "endDate": "2026-12-18",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "startsAt": "2026-12-17T04:00:00+09:00",
+      "endsAt": "2026-12-19T04:00:00+09:00",
+      "timeBasis": "server-reset",
+      "timeSource": "https://marvelsnapzone.com/events/"
     },
     {
       "id": "draft",
@@ -115,7 +146,8 @@
       "note": "모듈 추가 · 4풀 보상: Incursion Event",
       "url": "https://marvelsnap.helpshift.com/hc/en/3-marvel-snap/faq/723-limited-time-game-mode-draft/",
       "startsAt": "2026-12-18T05:00:00+09:00",
-      "endsAt": "2027-01-03T04:59:00+09:00"
+      "endsAt": "2027-01-03T04:59:00+09:00",
+      "timeNote": "상세 FAQ의 12:00 PT 기준. 공식 영상의 11:00 PT 표기와 불일치하여 FAQ 시각을 우선함."
     },
     {
       "id": "twitch",
@@ -123,7 +155,11 @@
       "title": "Twitch Drops",
       "startDate": "2026-12-17",
       "endDate": "2026-12-23",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "startsAt": "2026-12-18T04:00:00+09:00",
+      "endsAt": "2026-12-24T03:59:00+09:00",
+      "timeBasis": "reported-utc",
+      "timeSource": "https://stimpak.com/games/marvel-snap-HSg8_yFKQSIl/events/holiday-drops-26-K_EJcyB4Ma8C"
     },
     {
       "id": "tournament-set",
@@ -131,7 +167,11 @@
       "title": "Winterverse Tournament 피처드 세트",
       "startDate": "2026-12-17",
       "endDate": "2026-12-21",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "startsAt": "2026-12-18T04:00:00+09:00",
+      "endsAt": "2026-12-22T04:00:00+09:00",
+      "timeBasis": "server-reset",
+      "timeSource": "https://marvelsnapzone.com/events/"
     },
     {
       "id": "sprint-1218",
@@ -139,7 +179,11 @@
       "title": "XP Sprint",
       "startDate": "2026-12-18",
       "endDate": "2026-12-20",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "startsAt": "2026-12-19T04:00:00+09:00",
+      "endsAt": "2026-12-21T04:00:00+09:00",
+      "timeBasis": "server-reset",
+      "timeSource": "https://marvelsnapzone.com/events/"
     },
     {
       "id": "draft-xp-1220",
@@ -147,7 +191,11 @@
       "title": "Draft XP Collection Event",
       "startDate": "2026-12-20",
       "endDate": "2026-12-22",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "startsAt": "2026-12-21T04:00:00+09:00",
+      "endsAt": "2026-12-23T04:00:00+09:00",
+      "timeBasis": "server-reset",
+      "timeSource": "https://marvelsnapzone.com/events/"
     },
     {
       "id": "release-fantastic",
@@ -155,14 +203,21 @@
       "title": "Mister Fantastic & Beast Doomsday",
       "startDate": "2026-12-22",
       "note": "5풀",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "startsAt": "2026-12-23T04:00:00+09:00",
+      "timeBasis": "weekly-reset",
+      "timeSource": "https://marvelsnapzone.com/packs/"
     },
     {
       "id": "winter-album",
       "kind": "앨범·상점",
       "title": "Yule Be Sorry 앨범 / Winter 테이크오버",
       "startDate": "2026-12-22",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "startsAt": "2026-12-23T04:00:00+09:00",
+      "timeBasis": "server-reset",
+      "timeSource": "https://marvelsnapzone.com/events/",
+      "timeNote": "상점 테이크오버 리셋 기준. 앨범 자체 출시 시각은 별도 확인되지 않음."
     },
     {
       "id": "sprint-1222",
@@ -170,7 +225,11 @@
       "title": "XP Sprint",
       "startDate": "2026-12-22",
       "endDate": "2026-12-24",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "startsAt": "2026-12-23T04:00:00+09:00",
+      "endsAt": "2026-12-25T04:00:00+09:00",
+      "timeBasis": "server-reset",
+      "timeSource": "https://marvelsnapzone.com/events/"
     },
     {
       "id": "location-mansion",
@@ -185,7 +244,11 @@
       "title": "Christmas Eve Hyper Cube Rush",
       "startDate": "2026-12-24",
       "endDate": "2026-12-25",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "startsAt": "2026-12-25T04:00:00+09:00",
+      "endsAt": "2026-12-26T04:00:00+09:00",
+      "timeBasis": "server-reset",
+      "timeSource": "https://marvelsnapzone.com/events/"
     },
     {
       "id": "snowbird",
@@ -193,7 +256,11 @@
       "title": "Snowbird 피처드 세트",
       "startDate": "2026-12-24",
       "endDate": "2026-12-28",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "startsAt": "2026-12-25T04:00:00+09:00",
+      "endsAt": "2026-12-29T04:00:00+09:00",
+      "timeBasis": "server-reset",
+      "timeSource": "https://marvelsnapzone.com/events/"
     },
     {
       "id": "draft-xp-1225",
@@ -201,7 +268,11 @@
       "title": "Draft XP Collection Event",
       "startDate": "2026-12-25",
       "endDate": "2026-12-26",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "startsAt": "2026-12-26T04:00:00+09:00",
+      "endsAt": "2026-12-27T04:00:00+09:00",
+      "timeBasis": "server-reset",
+      "timeSource": "https://marvelsnapzone.com/events/"
     },
     {
       "id": "sprint-1226",
@@ -209,7 +280,11 @@
       "title": "XP Sprint",
       "startDate": "2026-12-26",
       "endDate": "2026-12-28",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "startsAt": "2026-12-27T04:00:00+09:00",
+      "endsAt": "2026-12-29T04:00:00+09:00",
+      "timeBasis": "server-reset",
+      "timeSource": "https://marvelsnapzone.com/events/"
     },
     {
       "id": "draft-xp-1228",
@@ -217,7 +292,11 @@
       "title": "Draft XP Collection Event",
       "startDate": "2026-12-28",
       "endDate": "2026-12-30",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "startsAt": "2026-12-29T04:00:00+09:00",
+      "endsAt": "2026-12-31T04:00:00+09:00",
+      "timeBasis": "server-reset",
+      "timeSource": "https://marvelsnapzone.com/events/"
     },
     {
       "id": "release-cyclops",
@@ -225,7 +304,10 @@
       "title": "Cyclops Doomsday",
       "startDate": "2026-12-29",
       "note": "5풀",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "startsAt": "2026-12-30T04:00:00+09:00",
+      "timeBasis": "weekly-reset",
+      "timeSource": "https://marvelsnapzone.com/packs/"
     },
     {
       "id": "draft-xp-1230",
@@ -233,7 +315,11 @@
       "title": "Draft XP Collection Event",
       "startDate": "2026-12-30",
       "endDate": "2027-01-01",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "startsAt": "2026-12-31T04:00:00+09:00",
+      "endsAt": "2027-01-02T04:00:00+09:00",
+      "timeBasis": "server-reset",
+      "timeSource": "https://marvelsnapzone.com/events/"
     },
     {
       "id": "new-year",
@@ -241,7 +327,11 @@
       "title": "New Year’s Day Mini-Event",
       "startDate": "2027-01-01",
       "endDate": "2027-01-03",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "startsAt": "2027-01-02T04:00:00+09:00",
+      "endsAt": "2027-01-04T04:00:00+09:00",
+      "timeBasis": "server-reset",
+      "timeSource": "https://marvelsnapzone.com/events/"
     },
     {
       "id": "rush-0103",
@@ -249,7 +339,11 @@
       "title": "Hyper Cube Rush",
       "startDate": "2027-01-03",
       "endDate": "2027-01-05",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "startsAt": "2027-01-04T04:00:00+09:00",
+      "endsAt": "2027-01-06T04:00:00+09:00",
+      "timeBasis": "server-reset",
+      "timeSource": "https://marvelsnapzone.com/events/"
     },
     {
       "id": "draft-shop",
@@ -286,5 +380,12 @@
       "title": "Doom Guard",
       "note": "공식 웹상점 무료 카드로 발표 (기간 미표기)"
     }
+  ],
+  "mainEventIds": [
+    "arena",
+    "team-clash",
+    "draft",
+    "winterverse",
+    "twitch"
   ]
 }

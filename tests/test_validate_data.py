@@ -189,6 +189,21 @@ class ValidationTests(unittest.TestCase):
         self.modify("season", lambda d: d["events"][0].update(startsAt="2026-12-04T10:00:00Z"))
         self.assert_error("with +09:00 offset")
 
+    def test_main_events_must_reference_known_unique_ids(self):
+        self.modify("season", lambda d: d.update(mainEventIds=["missing", "missing"]))
+        self.assert_error("unknown event ID")
+        self.assert_error("duplicate value")
+
+    def test_derived_time_requires_timestamp_and_source(self):
+        def missing_timestamp(d):
+            row=d["events"][0]
+            row.pop("startsAt",None)
+            row.pop("endsAt",None)
+            row["timeBasis"]="weekly-reset"
+        self.modify("season", missing_timestamp)
+        self.assert_error("requires KST timestamp")
+        self.assert_error("timeSource")
+
     def test_duplicate_event_and_patch_ids(self):
         self.modify("season", lambda d: d["events"].append(copy.deepcopy(d["events"][0])))
         self.modify("updates", lambda d: d["entries"].append(copy.deepcopy(d["entries"][0])))

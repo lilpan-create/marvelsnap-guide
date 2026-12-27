@@ -1,6 +1,6 @@
 import { pageRoute } from './navigation.js?v=129';
 import { filterGuideResults, searchContext } from './search.js?v=124';
-import { calendarMonths, monthDays, calendarDay } from './calendar.js?v=126';
+import { calendarMonths, monthWeeks, calendarDay, calendarRange, weekBands, koreaDate } from './calendar.js?v=131';
 import { guideDisplay } from './presentation.js?v=118';
 import { scheduleTone } from './tones.js?v=117';
 import { createFoldState, bindFold, bindDescription } from './disclosures.js?v=116';
@@ -347,9 +347,10 @@ function koreaTime(value) {
 
 function eventDate(item) {
   if (item.startsAt || item.endsAt) {
-    return [item.startsAt, item.endsAt].filter(Boolean).map(koreaTime).join(' ~ ') + ' (KST)';
+    const basis = ({'server-reset':' · 공지 리셋 기준','weekly-reset':' · 주간 교체 기준','reported-utc':' · UTC 기록 환산'})[item.timeBasis] ?? '';
+    return [item.startsAt, item.endsAt].filter(Boolean).map(koreaTime).join(' ~ ') + ' (KST)' + basis;
   }
-  return [item.startDate, item.endDate].filter(Boolean).map(sourceDate).join(' ~ ');
+  return [item.startDate, item.endDate].filter(Boolean).map(sourceDate).join(' ~ ') + ' · 원문 날짜 (한국 시각 미확인)';
 }
 
 function scheduleRow(item, date) {
@@ -362,6 +363,11 @@ function scheduleRow(item, date) {
   title.href = item.url;
   body.append(kind, title);
   if (item.note) body.append(make('p', item.note));
+  if (item.timeNote) body.append(make('p', item.timeNote, 'schedule-time-note'));
+  if (item.timeSource) {
+    const link=make('a','시각 근거 ↗','schedule-time-source');
+    link.href=item.timeSource; body.append(link);
+  }
   row.append(value, body);
   return row;
 }
@@ -372,7 +378,7 @@ function scheduleList(items, dateFor) {
   return list;
 }
 
-function seasonCalendar(events, verifiedAt) {
+function seasonCalendar(events, verifiedAt, mainIds=[]) {
   const months = calendarMonths(events);
   const wrapper = make('details', '', 'season-calendar');
   wrapper.open = true;
@@ -417,8 +423,10 @@ function seasonCalendar(events, verifiedAt) {
     });
     typeFilters.append(button);
   }
-  let index = Math.max(0, months.indexOf(verifiedAt.slice(0, 7)));
-  let selected = verifiedAt.startsWith(months[index]) ? verifiedAt : months[index] + '-01';
+  const today = koreaDate();
+  const initialDate = months.includes(today.slice(0,7)) ? today : verifiedAt;
+  let index = Math.max(0, months.indexOf(initialDate.slice(0,7)));
+  let selected = initialDate.startsWith(months[index]) ? initialDate : months[index] + '-01';
 
   function showDate(date) {
     selected = date;
@@ -432,43 +440,78 @@ function seasonCalendar(events, verifiedAt) {
 
   function showMonth() {
     const month = months[index];
-    const { blanks, days } = monthDays(month);
+    const weeks = monthWeeks(month);
     title.textContent = month.slice(0, 4) + '년 ' + Number(month.slice(5)) + '월';
     prev.disabled = index === 0;
     next.disabled = index === months.length - 1;
-    const cells = Array.from({length:blanks}, () => {
-      const blank = make('span', '', 'calendar-blank');
-      blank.setAttribute('aria-hidden','true');
-      return blank;
-    });
-    for (const day of days) {
-      const { items, tones } = calendarDay(events, day, activeTone);
-      const count = items.length;
-      const button = make('button', '', 'calendar-day');
-      button.type = 'button';
-      button.dataset.date = day;
-      const labels = tones.map(tone => toneLabels.get(tone)).join(', ');
-      button.setAttribute('aria-label', sourceDate(day) + ' 일정 ' + count + '건' + (labels ? ' (' + labels + ')' : ''));
-      button.setAttribute('aria-controls', detail.id);
-      const markers = make('span', '', 'calendar-markers');
-      markers.setAttribute('aria-hidden','true');
-      for (const tone of tones) {
-        const dot = make('span', '', 'calendar-marker');
-        dot.dataset.tone = tone;
-        markers.append(dot);
+    const monthCells=[];
+    const shortLabels={arena:'아레나','team-clash':'팀 클래시',draft:'드래프트',winterverse:'윈터버스',twitch:'트위치'};
+    const fullLabels={arena:'그랜드 아레나','team-clash':'팀 클래시',draft:'드래프트',winterverse:'Winterverse 로그인',twitch:'Twitch Drops'};
+    for (const week of weeks) {
+      const row=make('div','','calendar-week');
+      for (const [col,day] of week.entries()) {
+        if (!day) {
+          const blank=make('span','','calendar-blank');
+          blank.setAttribute('aria-hidden','true');
+          blank.style.gridColumn=String(col+1);
+          blank.style.gridRow='1';
+          row.append(blank);
+          continue;
+        }
+        const { items, tones } = calendarDay(events, day, activeTone);
+        const count = items.length;
+        const button = make('button', '', 'calendar-day');
+        button.type = 'button';
+        button.dataset.date = day;
+        button.style.gridColumn=String(col+1);
+        button.style.gridRow='1';
+        if(day===today)button.setAttribute('aria-current','date');
+        const labels = tones.map(tone => toneLabels.get(tone)).join(', ');
+        button.setAttribute('aria-label', sourceDate(day) + ' 일정 ' + count + '건' + (labels ? ' (' + labels + ')' : ''));
+        button.setAttribute('aria-controls', detail.id);
+        const markers = make('span', '', 'calendar-markers');
+        markers.setAttribute('aria-hidden','true');
+        for (const tone of tones) {
+          const dot = make('span', '', 'calendar-marker');
+          dot.dataset.tone = tone;
+          markers.append(dot);
+        }
+        button.append(make('span', String(Number(day.slice(8)))),make('span', count ? String(count) : '—', 'calendar-count'),markers);
+        button.addEventListener('click', () => showDate(day));
+        row.append(button);
       }
-      button.append(make('span', String(Number(day.slice(8)))),make('span', count ? String(count) : '—', 'calendar-count'),markers);
-      button.addEventListener('click', () => showDate(day));
-      cells.push(button);
+      for (const band of weekBands(events,week,mainIds,activeTone)) {
+        const {item,from,to,lane}=band;
+        const unknown=!item.startsAt&&!item.endsAt;
+        const stripe=make('div','','calendar-event-band');
+        stripe.dataset.eventId=item.id;
+        stripe.dataset.tone=scheduleTone(item.kind);
+        stripe.dataset.uncertain=String(unknown);
+        stripe.style.gridColumn=from+' / '+(to+1);
+        stripe.style.gridRow=String(lane+2);
+        stripe.title=item.title+' · '+eventDate(item);
+        stripe.setAttribute('role','img');
+        stripe.setAttribute('aria-label',stripe.title);
+        const narrow=to-from<2;
+        const name=make('span',fullLabels[item.id]??item.title,'band-full');
+        const compact=make('span',shortLabels[item.id]??item.title,'band-short');
+        compact.setAttribute('aria-hidden','true');
+        stripe.append(name,compact);
+        if(narrow)stripe.classList.add('band-compact');
+        if(band.continuesBefore)stripe.classList.add('continues-before');
+        if(band.continuesAfter)stripe.classList.add('continues-after');
+        row.append(stripe);
+      }
+      monthCells.push(row);
     }
-    grid.replaceChildren(...cells);
-    if (!selected.startsWith(month)) selected = days[0];
+    grid.replaceChildren(...monthCells);
+    if (!selected.startsWith(month)) selected = weeks.flat().find(Boolean);
     showDate(selected);
   }
   prev.addEventListener('click', () => { if (index > 0) { index--; showMonth(); if (prev.disabled) next.focus(); } });
   next.addEventListener('click', () => { if (index < months.length - 1) { index++; showMonth(); if (next.disabled) prev.focus(); } });
   const calendarGrid = make('div', '', 'calendar-grid-panel');
-  calendarGrid.append(header, typeFilters, make('p','날짜를 선택하세요. 숫자·색점은 선택한 종류의 등록 일정이며 실제 운영 상태가 아닙니다.', 'schedule-meta'), weekdays, grid);
+  calendarGrid.append(header, typeFilters, make('p','날짜를 선택하세요. 한국 표준시(KST). 시각 미확인 일정은 원문 날짜로, 해당 메인 이벤트는 점선 띠로 표시합니다. 등록 일정은 실제 운영 상태가 아닙니다.', 'schedule-meta'), weekdays, grid);
   const detailPanel = make('div', '', 'calendar-day-panel');
   detailPanel.append(detailHeading, detail);
   panel.append(calendarGrid, detailPanel);
@@ -484,14 +527,14 @@ function showSeason(data) {
     return;
   }
   target.replaceChildren(make('h3', data.title, 'schedule-heading'),
-    make('p', '확인일 ' + sourceDate(data.verifiedAt) + ' · KST 표시 일정 외에는 공식 공지 날짜입니다. 시간 미표기 일정은 한국 시각으로 환산하지 않았습니다.', 'schedule-meta'));
+    make('p', '일정 확인일 ' + sourceDate(data.verifiedAt) + (data.timingVerifiedAt ? ' · 시각 근거 확인일 '+sourceDate(data.timingVerifiedAt) : '') + ' · 한국 표준시(KST). 리셋/주간 교체 환산 및 시각 미확인 일정은 구분합니다.', 'schedule-meta'));
   const cards = make('ul', '', 'season-cards');
   for (const item of data.passCards ?? []) cards.append(make('li', item.kind + ': ' + item.title));
   for (const item of data.otherCards ?? []) cards.append(make('li', item.title + ' · ' + item.note));
   const sorted = [...data.events].sort((a, b) => a.startDate.localeCompare(b.startDate));
-  target.append(seasonCalendar(sorted, data.verifiedAt));
+  target.append(seasonCalendar(sorted, data.verifiedAt, data.mainEventIds));
   if (cards.children.length) target.append(make('h4', '시즌 패스 및 신규 카드', 'schedule-subheading'), cards);
-  const lastDate = item => item.endsAt?.slice(0, 10) ?? item.startsAt?.slice(0, 10) ?? item.endDate ?? item.startDate;
+  const lastDate = item => calendarRange(item)[1];
   const remaining = sorted.filter(item => lastDate(item) >= data.verifiedAt);
   const earlier = sorted.filter(item => lastDate(item) < data.verifiedAt);
   if (remaining.length) {
