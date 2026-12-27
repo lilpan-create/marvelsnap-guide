@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>마블스냅 통합 가이드</title>
 <script>try { if (JSON.parse(localStorage.getItem('marvelsnap-guide:v1:preferences'))?.theme === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
-<link rel="stylesheet" href="./css/site.css?v=138">
+<link rel="stylesheet" href="./css/site.css?v=200">
 <script type="module" src="./js/app.js?v=137"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 이동</a>
-<header class="bar"><div class="wrap"><a href="./">MARVEL SNAP GUIDE</a><nav aria-label="주 메뉴" class="page-nav"><a href="#home" data-page-link="home" data-tone="updates">시즌·홈</a><a href="#guides" data-page-link="guides" data-tone="beginner">공략</a><a href="#tools" data-page-link="tools" data-tone="tools">데이터·도구</a><button type="button" id="theme-toggle" hidden>밝은 테마</button></nav></div></header>
+<header class="bar"><div class="wrap"><a href="./" class="site-brand"><span class="brand-mark" aria-hidden="true"></span><span>마블스냅 <strong>가이드</strong></span></a><nav aria-label="주 메뉴" class="page-nav"><a href="#home" data-page-link="home" data-tone="updates">시즌·홈</a><a href="#guides" data-page-link="guides" data-tone="beginner">공략</a><a href="#tools" data-page-link="tools" data-tone="tools">데이터·도구</a><button type="button" id="theme-toggle" hidden>밝은 테마</button></nav></div></header>
 <main id="main" class="wrap" tabindex="-1">
 <p id="personal-status" role="status" hidden></p>
 <div id="page-home" data-page="home">
@@ -18,10 +18,10 @@
 <nav class="home-tools" aria-labelledby="shortcuts-title">
 <div class="section-heading"><h2 id="shortcuts-title">주요 기능</h2><button class="section-toggle" type="button" data-fold-key="shortcuts" data-fold-title="주요 기능" aria-controls="shortcuts-body" aria-expanded="true" hidden>접기</button></div><div id="shortcuts-body">
 <ul class="primary-shortcuts" id="shortcuts">
-<li><a href="#guides=beginner" data-tone="beginner">뉴비 가이드</a></li>
-<li><a href="https://snap-deck-maker.longberyl1.chatgpt.site/" data-tone="strategy">주간 덱 메이커 <span aria-hidden="true">↗</span></a></li>
-<li><a data-guide="dc-664671" data-tone="economy">카드 획득 티어표</a></li>
-<li><a href="#season" data-tone="updates">시즌 캘린더</a></li>
+<li><a href="#guides=beginner" data-tone="beginner"><span class="shortcut-copy"><strong>뉴비 가이드</strong><small>첫 시작 · 복귀 필독</small></span></a></li>
+<li><a href="https://snap-deck-maker.longberyl1.chatgpt.site/" data-tone="strategy"><span class="shortcut-copy"><strong>주간 덱 메이커</strong><small>주간 덱 구성 도구</small></span><span aria-hidden="true">↗</span></a></li>
+<li><a data-guide="dc-664671" data-tone="economy"><span class="shortcut-copy"><strong>카드 획득 티어표</strong><small>수집 우선순위</small></span></a></li>
+<li><a href="#season" data-tone="updates"><span class="shortcut-copy"><strong>시즌 캘린더</strong><small>월간 이벤트 일정</small></span></a></li>
 </ul>
 <ul class="shortcuts more-shortcuts" aria-label="공략·도구·상점">
 <li><a data-guide="dc-665234" data-tone="strategy">덱 메이커 시리즈</a></li>
@@ -44,7 +44,7 @@
 </div>
 <div id="page-guides" data-page="guides" hidden>
 <h1 class="page-title">공략</h1>
-<nav class="guide-jumps" aria-label="공략 바로가기"><a href="#guides">전체 공략</a><a href="#personal" id="personal-link">내 공략</a><a href="#starter">뉴비·복귀 필독</a></nav>
+<nav class="guide-jumps" aria-label="공략 바로가기"><a href="#starter" class="guide-start"><strong>뉴비·복귀 필독</strong><small>처음 시작하거나 다시 돌아왔다면</small></a><a href="#guides">전체 공략</a><a href="#personal" id="personal-link">내 공략</a></nav>
 <form role="search" id="search-form"><label for="query">공략 검색</label><input id="query" type="search" placeholder="제목, 카드 이름, 약칭으로 검색" autocomplete="off" aria-controls="results"></form>
 <p role="status" id="load-status">공략 데이터를 불러오는 중입니다.</p>
 <section id="guides" aria-labelledby="guides-title"><div class="section-heading"><h2 id="guides-title" tabindex="-1">전체 공략</h2><button class="section-toggle" type="button" data-fold-key="guides" data-fold-title="전체 공략" aria-controls="guides-body" aria-expanded="true" hidden>접기</button></div><div id="guides-body"><div id="filters" role="group" aria-label="공략 분류"></div><div class="search-result-bar"><div><p id="search-context" hidden></p><p id="count" role="status"></p></div><button id="reset-search" type="button" aria-controls="results" hidden>조건 초기화</button></div><div id="results" class="grid"></div></div></section>
@@ -63,9 +63,9 @@
 </div>
 <div id="page-tools" data-page="tools" hidden>
 <section id="tools-title" data-tone="tools"><h1>데이터·도구</h1><ul class="shortcuts tool-destinations">
-<li><a href="./currency.html?v=138" data-tone="economy">재화 계산기</a></li>
-<li><a href="./meta.html?v=138" data-tone="strategy">주차별 메타 기록</a></li>
-<li><a href="./cards.html?v=138" data-tone="tools">카드 도감</a></li>
+<li><a href="./currency.html?v=200" data-tone="economy">재화 계산기</a></li>
+<li><a href="./meta.html?v=200" data-tone="strategy">주차별 메타 기록</a></li>
+<li><a href="./cards.html?v=200" data-tone="tools">카드 도감</a></li>
 <li><a href="https://shop.marvelsnap.com/ko-KR" data-tone="economy">공식 웹상점 ↗</a></li>
 <li><a href="https://snap-deck-maker.longberyl1.chatgpt.site/" data-tone="strategy">주간 덱 메이커 ↗</a></li>
 </ul><div class="tool-links" data-tone="tools">
@@ -78,6 +78,6 @@
 <section id="feedback" hidden><div class="section-heading"><h2>링크 추가 및 수정 제보</h2><button class="section-toggle" type="button" data-fold-key="feedback" data-fold-title="링크 추가 및 수정 제보" aria-controls="feedback-body" aria-expanded="true" hidden>접기</button></div><div id="feedback-body"><a href="https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&amp;no=666672">갤러리 제보 글 ↗</a></div></section>
 <noscript><p>검색과 목록을 표시하려면 JavaScript가 필요합니다. <a href="https://m.dcinside.com/board/marvelsnap/666675">디시 가이드 모음 보기</a></p></noscript>
 </main>
-<footer class="wrap"><a href="#feedback">제보</a><a id="source" href="https://m.dcinside.com/board/marvelsnap/666675">가이드 모음 원문 ↗</a><span>V.138 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
+<footer class="wrap"><a href="#feedback">제보</a><a id="source" href="https://m.dcinside.com/board/marvelsnap/666675">가이드 모음 원문 ↗</a><span>V.200 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
 </body>
 </html>
