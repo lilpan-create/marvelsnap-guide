@@ -1,3 +1,4 @@
+import { pageRoute } from './navigation.js?v=129';
 import { filterGuideResults, searchContext } from './search.js?v=124';
 import { calendarMonths, monthDays, calendarDay } from './calendar.js?v=126';
 import { guideDisplay } from './presentation.js?v=118';
@@ -33,6 +34,16 @@ function initializeFolds() {
     const link = event.target.closest?.('a[href^="#"]');
     if (!link) return;
     const hash = link.getAttribute('href');
+    if (hash === '#main') {
+      event.preventDefault();
+      byId('main').focus({preventScroll: true});
+      byId('main').scrollIntoView();
+      return;
+    }
+    if (hash === location.hash && (link.hasAttribute('data-page-link') || ['#personal','#starter','#season','#updates','#external','#feedback'].includes(hash))) {
+      event.preventDefault();
+      navigate();
+    }
     const key = hash.startsWith('#guides=') ? 'guides' : hash.slice(1);
     expandSection(key);
   });
@@ -280,13 +291,30 @@ function render() {
   } else result.replaceChildren(...shown.map(card));
 }
 
-function navigate() {
-  if (location.hash === '#personal') search.value = '';
-  const key = location.hash.startsWith('#guides=') ? 'guides' : location.hash.slice(1);
+
+function showPage() {
+  const hash = location.hash;
+  const page = pageRoute(hash);
+  for (const panel of document.querySelectorAll('[data-page]')) panel.hidden = panel.dataset.page !== page;
+  for (const link of document.querySelectorAll('[data-page-link]')) {
+    if (link.dataset.pageLink === page) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  byId('feedback').hidden = hash !== '#feedback';
+  const key = hash.startsWith('#guides=') ? 'guides' : hash.slice(1);
   expandSection(key);
-  render();
-  if (location.hash.startsWith('#guides=')) byId('guides').scrollIntoView();
-  if (location.hash === '#personal') byId('personal').scrollIntoView();
+  if (hash === '#starter') expandSection('starter');
+  document.title = ({home:'시즌·홈',guides:'공략',tools:'데이터·도구'})[page] + ' | 마블스냅 통합 가이드';
+}
+
+function navigate() {
+  showPage();
+  if (['#personal','#starter'].includes(location.hash)) search.value = '';
+  if (catalog) render();
+  const hash = location.hash;
+  const target = hash === '#starter' ? byId('starter-section') : hash.startsWith('#guides=') ? byId('guides') : ['#season','#updates','#personal','#external','#feedback'].includes(hash) ? byId(hash.slice(1)) : null;
+  if (target) target.scrollIntoView();
+  else window.scrollTo(0, 0);
 }
 
 async function loadData(name) {
@@ -347,6 +375,7 @@ function scheduleList(items, dateFor) {
 function seasonCalendar(events, verifiedAt) {
   const months = calendarMonths(events);
   const wrapper = make('details', '', 'season-calendar');
+  wrapper.open = true;
   wrapper.append(make('summary', '월간 달력 보기'));
   const panel = make('div', '', 'calendar-panel');
   const header = make('div', '', 'calendar-header');
@@ -438,7 +467,11 @@ function seasonCalendar(events, verifiedAt) {
   }
   prev.addEventListener('click', () => { if (index > 0) { index--; showMonth(); if (prev.disabled) next.focus(); } });
   next.addEventListener('click', () => { if (index < months.length - 1) { index++; showMonth(); if (next.disabled) prev.focus(); } });
-  panel.append(header, typeFilters, make('p','날짜를 선택하세요. 숫자·색점은 선택한 종류의 등록 일정이며 실제 운영 상태가 아닙니다.', 'schedule-meta'),weekdays, grid, detailHeading, detail);
+  const calendarGrid = make('div', '', 'calendar-grid-panel');
+  calendarGrid.append(header, typeFilters, make('p','날짜를 선택하세요. 숫자·색점은 선택한 종류의 등록 일정이며 실제 운영 상태가 아닙니다.', 'schedule-meta'), weekdays, grid);
+  const detailPanel = make('div', '', 'calendar-day-panel');
+  detailPanel.append(detailHeading, detail);
+  panel.append(calendarGrid, detailPanel);
   wrapper.append(panel);
   showMonth();
   return wrapper;
@@ -455,13 +488,17 @@ function showSeason(data) {
   const cards = make('ul', '', 'season-cards');
   for (const item of data.passCards ?? []) cards.append(make('li', item.kind + ': ' + item.title));
   for (const item of data.otherCards ?? []) cards.append(make('li', item.title + ' · ' + item.note));
-  if (cards.children.length) target.append(cards);
   const sorted = [...data.events].sort((a, b) => a.startDate.localeCompare(b.startDate));
   target.append(seasonCalendar(sorted, data.verifiedAt));
+  if (cards.children.length) target.append(make('h4', '시즌 패스 및 신규 카드', 'schedule-subheading'), cards);
   const lastDate = item => item.endsAt?.slice(0, 10) ?? item.startsAt?.slice(0, 10) ?? item.endDate ?? item.startDate;
   const remaining = sorted.filter(item => lastDate(item) >= data.verifiedAt);
   const earlier = sorted.filter(item => lastDate(item) < data.verifiedAt);
-  if (remaining.length) target.append(make('h4', '확인일 이후까지 이어지는 일정', 'schedule-subheading'), scheduleList(remaining, eventDate));
+  if (remaining.length) {
+    const details = make('details', '', 'schedule-history');
+    details.append(make('summary', '확인일 이후까지 이어지는 일정 ' + remaining.length + '건'), scheduleList(remaining, eventDate));
+    target.append(details);
+  }
   if (earlier.length) {
     const details = make('details', '', 'schedule-history');
     details.append(make('summary', '이전 일정 ' + earlier.length + '건'), scheduleList(earlier, eventDate));
@@ -541,13 +578,14 @@ async function initialize() {
     expandSection('guides');
     byId('guides').scrollIntoView();
   });
-  window.addEventListener('hashchange', navigate);
   byId('load-status').hidden = true;
   navigate();
 }
 
 initializeFolds();
 initializePreferences();
+window.addEventListener('hashchange', navigate);
+showPage();
 const initialHash = location.hash;
 const supplementaryReady = loadSupplementary();
 const guidesReady = initialize().catch(() => {
@@ -556,7 +594,5 @@ const guidesReady = initialize().catch(() => {
 
 // Initial deep links must wait for the asynchronous list heights to settle.
 Promise.all([supplementaryReady, guidesReady]).then(() => {
-  if (initialHash === location.hash && ['#season', '#updates', '#personal'].includes(initialHash)) {
-    byId(initialHash.slice(1)).scrollIntoView();
-  }
+  if (initialHash === location.hash && initialHash) navigate();
 });
