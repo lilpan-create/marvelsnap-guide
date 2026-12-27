@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주차별 메타 기록 · 마블스냅 통합 가이드</title>
+<script>try { if (JSON.parse(localStorage.getItem('marvelsnap-guide:v1:preferences'))?.theme === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="./css/site.css?v=119">
+<link rel="stylesheet" href="./css/meta.css?v=119">
+<script type="module" src="./js/meta-page.js?v=119"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="bar"><div class="wrap"><a href="./">MARVEL SNAP GUIDE</a><nav aria-label="주 메뉴"><a href="./#guides=strategy">덱·메타 공략</a><a href="./">가이드 홈</a></nav></div></header>
+<main id="main" class="wrap meta-page" data-tone="strategy">
+<header class="meta-heading"><h1>주차별 메타 기록</h1><p>자체 수집 또는 재공개가 허가된 자료의 주차별 기록입니다. 다른 출처의 통계는 합산하지 않습니다. 평균 큐브는 경기당 값입니다.</p></header>
+<noscript><p>기록을 보려면 JavaScript를 활성화해 주세요.</p></noscript>
+<div id="meta-error" role="alert" class="meta-error" hidden></div>
+<section class="meta-panel" aria-labelledby="records-title">
+<div class="meta-panel-head"><h2 id="records-title">공개 기록</h2><span id="record-origin" class="meta-tag">공개 데이터</span></div>
+<div class="meta-filters" id="meta-filters" hidden>
+<label>집계 기간<select id="meta-period"><option value="">전체 기간</option></select></label>
+<label>출처<select id="meta-source"><option value="">전체 출처</option></select></label>
+<label>게임 모드<select id="meta-mode"><option value="">전체 모드</option></select></label>
+<label>아키타입 검색<input type="search" id="meta-query" placeholder="덱 이름"></label>
+</div>
+<p id="record-count" role="status">기록 불러오는 중…</p>
+<div id="meta-records" class="meta-records"></div>
+</section>
+<section class="meta-panel" aria-labelledby="reference-title">
+<h2 id="reference-title">기존 메타 자료</h2>
+<p class="meta-muted">과거 공략 원문입니다. 통계값은 이 기록 시스템에 복제하지 않았습니다.</p>
+<ul id="meta-references" class="meta-references"></ul>
+</section>
+<section class="meta-panel" aria-labelledby="preview-title">
+<h2 id="preview-title">허가된 자료 미리보기</h2>
+<p class="meta-muted">등록 권한을 확인한 JSON 자료만 입력하세요. 미리보기는 이 페이지에서만 처리하며, 서버에 전송하거나 공개하지 않습니다. 새로고침하면 사라집니다.</p>
+<details id="meta-import"><summary>JSON 입력 및 검증</summary>
+<label for="meta-input">기록 JSON</label>
+<textarea id="meta-input" rows="7" spellcheck="false" placeholder='{"schemaVersion":1,"records":[]}'></textarea>
+<div class="meta-actions"><button id="preview-apply" type="button">검증 후 미리보기</button><button id="preview-reset" type="button">공개 기록으로 복귀</button></div>
+<p id="preview-status" role="status" class="meta-muted"></p>
+</details>
+<a href="./META-RECORDS.md">등록 형식 및 검증 기준 ↗</a>
+</section>
+</main>
+<footer class="wrap"><a href="./">가이드 홈</a><span>V.119 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
+</body>
+</html>

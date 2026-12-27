@@ -31,8 +31,10 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Test calculator, preferences, guide disclosures, tones and display titles
-        run: node --test tests/currency.test.mjs tests/preferences.test.mjs tests/disclosures.test.mjs tests/tones.test.mjs tests/presentation.test.mjs
+      - name: Validate authorized meta records
+        run: node scripts/validate_meta.mjs
+      - name: Test calculator, preferences, disclosures, tones, titles and meta
+        run: node --test tests/currency.test.mjs tests/preferences.test.mjs tests/disclosures.test.mjs tests/tones.test.mjs tests/presentation.test.mjs tests/meta.test.mjs
   deploy:
     needs: validate
     runs-on: ubuntu-latest

@@ -77,3 +77,7 @@ Actions 실행 요약 및 30일 보존되는 `guide-link-check` 아티팩트(JSO
 - [Untapped.gg 한글 카드명](https://snap.untapped.gg/ko/meta/cards/thanos-fractured-frontier)
 - Snap.Fan 영문 카드명 [Thanos Fractured Frontier](https://snap.fan/cards/ThanosFracturedFrontier/), [Iceman](https://snap.fan/cards/Iceman/), [Scarlet Witch](https://snap.fan/cards/ScarletWitch/), [Shadow King](https://snap.fan/cards/ShadowKing/), [Stardust](https://snap.fan/cards/Stardust/)
 - [SnapComplete 영문 약칭](https://snapcomplete.com/cards/thanos-fractured-frontier)
+
+## 주차별 메타 기록
+
+[주차별 메타 기록](https://lilpan-create.github.io/marvelsnap-guide/meta.html?v=119)은 자체 또는 명시적 재공개 허가 자료만 등록합니다. 최초 공개 수치는 0건이며 기존 공략은 원문 링크만 제공합니다. [등록 형식과 비교 기준](META-RECORDS.md) 및 [출처 검토](META-REVIEW.md)를 참조하세요. 공개 기록 추가는 수동 검토와 승인 후 Git으로 반영하고, 브라우저 JSON 미리보기는 페이지 내에서만 처리합니다. CI의 스키마 검증은 사용 권한 증빙의 진위나 통계 사실성을 자동 판단하지 않습니다.
