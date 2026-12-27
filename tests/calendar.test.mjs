@@ -96,6 +96,16 @@ test('full event names remain visible on wide mobile bands; only compact pieces 
  assert.match(app,/make\('span',item.title,'band-full'\)/);
  assert.match(bands,/\.band-compact \.band-full \{ display: none; \}/);
  assert.match(bands,/\.band-compact \.band-short \{ display: inline; \}/);
- assert.doesNotMatch(bands.slice(bands.lastIndexOf('@media')), /band-full|band-short/);
+ assert.doesNotMatch(bands.slice(bands.lastIndexOf('@media'), bands.indexOf('/* Event bands open')), /band-full|band-short/);
  assert.match(bands,/\.schedule-time-source \{[\s\S]*?display: flex;[\s\S]*?margin-block-start: \.25rem;/);
+});
+
+test('event stripes are keyboard-accessible buttons sharing event selection, with return to day',()=>{
+ const app=readFileSync(new URL('../js/app.js',import.meta.url),'utf8');
+ assert.match(app,/make\('button','','calendar-event-band'\)/);
+ assert.match(app,/stripe\.addEventListener\('click',\(\)=>showEvent\(item\)\)/);
+ assert.match(app,/button\.dataset\.eventId === eventId : button\.dataset\.date === date/);
+ assert.match(app,/scheduleList\(\[item\], eventDate\), back/);
+ assert.match(app,/showDate\(selected\);\s+grid\.querySelector/);
+ assert.match(app,/stripe\.setAttribute\('aria-controls',detail.id\)/);
 });

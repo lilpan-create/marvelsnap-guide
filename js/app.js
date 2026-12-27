@@ -401,6 +401,7 @@ function seasonCalendar(events, verifiedAt, mainIds=[]) {
   grid.setAttribute('aria-labelledby',title.id);
   const detailHeading = make('h4', '', 'calendar-detail-heading');
   detailHeading.setAttribute('role','status');
+  detailHeading.tabIndex = -1;
   const detail = make('div', '', 'calendar-detail');
   detail.id = 'calendar-detail';
   const toneLabels = new Map([['','전체'],['updates','신규 콘텐츠'],['modes','게임 모드·이벤트'],['economy','상점·보상']]);
@@ -428,14 +429,32 @@ function seasonCalendar(events, verifiedAt, mainIds=[]) {
   let index = Math.max(0, months.indexOf(initialDate.slice(0,7)));
   let selected = initialDate.startsWith(months[index]) ? initialDate : months[index] + '-01';
 
+  function setCalendarSelection(date, eventId) {
+    for (const button of grid.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(eventId ? button.dataset.eventId === eventId : button.dataset.date === date));
+    }
+  }
+
   function showDate(date) {
     selected = date;
-    for (const button of grid.querySelectorAll('button')) {
-      button.setAttribute('aria-pressed', String(button.dataset.date === date));
-    }
+    setCalendarSelection(date, null);
     const { items } = calendarDay(events, date, activeTone);
     detailHeading.textContent = sourceDate(date) + ' · ' + items.length + '건';
     detail.replaceChildren(items.length ? scheduleList(items, eventDate) : make('p', activeTone ? '선택한 종류의 등록된 일정이 없습니다.' : '등록된 일정이 없습니다.'));
+  }
+
+  function showEvent(item) {
+    setCalendarSelection(null, item.id);
+    detailHeading.textContent = '선택한 이벤트';
+    const back = make('button', '날짜별 일정으로 돌아가기', 'calendar-detail-back');
+    back.type = 'button';
+    back.addEventListener('click', () => {
+      showDate(selected);
+      grid.querySelector('[data-date="' + selected + '"]')?.focus();
+    });
+    detail.replaceChildren(scheduleList([item], eventDate), back);
+    detailHeading.focus({preventScroll:true});
+    detailHeading.scrollIntoView({block:'nearest'});
   }
 
   function showMonth() {
@@ -482,15 +501,17 @@ function seasonCalendar(events, verifiedAt, mainIds=[]) {
       for (const band of weekBands(events,week,mainIds,activeTone)) {
         const {item,from,to,lane}=band;
         const unknown=!item.startsAt&&!item.endsAt;
-        const stripe=make('div','','calendar-event-band');
+        const stripe=make('button','','calendar-event-band');
+        stripe.type='button';
         stripe.dataset.eventId=item.id;
         stripe.dataset.tone=scheduleTone(item.kind);
         stripe.dataset.uncertain=String(unknown);
         stripe.style.gridColumn=from+' / '+(to+1);
         stripe.style.gridRow=String(lane+2);
         stripe.title=item.title+' · '+eventDate(item);
-        stripe.setAttribute('role','img');
-        stripe.setAttribute('aria-label',stripe.title);
+        stripe.setAttribute('aria-label',stripe.title+' · 이벤트 상세 보기');
+        stripe.setAttribute('aria-controls',detail.id);
+        stripe.addEventListener('click',()=>showEvent(item));
         const narrow=to-from<2;
         const name=make('span',item.title,'band-full');
         const compact=make('span',shortLabels[item.id]??item.title,'band-short');
@@ -510,7 +531,7 @@ function seasonCalendar(events, verifiedAt, mainIds=[]) {
   prev.addEventListener('click', () => { if (index > 0) { index--; showMonth(); if (prev.disabled) next.focus(); } });
   next.addEventListener('click', () => { if (index < months.length - 1) { index++; showMonth(); if (next.disabled) prev.focus(); } });
   const calendarGrid = make('div', '', 'calendar-grid-panel');
-  calendarGrid.append(header, typeFilters, make('p','날짜를 선택하세요. 한국 표준시(KST). 시각 미확인 일정은 원문 날짜로, 해당 메인 이벤트는 점선 띠로 표시합니다. 등록 일정은 실제 운영 상태가 아닙니다.', 'schedule-meta'), weekdays, grid);
+  calendarGrid.append(header, typeFilters, make('p','날짜 또는 이벤트 띠를 선택하세요. 한국 표준시(KST). 시각 미확인 일정은 원문 날짜로, 해당 메인 이벤트는 점선 띠로 표시합니다. 등록 일정은 실제 운영 상태가 아닙니다.', 'schedule-meta'), weekdays, grid);
   const detailPanel = make('div', '', 'calendar-day-panel');
   detailPanel.append(detailHeading, detail);
   panel.append(calendarGrid, detailPanel);

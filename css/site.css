@@ -694,3 +694,12 @@ section[data-tone] > .section-heading:not(.group-heading) {
 @media (max-width: 38rem) {
   .calendar-event-band { font-size: .68rem; padding-inline: .1rem; }
 }
+
+/* Event bands open registered detail without changing the selected date. */
+.calendar-event-band { cursor: pointer; font-family: inherit; }
+.calendar-event-band:hover, .calendar-event-band:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.calendar-event-band[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--accent); border-color: var(--accent); }
+.calendar-detail-heading { scroll-margin-top: 9rem; }
+.calendar-detail-heading:focus { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: .2rem; }
+.calendar-detail-back { min-height: 44px; max-width:100%; margin-top:.6rem; padding:.35rem .65rem; background:var(--panel); color:inherit; border:1px solid var(--line); border-radius:.45rem; font-size:.85rem; cursor:pointer; }
+.calendar-detail-back:hover, .calendar-detail-back:focus-visible { border-color:var(--accent); }
