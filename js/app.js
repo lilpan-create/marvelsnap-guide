@@ -1,4 +1,5 @@
 import { filterGuideResults, searchContext } from './search.js?v=124';
+import { calendarMonths, monthDays, eventsOnDay } from './calendar.js?v=125';
 import { guideDisplay } from './presentation.js?v=118';
 import { scheduleTone } from './tones.js?v=117';
 import { createFoldState, bindFold, bindDescription } from './disclosures.js?v=116';
@@ -343,6 +344,77 @@ function scheduleList(items, dateFor) {
   return list;
 }
 
+function seasonCalendar(events, verifiedAt) {
+  const months = calendarMonths(events);
+  const wrapper = make('details', '', 'season-calendar');
+  wrapper.append(make('summary', '월간 달력 보기'));
+  const panel = make('div', '', 'calendar-panel');
+  const header = make('div', '', 'calendar-header');
+  const prev = make('button', '‹ 이전', 'calendar-nav');
+  const next = make('button', '다음 ›', 'calendar-nav');
+  prev.type = next.type = 'button';
+  prev.setAttribute('aria-label', '이전 달');
+  next.setAttribute('aria-label', '다음 달');
+  const title = make('h4', '', 'calendar-month');
+  title.id = 'calendar-month';
+  header.append(prev, title, next);
+  const weekdays = make('div', '', 'calendar-weekdays');
+  weekdays.setAttribute('aria-hidden', 'true');
+  weekdays.append(...['일','월','화','수','목','금','토'].map(day => make('span', day)));
+  const grid = make('div', '', 'calendar-days');
+  grid.setAttribute('role','group');
+  grid.setAttribute('aria-labelledby',title.id);
+  const detailHeading = make('h4', '', 'calendar-detail-heading');
+  detailHeading.setAttribute('role','status');
+  const detail = make('div', '', 'calendar-detail');
+  detail.id = 'calendar-detail';
+  let index = Math.max(0, months.indexOf(verifiedAt.slice(0, 7)));
+  let selected = verifiedAt.startsWith(months[index]) ? verifiedAt : months[index] + '-01';
+
+  function showDate(date) {
+    selected = date;
+    for (const button of grid.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(button.dataset.date === date));
+    }
+    const items = eventsOnDay(events, date);
+    detailHeading.textContent = sourceDate(date) + ' · ' + items.length + '건';
+    detail.replaceChildren(items.length ? scheduleList(items, eventDate) : make('p', '등록된 일정이 없습니다.'));
+  }
+
+  function showMonth() {
+    const month = months[index];
+    const { blanks, days } = monthDays(month);
+    title.textContent = month.slice(0, 4) + '년 ' + Number(month.slice(5)) + '월';
+    prev.disabled = index === 0;
+    next.disabled = index === months.length - 1;
+    const cells = Array.from({length:blanks}, () => {
+      const blank = make('span', '', 'calendar-blank');
+      blank.setAttribute('aria-hidden','true');
+      return blank;
+    });
+    for (const day of days) {
+      const count = eventsOnDay(events, day).length;
+      const button = make('button', '', 'calendar-day');
+      button.type = 'button';
+      button.dataset.date = day;
+      button.setAttribute('aria-label', sourceDate(day) + ' 일정 ' + count + '건');
+      button.setAttribute('aria-controls', detail.id);
+      button.append(make('span', String(Number(day.slice(8)))),make('span', count ? String(count) : '—', 'calendar-count'));
+      button.addEventListener('click', () => showDate(day));
+      cells.push(button);
+    }
+    grid.replaceChildren(...cells);
+    if (!selected.startsWith(month)) selected = days[0];
+    showDate(selected);
+  }
+  prev.addEventListener('click', () => { if (index > 0) { index--; showMonth(); if (prev.disabled) next.focus(); } });
+  next.addEventListener('click', () => { if (index < months.length - 1) { index++; showMonth(); if (next.disabled) prev.focus(); } });
+  panel.append(header, make('p','날짜를 선택하세요. 숫자는 등록된 일정 수이며 실제 운영 상태가 아닙니다.', 'schedule-meta'),weekdays, grid, detailHeading, detail);
+  wrapper.append(panel);
+  showMonth();
+  return wrapper;
+}
+
 function showSeason(data) {
   const target = byId('season-content');
   if (!data.events?.length) {
@@ -356,6 +428,7 @@ function showSeason(data) {
   for (const item of data.otherCards ?? []) cards.append(make('li', item.title + ' · ' + item.note));
   if (cards.children.length) target.append(cards);
   const sorted = [...data.events].sort((a, b) => a.startDate.localeCompare(b.startDate));
+  target.append(seasonCalendar(sorted, data.verifiedAt));
   const lastDate = item => item.endsAt?.slice(0, 10) ?? item.startsAt?.slice(0, 10) ?? item.endDate ?? item.startDate;
   const remaining = sorted.filter(item => lastDate(item) >= data.verifiedAt);
   const earlier = sorted.filter(item => lastDate(item) < data.verifiedAt);
