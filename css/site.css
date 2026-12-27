@@ -469,3 +469,34 @@ section[data-tone] > .section-heading:not(.group-heading) {
   border-inline-start: 3px solid var(--tone-accent);
 }
 .schedule-row[data-tone] .schedule-kind { color: var(--tone-ink); }
+
+/* Source-aware display titles: keep meaningful Korean words together on
+   narrow screens while retaining emergency wrapping for very long tokens. */
+.card h3 a,
+.personal-item a {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.card .guide-context {
+  color: var(--muted);
+  font-size: .79rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.card .guide-description .guide-summary {
+  color: inherit;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.card .guide-description .guide-original-title {
+  margin-top: .45rem;
+  padding-top: .4rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.45;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}

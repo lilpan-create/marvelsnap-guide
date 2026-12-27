@@ -195,6 +195,12 @@ class Validator:
             self.unique(gid, ids, p + ".id")
             self.string(row.get("title"), p + ".title")
             self.string(row.get("description"), p + ".description", empty=True)
+            if "display" in row:
+                display = self.obj(row["display"], p + ".display")
+                for key, max_length in (("title", 64), ("description", 200), ("context", 80)):
+                    value = self.string(display.get(key), p + ".display." + key)
+                    if value is not None and len(value) > max_length:
+                        self.error(p + ".display." + key, f"exceeds {max_length} characters")
             self.unique(self.url(row.get("url"), p + ".url"), urls, p + ".url")
             cats = set()
             for j, cat in enumerate(self.array(row.get("categories"), p + ".categories", nonempty=True)):

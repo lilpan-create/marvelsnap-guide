@@ -1,4 +1,5 @@
-import { matches } from './search.js';
+import { matches } from './search.js?v=118';
+import { guideDisplay } from './presentation.js?v=118';
 import { scheduleTone } from './tones.js?v=117';
 import { createFoldState, bindFold, bindDescription } from './disclosures.js?v=116';
 import { STORAGE_KEY, readPreferences, writePreferences, toggleBookmark, recordRecent } from './preferences.js?v=110';
@@ -72,7 +73,7 @@ function setTheme() {
 function updateBookmarkButton(button) {
   const id = button.dataset.bookmarkId;
   const picked = preferences.bookmarks.includes(id);
-  const title = guides.get(id)?.title ?? '';
+  const title = guideDisplay(guides.get(id)).title;
   button.textContent = picked ? '★' : '☆';
   button.setAttribute('aria-pressed', String(picked));
   button.setAttribute('aria-label', '즐겨찾기: ' + title);
@@ -118,11 +119,13 @@ function wireGuideLink(link, id) {
 function personalItem(id) {
   const guide = guides.get(id);
   const item = make('li', '', 'personal-item');
-  const link = make('a', guide.title);
+  const view = guideDisplay(guide);
+  const link = make('a', view.title);
   link.href = guide.url;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
-  link.setAttribute('aria-label', guide.title + ' (원문, 새 탭)');
+  link.setAttribute('aria-label', view.title + ' (원문, 새 탭)');
+  if (view.title !== view.originalTitle) link.title = '원문 제목: ' + view.originalTitle;
   wireGuideLink(link, id);
   item.append(link, bookmarkButton(id));
   return item;
@@ -171,6 +174,7 @@ function initializePreferences() {
 }
 
 function card(item) {
+  const view = guideDisplay(guides.get(item.id), item);
   const id = item.category ?? item.categories[0];
   const category = catalog.categories.find(value => value.id === id);
   const node = make('article', '', 'card');
@@ -178,11 +182,11 @@ function card(item) {
   node.dataset.tone = id;
   const label = make('div', (item.categories ?? [id]).map(value => categoryNames.get(value)).join(' · '), 'category');
   const heading = make('h3', '');
-  const link = make('a', item.title);
+  const link = make('a', view.title);
   link.href = item.url;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
-  link.setAttribute('aria-label', item.title + ' (원문, 새 탭)');
+  link.setAttribute('aria-label', view.title + ' (원문, 새 탭)');
   const indicator = make('span', '↗', 'card-link-indicator');
   indicator.setAttribute('aria-hidden', 'true');
   link.append(indicator);
@@ -190,25 +194,38 @@ function card(item) {
   heading.append(link);
   const meta = make('div', '', 'card-meta');
   const actions = make('div', '', 'card-actions');
-  let detail;
-  if (item.description) {
-    const id = 'guide-description-' + (++descriptionSerial);
+  let detail, context;
+  const descriptionIds = [];
+  const serial = ++descriptionSerial;
+  if (view.context) {
+    context = make('p', view.context, 'guide-context');
+    context.id = 'guide-context-' + serial;
+    descriptionIds.push(context.id);
+  }
+  if (view.description) {
+    const id = 'guide-description-' + serial;
     const button = make('button', '설명', 'description-toggle');
     button.type = 'button';
-    button.setAttribute('aria-label', '세부 설명: ' + item.title);
+    button.setAttribute('aria-label', '세부 설명: ' + view.title);
     button.setAttribute('aria-controls', id);
     button.setAttribute('aria-expanded', 'false');
-    detail = make('p', item.description, 'guide-description');
+    detail = make('div', '', 'guide-description');
+    detail.append(make('p', view.description, 'guide-summary'));
+    if (view.title !== view.originalTitle) {
+      detail.append(make('p', '원문 제목: ' + view.originalTitle, 'guide-original-title'));
+    }
     detail.id = id;
     detail.hidden = true;
-    link.setAttribute('aria-describedby', id);
+    descriptionIds.push(id);
     actions.append(button);
-    descriptionControllers.set(node, bindDescription(node, link, button, detail, item.title));
+    descriptionControllers.set(node, bindDescription(node, link, button, detail, view.title));
   }
   actions.append(bookmarkButton(item.id));
   meta.append(label, actions);
   node.append(meta, heading);
+  if (context) node.append(context);
   if (detail) node.append(detail);
+  if (descriptionIds.length) link.setAttribute('aria-describedby', descriptionIds.join(' '));
   return node;
 }
 

@@ -73,6 +73,25 @@ class ValidationTests(unittest.TestCase):
         self.assertFalse(Validator().run(ROOT).errors)
         self.assertEqual(before, [path.read_bytes() for path in paths])
 
+    def test_valid_optional_display(self):
+        self.modify("guides", lambda d: d["guides"][0].update(display={
+            "title": "표시", "description": "요약", "context": "2026년 기록"}))
+        self.assertFalse(self.result().errors)
+
+    def test_display_requires_context(self):
+        self.modify("guides", lambda d: d["guides"][0].update(display={
+            "title": "표시", "description": "요약"}))
+        self.assert_error(".display.context")
+
+    def test_display_requires_object(self):
+        self.modify("guides", lambda d: d["guides"][0].update(display="invalid"))
+        self.assert_error(".display")
+
+    def test_display_title_length(self):
+        self.modify("guides", lambda d: d["guides"][0].update(display={
+            "title": "가" * 65, "description": "요약", "context": "기록"}))
+        self.assert_error(".display.title: exceeds 64 characters")
+
     def test_missing_json(self):
         (self.root / "data" / "season.json").unlink()
         self.assert_error("data/season.json")

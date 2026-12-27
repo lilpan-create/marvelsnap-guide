@@ -4,7 +4,7 @@ export function normalize(value) {
 
 export function matches(guide, placements, categoryNames, query) {
   const text = normalize([
-    guide.title, guide.description, ...guide.tags, ...(guide.aliases ?? []),
+    guide.title, guide.description, guide.display?.title, guide.display?.description, guide.display?.context, ...guide.tags, ...(guide.aliases ?? []),
     ...guide.categories.map(id => categoryNames.get(id)),
     ...placements.flatMap(placement => [placement.title, placement.description])
   ].join(' '));
