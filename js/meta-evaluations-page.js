@@ -8,15 +8,15 @@ const optional=new Set(['core','tech','patch']);
 const control=k=>form.elements.namedItem(k);
 function note(text){status.textContent=text;}
 function button(text,handler){const b=el('button',text);b.type='button';b.addEventListener('click',handler);return b;}
-function line(card,label,value){if(value!==null){const p=el('p');p.append(el('strong',label+' '),document.createTextNode(value));card.append(p);}}
+function line(card,label,value,kind){if(value!==null){const p=el('p',undefined,'eval-field eval-'+kind);p.append(el('strong',label+' '),document.createTextNode(value));card.append(p);}}
 function recordCard(r,records,draft){
  const card=el('article',undefined,'meta-record eval-record'),header=el('div',undefined,'eval-card-head');
  header.append(el('h3',r.archetype),el('span',r.tier,'eval-tier'));
- card.append(header,el('p',r.periodStart+' ~ '+r.periodEnd+' · '+EVAL_MODES[r.mode]+(r.patch?' · '+r.patch:''),'meta-muted'));
+ card.append(header,el('p',r.periodStart+' ~ '+r.periodEnd+' · '+EVAL_MODES[r.mode]+(r.patch?' · '+r.patch:''),'meta-muted eval-period'));
  const previous=previousEvaluation(r,records);
- if(previous)line(card,'직전 주차 티어:',previous.tier+' → '+r.tier);
+ if(previous)line(card,'직전 주차 티어:',previous.tier+' → '+r.tier,'previous');
  const display=draft?{rationale:r.rationale,attribution:false}:splitEvaluationAttribution(r.rationale);
- line(card,'평가 근거:',display.rationale);line(card,'덱 코어:',r.core);line(card,'테크 변화:',r.tech);
+ line(card,'평가 근거:',display.rationale,'rationale');line(card,'덱 코어:',r.core,'core');line(card,'테크 변화:',r.tech,'tech');
  if(display.attribution){const label=el('small',undefined,'eval-attribution'),icon=el('span','✦','eval-attribution-icon');icon.setAttribute('aria-hidden','true');label.append(icon,document.createTextNode('AI 작성 · 운영자 승인'));card.append(label);}
  if(draft){const actions=el('div',undefined,'meta-actions');actions.append(button('수정',()=>edit(r)),button('제거',()=>{drafts=drafts.filter(x=>evalKey(x)!==evalKey(r));if(editing===evalKey(r))clearForm();renderDrafts();note('초안에서 제거했습니다.');}));card.append(actions);}
  return card;

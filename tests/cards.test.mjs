@@ -35,7 +35,7 @@ test('conflicting reconciliation values remain blank',()=>{
 });
 test('public data contains no private card material; page and home link exist',()=>{
  assert.equal(parseCatalog(JSON.parse(read('data/cards.json')),{published:true}).cards.length,0);
- const page=read('cards.html');assert.match(page,/V\.204/);assert.doesNotMatch(page,/미완성|진척도/);
- assert.match(read('index.html'),/href="\.\/cards\.html\?v=204" data-tone="tools"/);
+ const page=read('cards.html');assert.match(page,/V\.205/);assert.doesNotMatch(page,/미완성|진척도/);
+ assert.match(read('index.html'),/href="\.\/cards\.html\?v=205" data-tone="tools"/);
  assert.match(read('tests/cards-viewport.html'),/width="320"/);assert.match(read('tests/cards-viewport.html'),/width="390"/);
 });

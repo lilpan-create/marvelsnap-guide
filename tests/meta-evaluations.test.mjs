@@ -31,3 +31,18 @@ test('first provisional records preserve provenance and do not copy stats',()=>{
  assert.equal(JSON.stringify(data),before);assert.deepEqual(splitEvaluationAttribution('직접 작성한 평가'),{rationale:'직접 작성한 평가',attribution:false});assert.deepEqual(splitEvaluationAttribution('AI 작성·운영자 승인 정성 평가.'),{rationale:'AI 작성·운영자 승인 정성 평가.',attribution:false});
  const app=readFileSync(new URL('../js/meta-evaluations-page.js',import.meta.url),'utf8');assert.match(app,/eval-attribution/);assert.match(app,/AI 작성 · 운영자 승인/);assert.match(app,/aria-hidden/);
  });
+
+test('qualitative evaluation places full rationale and tier alongside provenance, separate from public statistics', () => {
+ const page=readFileSync(new URL('../meta.html',import.meta.url),'utf8');
+ const app=readFileSync(new URL('../js/meta-evaluations-page.js',import.meta.url),'utf8');
+ const css=readFileSync(new URL('../css/meta.css',import.meta.url),'utf8');
+ assert.match(page,/class="eval-caution"><strong>잠정 등급은 실측 순위가 아닙니다\.<\/strong>/);
+ assert.match(page,/id="records-title">공개 통계 기록<\/h2>/);
+ assert.match(page,/id="records-title"[\s\S]*?다른 출처의 통계는 합산하지 않습니다\. 평균 큐브는 경기당 값입니다/);
+ assert.match(app,/el\('span',r\.tier,'eval-tier'\)/);
+ assert.match(app,/line\(card,'평가 근거:',display\.rationale,'rationale'\)/);
+ assert.match(app,/line\(card,'덱 코어:',r\.core,'core'\)/);
+ assert.match(app,/line\(card,'테크 변화:',r\.tech,'tech'\)/);
+ assert.match(css,/#eval-public\s*\{\s*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
+ assert.match(css,/\.eval-record \.eval-attribution\s*\{[^}]*font-size:\s*\.8rem/);
+});

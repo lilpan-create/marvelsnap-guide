@@ -48,3 +48,80 @@
 .eval-attribution{display:flex;align-items:center;gap:.35rem;margin-top:.7rem;color:var(--muted);font-size:.8rem;line-height:1.5;font-weight:400;word-break:keep-all;overflow-wrap:anywhere}
 .eval-attribution-icon{flex:none;font-size:1em;line-height:1;color:var(--tone-ink,var(--accent))}
 @media(max-width:38rem){.eval-filters,.eval-form{grid-template-columns:minmax(0,1fr)}}
+
+/* V.205 — comparison-oriented qualitative evaluation, not measured rankings. */
+.evaluation-panel .meta-panel-head h2 { margin-bottom: 0; }
+.eval-intro { margin: .7rem 0 .9rem; }
+.eval-intro p { margin: .35rem 0; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+.eval-intro .eval-caution {
+  padding: .65rem .75rem;
+  border-inline-start: 3px solid var(--tone-accent);
+  background: var(--tone-card, var(--panel));
+  border-radius: .35rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.eval-caution strong { color: var(--tone-ink, currentColor); }
+#eval-count { font-size: .9rem; color: var(--muted); margin: .85rem 0 .55rem; }
+#eval-public { align-items: start; }
+#eval-public .eval-record, #eval-drafts .eval-record {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  height: 100%;
+  background: var(--tone-card, var(--panel));
+}
+.eval-record .eval-card-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .55rem;
+}
+.eval-record .eval-card-head h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  min-width: 0;
+}
+.eval-record .eval-tier {
+  align-self: start;
+  max-width: 9rem;
+  font-size: 1rem;
+  line-height: 1.35;
+  text-align: center;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.eval-record .eval-period {
+  margin: 0;
+  font-size: .85rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+}
+.eval-record .eval-field {
+  margin: 0;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+.eval-record .eval-field strong { font-size: .875rem; color: var(--tone-ink); }
+.eval-record .eval-rationale strong,
+.eval-record .eval-core strong,
+.eval-record .eval-tech strong { display: block; margin-bottom: .2rem; }
+.eval-record .eval-core, .eval-record .eval-tech {
+  border-top: 1px solid var(--line);
+  padding-top: .65rem;
+}
+.eval-record .eval-attribution {
+  margin-top: auto;
+  padding-top: .35rem;
+  font-size: .8rem;
+}
+@media (min-width: 62rem) {
+  #eval-public { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+}
+@media (max-width: 38rem) {
+  .eval-record .eval-card-head h3 { font-size: 1.12rem; }
+  .eval-record .eval-tier { max-width: 6rem; font-size: .9rem; }
+  .eval-record .eval-period { font-size: .8rem; }
+}
