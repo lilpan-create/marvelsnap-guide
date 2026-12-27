@@ -940,6 +940,7 @@ body { line-height: 1.6; }
   overflow-wrap: anywhere;
 }
 #page-guides .group-count { font-size: .875rem; font-weight: 500; }
+#page-guides .card { align-content: start; }
 #page-guides .card > h3 { grid-column: 1 / -1; }
 #page-guides .card h3 a {
   font-size: var(--type-card);
@@ -950,7 +951,12 @@ body { line-height: 1.6; }
 #page-guides .card .card-meta {
   grid-row: 2;
   align-self: start;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  max-width: none;
 }
+#page-guides .card .card-meta .category { max-width: 8rem; }
 #page-guides .card .guide-context {
   font-size: .875rem;
   line-height: 1.55;
@@ -983,7 +989,7 @@ body { line-height: 1.6; }
 }
 .meta-page .eval-attribution { font-size: .8rem; line-height: 1.5; }
 @media (max-width: 38rem) {
-  #page-guides .card .card-meta { grid-row: 3; }
+  #page-guides .card .card-meta { grid-row: 3; justify-content: space-between; }
   #page-guides .card > .guide-description { grid-row: 4; }
   #page-guides .card h3 a { font-size: 1.1rem; }
   .card .guide-description { padding: .75rem; }
