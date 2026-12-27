@@ -16,7 +16,7 @@
 | 3. 데이터 자동화 | 패치·시즌·링크 검증 | 진행 중 | 공략 링크 자동 검증 V.111·배포 전 데이터 검증 V.112·공식 도메인 자동 검사 제외 V.113 완료. 검색 색인 패치 후보 감지 자동화 활성 및 첫 예약 실행 완료(실제 신규 후보 알림 미검증), 수동 확인 후 승인 등록. 시즌·이벤트 후보 감지 자동화 활성 및 첫 예약 실행 완료(실제 신규 후보 알림·중복 억제 검증 대기). 기존 데이터 보존 |
 | 4. 확장 | 덱 메이커 연계, 카드 도감, 재화 계산기, 메타 기록 | 진행 중 | 덱 메이커 연계는 접근 정책에 따라 사용자 결정으로 보류. 카드 도감 화면 V.120 구현(공개 재공개 허가 자료 확보 대기, 개인 자료 읽기 지원). 입력형 재화 계산기 V.114·좁은 화면 보완 V.115 완료. 공략 설명 미리보기·목차 접기 V.116 완료. 기능별 색조 통일 V.117 완료. 공략 표시 제목과 설명 개선 V.118 완료(원문 보존). 주차별 메타 기록 시스템 V.119 완료(실제 통계 등록은 권한·원자료 확보 대기). |
 
-현재 공개 버전은 [V.138](https://lilpan-create.github.io/marvelsnap-guide/)이다. [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/runs/52127056693) · [링크 자동 검사](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/link-check.yml)
+현재 공개 버전은 [V.200](https://lilpan-create.github.io/marvelsnap-guide/?v=200)이다. [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/runs/52129445014) · [링크 자동 검사](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/link-check.yml)
 
 ## 각 작업의 진행 단계
 
@@ -97,3 +97,4 @@
 | 주간 메타 평가 AI 작성 표기 분리 (2026-12-27) | 6/6 | 완료 | V.137 공개 카드의 명시 AI 작성/운영자 승인 문구를 하단 작은 ✦ 아이콘과 0.8rem 문구로 분리, 원본 JSON·기존 평가·초안 기능 보존. Node 90건·Python 45건·4 CLI 통과, 18개 기존 blob 일치 및 19개 변경 범위 일치. [최초 배포](https://github.com/lilpan-create/marvelsnap-guide/actions/runs/52106067829) artifact 조회 0건, 실패 작업 재실행 2건 중복 실패, [새 push 배포 성공](https://github.com/lilpan-create/marvelsnap-guide/actions/runs/52106306232). 공개 PC 1348px 평가 2건·AI 표기 2개(12.8px, 본문 16px)·아이콘 및 본문 분리·검색 1건·가로 넘침 없음 확인. 320/390px iframe 양쪽 동일 표기·검색 1건·가로 넘침 없음 및 실제 화면 시각 검수. 실제 모바일 터치 미검증. |
 | 디자인 시스템 정비 (2026-12-28) | 6/6 | 완료 | V.138 공통 제목·보조 정보·여백·버튼/카드·기존 아이콘 규격과 3개 메뉴 활성 색조 정비. V.137 변경 전 15개 blob 일치, 16개 변경 범위 일치, 데이터·JS 불변. Node 90건·Python 45건·4 CLI 통과, [Pages 검증 및 배포 성공](https://github.com/lilpan-create/marvelsnap-guide/actions/runs/52127056693). 공개 PC 1348~1363px 및 320/390px iframe 홈·공략·도구·메타·카드·계산기 시각 검수, 가로 넘침 없음(스크롤바 제외 305/375px), 공략 35개/TFF 검색 1건·달력 띠 11분절·패치 3건·메타 평가 및 AI 표기 각 2건·테스트 카드 2장 로드·계산기 초기 결과 0 확인. PC 데이터·도구 밝은 테마 확인 및 기본 다크 복원. 실기기 터치와 모든 세부 페이지의 밝은 테마 시각 검수는 미검증. 320px 한 칸 이벤트 약칭 줄바꿈 유지. 다음: 페이지별 정보 위계 개선. |
 | V.200 디자인 구조 개편 (2026-12-28) | 6/6 | 완료 | [공개 V.200](https://lilpan-create.github.io/marvelsnap-guide/?v=200) · [배포 성공](https://github.com/lilpan-create/marvelsnap-guide/actions/runs/52129445014). Node 90건·Python 45건·데이터 검사 4종 통과. PC 3개 탭 및 320/390px 시험 프레임에서 가로 넘침 없음, 공략 35건·도구 5개·달력 띠 11개 유지. 밝은 테마 전환 및 상세 도구 3개 연결 확인. 실기기 미시험, 320px 단일 날짜 띠의 짧은 명칭 줄바꿈은 후속 개선 후보. |
+| V.201 타이틀·본문 가독성 개선 (2026-12-28) | 2/6 | 진행 중 | V.200 기준본 및 레퍼런스 정보 위계 확인. 페이지·분류·공략 제목과 설명·메타정보 조판 개선, 텍스트·데이터·색조 및 접기 기능 보존. |
