@@ -546,7 +546,7 @@ section[data-tone] > .section-heading:not(.group-heading) {
   margin-block: .5rem 1rem;
 }
 .search-result-bar > div { flex: 1 1 8rem; min-width: 0; }
-#search-context { margin: 0 0 .25rem; font-size: .85rem; color: var(--muted); overflow-wrap: anywhere; }
+#search-context { margin: 0 0 .25rem; font-size: .85rem; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
 .search-result-bar #count { margin: 0; }
 #reset-search {
   flex: none;

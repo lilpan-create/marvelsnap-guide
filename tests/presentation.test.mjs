@@ -93,3 +93,8 @@ test('result reset is initially hidden and clears both query and category',()=>{
   const action=app.slice(app.indexOf("byId('reset-search').addEventListener"),app.indexOf("search.addEventListener('input'"));
   for(const snippet of ["search.value = ''","location.hash = 'guides'","render()","focus({ preventScroll: true })"]) assert.ok(action.includes(snippet),snippet);
 });
+
+test('search context preserves Korean word boundaries on narrow screens',()=>{
+  const css=readFileSync(new URL('../css/site.css',import.meta.url),'utf8');
+  assert.match(css,/#search-context\s*\{[^}]*word-break: keep-all;[^}]*overflow-wrap: anywhere;/);
+});
