@@ -74,7 +74,7 @@ test('narrow home typography uses scoped word wrapping and nonshrinking link ind
   assert.match(mobile,/\.hero-copy h1,\s*\.hero-copy p,\s*\.primary-shortcuts a,\s*\.more-shortcuts a\s*\{\s*word-break: keep-all;/);
   assert.match(mobile,/\.hero-art\s*\{\s*inset-inline-start: 64%;/);
   assert.match(mobile,/\.primary-shortcuts a > span\[aria-hidden="true"\]\s*\{\s*flex: none;/);
-  assert.match(home,/site\.css\?v=203/);
+  assert.match(home,/site\.css\?v=204/);
 });
 
 test('active result conditions distinguish query, category, both and cleared state',()=>{
@@ -167,4 +167,20 @@ test('preview display is optional and independent of detail disclosure',()=>{
  assert.match(app,/preview\.hidden = !previewToggle\.checked/);
  assert.match(app,/detail\.hidden = true/);
  assert.match(app,/bindDescription\(node, link, button, detail, view\.title\)/);
+});
+
+test('data tools separate local tool destinations from external service links without changing destinations', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const local = html.match(/<ul class="shortcuts tool-destinations">([\s\S]*?)<\/ul>/)?.[1];
+  const external = html.match(/<ul class="shortcuts service-destinations">([\s\S]*?)<\/ul>/)?.[1];
+  assert.ok(local && external);
+  assert.deepEqual([...local.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
+    ['./currency.html?v=204', './meta.html?v=204', './cards.html?v=204']);
+  assert.equal([...local.matchAll(/<small>[^<]+<\/small>/g)].length, 3);
+  assert.deepEqual([...external.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
+    ['https://shop.marvelsnap.com/ko-KR', 'https://snap-deck-maker.longberyl1.chatgpt.site/']);
+  assert.match(html, /id="tool-shortcuts"/);
+  assert.match(html, /id="external-links"/);
+  assert.match(html, /aria-controls="external-body"/);
+  assert.match(html, /href="#external"/);
 });
