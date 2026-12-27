@@ -49,3 +49,19 @@ test('past and undated sources have explicit context without inventing publicati
   assert.match(catalog.guides.find(g=>g.id==='dc-630891').display.context,/2026\.02.*과거/);
   assert.match(catalog.guides.find(g=>g.id==='helpshift-551').display.context,/게시일 미확인/);
 });
+
+test('spacing and punctuation variations still find the same guide',()=>{
+  for(const q of ['T.F.F','T F F','T-F-F','ＴＦＦ']) assert.deepEqual(search(q).map(g=>g.id),['dc-663005'],q);
+  assert.deepEqual(search('스냅 컴 플 리 트').map(g=>g.id),['dc-665878']);
+  assert.ok(search('데드풀-식당').some(g=>g.id==='dc-637055'));
+  assert.ok(search('시즌패스XP').some(g=>g.id==='dc-644309'));
+  assert.ok(search('덱 짜는 법').some(g=>g.id==='dc-665234'));
+  assert.ok(search('T.F.F 운영').some(g=>g.id==='dc-663005'));
+  assert.equal(search('실재하지않는카드명XYZ').length,0);
+});
+test('compact fallback does not join unrelated fields or exhaustively match punctuation',()=>{
+ const g={title:'foo',description:'bar',tags:[],categories:[]};
+ assert.equal(matches(g,[],new Map(),'foobar'),false);
+ assert.equal(matches(g,[],new Map(),'...'),false);
+ assert.equal(matches(g,[],new Map(),'foo bar'),true);
+});

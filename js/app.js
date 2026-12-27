@@ -1,4 +1,4 @@
-import { matches } from './search.js?v=118';
+import { matches } from './search.js?v=121';
 import { guideDisplay } from './presentation.js?v=118';
 import { scheduleTone } from './tones.js?v=117';
 import { createFoldState, bindFold, bindDescription } from './disclosures.js?v=116';
