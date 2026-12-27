@@ -1,10 +1,9 @@
-import {parseCatalog,parseLocal,selectCards,filterOptions,displayValue,roleTitle} from './cards.js?v=120';
+import {parseCatalog,parseLocal,selectCards,filterOptions,displayValue,roleTitle,paginateCards} from './cards.js?v=208';
 const $=id=>document.getElementById(id);
 const keys=['cost','power','series','tag','role'];
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node;};
 const maxSize=8*1024*1024;
 let published={cards:[]},active=published,local=false,page=1;
-const pageSize=30;
 let requestId=0;
 function error(message){$('book-error').textContent=message;$('book-error').hidden=!message;}
 function fillOptions(){
@@ -40,13 +39,27 @@ function render(){
   const filters={query:$('book-query').value,sort:$('book-sort').value};
   for(const k of keys)filters[k]=$('book-'+k).value;
   const found=selectCards(active.cards,filters);
-  const pages=Math.max(1,Math.ceil(found.length/pageSize));page=Math.min(page,pages);
-  $('book-list').replaceChildren(...found.slice((page-1)*pageSize,page*pageSize).map(renderCard));
+  const pagination=paginateCards(found,page);page=pagination.page;
+  $('book-list').replaceChildren(...pagination.items.map(renderCard));
   $('book-count').textContent=active.cards.length?found.length.toLocaleString('ko-KR')+'장':'';
   $('book-empty').hidden=found.length>0;
   $('book-empty').textContent=active.cards.length?'검색 조건에 맞는 카드가 없습니다.':'카드 자료 JSON을 불러오세요.';
-  $('book-pagination').hidden=pages<=1;$('book-page-number').textContent=page+' / '+pages;
-  $('book-prev').disabled=page<=1;$('book-next').disabled=page>=pages;
+  for(const suffix of ['', '-top']){
+    $('book-pagination'+suffix).hidden=pagination.pages<=1;
+    $('book-page-number'+suffix).textContent=page+' / '+pagination.pages;
+    $('book-prev'+suffix).disabled=page<=1;
+    $('book-next'+suffix).disabled=page>=pagination.pages;
+  }
+}
+function changePage(delta){
+  const previous=page;
+  page+=delta;render();
+  if(page===previous)return;
+  // Both navigation bars start the resulting list at the same point.
+  // Move keyboard focus too, without stealing focus from ordinary filters.
+  const start=$('book-result-head');
+  start.focus({preventScroll:true});
+  start.scrollIntoView({block:'start',behavior:'auto'});
 }
 function activate(catalog,isLocal){
   active=catalog;local=isLocal;fillOptions();clearFilters();render();error('');
@@ -72,8 +85,10 @@ $('book-reset').addEventListener('click',()=>{++requestId;activate(published,fal
 $('book-clear').addEventListener('click',()=>{clearFilters();render();});
 $('book-query').addEventListener('input',()=>{page=1;render();});
 for(const k of [...keys,'sort'])$('book-'+k).addEventListener('change',()=>{page=1;render();});
-$('book-prev').addEventListener('click',()=>{page--;render();});
-$('book-next').addEventListener('click',()=>{page++;render();});
+for(const suffix of ['', '-top']){
+  $('book-prev'+suffix).addEventListener('click',()=>changePage(-1));
+  $('book-next'+suffix).addEventListener('click',()=>changePage(1));
+}
 try{
   const res=await fetch('./data/cards.json?v=120');if(!res.ok)throw Error('카드 자료를 열 수 없습니다.');
   published=parseCatalog(await res.json(),{published:true});if(!local)activate(published,false);

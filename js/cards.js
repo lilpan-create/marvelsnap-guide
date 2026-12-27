@@ -66,3 +66,11 @@ export function filterOptions(cards){
   return {cost:nums(cards.map(c=>c.cost)),power:nums(cards.map(c=>c.power)),series:strings(cards.map(c=>c.series)),tag:strings(cards.flatMap(c=>c.tags)),role:strings(cards.flatMap(c=>c.roles))};
 }
 export const displayValue = v => v==null?'':String(v);
+
+// The page window is calculated only after the existing search and sort.
+export function paginateCards(cards, requestedPage=1) {
+  const pageSize=30;
+  const pages=Math.max(1,Math.ceil(cards.length/pageSize));
+  const page=Math.max(1,Math.min(Number.isSafeInteger(requestedPage)?requestedPage:1,pages));
+  return {page,pages,items:cards.slice((page-1)*pageSize,page*pageSize)};
+}
