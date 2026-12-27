@@ -29,12 +29,12 @@ test('all placements use canonical display labels without changing original titl
 });
 test('legacy records retain original placement labels, missing records are safe',()=>{
   assert.deepEqual(guideDisplay({title:'원문',description:'원문 설명'},{title:'배치',description:'배치 설명'}),
-    {title:'배치',description:'배치 설명',context:'',originalTitle:'배치'});
-  assert.deepEqual(guideDisplay(undefined),{title:'',description:'',context:'',originalTitle:''});
+    {title:'배치',description:'배치 설명',context:'',preview:'',originalTitle:'배치'});
+  assert.deepEqual(guideDisplay(undefined),{title:'',description:'',context:'',preview:'',originalTitle:''});
 });
 test('blank display values use legacy values',()=>{
   assert.deepEqual(guideDisplay({title:'원문',description:'원문 설명',display:{title:' ',description:null,context:''}}),
-    {title:'원문',description:'원문 설명',context:'',originalTitle:'원문'});
+    {title:'원문',description:'원문 설명',context:'',preview:'',originalTitle:'원문'});
 });
 test('both source and new labels find the same canonical record',()=>{
   const g=catalog.guides.find(g=>g.id==='dc-666454');
@@ -74,7 +74,7 @@ test('narrow home typography uses scoped word wrapping and nonshrinking link ind
   assert.match(mobile,/\.hero-copy h1,\s*\.hero-copy p,\s*\.primary-shortcuts a,\s*\.more-shortcuts a\s*\{\s*word-break: keep-all;/);
   assert.match(mobile,/\.hero-art\s*\{\s*inset-inline-start: 64%;/);
   assert.match(mobile,/\.primary-shortcuts a > span\[aria-hidden="true"\]\s*\{\s*flex: none;/);
-  assert.match(home,/site\.css\?v=202/);
+  assert.match(home,/site\.css\?v=203/);
 });
 
 test('active result conditions distinguish query, category, both and cleared state',()=>{
@@ -148,5 +148,23 @@ test('V.201 guide titles span both desktop columns and descriptions retain reada
   assert.match(css,/\.guide-original-title \{[\s\S]*?font-size: \.875rem/);
   assert.match(css,/\.eval-attribution \{ font-size: \.8rem/);
   const app=readFileSync(new URL('../js/app.js',import.meta.url),'utf8');
-  assert.match(app,/node\.append\(heading\);\s*if \(context\) node\.append\(context\);\s*node\.append\(meta\);/);
+  assert.match(app,/node\.append\(heading\);\s*if \(preview\) node\.append\(preview\);\s*if \(context\) node\.append\(context\);\s*node\.append\(meta\);/);
+});
+
+test('all 34 original guides have bounded topic previews, including the shared placement',()=>{
+ for(const g of catalog.guides) {
+   assert.ok(g.display.preview.trim(),g.id);
+   assert.ok(g.display.preview.length<=58,g.id);
+   assert.equal(guideDisplay(g).preview,g.display.preview);
+ }
+ assert.equal(new Set(catalog.guides.map(g=>g.display.preview)).size,34);
+ assert.deepEqual(search('4·5풀 없이 구성한 덱').map(g=>g.id),['dc-644250']);
+});
+test('preview display is optional and independent of detail disclosure',()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const app=readFileSync(new URL('../js/app.js',import.meta.url),'utf8');
+ assert.match(html,/id="guide-preview-toggle" type="checkbox" checked/);
+ assert.match(app,/preview\.hidden = !previewToggle\.checked/);
+ assert.match(app,/detail\.hidden = true/);
+ assert.match(app,/bindDescription\(node, link, button, detail, view\.title\)/);
 });

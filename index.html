@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>마블스냅 통합 가이드</title>
 <script>try { if (JSON.parse(localStorage.getItem('marvelsnap-guide:v1:preferences'))?.theme === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
-<link rel="stylesheet" href="./css/site.css?v=202">
-<script type="module" src="./js/app.js?v=202"></script>
+<link rel="stylesheet" href="./css/site.css?v=203">
+<script type="module" src="./js/app.js?v=203"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 이동</a>
@@ -42,12 +42,12 @@
 </div>
 </section>
 </div>
-<div id="page-guides" data-page="guides" hidden>
+<div id="page-guides" data-page="guides" hidden data-summary="shown">
 <h1 class="page-title">공략</h1>
 <nav class="guide-jumps" aria-label="공략 바로가기"><a href="#starter" class="guide-start"><strong>뉴비·복귀 필독</strong><small>처음 시작하거나 다시 돌아왔다면</small></a><a href="#guides">전체 공략</a><a href="#personal" id="personal-link">내 공략</a></nav>
-<form role="search" id="search-form"><label for="query">공략 검색</label><input id="query" type="search" placeholder="제목, 카드 이름, 약칭으로 검색" autocomplete="off" aria-controls="results"></form>
+<form role="search" id="search-form"><label for="query">공략 검색</label><input id="query" type="search" placeholder="제목, 카드 이름, 약칭, 핵심 정보 검색" autocomplete="off" aria-controls="results"></form>
 <p role="status" id="load-status">공략 데이터를 불러오는 중입니다.</p>
-<section id="guides" aria-labelledby="guides-title"><div class="section-heading"><h2 id="guides-title" tabindex="-1">전체 공략</h2><button class="section-toggle" type="button" data-fold-key="guides" data-fold-title="전체 공략" aria-controls="guides-body" aria-expanded="true" hidden>접기</button></div><div id="guides-body"><div id="filters" role="group" aria-label="공략 분류"></div><div class="search-result-bar"><div><p id="search-context" hidden></p><p id="count" role="status"></p></div><button id="reset-search" type="button" aria-controls="results" hidden>조건 초기화</button></div><div id="results" class="grid"></div></div></section>
+<section id="guides" aria-labelledby="guides-title"><div class="section-heading"><h2 id="guides-title" tabindex="-1">전체 공략</h2><button class="section-toggle" type="button" data-fold-key="guides" data-fold-title="전체 공략" aria-controls="guides-body" aria-expanded="true" hidden>접기</button></div><div id="guides-body"><div id="filters" role="group" aria-label="공략 분류"></div><div class="search-result-bar"><div><p id="search-context" hidden></p><p id="count" role="status"></p></div><label class="summary-switch"><input id="guide-preview-toggle" type="checkbox" checked>핵심 요약</label><button id="reset-search" type="button" aria-controls="results" hidden>조건 초기화</button></div><div id="results" class="grid"></div></div></section>
 <div id="discovery">
 <section id="personal" aria-labelledby="personal-title">
 <div class="section-heading"><h2 id="personal-title" tabindex="-1">내 공략</h2><button class="section-toggle" type="button" data-fold-key="personal" data-fold-title="내 공략" aria-controls="personal-body" aria-expanded="true" hidden>접기</button></div><div id="personal-body">
@@ -63,9 +63,9 @@
 </div>
 <div id="page-tools" data-page="tools" hidden>
 <section id="tools-title" data-tone="tools"><h1>데이터·도구</h1><ul class="shortcuts tool-destinations">
-<li><a href="./currency.html?v=202" data-tone="economy">재화 계산기</a></li>
-<li><a href="./meta.html?v=202" data-tone="strategy">주차별 메타 기록</a></li>
-<li><a href="./cards.html?v=202" data-tone="tools">카드 도감</a></li>
+<li><a href="./currency.html?v=203" data-tone="economy">재화 계산기</a></li>
+<li><a href="./meta.html?v=203" data-tone="strategy">주차별 메타 기록</a></li>
+<li><a href="./cards.html?v=203" data-tone="tools">카드 도감</a></li>
 <li><a href="https://shop.marvelsnap.com/ko-KR" data-tone="economy">공식 웹상점 ↗</a></li>
 <li><a href="https://snap-deck-maker.longberyl1.chatgpt.site/" data-tone="strategy">주간 덱 메이커 ↗</a></li>
 </ul><div class="tool-links" data-tone="tools">
@@ -78,6 +78,6 @@
 <section id="feedback" hidden><div class="section-heading"><h2>링크 추가 및 수정 제보</h2><button class="section-toggle" type="button" data-fold-key="feedback" data-fold-title="링크 추가 및 수정 제보" aria-controls="feedback-body" aria-expanded="true" hidden>접기</button></div><div id="feedback-body"><a href="https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&amp;no=666672">갤러리 제보 글 ↗</a></div></section>
 <noscript><p>검색과 목록을 표시하려면 JavaScript가 필요합니다. <a href="https://m.dcinside.com/board/marvelsnap/666675">디시 가이드 모음 보기</a></p></noscript>
 </main>
-<footer class="wrap"><a href="#feedback">제보</a><a id="source" href="https://m.dcinside.com/board/marvelsnap/666675">가이드 모음 원문 ↗</a><span>V.202 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
+<footer class="wrap"><a href="#feedback">제보</a><a id="source" href="https://m.dcinside.com/board/marvelsnap/666675">가이드 모음 원문 ↗</a><span>V.203 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
 </body>
 </html>

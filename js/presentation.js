@@ -12,6 +12,7 @@ export function guideDisplay(guide, placement = guide) {
     title: nonempty(display?.title, originalTitle),
     description: nonempty(display?.description, originalDescription),
     context: nonempty(display?.context, ''),
+    preview: nonempty(display?.preview, ''),
     originalTitle
   };
 }

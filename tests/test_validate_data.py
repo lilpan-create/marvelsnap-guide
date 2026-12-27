@@ -92,6 +92,14 @@ class ValidationTests(unittest.TestCase):
             "title": "가" * 65, "description": "요약", "context": "기록"}))
         self.assert_error(".display.title: exceeds 64 characters")
 
+    def test_display_preview_length(self):
+        self.modify("guides", lambda d: d["guides"][0].update(display={"title":"표시","description":"요약","context":"기록","preview":"가" * 59}))
+        self.assert_error(".display.preview: exceeds 58 characters")
+
+    def test_display_preview_blank(self):
+        self.modify("guides", lambda d: d["guides"][0].update(display={"title":"표시","description":"요약","context":"기록","preview":" "}))
+        self.assert_error(".display.preview")
+
     def test_missing_json(self):
         (self.root / "data" / "season.json").unlink()
         self.assert_error("data/season.json")

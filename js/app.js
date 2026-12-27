@@ -1,7 +1,7 @@
 import { pageRoute } from './navigation.js?v=129';
-import { filterGuideResults, searchContext } from './search.js?v=124';
+import { filterGuideResults, searchContext } from './search.js?v=203';
 import { calendarMonths, monthWeeks, calendarDay, calendarRange, weekBands, koreaDate } from './calendar.js?v=131';
-import { guideDisplay } from './presentation.js?v=118';
+import { guideDisplay } from './presentation.js?v=203';
 import { scheduleTone } from './tones.js?v=117';
 import { createFoldState, bindFold, bindDescription } from './disclosures.js?v=116';
 import { STORAGE_KEY, readPreferences, writePreferences, toggleBookmark, recordRecent } from './preferences.js?v=110';
@@ -10,6 +10,13 @@ const byId = id => document.getElementById(id);
 const search = byId('query');
 const result = byId('results');
 const filters = byId('filters');
+const previewToggle = byId('guide-preview-toggle');
+function syncPreviewVisibility() {
+  byId('page-guides').dataset.summary = previewToggle.checked ? 'shown' : 'hidden';
+  for (const preview of document.querySelectorAll('.guide-preview')) preview.hidden = !previewToggle.checked;
+}
+previewToggle.addEventListener('change', syncPreviewVisibility);
+syncPreviewVisibility();
 let catalog;
 let categoryNames;
 let guides;
@@ -206,9 +213,13 @@ function card(item) {
   heading.append(link);
   const meta = make('div', '', 'card-meta');
   const actions = make('div', '', 'card-actions');
-  let detail, context;
+  let detail, context, preview;
   const descriptionIds = [];
   const serial = ++descriptionSerial;
+  if (view.preview) {
+    preview = make('p', view.preview, 'guide-preview');
+    preview.hidden = !previewToggle.checked;
+  }
   if (view.context) {
     context = make('p', view.context, 'guide-context');
     context.id = 'guide-context-' + serial;
@@ -235,6 +246,7 @@ function card(item) {
   actions.append(bookmarkButton(item.id));
   meta.append(label, actions);
   node.append(heading);
+  if (preview) node.append(preview);
   if (context) node.append(context);
   node.append(meta);
   if (detail) node.append(detail);

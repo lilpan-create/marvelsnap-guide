@@ -197,7 +197,10 @@ class Validator:
             self.string(row.get("description"), p + ".description", empty=True)
             if "display" in row:
                 display = self.obj(row["display"], p + ".display")
-                for key, max_length in (("title", 64), ("description", 200), ("context", 80)):
+                fields = [("title", 64), ("description", 200), ("context", 80)]
+                if "preview" in display:
+                    fields.append(("preview", 58))
+                for key, max_length in fields:
                     value = self.string(display.get(key), p + ".display." + key)
                     if value is not None and len(value) > max_length:
                         self.error(p + ".display." + key, f"exceeds {max_length} characters")

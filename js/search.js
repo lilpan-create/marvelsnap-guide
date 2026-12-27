@@ -6,7 +6,7 @@ const meaningful = value => value.length >= (/[\p{Script=Hangul}]/u.test(value) 
 
 export function matches(guide, placements, categoryNames, query) {
   const fields = [
-    guide.title, guide.description, guide.display?.title, guide.display?.description, guide.display?.context, ...guide.tags, ...(guide.aliases ?? []),
+    guide.title, guide.description, guide.display?.title, guide.display?.description, guide.display?.context, guide.display?.preview, ...guide.tags, ...(guide.aliases ?? []),
     ...guide.categories.map(id => categoryNames.get(id)),
     ...placements.flatMap(placement => [placement.title, placement.description])
   ].filter(value => typeof value === 'string');
