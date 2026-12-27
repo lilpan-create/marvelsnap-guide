@@ -65,3 +65,14 @@ test('compact fallback does not join unrelated fields or exhaustively match punc
  assert.equal(matches(g,[],new Map(),'...'),false);
  assert.equal(matches(g,[],new Map(),'foo bar'),true);
 });
+
+test('narrow home typography uses scoped word wrapping and nonshrinking link indicator',()=>{
+  const css = readFileSync(new URL('../css/site.css',import.meta.url),'utf8');
+  const home = readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  const mobile = css.slice(css.indexOf('/* Home only:'));
+  assert.match(mobile,/@media \(max-width: 38rem\)/);
+  assert.match(mobile,/\.hero-copy h1,\s*\.hero-copy p,\s*\.primary-shortcuts a,\s*\.more-shortcuts a\s*\{\s*word-break: keep-all;/);
+  assert.match(mobile,/\.hero-art\s*\{\s*inset-inline-start: 64%;/);
+  assert.match(mobile,/\.primary-shortcuts a > span\[aria-hidden="true"\]\s*\{\s*flex: none;/);
+  assert.match(home,/site\.css\?v=122/);
+});
