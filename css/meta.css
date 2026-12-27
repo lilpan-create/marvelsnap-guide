@@ -134,3 +134,14 @@
 #eval-backup-status:empty{display:none}
 #eval-backup-panel{min-width:0}
 .eval-draft-tools button:disabled{opacity:.55;cursor:not-allowed}
+
+/* Temporary draft navigation confirmation. Native dialog manages focus and inert background. */
+#eval-leave-dialog{box-sizing:border-box;width:min(calc(100% - 2rem),30rem);max-width:none;max-height:calc(100% - 2rem);overflow:auto;margin:auto;padding:1.25rem;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:.8rem;box-shadow:0 12px 48px #0005}
+#eval-leave-dialog::backdrop{background:#0009}
+#eval-leave-dialog h2{margin:0 0 .75rem;font-size:1.25rem;line-height:1.4}
+#eval-leave-dialog p{margin:.65rem 0;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+#eval-leave-status:empty{display:none}
+.eval-leave-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+#eval-leave-stay{border-color:var(--accent);font-weight:700}
+#eval-leave-confirm{border-color:#c75163}
+@media(max-width:38rem){.eval-leave-actions{display:grid;grid-template-columns:minmax(0,1fr)}.eval-leave-actions button{width:100%}}

@@ -72,3 +72,14 @@ export function importDraftBackup(existing,raw,now=evalToday()){
  const merged=mergeDraftBackup(existing,data.records,now);
  return merged.errors.length?merged:{...merged,added:data.records.length};
 }
+
+// Only intercept primary, same-tab document navigation, never downloads or local anchors.
+export function draftNavigationTarget({href,target='',download=false,button=0,ctrlKey=false,metaKey=false,shiftKey=false,altKey=false},currentUrl){
+ if(!href||download||button!==0||ctrlKey||metaKey||shiftKey||altKey||(target&&target.toLowerCase()!=='_self'))return null;
+ try{
+  const from=new URL(currentUrl),to=new URL(href,from);
+  if(!['http:','https:'].includes(to.protocol)||to.username||to.password)return null;
+  if(from.origin===to.origin&&from.pathname===to.pathname&&from.search===to.search&&(to.hash||href.includes('#')))return null;
+  return to.href;
+ }catch{return null;}
+}

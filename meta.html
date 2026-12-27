@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>주차별 메타 기록 · 마블스냅 통합 가이드</title>
 <script>try { if (JSON.parse(localStorage.getItem('marvelsnap-guide:v1:preferences'))?.theme === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
-<link rel="stylesheet" href="./css/site.css?v=210-2">
-<link rel="stylesheet" href="./css/meta.css?v=210">
-<script type="module" src="./js/meta-page.js?v=210"></script>
-<script type="module" src="./js/meta-evaluations-page.js?v=210"></script>
+<link rel="stylesheet" href="./css/site.css?v=211">
+<link rel="stylesheet" href="./css/meta.css?v=211">
+<script type="module" src="./js/meta-page.js?v=211"></script>
+<script type="module" src="./js/meta-evaluations-page.js?v=211"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 이동</a>
@@ -93,7 +93,18 @@
 </details>
 <a href="./META-RECORDS.md">등록 형식 및 검증 기준 ↗</a>
 </section>
+<dialog id="eval-leave-dialog" aria-labelledby="eval-leave-title" aria-describedby="eval-leave-description eval-leave-note">
+<h2 id="eval-leave-title">초안을 남기고 이동할까요?</h2>
+<p id="eval-leave-description"></p>
+<p id="eval-leave-note" class="meta-muted">JSON 백업에는 저장된 초안만 포함됩니다. 미저장 양식이나 가져오지 않은 JSON은 먼저 저장하거나 별도로 보관하세요.</p>
+<div class="eval-leave-actions">
+<button id="eval-leave-stay" type="button" autofocus>계속 작성</button>
+<button id="eval-leave-backup" type="button">JSON 백업</button>
+<button id="eval-leave-confirm" type="button">이동</button>
+</div>
+<p id="eval-leave-status" role="status" class="meta-muted"></p>
+</dialog>
 </main>
-<footer class="wrap"><a href="./">가이드 홈</a><span>V.210 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
+<footer class="wrap"><a href="./">가이드 홈</a><span>V.211 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
 </body>
 </html>

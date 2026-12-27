@@ -1,5 +1,5 @@
-import { withTitleIcon } from './title-icons.js?v=210';
-import {EVAL_MODES,evalToday,evalKey,validateEvaluations,previousEvaluation,sortEvaluations,mergeDraftBackup,serializeDraftBackup,importDraftBackup,DRAFT_BACKUP_MAX_BYTES,splitEvaluationAttribution} from './meta-evaluations.js?v=210';
+import { withTitleIcon } from './title-icons.js?v=211';
+import {EVAL_MODES,evalToday,evalKey,validateEvaluations,previousEvaluation,sortEvaluations,mergeDraftBackup,serializeDraftBackup,importDraftBackup,DRAFT_BACKUP_MAX_BYTES,splitEvaluationAttribution,draftNavigationTarget} from './meta-evaluations.js?v=211';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const form=$('eval-form'),status=$('eval-status');
@@ -11,12 +11,13 @@ function note(text){status.textContent=text;}
 const backupStatus=$('eval-backup-status'),importText=$('eval-import-text'),backupText=$('eval-backup-text');
 const backupNote=text=>{backupStatus.textContent=text;};
 const formSnapshot=()=>JSON.stringify(formFields.map(k=>control(k).value));
-let cleanForm=formSnapshot(),guarded=false;
+let cleanForm=formSnapshot(),guarded=false,leavingExplicitly=false;
 const formDirty=()=>formSnapshot()!==cleanForm;
 const discardForm=()=>!formDirty()||window.confirm('저장하지 않은 입력을 버리시겠습니까?');
-const warnOnLeave=e=>{e.preventDefault();e.returnValue='';};
+const warnOnLeave=e=>{if(leavingExplicitly)return;e.preventDefault();e.returnValue='';};
+const hasDraftWork=()=>Boolean(drafts.length||formDirty()||importText.value.trim());
 function updateGuard(){
- const needed=Boolean(drafts.length||formDirty()||importText.value.trim());
+ const needed=hasDraftWork()&&!leavingExplicitly;
  if(needed&&!guarded)window.addEventListener('beforeunload',warnOnLeave);
  else if(!needed&&guarded)window.removeEventListener('beforeunload',warnOnLeave);
  guarded=needed;
@@ -86,11 +87,59 @@ $('eval-file').addEventListener('change',async e=>{
  catch(err){backupNote('파일 오류: '+err.message+' · 기존 초안 유지');}
  finally{e.target.value='';e.target.disabled=false;}
 });
-$('eval-download').addEventListener('click',()=>{
- const backup=serializeDraftBackup(drafts);if(backup.errors.length){backupNote(backup.errors.join(' / '));return;}
+function downloadDrafts(){
+ const backup=serializeDraftBackup(drafts);if(backup.errors.length){backupNote(backup.errors.join(' / '));return false;}
  const url=URL.createObjectURL(new Blob([backup.text],{type:'application/json'}));
  const a=el('a');a.href=url;a.download='meta-evaluations-'+evalToday()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
- backupNote('JSON 다운로드를 요청했습니다. 저장된 파일을 확인하세요.'+backupWarning());
+ backupNote('JSON 다운로드를 요청했습니다. 저장된 파일을 확인하세요.'+backupWarning());return true;
+}
+$('eval-download').addEventListener('click',downloadDrafts);
+const leaveDialog=$('eval-leave-dialog'),leaveStatus=$('eval-leave-status');
+let leaveTarget=null,leaveTrigger=null;
+function leaveWarning(){
+ const pending=[];
+ if(drafts.length)pending.push('저장된 초안 '+drafts.length+'건');
+ if(formDirty())pending.push('미저장 양식 입력');
+ if(importText.value.trim())pending.push('가져오지 않은 JSON');
+ return pending.join(' · ')+'이 이 탭을 벗어나면 사라질 수 있습니다.';
+}
+function navigateFromDrafts(url){
+ leavingExplicitly=true;updateGuard();
+ // Restore protection if navigation is interrupted or this page returns from history.
+ setTimeout(()=>{leavingExplicitly=false;updateGuard();},1500);
+ try{window.location.assign(url);}
+ catch{leavingExplicitly=false;updateGuard();leaveStatus.textContent='이동에 실패했습니다. 초안은 유지됩니다.';}
+}
+window.addEventListener('pageshow',()=>{leavingExplicitly=false;updateGuard();});
+document.addEventListener('click',e=>{
+ if(e.defaultPrevented||!hasDraftWork()||leavingExplicitly)return;
+ const link=e.target.closest?.('a[href]');if(!link)return;
+ const url=draftNavigationTarget({href:link.getAttribute('href'),target:link.getAttribute('target')||'',download:link.hasAttribute('download'),button:e.button,ctrlKey:e.ctrlKey,metaKey:e.metaKey,shiftKey:e.shiftKey,altKey:e.altKey},window.location.href);
+ if(!url)return;
+ e.preventDefault();
+ if(leaveDialog.open)return;
+ if(typeof leaveDialog.showModal!=='function'){
+  if(window.confirm(leaveWarning()+' 백업하지 않고 이동하시겠습니까?'))navigateFromDrafts(url);
+  return;
+ }
+ leaveTarget=url;leaveTrigger=link;
+ $('eval-leave-description').textContent=leaveWarning();
+ $('eval-leave-backup').disabled=!drafts.length;
+ leaveStatus.textContent='';
+ leaveDialog.showModal();
+ $('eval-leave-stay').focus();
+});
+$('eval-leave-stay').addEventListener('click',()=>leaveDialog.close());
+leaveDialog.addEventListener('close',()=>{
+ if(!leavingExplicitly&&leaveTrigger?.isConnected)leaveTrigger.focus({preventScroll:true});
+ leaveTarget=null;leaveTrigger=null;
+});
+$('eval-leave-backup').addEventListener('click',()=>{
+ try{leaveStatus.textContent=downloadDrafts()?'다운로드를 요청했습니다. 저장된 파일을 확인한 뒤 이동하세요.':'백업 실패: '+backupStatus.textContent;}
+ catch{leaveStatus.textContent='다운로드에 실패했습니다. 계속 작성하거나 복사용 JSON을 이용하세요.';}
+});
+$('eval-leave-confirm').addEventListener('click',()=>{
+ if(leaveTarget)navigateFromDrafts(leaveTarget);
 });
 $('eval-show-backup').addEventListener('click',()=>{
  const backup=serializeDraftBackup(drafts);if(backup.errors.length){backupNote(backup.errors.join(' / '));return;}

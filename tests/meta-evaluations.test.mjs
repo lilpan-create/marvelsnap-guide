@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {evaluationData,validateEvaluations,previousEvaluation,sortEvaluations,mergeEvaluations,splitEvaluationAttribution,mergeDraftBackup,serializeDraftBackup,importDraftBackup,DRAFT_BACKUP_MAX_BYTES} from '../js/meta-evaluations.js';
+import {evaluationData,validateEvaluations,previousEvaluation,sortEvaluations,mergeEvaluations,splitEvaluationAttribution,mergeDraftBackup,serializeDraftBackup,importDraftBackup,DRAFT_BACKUP_MAX_BYTES,draftNavigationTarget} from '../js/meta-evaluations.js';
 const now='2026-12-27';
 const record=(o={})=>({periodStart:'2026-12-21',periodEnd:'2026-12-27',mode:'ranked',archetypeId:'fixture',archetype:'Synthetic fixture',tier:'A',rationale:'Synthetic test only',core:null,tech:null,patch:null,...o});
 const prev=record({periodStart:'2026-12-14',periodEnd:'2026-12-20',tier:'B'});
@@ -95,4 +95,24 @@ test('editor guards pending input, destructive controls, stale backup display an
  assert.match(app,/if\(addBackup\(importText.value\)\)/);
  assert.match(app,/serializeDraftBackup\(drafts\)/);
  assert.doesNotMatch(app,/localStorage|sessionStorage|fetch\([^)]*,/);
+});
+
+test('draft exit guard intercepts only same-tab document destinations',()=>{
+ const current='https://example.test/guide/meta.html?v=211';
+ for(const [href,expected] of [['./','https://example.test/guide/'],['./#guides=strategy','https://example.test/guide/#guides=strategy'],['https://other.test/','https://other.test/'],[current,current],['?v=212','https://example.test/guide/meta.html?v=212']])assert.equal(draftNavigationTarget({href},current),expected);
+ for(const href of ['#main','#',current+'#main','mailto:a@example.test','blob:https://example.test/fixture','javascript:void(0)',''])assert.equal(draftNavigationTarget({href},current),null);
+ for(const o of [{target:'_blank'},{target:'other'},{download:true},{button:1},{ctrlKey:true},{metaKey:true},{shiftKey:true},{altKey:true}])assert.equal(draftNavigationTarget({href:'./',...o},current),null);
+ assert.equal(draftNavigationTarget({href:'./',target:'_SELF'},current),'https://example.test/guide/');
+ assert.equal(draftNavigationTarget({href:current},current+'#main'),current);
+});
+test('draft leave dialog is accessible and only explicit confirmation navigates',()=>{
+ const html=readFileSync(new URL('../meta.html',import.meta.url),'utf8');
+ const app=readFileSync(new URL('../js/meta-evaluations-page.js',import.meta.url),'utf8');
+ assert.match(html,/<dialog id="eval-leave-dialog" aria-labelledby="eval-leave-title" aria-describedby="eval-leave-description eval-leave-note">/);
+ assert.match(html,/<button id="eval-leave-stay" type="button" autofocus>/);
+ assert.match(app,/if\(e.defaultPrevented\|\|!hasDraftWork\(\)\|\|leavingExplicitly\)return/);
+ assert.match(app,/e.preventDefault\(\);\s*if\(leaveDialog.open\)return/);
+ assert.match(app,/if\(leaveTarget\)navigateFromDrafts\(leaveTarget\)/);
+ assert.match(app,/leaveDialog.showModal\(\)/);
+ assert.match(app,/leaveDialog.close\(\)/);
 });
