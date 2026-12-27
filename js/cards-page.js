@@ -1,4 +1,5 @@
-import {parseCatalog,parseLocal,selectCards,filterOptions,displayValue,roleTitle,paginateCards} from './cards.js?v=209';
+import { withTitleIcon } from './title-icons.js?v=210';
+import {parseCatalog,parseLocal,selectCards,filterOptions,displayValue,roleTitle,paginateCards} from './cards.js?v=210';
 const $=id=>document.getElementById(id);
 const keys=['cost','power','series','tag','role'];
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node;};
@@ -21,7 +22,7 @@ function stat(label,value,cls){
 function renderCard(c){
   const card=el('article','book-card');card.dataset.cardId=c.id;
   const heading=el('div','book-card-title');
-  const names=el('div','book-name');names.append(el('h2','',c.nameKo||c.nameEn));
+  const names=el('div','book-name');names.append(withTitleIcon(el('h2','',c.nameKo||c.nameEn),'cards'));
   if(c.nameKo&&c.nameEn)names.append(el('p','book-en',c.nameEn));
   heading.append(stat('비용',c.cost,'book-cost'),names,stat('파워',c.power,'book-power'));
   card.append(heading,el('p','book-effect',c.effectSummary));

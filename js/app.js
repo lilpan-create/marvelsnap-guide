@@ -1,3 +1,4 @@
+import { categoryTitleIcon, guideTitleIcon, scheduleTitleIcon, serviceTitleIcon, withTitleIcon } from './title-icons.js?v=210';
 import { pageRoute } from './navigation.js?v=129';
 import { filterGuideResults, searchContext } from './search.js?v=203';
 import { calendarMonths, monthWeeks, calendarDay, calendarRange, weekBands, koreaDate } from './calendar.js?v=131';
@@ -139,7 +140,7 @@ function personalItem(id) {
   const guide = guides.get(id);
   const item = make('li', '', 'personal-item');
   const view = guideDisplay(guide);
-  const link = make('a', view.title);
+  const link = withTitleIcon(make('a', view.title), guideTitleIcon(guide));
   link.href = guide.url;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
@@ -201,7 +202,8 @@ function card(item) {
   node.dataset.tone = id;
   const label = make('div', (item.categories ?? [id]).map(value => categoryNames.get(value)).join(' · '), 'category');
   const heading = make('h3', '');
-  const link = make('a', view.title);
+  const link = make('a', '');
+  link.append(withTitleIcon(make('span', view.title, 'guide-title-text'), guideTitleIcon(guides.get(item.id))));
   link.href = item.url;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
@@ -259,7 +261,7 @@ function categoryGroup(category, items) {
   group.style.setProperty('--category', category.color);
   group.dataset.tone = category.id;
   const head = make('div', '', 'section-heading group-heading');
-  const title = make('h3', category.name, 'group-title');
+  const title = withTitleIcon(make('h3', category.name, 'group-title'), categoryTitleIcon(category.id));
   title.id = 'guide-category-title-' + category.id;
   group.setAttribute('aria-labelledby', title.id);
   title.append(make('span', ' · ' + items.length + '건', 'group-count'));
@@ -341,7 +343,8 @@ async function loadData(name) {
 function showLinks(id, links) {
   byId(id).replaceChildren(...links.map(({ title, url }) => {
     const item = make('li', '');
-    const link = make('a', title);
+    const link = make('a', '');
+    link.append(withTitleIcon(make('span', title), serviceTitleIcon(id,url)));
     link.href = url;
     item.append(link);
     return item;
@@ -372,7 +375,7 @@ function scheduleRow(item, date) {
   const value = make('div', date, 'schedule-date');
   const body = make('div', '', 'schedule-body');
   const kind = make('span', item.kind, 'schedule-kind');
-  const title = make('a', item.title, 'schedule-title');
+  const title = withTitleIcon(make('a', item.title, 'schedule-title'), scheduleTitleIcon(item.kind));
   title.href = item.url;
   body.append(kind, title);
   if (item.note) body.append(make('p', item.note));
@@ -563,14 +566,14 @@ function showSeason(data) {
     target.replaceChildren(make('p', '확인된 일정이 아직 등록되지 않았습니다.'));
     return;
   }
-  target.replaceChildren(make('h3', data.title, 'schedule-heading'),
+  target.replaceChildren(withTitleIcon(make('h3', data.title, 'schedule-heading'),'calendar'),
     make('p', '일정 확인일 ' + sourceDate(data.verifiedAt) + (data.timingVerifiedAt ? ' · 시각 근거 확인일 '+sourceDate(data.timingVerifiedAt) : '') + ' · KST', 'schedule-meta'));
   const cards = make('ul', '', 'season-cards');
-  for (const item of data.passCards ?? []) cards.append(make('li', item.kind + ': ' + item.title));
-  for (const item of data.otherCards ?? []) cards.append(make('li', item.title + ' · ' + item.note));
+  for (const item of data.passCards ?? []) cards.append(withTitleIcon(make('li', item.kind + ': ' + item.title),'cards'));
+  for (const item of data.otherCards ?? []) cards.append(withTitleIcon(make('li', item.title + ' · ' + item.note),'cards'));
   const sorted = [...data.events].sort((a, b) => a.startDate.localeCompare(b.startDate));
   target.append(seasonCalendar(sorted, data.verifiedAt, data.mainEventIds));
-  if (cards.children.length) target.append(make('h4', '시즌 패스 및 신규 카드', 'schedule-subheading'), cards);
+  if (cards.children.length) target.append(withTitleIcon(make('h4', '시즌 패스 및 신규 카드', 'schedule-subheading'),'cards'), cards);
   const lastDate = item => calendarRange(item)[1];
   const remaining = sorted.filter(item => lastDate(item) >= data.verifiedAt);
   const earlier = sorted.filter(item => lastDate(item) < data.verifiedAt);

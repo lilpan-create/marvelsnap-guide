@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>주차별 메타 기록 · 마블스냅 통합 가이드</title>
 <script>try { if (JSON.parse(localStorage.getItem('marvelsnap-guide:v1:preferences'))?.theme === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
-<link rel="stylesheet" href="./css/site.css?v=209">
-<link rel="stylesheet" href="./css/meta.css?v=209">
-<script type="module" src="./js/meta-page.js?v=205"></script>
-<script type="module" src="./js/meta-evaluations-page.js?v=209"></script>
+<link rel="stylesheet" href="./css/site.css?v=210">
+<link rel="stylesheet" href="./css/meta.css?v=210">
+<script type="module" src="./js/meta-page.js?v=210"></script>
+<script type="module" src="./js/meta-evaluations-page.js?v=210"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 이동</a>
 <header class="bar"><div class="wrap"><a href="./" class="site-brand"><span class="brand-mark" aria-hidden="true"></span><span>마블스냅 <strong>가이드</strong></span></a><nav aria-label="주 메뉴"><a href="./#guides=strategy">덱·메타 공략</a><a href="./">가이드 홈</a></nav></div></header>
 <main id="main" class="wrap meta-page" data-tone="strategy">
-<header class="meta-heading"><h1>주차별 메타 기록</h1></header>
+<header class="meta-heading"><h1 data-title-icon="stats">주차별 메타 기록</h1></header>
 <noscript><p>기록을 보려면 JavaScript를 활성화해 주세요.</p></noscript>
 <div id="meta-error" role="alert" class="meta-error" hidden></div>
 <section class="meta-panel evaluation-panel" aria-labelledby="eval-title">
-<div class="meta-panel-head"><h2 id="eval-title">주간 메타 평가</h2><span class="meta-tag">작성자 평가</span></div>
+<div class="meta-panel-head"><h2 id="eval-title" data-title-icon="stats">주간 메타 평가</h2><span class="meta-tag">작성자 평가</span></div>
 <div class="eval-intro">
 <p>아키타입의 경쟁력과 덱 구성에 대한 정성 평가입니다. 실측 승률·사용률·평균 큐브와 구분합니다.</p>
 <p class="eval-caution"><strong>잠정 등급은 실측 순위가 아닙니다.</strong> <a href="https://snapcomplete.com/play/decks">스냅컴플리트 덱 통계 ↗</a>를 후보 선정에 참고합니다. <a href="./META-RECORDS.md#주간-메타-평가-v136-이후">평가 기준</a></p>
@@ -29,7 +29,7 @@
 </div>
 <p id="eval-count" role="status">평가 불러오는 중…</p>
 <div id="eval-public" class="meta-records"></div>
-<details class="eval-editor"><summary>주간 평가 작성 · 비공개 초안</summary>
+<details class="eval-editor"><summary data-title-icon="stats">주간 평가 작성 · 비공개 초안</summary>
 <p class="meta-muted">직접 작성한 평가만 입력하세요. 초안은 현재 탭에만 남습니다. 새로고침·탭 닫기 전 JSON으로 백업하세요. 공개 등록은 별도 승인 후 진행합니다.</p>
 <form id="eval-form" class="eval-form">
 <label>집계 시작일<input name="periodStart" type="date" required></label>
@@ -46,7 +46,7 @@
 </form>
 <p id="eval-status" role="status" class="meta-muted"></p>
 <div class="eval-draft-tools">
-<h3 id="eval-draft-count">비공개 초안 0건</h3>
+<h3 id="eval-draft-count" data-title-icon="stats">비공개 초안 0건</h3>
 <label>초안 JSON 파일 추가<input id="eval-file" type="file" accept=".json,application/json"></label>
 <details class="eval-backup-input"><summary>JSON 붙여넣기</summary>
 <label for="eval-import-text">백업 JSON</label>
@@ -66,7 +66,7 @@
 </details>
 </section>
 <section class="meta-panel" aria-labelledby="records-title">
-<div class="meta-panel-head"><h2 id="records-title">공개 통계 기록</h2><span id="record-origin" class="meta-tag">공개 데이터</span></div>
+<div class="meta-panel-head"><h2 id="records-title" data-title-icon="stats">공개 통계 기록</h2><span id="record-origin" class="meta-tag">공개 데이터</span></div>
 <p class="meta-muted">자체 수집 또는 재공개가 허가된 자료의 주차별 기록입니다. 다른 출처의 통계는 합산하지 않습니다. 평균 큐브는 경기당 값입니다.</p>
 <div class="meta-filters" id="meta-filters" hidden>
 <label>집계 기간<select id="meta-period"><option value="">전체 기간</option></select></label>
@@ -78,12 +78,12 @@
 <div id="meta-records" class="meta-records"></div>
 </section>
 <section class="meta-panel" aria-labelledby="reference-title">
-<h2 id="reference-title">기존 메타 자료</h2>
+<h2 id="reference-title" data-title-icon="library">기존 메타 자료</h2>
 <p class="meta-muted">과거 공략 원문입니다. 통계값은 이 기록 시스템에 복제하지 않았습니다.</p>
 <ul id="meta-references" class="meta-references"></ul>
 </section>
 <section class="meta-panel" aria-labelledby="preview-title">
-<h2 id="preview-title">허가된 자료 미리보기</h2>
+<h2 id="preview-title" data-title-icon="stats">허가된 자료 미리보기</h2>
 <p class="meta-muted">등록 권한을 확인한 JSON 자료만 입력하세요. 미리보기는 이 페이지에서만 처리하며, 서버에 전송하거나 공개하지 않습니다. 새로고침하면 사라집니다.</p>
 <details id="meta-import"><summary>JSON 입력 및 검증</summary>
 <label for="meta-input">기록 JSON</label>
@@ -94,6 +94,6 @@
 <a href="./META-RECORDS.md">등록 형식 및 검증 기준 ↗</a>
 </section>
 </main>
-<footer class="wrap"><a href="./">가이드 홈</a><span>V.209 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
+<footer class="wrap"><a href="./">가이드 홈</a><span>V.210 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
 </body>
 </html>

@@ -76,7 +76,7 @@ test('narrow home typography uses scoped word wrapping and nonshrinking link ind
   assert.match(mobile,/\.hero-copy h1,\s*\.hero-copy p,\s*\.primary-shortcuts a,\s*\.more-shortcuts a\s*\{\s*word-break: keep-all;/);
   assert.match(mobile,/\.hero-art\s*\{\s*inset-inline-start: 64%;/);
   assert.match(mobile,/\.primary-shortcuts a > span\[aria-hidden="true"\]\s*\{\s*flex: none;/);
-  assert.match(home,/site\.css\?v=209/);
+  assert.match(home,/site\.css\?v=210/);
 });
 
 test('active result conditions distinguish query, category, both and cleared state',()=>{
@@ -177,7 +177,7 @@ test('data tools separate local tool destinations from external service links wi
   const external = html.match(/<ul class="shortcuts service-destinations">([\s\S]*?)<\/ul>/)?.[1];
   assert.ok(local && external);
   assert.deepEqual([...local.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
-    ['./currency.html?v=209', './meta.html?v=209', './cards.html?v=209']);
+    ['./currency.html?v=210', './meta.html?v=210', './cards.html?v=210']);
   assert.equal([...local.matchAll(/<small>[^<]+<\/small>/g)].length, 3);
   assert.deepEqual([...external.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
     ['https://shop.marvelsnap.com/ko-KR', 'https://snap-deck-maker.longberyl1.chatgpt.site/']);
@@ -198,4 +198,55 @@ test('detailed public descriptions explain the guide without internal audit note
   assert.equal(catalog.guides.find(g=>g.id==='dc-644950').display.context.includes('미확정 자료'),true);
   assert.match(catalog.guides.find(g=>g.id==='dc-630891').freshnessNote,/재계산 필요/);
   assert.deepEqual(search('컬렉션 레벨').map(g=>g.id),['dc-665549']);
+});
+
+test('V.210 guide titles use exactly the approved eight icon types and stable guide IDs', async()=>{
+ const {TITLE_ICONS,GUIDE_TITLE_ICONS,guideTitleIcon,categoryTitleIcon,scheduleTitleIcon,serviceTitleIcon,withTitleIcon}=await import('../js/title-icons.js');
+ assert.deepEqual(Object.values(TITLE_ICONS),['🌱','🃏','💰','📊','🛠️','📅','🎮','📚']);
+ assert.deepEqual(Object.keys(GUIDE_TITLE_ICONS).sort(),catalog.guides.map(g=>g.id).sort());
+ for(const g of catalog.guides){
+  const key=guideTitleIcon(g);
+  assert.ok(Object.hasOwn(TITLE_ICONS,key),g.id);
+  for(const p of catalog.placements.filter(p=>p.id===g.id))assert.equal(guideTitleIcon({...g,categories:[p.category]}),key);
+ }
+ assert.equal(guideTitleIcon({id:'dc-644250',categories:['beginner']}),'cards');
+ assert.equal(guideTitleIcon({id:'dc-644250',categories:['strategy']}),'cards');
+ assert.equal(guideTitleIcon({id:'new-guide',categories:['modes']}),'modes');
+ assert.equal(categoryTitleIcon('strategy'),'cards');
+ const element={textContent:'기존 제목',dataset:{}};
+ assert.equal(withTitleIcon(element,'stats'),element);
+ assert.equal(element.textContent,'기존 제목');assert.equal(element.dataset.titleIcon,'stats');
+ withTitleIcon(element,'invalid');assert.equal(element.dataset.titleIcon,'stats');
+ for(const k of ['게임 모드','미니 이벤트','대회'])assert.equal(scheduleTitleIcon(k),'modes');
+ for(const k of ['상점','앨범·상점','이벤트 상점','출석 보상','보상'])assert.equal(scheduleTitleIcon(k),'economy');
+ assert.equal(scheduleTitleIcon('신규 카드'),'cards');
+ assert.equal(scheduleTitleIcon('구역'),'calendar');
+ assert.equal(scheduleTitleIcon('밸런스 조정 (OTA)'),'calendar');
+ assert.equal(serviceTitleIcon('tool-shortcuts','https://snapcomplete.com/play/decks'),'stats');
+ assert.equal(serviceTitleIcon('tool-shortcuts','https://snap.fan/cards/'),'cards');
+ assert.equal(serviceTitleIcon('external-links','https://snapcomplete.com/'),'tools');
+});
+test('V.210 icon decoration stays separate from title data, compact calendar strips and actions',async()=>{
+ const {TITLE_ICONS}=await import('../js/title-icons.js');
+ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+ const css=read('css/site.css');
+ const keys=[...css.matchAll(/\[data-title-icon="([^"]+)"\]::before/g)].map(m=>m[1]);
+ assert.deepEqual(keys,Object.keys(TITLE_ICONS));
+ for(const [key,emoji] of Object.entries(TITLE_ICONS)){
+  assert.ok(css.includes('[data-title-icon="'+key+'"]::before { content: "'+emoji+'\\00a0"; content: "'+emoji+'\\00a0" / ""; }'));
+ }
+ for(const file of ['index.html','cards.html','currency.html','meta.html']){
+  const html=read(file);
+  const found=[...html.matchAll(/data-title-icon="([^"]+)"/g)].map(x=>x[1]);
+  assert.ok(found.length,file);
+  for(const key of found)assert.ok(Object.hasOwn(TITLE_ICONS,key),file+': '+key);
+  assert.doesNotMatch(html,/<button\b[^>]*data-title-icon/);
+ }
+ const app=read('js/app.js');
+ assert.match(app,/make\('span', view.title, 'guide-title-text'\), guideTitleIcon\(guides.get\(item.id\)\)/);
+ assert.match(app,/make\('a', view.title\), guideTitleIcon\(guide\)/);
+ assert.match(app,/guideDisplay\(guides.get\(item.id\), item\)/);
+ assert.match(app,/link.setAttribute\('aria-label', view.title \+ ' \(원문, 새 탭\)'\)/);
+ assert.doesNotMatch(app,/withTitleIcon\(make\('button'/);
+ assert.match(read('js/meta-page.js'),/guideTitleIcon\(g\)/);
 });

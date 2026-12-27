@@ -1,0 +1,44 @@
+// Eight semantic presentation keys. Original text and IDs are never changed.
+export const TITLE_ICONS=Object.freeze({
+  beginner:'🌱',cards:'🃏',economy:'💰',stats:'📊',
+  tools:'🛠️',calendar:'📅',modes:'🎮',library:'📚'
+});
+const CATEGORY=Object.freeze({
+ beginner:'beginner',economy:'economy',tools:'tools',strategy:'cards',
+ updates:'calendar',modes:'modes',lore:'library'
+});
+const groups={
+ beginner:['dc-666454','dc-665549','dc-665458','dc-659354'],
+ cards:['dc-644250','dc-663005','dc-643774'],
+ economy:['helpshift-551','official-mv93gh47z20g','dc-644309'],
+ stats:['dc-664671','dc-630891','dc-639769','dc-659445','dc-644938','dc-663001'],
+ tools:['dc-665878','dc-630865'],
+ calendar:['dc-662855','dc-643885','dc-644950'],
+ modes:['helpshift-705','helpshift-697','dc-639770','dc-637055','helpshift-578','dc-635591','dc-644842','dc-643101'],
+ library:['dc-643754','dc-644254','dc-665234','dc-640883','dc-649736']
+};
+export const GUIDE_TITLE_ICONS=Object.freeze(Object.fromEntries(
+ Object.entries(groups).flatMap(([key,ids])=>ids.map(id=>[id,key]))
+));
+export function categoryTitleIcon(id){return Object.hasOwn(CATEGORY,id)?CATEGORY[id]:'library';}
+export function guideTitleIcon(guide){
+ return Object.hasOwn(GUIDE_TITLE_ICONS,guide?.id)?GUIDE_TITLE_ICONS[guide.id]:categoryTitleIcon(guide?.categories?.[0]);
+}
+export function scheduleTitleIcon(kind){
+ if(kind==='신규 카드')return 'cards';
+ if(['게임 모드','미니 이벤트','대회'].includes(kind))return 'modes';
+ if(['상점','앨범·상점','이벤트 상점','출석 보상','보상'].includes(kind))return 'economy';
+ return 'calendar';
+}
+export function serviceTitleIcon(section,url){
+ if(section==='season-links'||section==='update-links')return 'calendar';
+ if(section==='tool-shortcuts'){
+  if(url==='https://snapcomplete.com/play/decks')return 'stats';
+  if(['https://snap.fan/cards/','https://snap.untapped.gg/ko/cards'].includes(url))return 'cards';
+ }
+ return 'tools';
+}
+export function withTitleIcon(element,key){
+ if(Object.hasOwn(TITLE_ICONS,key))element.dataset.titleIcon=key;
+ return element;
+}

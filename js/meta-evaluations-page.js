@@ -1,4 +1,5 @@
-import {EVAL_MODES,evalToday,evalKey,validateEvaluations,previousEvaluation,sortEvaluations,mergeDraftBackup,serializeDraftBackup,importDraftBackup,DRAFT_BACKUP_MAX_BYTES,splitEvaluationAttribution} from './meta-evaluations.js?v=209';
+import { withTitleIcon } from './title-icons.js?v=210';
+import {EVAL_MODES,evalToday,evalKey,validateEvaluations,previousEvaluation,sortEvaluations,mergeDraftBackup,serializeDraftBackup,importDraftBackup,DRAFT_BACKUP_MAX_BYTES,splitEvaluationAttribution} from './meta-evaluations.js?v=210';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const form=$('eval-form'),status=$('eval-status');
@@ -37,7 +38,7 @@ function button(text,handler){const b=el('button',text);b.type='button';b.addEve
 function line(card,label,value,kind){if(value!==null){const p=el('p',undefined,'eval-field eval-'+kind);p.append(el('strong',label+' '),document.createTextNode(value));card.append(p);}}
 function recordCard(r,records,draft){
  const card=el('article',undefined,'meta-record eval-record'),header=el('div',undefined,'eval-card-head');
- header.append(el('h3',r.archetype),el('span',r.tier,'eval-tier'));
+ header.append(withTitleIcon(el('h3',r.archetype),'stats'),el('span',r.tier,'eval-tier'));
  card.append(header,el('p',r.periodStart+' ~ '+r.periodEnd+' · '+EVAL_MODES[r.mode]+(r.patch?' · '+r.patch:''),'meta-muted eval-period'));
  const previous=previousEvaluation(r,records);
  if(previous)line(card,'직전 주차 티어:',previous.tier+' → '+r.tier,'previous');

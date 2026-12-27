@@ -15,7 +15,7 @@ test('public and draft lists separate and statistics schema not changed',()=>{co
 test('weekly evaluation naming is generic while legacy author schema stays compatible',()=>{
  const page=readFileSync(new URL('../meta.html',import.meta.url),'utf8');
  const app=readFileSync(new URL('../js/meta-evaluations-page.js',import.meta.url),'utf8');
- assert.match(page,/id="eval-title">주간 메타 평가</);
+ assert.match(page,/id="eval-title" data-title-icon="stats">주간 메타 평가</);
  assert.doesNotMatch(page,/lilpan/i);
  assert.doesNotMatch(app,/lilpan/i);
  assert.match(app,/meta-evaluations-/);
@@ -37,7 +37,7 @@ test('qualitative evaluation places full rationale and tier alongside provenance
  const app=readFileSync(new URL('../js/meta-evaluations-page.js',import.meta.url),'utf8');
  const css=readFileSync(new URL('../css/meta.css',import.meta.url),'utf8');
  assert.match(page,/class="eval-caution"><strong>잠정 등급은 실측 순위가 아닙니다\.<\/strong>/);
- assert.match(page,/id="records-title">공개 통계 기록<\/h2>/);
+ assert.match(page,/id="records-title" data-title-icon="stats">공개 통계 기록<\/h2>/);
  const recordsApp=readFileSync(new URL('../js/meta-page.js',import.meta.url),'utf8');
  assert.equal([...recordsApp.matchAll(/'공개 통계 기록'/g)].length,2);
  assert.doesNotMatch(recordsApp,/'공개 기록'/);

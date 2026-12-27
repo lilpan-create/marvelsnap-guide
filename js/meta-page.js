@@ -1,3 +1,4 @@
+import { guideTitleIcon, withTitleIcon } from './title-icons.js?v=210';
 import {validateMeta,compareRecord,sortRecords,MODES,RIGHTS,FILTER_KEYS} from './meta.js?v=119';
 import {readPreferences,STORAGE_KEY} from './preferences.js?v=110';
 const $=id=>document.getElementById(id);
@@ -16,7 +17,7 @@ function metric(label,value,delta){
 }
 function card(r){
   const e=node('article',undefined,'meta-record'),cmp=compareRecord(r,state.active);
-  e.append(node('h3',r.archetype),node('p',period(r)+' · '+MODES[r.mode]+' · '+r.sourceName,'meta-muted'));
+  e.append(withTitleIcon(node('h3',r.archetype),'stats'),node('p',period(r)+' · '+MODES[r.mode]+' · '+r.sourceName,'meta-muted'));
   const grid=node('div',undefined,'meta-metrics');
   grid.append(metric('티어',r.tier??'미확인',cmp.previous?(cmp.previous.tier??'미확인')+' → '+(r.tier??'미확인'):undefined),
     metric('승률',format(r.winRate,'%'),cmp.previous?deltaFormat(cmp.delta.winRate,'%p'):undefined),
@@ -65,6 +66,6 @@ async function init(){
   });
   $('preview-reset').addEventListener('click',()=>{if(state.ready)setRecords(state.published,false);else{state.active=[];state.preview=false;$('record-count').textContent='공개 데이터 로드 실패';$('meta-records').replaceChildren();$('meta-filters').hidden=true;$('records-title').textContent='공개 통계 기록';$('record-origin').textContent='공개 데이터';}$('meta-input').value='';$('preview-status').textContent='미리보기를 종료했습니다.';});
   try{const d=await get('meta');const errs=validateMeta(d);if(errs.length)throw new Error(errs[0]);state.published=d.records;state.ready=true;if(!state.preview)setRecords(d.records,false);}catch(e){error('공개 기록 로드 또는 검증 실패: '+e.message);if(!state.preview)$('record-count').textContent='공개 데이터 로드 실패';}
-  try{const d=await get('guides');for(const id of ['dc-659445','dc-644938','dc-663005','dc-665234']){const g=d.guides.find(x=>x.id===id);if(!g)throw new Error('기존 공략 참조 누락: '+id);const item=node('li');item.append(objLink(g.display?.title??g.title,g.url),node('small',g.display?.context??g.freshnessNote));$('meta-references').append(item);}}catch(e){error('기존 자료 로드 실패: '+e.message);}
+  try{const d=await get('guides');for(const id of ['dc-659445','dc-644938','dc-663005','dc-665234']){const g=d.guides.find(x=>x.id===id);if(!g)throw new Error('기존 공략 참조 누락: '+id);const item=node('li');item.append(withTitleIcon(objLink(g.display?.title??g.title,g.url),guideTitleIcon(g)),node('small',g.display?.context??g.freshnessNote));$('meta-references').append(item);}}catch(e){error('기존 자료 로드 실패: '+e.message);}
 }
 init();
