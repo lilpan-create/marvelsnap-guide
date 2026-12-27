@@ -233,7 +233,7 @@ test('V.210 icon decoration stays separate from title data, compact calendar str
  const keys=[...css.matchAll(/\[data-title-icon="([^"]+)"\]::before/g)].map(m=>m[1]);
  assert.deepEqual(keys,Object.keys(TITLE_ICONS));
  for(const [key,emoji] of Object.entries(TITLE_ICONS)){
-  assert.ok(css.includes('[data-title-icon="'+key+'"]::before { content: "'+emoji+'\\00a0"; content: "'+emoji+'\\00a0" / ""; }'));
+  assert.ok(css.includes('[data-title-icon="'+key+'"]::before { content: "'+emoji+'\\2060"; content: "'+emoji+'\\2060" / ""; }'));
  }
  for(const file of ['index.html','cards.html','currency.html','meta.html']){
   const html=read(file);

@@ -1154,15 +1154,15 @@ body { line-height: 1.6; }
    remains intact; generated content with empty alternative text is decorative. */
 [data-title-icon]::before {
   font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", emoji, sans-serif;
-  font-size: .9em; font-weight: 400; text-decoration: none;
+  font-size: .9em; font-weight: 400; text-decoration: none; margin-inline-end: .32em;
 }
-[data-title-icon="beginner"]::before { content: "🌱\00a0"; content: "🌱\00a0" / ""; }
-[data-title-icon="cards"]::before { content: "🃏\00a0"; content: "🃏\00a0" / ""; }
-[data-title-icon="economy"]::before { content: "💰\00a0"; content: "💰\00a0" / ""; }
-[data-title-icon="stats"]::before { content: "📊\00a0"; content: "📊\00a0" / ""; }
-[data-title-icon="tools"]::before { content: "🛠️\00a0"; content: "🛠️\00a0" / ""; }
-[data-title-icon="calendar"]::before { content: "📅\00a0"; content: "📅\00a0" / ""; }
-[data-title-icon="modes"]::before { content: "🎮\00a0"; content: "🎮\00a0" / ""; }
-[data-title-icon="library"]::before { content: "📚\00a0"; content: "📚\00a0" / ""; }
+[data-title-icon="beginner"]::before { content: "🌱\2060"; content: "🌱\2060" / ""; }
+[data-title-icon="cards"]::before { content: "🃏\2060"; content: "🃏\2060" / ""; }
+[data-title-icon="economy"]::before { content: "💰\2060"; content: "💰\2060" / ""; }
+[data-title-icon="stats"]::before { content: "📊\2060"; content: "📊\2060" / ""; }
+[data-title-icon="tools"]::before { content: "🛠️\2060"; content: "🛠️\2060" / ""; }
+[data-title-icon="calendar"]::before { content: "📅\2060"; content: "📅\2060" / ""; }
+[data-title-icon="modes"]::before { content: "🎮\2060"; content: "🎮\2060" / ""; }
+[data-title-icon="library"]::before { content: "📚\2060"; content: "📚\2060" / ""; }
 /* The linked title is a single flex child; prefix and text wrap together. */
 .card h3 a > .guide-title-text { min-width: 0; overflow-wrap: anywhere; word-break: keep-all; }
