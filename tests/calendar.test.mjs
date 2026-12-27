@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {calendarRange,calendarMonths,monthDays,eventsOnDay} from '../js/calendar.js';
+import {calendarRange,calendarMonths,monthDays,eventsOnDay,calendarDay} from '../js/calendar.js';
 const season=JSON.parse(readFileSync(new URL('../data/season.json',import.meta.url)));
 const events=season.events;
 const item=id=>events.find(e=>e.id===id);
@@ -39,4 +39,23 @@ test('selected dates: overlap, cross-month, empty day, no mutation',()=>{
  assert.deepEqual(ids('2027-01-03'),['winterverse','draft','new-year','rush-0103']);
  assert.deepEqual(ids('2027-01-31'),[]);
  assert.equal(JSON.stringify(events),before);
+});
+
+test('calendar filter and color indicators use the same matched event set',()=>{
+ const before=JSON.stringify(events);
+ const r=calendarDay(events,'2026-12-29');
+ assert.equal(r.items.length,4);
+ assert.deepEqual(r.tones,['updates','modes','economy']);
+ assert.deepEqual(calendarDay(events,'2026-12-29','updates').items.map(e=>e.id),['release-cyclops']);
+ assert.deepEqual(calendarDay(events,'2026-12-29','updates').tones,['updates']);
+ assert.equal(calendarDay(events,'2026-12-29','modes').items.length,2);
+ assert.equal(calendarDay(events,'2026-12-29','economy').items.length,1);
+ assert.equal(JSON.stringify(events),before);
+});
+test('filters persist by type across month boundaries without altering calendar coverage',()=>{
+ assert.equal(calendarDay(events,'2027-01-03','modes').items.length,3);
+ assert.equal(calendarDay(events,'2027-01-03','economy').items.length,1);
+ assert.deepEqual(calendarDay(events,'2027-01-03','updates'),{items:[],tones:[]});
+ assert.deepEqual(calendarDay(events,'2027-01-31'),{items:[],tones:[]});
+ assert.deepEqual(calendarMonths(events),['2026-12','2027-01']);
 });

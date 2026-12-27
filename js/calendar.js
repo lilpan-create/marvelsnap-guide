@@ -1,3 +1,5 @@
+import { scheduleTone } from './tones.js?v=117';
+
 // Only explicit KST timestamps change a published date. A single timestamp
 // marks its own boundary day, not an inferred period using another time basis.
 export function calendarRange(item) {
@@ -7,10 +9,10 @@ export function calendarRange(item) {
   return [item.startDate, item.endDate ?? item.startDate];
 }
 
-export function eventsOnDay(events, day) {
+export function eventsOnDay(events, day, tone = '') {
   return events.filter(item => {
     const [start, end] = calendarRange(item);
-    return start <= day && day <= end;
+    return start <= day && day <= end && (!tone || scheduleTone(item.kind) === tone);
   });
 }
 
@@ -37,4 +39,11 @@ export function monthDays(month) {
     cursor.setUTCDate(cursor.getUTCDate() + 1);
   }
   return { blanks, days };
+}
+
+// Stable tone order, independent of the source event ordering.
+export function calendarDay(events, day, tone = '') {
+  const items = eventsOnDay(events, day, tone);
+  const present = new Set(items.map(item => scheduleTone(item.kind)));
+  return { items, tones: ['updates','modes','economy'].filter(key => present.has(key)) };
 }

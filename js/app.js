@@ -1,5 +1,5 @@
 import { filterGuideResults, searchContext } from './search.js?v=124';
-import { calendarMonths, monthDays, eventsOnDay } from './calendar.js?v=125';
+import { calendarMonths, monthDays, calendarDay } from './calendar.js?v=126';
 import { guideDisplay } from './presentation.js?v=118';
 import { scheduleTone } from './tones.js?v=117';
 import { createFoldState, bindFold, bindDescription } from './disclosures.js?v=116';
@@ -368,6 +368,26 @@ function seasonCalendar(events, verifiedAt) {
   detailHeading.setAttribute('role','status');
   const detail = make('div', '', 'calendar-detail');
   detail.id = 'calendar-detail';
+  const toneLabels = new Map([['','전체'],['updates','신규 콘텐츠'],['modes','게임 모드·이벤트'],['economy','상점·보상']]);
+  const typeFilters = make('div', '', 'calendar-filters');
+  typeFilters.setAttribute('role','group');
+  typeFilters.setAttribute('aria-label','일정 종류');
+  let activeTone = '';
+  for (const [tone, label] of toneLabels) {
+    const button = make('button', label, 'calendar-filter');
+    button.type = 'button';
+    button.dataset.calendarFilter = tone;
+    if (tone) button.dataset.tone = tone;
+    button.setAttribute('aria-pressed', String(tone === activeTone));
+    button.addEventListener('click', () => {
+      activeTone = tone;
+      for (const filter of typeFilters.children) {
+        filter.setAttribute('aria-pressed', String(filter.dataset.calendarFilter === activeTone));
+      }
+      showMonth();
+    });
+    typeFilters.append(button);
+  }
   let index = Math.max(0, months.indexOf(verifiedAt.slice(0, 7)));
   let selected = verifiedAt.startsWith(months[index]) ? verifiedAt : months[index] + '-01';
 
@@ -376,9 +396,9 @@ function seasonCalendar(events, verifiedAt) {
     for (const button of grid.querySelectorAll('button')) {
       button.setAttribute('aria-pressed', String(button.dataset.date === date));
     }
-    const items = eventsOnDay(events, date);
+    const { items } = calendarDay(events, date, activeTone);
     detailHeading.textContent = sourceDate(date) + ' · ' + items.length + '건';
-    detail.replaceChildren(items.length ? scheduleList(items, eventDate) : make('p', '등록된 일정이 없습니다.'));
+    detail.replaceChildren(items.length ? scheduleList(items, eventDate) : make('p', activeTone ? '선택한 종류의 등록된 일정이 없습니다.' : '등록된 일정이 없습니다.'));
   }
 
   function showMonth() {
@@ -393,13 +413,22 @@ function seasonCalendar(events, verifiedAt) {
       return blank;
     });
     for (const day of days) {
-      const count = eventsOnDay(events, day).length;
+      const { items, tones } = calendarDay(events, day, activeTone);
+      const count = items.length;
       const button = make('button', '', 'calendar-day');
       button.type = 'button';
       button.dataset.date = day;
-      button.setAttribute('aria-label', sourceDate(day) + ' 일정 ' + count + '건');
+      const labels = tones.map(tone => toneLabels.get(tone)).join(', ');
+      button.setAttribute('aria-label', sourceDate(day) + ' 일정 ' + count + '건' + (labels ? ' (' + labels + ')' : ''));
       button.setAttribute('aria-controls', detail.id);
-      button.append(make('span', String(Number(day.slice(8)))),make('span', count ? String(count) : '—', 'calendar-count'));
+      const markers = make('span', '', 'calendar-markers');
+      markers.setAttribute('aria-hidden','true');
+      for (const tone of tones) {
+        const dot = make('span', '', 'calendar-marker');
+        dot.dataset.tone = tone;
+        markers.append(dot);
+      }
+      button.append(make('span', String(Number(day.slice(8)))),make('span', count ? String(count) : '—', 'calendar-count'),markers);
       button.addEventListener('click', () => showDate(day));
       cells.push(button);
     }
@@ -409,7 +438,7 @@ function seasonCalendar(events, verifiedAt) {
   }
   prev.addEventListener('click', () => { if (index > 0) { index--; showMonth(); if (prev.disabled) next.focus(); } });
   next.addEventListener('click', () => { if (index < months.length - 1) { index++; showMonth(); if (next.disabled) prev.focus(); } });
-  panel.append(header, make('p','날짜를 선택하세요. 숫자는 등록된 일정 수이며 실제 운영 상태가 아닙니다.', 'schedule-meta'),weekdays, grid, detailHeading, detail);
+  panel.append(header, typeFilters, make('p','날짜를 선택하세요. 숫자·색점은 선택한 종류의 등록 일정이며 실제 운영 상태가 아닙니다.', 'schedule-meta'),weekdays, grid, detailHeading, detail);
   wrapper.append(panel);
   showMonth();
   return wrapper;
