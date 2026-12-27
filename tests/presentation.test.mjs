@@ -74,7 +74,7 @@ test('narrow home typography uses scoped word wrapping and nonshrinking link ind
   assert.match(mobile,/\.hero-copy h1,\s*\.hero-copy p,\s*\.primary-shortcuts a,\s*\.more-shortcuts a\s*\{\s*word-break: keep-all;/);
   assert.match(mobile,/\.hero-art\s*\{\s*inset-inline-start: 64%;/);
   assert.match(mobile,/\.primary-shortcuts a > span\[aria-hidden="true"\]\s*\{\s*flex: none;/);
-  assert.match(home,/site\.css\?v=129/);
+  assert.match(home,/site\.css\?v=130/);
 });
 
 test('active result conditions distinguish query, category, both and cleared state',()=>{
@@ -127,4 +127,16 @@ test('empty search results and clearing restore correct counts',()=>{
   assert.deepEqual(r.shown,[]);
   assert.deepEqual([...r.counts],[['',0]]);
   assert.equal(filter(' ').counts.get(''),35);
+});
+
+test('mobile guide filters use a two-column equal-row grid with full label/count and 48px hit area', () => {
+  const css = readFileSync(new URL('../css/site.css',import.meta.url),'utf8');
+  const rule = css.slice(css.indexOf('/* Mobile guide filters:'));
+  assert.match(rule, /@media \(max-width: 38rem\)/);
+  assert.match(rule, /#filters \{[\s\S]*?grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);[\s\S]*?grid-auto-rows: 1fr/);
+  assert.match(rule, /#filters \.category-filter \{[\s\S]*?min-height: 48px/);
+  assert.match(rule, /word-break: keep-all/);
+  assert.match(rule, /overflow-wrap: anywhere/);
+  assert.match(rule, /\.filter-count \{[\s\S]*?white-space: nowrap/);
+  assert.doesNotMatch(rule, /text-overflow|line-clamp|overflow:\s*hidden/);
 });
