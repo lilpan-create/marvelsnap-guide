@@ -446,7 +446,6 @@ function seasonCalendar(events, verifiedAt, mainIds=[]) {
     next.disabled = index === months.length - 1;
     const monthCells=[];
     const shortLabels={arena:'아레나','team-clash':'팀 클래시',draft:'드래프트',winterverse:'윈터버스',twitch:'트위치'};
-    const fullLabels={arena:'그랜드 아레나','team-clash':'팀 클래시',draft:'드래프트',winterverse:'Winterverse 로그인',twitch:'Twitch Drops'};
     for (const week of weeks) {
       const row=make('div','','calendar-week');
       for (const [col,day] of week.entries()) {
@@ -493,7 +492,7 @@ function seasonCalendar(events, verifiedAt, mainIds=[]) {
         stripe.setAttribute('role','img');
         stripe.setAttribute('aria-label',stripe.title);
         const narrow=to-from<2;
-        const name=make('span',fullLabels[item.id]??item.title,'band-full');
+        const name=make('span',item.title,'band-full');
         const compact=make('span',shortLabels[item.id]??item.title,'band-short');
         compact.setAttribute('aria-hidden','true');
         stripe.append(name,compact);

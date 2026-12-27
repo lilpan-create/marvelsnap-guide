@@ -87,3 +87,15 @@ test('approved 5 events only; spans clip at weeks and overlap without collisions
  assert.equal(weekBands(events,weeks[2],season.mainEventIds,'updates').length,0);
  assert.deepEqual(new Set(weekBands(events,weeks[2],season.mainEventIds,'economy').map(b=>b.item.id)),new Set(['winterverse','twitch']));
 });
+
+test('full event names remain visible on wide mobile bands; only compact pieces use short labels',()=>{
+ const app=readFileSync(new URL('../js/app.js',import.meta.url),'utf8');
+ const css=readFileSync(new URL('../css/site.css',import.meta.url),'utf8');
+ const bands=css.slice(css.indexOf('/* One aligned seven-column grid per week'));
+ assert.match(app,/const narrow=to-from<2;/);
+ assert.match(app,/make\('span',item.title,'band-full'\)/);
+ assert.match(bands,/\.band-compact \.band-full \{ display: none; \}/);
+ assert.match(bands,/\.band-compact \.band-short \{ display: inline; \}/);
+ assert.doesNotMatch(bands.slice(bands.lastIndexOf('@media')), /band-full|band-short/);
+ assert.match(bands,/\.schedule-time-source \{[\s\S]*?display: flex;[\s\S]*?margin-block-start: \.25rem;/);
+});

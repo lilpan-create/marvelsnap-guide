@@ -683,8 +683,14 @@ section[data-tone] > .section-heading:not(.group-heading) {
 .calendar-day[aria-current="date"] > span:first-child { text-decoration: underline; text-underline-offset: .15em; }
 .calendar-detail .schedule-row { grid-template-columns: minmax(0,1fr); gap: .2rem; }
 .schedule-time-note, .schedule-time-source { font-size: .78rem; }
+.schedule-time-source {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 28px;
+  margin-block-start: .25rem;
+}
 @media (max-width: 38rem) {
   .calendar-event-band { font-size: .68rem; padding-inline: .1rem; }
-  .calendar-event-band .band-full { display: none; }
-  .calendar-event-band .band-short { display: inline; }
 }
