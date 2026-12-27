@@ -74,7 +74,7 @@ test('narrow home typography uses scoped word wrapping and nonshrinking link ind
   assert.match(mobile,/\.hero-copy h1,\s*\.hero-copy p,\s*\.primary-shortcuts a,\s*\.more-shortcuts a\s*\{\s*word-break: keep-all;/);
   assert.match(mobile,/\.hero-art\s*\{\s*inset-inline-start: 64%;/);
   assert.match(mobile,/\.primary-shortcuts a > span\[aria-hidden="true"\]\s*\{\s*flex: none;/);
-  assert.match(home,/site\.css\?v=200/);
+  assert.match(home,/site\.css\?v=201/);
 });
 
 test('active result conditions distinguish query, category, both and cleared state',()=>{
@@ -139,4 +139,14 @@ test('mobile guide filters use a two-column equal-row grid with full label/count
   assert.match(rule, /overflow-wrap: anywhere/);
   assert.match(rule, /\.filter-count \{[\s\S]*?white-space: nowrap/);
   assert.doesNotMatch(rule, /text-overflow|line-clamp|overflow:\s*hidden/);
+});
+
+test('V.201 guide titles span both desktop columns and descriptions retain readable hierarchy',()=>{
+  const css=readFileSync(new URL('../css/site.css',import.meta.url),'utf8').split('/* V.201')[1];
+  assert.match(css,/#page-guides \.card > h3 \{ grid-column: 1 \/ -1; \}/);
+  assert.match(css,/--reading-leading: 1\.7/);
+  assert.match(css,/\.guide-original-title \{[\s\S]*?font-size: \.875rem/);
+  assert.match(css,/\.eval-attribution \{ font-size: \.8rem/);
+  const app=readFileSync(new URL('../js/app.js',import.meta.url),'utf8');
+  assert.match(app,/node\.append\(heading\);\s*if \(context\) node\.append\(context\);\s*node\.append\(meta\);/);
 });

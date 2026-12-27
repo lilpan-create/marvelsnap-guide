@@ -234,8 +234,9 @@ function card(item) {
   }
   actions.append(bookmarkButton(item.id));
   meta.append(label, actions);
-  node.append(meta, heading);
+  node.append(heading);
   if (context) node.append(context);
+  node.append(meta);
   if (detail) node.append(detail);
   if (descriptionIds.length) link.setAttribute('aria-describedby', descriptionIds.join(' '));
   return node;

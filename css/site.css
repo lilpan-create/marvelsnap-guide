@@ -925,3 +925,67 @@ body { line-height: 1.6; }
 @media (max-width: 23rem) {
   #page-home > #season { padding-inline: .45rem; }
 }
+
+/* V.201 — reading hierarchy. Titles lead; metadata and disclosures remain secondary. */
+:root {
+  --type-card: 1.16rem;
+  --type-note: .9rem;
+  --reading-leading: 1.7;
+}
+#page-guides .group-title {
+  font-size: 1.12rem;
+  font-weight: 750;
+  line-height: 1.45;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#page-guides .group-count { font-size: .875rem; font-weight: 500; }
+#page-guides .card > h3 { grid-column: 1 / -1; }
+#page-guides .card h3 a {
+  font-size: var(--type-card);
+  font-weight: 750;
+  line-height: 1.45;
+  letter-spacing: -.015em;
+}
+#page-guides .card .card-meta {
+  grid-row: 2;
+  align-self: start;
+}
+#page-guides .card .guide-context {
+  font-size: .875rem;
+  line-height: 1.55;
+  margin-top: .35rem;
+}
+#page-guides .card .category { font-size: .8rem; line-height: 1.45; }
+#page-guides .card > .guide-description { grid-row: 3; }
+.card .guide-description {
+  font-size: 1rem;
+  line-height: var(--reading-leading);
+  padding: .85rem 1rem;
+}
+.card .guide-description .guide-summary {
+  margin: 0;
+  line-height: var(--reading-leading);
+}
+.card .guide-description .guide-original-title {
+  font-size: .875rem;
+  line-height: 1.55;
+  margin: .65rem 0 0;
+  padding-top: .55rem;
+}
+.guide-start small, .shortcut-copy small { font-size: .875rem; line-height: 1.5; }
+.meta-page .meta-record p:not(.eval-attribution),
+.meta-page .meta-heading p, .book-page .book-effect,
+.calculator .calculator-heading p {
+  line-height: var(--reading-leading);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.meta-page .eval-attribution { font-size: .8rem; line-height: 1.5; }
+@media (max-width: 38rem) {
+  #page-guides .card .card-meta { grid-row: 3; }
+  #page-guides .card > .guide-description { grid-row: 4; }
+  #page-guides .card h3 a { font-size: 1.1rem; }
+  .card .guide-description { padding: .75rem; }
+  .shortcut-copy small { font-size: .8rem; }
+}
