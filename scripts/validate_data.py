@@ -321,6 +321,8 @@ class Validator:
             self.date(row.get("date"), p + ".date")
             for key in ("title", "kind", "note"):
                 self.string(row.get(key), p + "." + key)
+            if row.get("kind") not in ("밸런스 조정 (OTA)", "OTA", "클라이언트 패치"):
+                self.error(p + ".kind", "unknown update type")
             self.url(row.get("url"), p + ".url")
         self.counts["updates"] = len(rows)
 

@@ -173,6 +173,10 @@ class ValidationTests(unittest.TestCase):
         self.modify("external-links", lambda d: d["links"][0].update(url="https://user:pass@example.com/"))
         self.assert_error("expected absolute HTTPS URL")
 
+    def test_unknown_update_type(self):
+        self.modify("updates", lambda d: d["entries"][0].update(kind="unknown"))
+        self.assert_error("unknown update type")
+
     def test_invalid_date(self):
         self.modify("updates", lambda d: d["entries"][0].update(date="2026-02-30"))
         self.assert_error("expected valid YYYY-MM-DD")

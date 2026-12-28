@@ -1,0 +1,46 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {updateType,selectUpdates,updateSourceLinks} from '../js/update-records.js';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const data=JSON.parse(read('data/updates.json'));
+test('OTA and client patch form disjoint complete subsets in descending date order',()=>{
+ const before=JSON.stringify(data);
+ const ota=selectUpdates(data,'ota'),patch=selectUpdates(data,'patch');
+ assert.deepEqual(ota.map(x=>x.id),['ota-2026-12-17','ota-2026-12-03']);
+ assert.deepEqual(patch.map(x=>x.id),['patch-2026-12-15']);
+ assert.deepEqual(new Set([...ota,...patch].map(x=>x.id)),new Set(data.entries.map(x=>x.id)));
+ assert.equal(JSON.stringify(data),before);
+});
+test('older/newer unsorted entries, empty list and legacy OTA alias',()=>{
+ assert.equal(updateType('OTA'),'ota');
+ assert.equal(updateType('other'),null);
+ const newer={...data.entries[0],id:'new',date:'2027-01-02'};
+ assert.equal(selectUpdates({entries:[...data.entries].reverse().concat(newer)},'ota')[0],newer);
+ assert.deepEqual(selectUpdates({entries:[]},'patch'),[]);
+ assert.throws(()=>selectUpdates({},'ota'));
+ assert.throws(()=>selectUpdates(data,'other'));
+});
+test('OTA source links are preserved, patch page contains official links only',()=>{
+ assert.deepEqual(updateSourceLinks(data,'ota'),data.links);
+ assert.deepEqual(updateSourceLinks(data,'patch'),data.links.filter(x=>x.title!=='갤러리 OTA 기록'));
+});
+test('home navigation and notice panel provide separate destinations, pages cross-link',()=>{
+ const home=read('index.html');
+ assert.equal([...home.matchAll(/href="\.\/ota\.html\?v=214"/g)].length,2);
+ assert.equal([...home.matchAll(/href="\.\/patch-notes\.html\?v=214"/g)].length,2);
+ for(const [file,type] of [['ota.html','ota'],['patch-notes.html','patch']]){
+  const html=read(file);
+  assert.match(html,new RegExp('data-update-type="'+type+'"'));
+  assert.match(html,/href="\.\/ota\.html\?v=214"/);
+  assert.match(html,/href="\.\/patch-notes\.html\?v=214"/);
+  assert.equal([...html.matchAll(/aria-current="page"/g)].length,1);
+  assert.match(html,/href="\.\/\?v=214#updates"/);
+ }
+ assert.match(home,/id="update-content"/);
+});
+test('page uses same local data and preserves date, notes and exact source URL',()=>{
+ const js=read('js/updates-page.js');
+ for (const code of ["new URL('../data/updates.json'","selectUpdates(data, type)","item.date","item.note","link.href = item.url","data.verifiedAt","등록된 기록이 없습니다.","업데이트 기록을 불러오지 못했습니다."]) assert.ok(js.includes(code),code);
+ assert.doesNotMatch(js,/fetch\(['"]https?:/);
+});

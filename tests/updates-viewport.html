@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTA 및 패치노트 반응형 화면 검증</title>
+<style>
+body{margin:1rem;font:16px system-ui,sans-serif;color:#edf2ff;background:#111827}
+h1{font-size:1.25rem}p{color:#cbd5e1}
+.frames{display:flex;align-items:flex-start;gap:1.5rem;flex-wrap:wrap}
+figure{margin:0}figcaption{margin:.35rem 0;font-weight:700}
+iframe{display:block;border:1px solid #53617a;height:860px;background:#101425;max-width:100%}
+a{color:#bfdbfe}
+</style>
+</head>
+<body>
+<h1>OTA 및 패치노트 좁은 화면 검증</h1>
+<p>320px·390px iframe입니다. 실제 기기의 주소창·터치 환경은 재현하지 않습니다. <a href="../ota.html?v=214">OTA 및 패치노트</a></p>
+<div class="frames">
+<figure><figcaption>320px</figcaption><iframe title="320px OTA 및 패치노트" width="320" src="../ota.html?qa=320&amp;v=214"></iframe></figure>
+<figure><figcaption>390px</figcaption><iframe title="390px OTA 및 패치노트" width="390" src="../ota.html?qa=390&amp;v=214"></iframe></figure>
+<figure><figcaption>320px 패치노트</figcaption><iframe title="320px 패치노트" width="320" src="../patch-notes.html?qa=320&amp;v=214"></iframe></figure><figure><figcaption>390px 패치노트</figcaption><iframe title="390px 패치노트" width="390" src="../patch-notes.html?qa=390&amp;v=214"></iframe></figure>
+</div>
+</body>
+</html>

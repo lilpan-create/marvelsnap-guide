@@ -1,0 +1,56 @@
+import { selectUpdates, updateSourceLinks } from './update-records.js?v=214';
+import { withTitleIcon } from './title-icons.js?v=214';
+
+const byId = id => document.getElementById(id);
+const make = (tag, text = '', cls = '') => {
+  const element = document.createElement(tag);
+  element.className = cls;
+  element.textContent = text;
+  return element;
+};
+const type = document.querySelector('[data-update-type]').dataset.updateType;
+const target = byId('update-content');
+function notice(item) {
+  const row = make('li', '', 'schedule-row');
+  row.dataset.tone = 'updates';
+  row.dataset.updateId = item.id;
+  const date = make('time', item.date.replaceAll('-', '.'), 'schedule-date');
+  date.dateTime = item.date;
+  const body = make('div', '', 'schedule-body');
+  const link = withTitleIcon(make('a', item.title, 'schedule-title'), 'calendar');
+  link.href = item.url;
+  body.append(make('span', item.kind, 'schedule-kind'), link, make('p', item.note));
+  row.append(date, body);
+  return row;
+}
+try {
+  const url = new URL('../data/updates.json', import.meta.url);
+  url.search = new URL(import.meta.url).search;
+  const response = await fetch(url);
+  if (!response.ok) throw new Error('HTTP ' + response.status);
+  const data = await response.json();
+  const items = selectUpdates(data, type);
+  const sources = updateSourceLinks(data, type);
+  byId('update-count').textContent = items.length + '건';
+  if (data.verifiedAt) {
+    byId('update-date').textContent = '확인일 ' + data.verifiedAt.replaceAll('-', '.') + ' · 공식 공지 날짜 기준';
+    byId('update-date').hidden = false;
+  }
+  const list = make('ul', '', 'schedule-list');
+  list.append(...items.map(notice));
+  target.replaceChildren(items.length ? list : make('p', '등록된 기록이 없습니다.'));
+  byId('update-links').replaceChildren(...sources.map(({title,url}) => {
+    const item = make('li');
+    const link = withTitleIcon(make('a',title),'calendar');
+    link.href = url;
+    item.append(link);
+    return item;
+  }));
+} catch {
+  target.replaceChildren(make('p', '업데이트 기록을 불러오지 못했습니다.'));
+  byId('update-count').textContent = '';
+  byId('update-date').hidden = true;
+  byId('update-links').replaceChildren(make('li','관련 원문을 불러오지 못했습니다.'));
+} finally {
+  target.setAttribute('aria-busy','false');
+}
