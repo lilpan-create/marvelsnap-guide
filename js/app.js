@@ -1,6 +1,6 @@
-import { categoryTitleIcon, guideTitleIcon, scheduleTitleIcon, serviceTitleIcon, withTitleIcon } from './title-icons.js?v=215';
+import { categoryTitleIcon, guideTitleIcon, scheduleTitleIcon, serviceTitleIcon, withTitleIcon } from './title-icons.js?v=216';
 import { pageRoute } from './navigation.js?v=129';
-import { filterGuideResults, searchContext, searchRecovery } from './search.js?v=215';
+import { filterGuideResults, searchContext, searchRecovery } from './search.js?v=216';
 import { calendarMonths, monthWeeks, calendarDay, calendarRange, weekBands, koreaDate } from './calendar.js?v=131';
 import { guideDisplay } from './presentation.js?v=203';
 import { scheduleTone } from './tones.js?v=117';
@@ -369,8 +369,8 @@ function koreaTime(value) {
 
 function eventDate(item) {
   if (item.startsAt || item.endsAt) {
-    const basis = ({'server-reset':' · 공지 리셋 기준','weekly-reset':' · 주간 교체 기준','reported-utc':' · UTC 기록 환산'})[item.timeBasis] ?? '';
-    return [item.startsAt, item.endsAt].filter(Boolean).map(koreaTime).join(' ~ ') + ' (KST)' + basis;
+    const basis = ({'server-reset':' · 공지 리셋 기준','weekly-reset':' · 주간 교체 기준','reported-utc':' · UTC 기록 환산','ota-schedule':' · OTA 일정표 기준'})[item.timeBasis] ?? '';
+    return [item.startsAt, item.endsAt].filter(Boolean).map(value => koreaTime(value) + (item.timeBasis === 'ota-schedule' ? '경' : '')).join(' ~ ') + ' (KST)' + basis;
   }
   return [item.startDate, item.endDate].filter(Boolean).map(sourceDate).join(' ~ ') + ' · 원문 날짜 (한국 시각 미확인)';
 }
@@ -426,7 +426,7 @@ function seasonCalendar(events, verifiedAt, mainIds=[]) {
   detailHeading.tabIndex = -1;
   const detail = make('div', '', 'calendar-detail');
   detail.id = 'calendar-detail';
-  const toneLabels = new Map([['','전체'],['updates','신규 콘텐츠'],['modes','게임 모드·이벤트'],['economy','상점·보상']]);
+  const toneLabels = new Map([['','전체'],['updates','신규 콘텐츠·OTA'],['modes','게임 모드·이벤트'],['economy','상점·보상']]);
   const typeFilters = make('div', '', 'calendar-filters');
   typeFilters.setAttribute('role','group');
   typeFilters.setAttribute('aria-label','일정 종류');

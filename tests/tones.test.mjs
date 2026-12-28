@@ -29,8 +29,8 @@ test('home direct guide shortcuts follow the existing placement category',()=>{
 test('primary and secondary function shortcuts, external tools and calendar share semantic tone mapping',()=>{
   const mappings=[
     ['href="#guides=beginner"','beginner'],['href="https://snap-deck-maker.longberyl1.chatgpt.site/"','strategy'],
-    ['href="./ota.html?v=215"','updates'],['href="./patch-notes.html?v=215"','updates'],['href="#season"','updates'],['href="#guides=modes"','modes'],
-    ['href="https://shop.marvelsnap.com/ko-KR"','economy'],['href="./currency.html?v=215"','economy'],['href="./meta.html?v=215"','strategy'],['href="./cards.html?v=215"','tools'],
+    ['href="./ota.html?v=216"','updates'],['href="./patch-notes.html?v=216"','updates'],['href="#season"','updates'],['href="#guides=modes"','modes'],
+    ['href="https://shop.marvelsnap.com/ko-KR"','economy'],['href="./currency.html?v=216"','economy'],['href="./meta.html?v=216"','strategy'],['href="./cards.html?v=216"','tools'],
     ['class="tool-links"','tools'],['aria-labelledby="starter-title"','beginner'],
     ['id="season"','updates'],['id="updates"','updates'],['id="external"','tools']
   ];
@@ -42,9 +42,9 @@ test('season row tones preserve event, shop/reward and new-content distinctions'
   const expected={
     '게임 모드':'modes','미니 이벤트':'modes','대회':'modes',
     '상점':'economy','앨범·상점':'economy','이벤트 상점':'economy','출석 보상':'economy','보상':'economy',
-    '신규 카드':'updates','구역':'updates'
+    '신규 카드':'updates','구역':'updates','밸런스 조정 (OTA)':'updates'
   };
-  assert.equal(season.events.length,32);
+  assert.equal(season.events.length,34);
   for(const item of season.events) assert.equal(scheduleTone(item.kind),expected[item.kind],item.kind);
   assert.equal(updates.entries.length,3);
   for(const item of updates.entries) assert.equal(scheduleTone(item.kind),'updates');

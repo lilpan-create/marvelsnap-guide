@@ -284,7 +284,7 @@ class Validator:
                 self.error(p + ".endsAt", "before startsAt")
             # Source date and KST date can differ; never equate them artificially.
             if "timeBasis" in row:
-                if row["timeBasis"] not in ("server-reset", "weekly-reset", "reported-utc"):
+                if row["timeBasis"] not in ("server-reset", "weekly-reset", "reported-utc", "ota-schedule"):
                     self.error(p + ".timeBasis", "unknown time basis")
                 if not times:
                     self.error(p + ".timeBasis", "requires KST timestamp")

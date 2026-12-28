@@ -9,7 +9,7 @@ const ids=day=>eventsOnDay(events,day).map(e=>e.id);
 test('calendar spans both months without changing source dates',()=>{
  assert.deepEqual(calendarMonths(events),['2026-12','2027-01']);
  assert.deepEqual(calendarMonths([]),[]);
- assert.equal(events.length,32);
+ assert.equal(events.length,34);
 });
 test('month grid uses Sunday first, handles leap years and year transitions',()=>{
  assert.equal(monthDays('2026-12').blanks,2);
@@ -67,7 +67,7 @@ test('KST civil day changes at 15:00 UTC; date-only unknown remains a source dat
  assert.equal(item('team-clash').startsAt,'2026-12-15T04:00:00+09:00');
  assert.equal(item('twitch').endsAt,'2026-12-24T03:59:00+09:00');
  assert.equal(item('winterverse').startsAt,undefined);
- assert.equal(events.filter(e=>e.startsAt||e.endsAt).length,28);
+ assert.equal(events.filter(e=>e.startsAt||e.endsAt).length,30);
  assert.equal(events.filter(e=>e.timeBasis==='server-reset').length,18);
 });
 test('approved 5 events only; spans clip at weeks and overlap without collisions',()=>{
@@ -120,4 +120,26 @@ test('V.202 calendar keeps the timing disclosure and 44px mobile day controls',(
  assert.match(css,/\.calendar-day \{ min-height: 44px/);
  assert.match(css,/\.calendar-filter \{ min-height: 44px/);
  assert.doesNotMatch(css,/line-clamp|text-overflow|overflow:\s*hidden/);
+});
+
+test('OTA schedule uses approximate PST conversion on the following KST day only',()=>{
+ const ota=JSON.parse(readFileSync(new URL('../data/updates.json',import.meta.url))).entries.filter(e=>e.kind==='밸런스 조정 (OTA)');
+ assert.equal(events.filter(e=>e.timeBasis==='ota-schedule').length,2);
+ for(const official of ota){
+  const event=item(official.id);
+  const day=koreaDate(new Date(official.date+'T14:00:00-08:00'));
+  assert.equal(event.startDate,official.date);
+  assert.equal(event.startsAt,day+'T07:00:00+09:00');
+  assert.equal(event.url,official.url);
+  assert.equal(event.timeBasis,'ota-schedule');
+  assert.equal(event.timeSource,'https://marvelsnapzone.com/update-schedule/');
+  assert.match(event.timeNote,/예정 시각.*실제 서버 반영 시각/);
+  assert.deepEqual(calendarRange(event),[day,day]);
+  assert.ok(!ids(official.date).includes(event.id));
+  assert.ok(calendarDay(events,day,'updates').items.some(e=>e.id===event.id));
+  assert.ok(!calendarDay(events,day,'modes').items.some(e=>e.id===event.id));
+ }
+ const app=readFileSync(new URL('../js/app.js',import.meta.url),'utf8');
+ assert.match(app,/ota-schedule' \? '경'/);
+ assert.match(app,/신규 콘텐츠·OTA/);
 });

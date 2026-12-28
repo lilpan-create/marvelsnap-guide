@@ -1,6 +1,6 @@
 {
   "verifiedAt": "2026-12-26",
-  "timingVerifiedAt": "2026-12-27",
+  "timingVerifiedAt": "2026-12-28",
   "events": [
     {
       "id": "release-duo",
@@ -19,6 +19,18 @@
       "title": "Throne of Doom",
       "startDate": "2026-12-02",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    },
+    {
+      "id": "ota-2026-12-03",
+      "kind": "밸런스 조정 (OTA)",
+      "title": "OTA 밸런스 조정",
+      "startDate": "2026-12-03",
+      "note": "Anti-Polar Magneto 6/8→6/6, Vampire Killmonger 2/2→2/1 등 카드 밸런스 조정.",
+      "url": "https://marvelsnap.com/balance-update-december-03-2026/",
+      "startsAt": "2026-12-04T07:00:00+09:00",
+      "timeBasis": "ota-schedule",
+      "timeSource": "https://marvelsnapzone.com/update-schedule/",
+      "timeNote": "일정표의 14:00 PST경을 한국 시간으로 환산한 예정 시각입니다. 실제 서버 반영 시각은 확인되지 않았습니다."
     },
     {
       "id": "arena",
@@ -172,6 +184,18 @@
       "endsAt": "2026-12-22T04:00:00+09:00",
       "timeBasis": "server-reset",
       "timeSource": "https://marvelsnapzone.com/events/"
+    },
+    {
+      "id": "ota-2026-12-17",
+      "kind": "밸런스 조정 (OTA)",
+      "title": "OTA 밸런스 조정",
+      "startDate": "2026-12-17",
+      "note": "스타더스트 4/6→4/5, 아이언 래드 4/7→4/6, 좀비 갤럭티 7/5→7/4 등 카드 밸런스 조정.",
+      "url": "https://marvelsnap.com/balance-update-december-17-2026/",
+      "startsAt": "2026-12-18T07:00:00+09:00",
+      "timeBasis": "ota-schedule",
+      "timeSource": "https://marvelsnapzone.com/update-schedule/",
+      "timeNote": "일정표의 14:00 PST경을 한국 시간으로 환산한 예정 시각입니다. 실제 서버 반영 시각은 확인되지 않았습니다."
     },
     {
       "id": "sprint-1218",
