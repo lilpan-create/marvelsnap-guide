@@ -1,4 +1,4 @@
-import { guideTitleIcon, withTitleIcon } from './title-icons.js?v=219';
+import { guideTitleIcon, withTitleIcon } from './title-icons.js?v=220';
 import {validateMeta,compareRecord,sortRecords,MODES,RIGHTS,FILTER_KEYS} from './meta.js?v=119';
 import {readPreferences,STORAGE_KEY} from './preferences.js?v=110';
 const $=id=>document.getElementById(id);

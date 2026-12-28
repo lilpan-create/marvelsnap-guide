@@ -1,5 +1,5 @@
-import {validateWeekly,sortedReports,compareWeekly} from './weekly-decks.js?v=219';
-import {withTitleIcon} from './title-icons.js?v=219';
+import {validateWeekly,sortedReports,compareWeekly} from './weekly-decks.js?v=220';
+import {withTitleIcon} from './title-icons.js?v=220';
 
 const $=id=>document.getElementById(id);
 const content=$('weekly-content'),select=$('weekly-report');
