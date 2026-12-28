@@ -102,9 +102,9 @@ test('actual page renderer selects latest, switches to older week, and renders o
 
 test('real adjacent weeks preserve original 4th-week references and compare reviewed archetype IDs',()=>{
  const prior=archive.reports.find(r=>r.id==='msz-den-ranked-2026-12-21');
- assert.equal(archive.reports.length,2);
+ assert.equal(archive.reports.length,3);
  assert.deepEqual([1,2,3].map(t=>prior.decks.filter(d=>d.tier===t).length),[2,5,8]);
- assert.deepEqual(sortedReports(archive.reports).map(r=>r.date),['2026-12-28','2026-12-21']);
+ assert.deepEqual(sortedReports(archive.reports).map(r=>r.date),['2026-12-28','2026-12-21','2026-12-13']);
  const cmp=compareWeekly(baseline,archive.reports);
  assert.equal(cmp.previous,prior);
  assert.deepEqual([...cmp.changes].filter(([id,x])=>x.type==='changed').map(([id,x])=>[id,x.from,x.to]),[
@@ -115,4 +115,14 @@ test('real adjacent weeks preserve original 4th-week references and compare revi
  assert.equal(cmp.previousOnly.length,7);
  assert.ok(cmp.previousOnly.some(d=>d.archetypeId==='big-cards'));
  assert.equal(compareWeekly(prior,archive.reports).previous,null);
+});
+
+test('second-week source references use actual title date, and 8-day gap does not compare',()=>{
+ const older=archive.reports.find(r=>r.id==='msz-den-ranked-2026-12-13');
+ const prior=archive.reports.find(r=>r.id==='msz-den-ranked-2026-12-21');
+ assert.equal(older.date,'2026-12-13');assert.equal(older.season,'둠스데이 2주차');
+ assert.deepEqual([1,2,3].map(t=>older.decks.filter(d=>d.tier===t).length),[2,8,8]);
+ assert.equal(new Set(older.decks.map(d=>d.url)).size,18);
+ assert.equal(compareWeekly(prior,archive.reports).previous,null);
+ assert.equal(compareWeekly(older,archive.reports).previous,null);
 });

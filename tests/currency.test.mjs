@@ -144,10 +144,10 @@ test('homepage link and calculator controls, resources and verification frames e
   const page=readFileSync(new URL('../currency.html',import.meta.url),'utf8');
   const viewport=readFileSync(new URL('./currency-viewport.html',import.meta.url),'utf8');
   assert.ok(page.includes('<form id="resource-form" novalidate hidden>'));
-  assert.match(home,/href="\.\/currency\.html\?v=218" data-tone="economy"><strong data-title-icon="stats">재화 계산기<\/strong>/);
+  assert.match(home,/href="\.\/currency\.html\?v=219" data-tone="economy"><strong data-title-icon="stats">재화 계산기<\/strong>/);
   for(const id of FIELDS) {assert.ok(page.includes('for="'+id+'"'));assert.ok(page.includes('id="'+id+'"'));}
   for(const resource of ['../css/currency.css','../js/currency.js'])assert.ok(readFileSync(new URL(resource,import.meta.url),'utf8').length>0);
-  assert.match(viewport,/width="320" src="\.\.\/currency\.html\?qa=320&amp;v=218"/);
-  assert.match(viewport,/width="390" src="\.\.\/currency\.html\?qa=390&amp;v=218"/);
-  assert.match(page,/V\.218/); assert.match(home,/V\.218/);
+  assert.match(viewport,/width="320" src="\.\.\/currency\.html\?qa=320&amp;v=219"/);
+  assert.match(viewport,/width="390" src="\.\.\/currency\.html\?qa=390&amp;v=219"/);
+  assert.match(page,/V\.219/); assert.match(home,/V\.219/);
 });

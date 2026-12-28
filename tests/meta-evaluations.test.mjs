@@ -98,8 +98,8 @@ test('editor guards pending input, destructive controls, stale backup display an
 });
 
 test('draft exit guard intercepts only same-tab document destinations',()=>{
- const current='https://example.test/guide/meta.html?v=218';
- for(const [href,expected] of [['./','https://example.test/guide/'],['./#guides=strategy','https://example.test/guide/#guides=strategy'],['https://other.test/','https://other.test/'],[current,current],['?v=218','https://example.test/guide/meta.html?v=218']])assert.equal(draftNavigationTarget({href},current),expected);
+ const current='https://example.test/guide/meta.html?v=219';
+ for(const [href,expected] of [['./','https://example.test/guide/'],['./#guides=strategy','https://example.test/guide/#guides=strategy'],['https://other.test/','https://other.test/'],[current,current],['?v=219','https://example.test/guide/meta.html?v=219']])assert.equal(draftNavigationTarget({href},current),expected);
  for(const href of ['#main','#',current+'#main','mailto:a@example.test','blob:https://example.test/fixture','javascript:void(0)',''])assert.equal(draftNavigationTarget({href},current),null);
  for(const o of [{target:'_blank'},{target:'other'},{download:true},{button:1},{ctrlKey:true},{metaKey:true},{shiftKey:true},{altKey:true}])assert.equal(draftNavigationTarget({href:'./',...o},current),null);
  assert.equal(draftNavigationTarget({href:'./',target:'_SELF'},current),'https://example.test/guide/');
