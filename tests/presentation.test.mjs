@@ -76,7 +76,7 @@ test('narrow home typography uses scoped word wrapping and nonshrinking link ind
   assert.match(mobile,/\.hero-copy h1,\s*\.hero-copy p,\s*\.primary-shortcuts a,\s*\.more-shortcuts a\s*\{\s*word-break: keep-all;/);
   assert.match(mobile,/\.hero-art\s*\{\s*inset-inline-start: 64%;/);
   assert.match(mobile,/\.primary-shortcuts a > span\[aria-hidden="true"\]\s*\{\s*flex: none;/);
-  assert.match(home,/site\.css\?v=222/);
+  assert.match(home,/site\.css\?v=223/);
 });
 
 test('active result conditions distinguish query, category, both and cleared state',()=>{
@@ -177,7 +177,7 @@ test('data tools separate local tool destinations from external service links wi
   const external = html.match(/<ul class="shortcuts service-destinations">([\s\S]*?)<\/ul>/)?.[1];
   assert.ok(local && external);
   assert.deepEqual([...local.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
-    ['./currency.html?v=222', './meta.html?v=222', './cards.html?v=222']);
+    ['./currency.html?v=223', './meta.html?v=223', './cards.html?v=223']);
   assert.equal([...local.matchAll(/<small>[^<]+<\/small>/g)].length, 3);
   assert.deepEqual([...external.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
     ['https://shop.marvelsnap.com/ko-KR', 'https://snap-deck-maker.longberyl1.chatgpt.site/']);
@@ -272,4 +272,31 @@ test('recovery action is conditional and neither category recovery nor query edi
   assert.match(action,/location.hash = 'guides'/);
   assert.match(action,/search.focus\(/);
   assert.doesNotMatch(action,/search.value\s*=/);
+});
+
+test('V.223 directory uses five unified cards with icons and explicit destination arrows', () => {
+  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  const directory=html.slice(html.indexOf('<div id="page-tools"'),html.indexOf('<section id="feedback"'));
+  assert.equal([...directory.matchAll(/class="ui-card directory-card"/g)].length,5);
+  assert.equal([...directory.matchAll(/class="directory-icon"/g)].length,5);
+  assert.equal([...directory.matchAll(/class="directory-arrow" aria-hidden="true">›/g)].length,3);
+  assert.equal([...directory.matchAll(/class="directory-arrow" aria-hidden="true">↗/g)].length,2);
+  assert.match(directory,/data-fold-key="external"[^>]*aria-controls="external-body"/);
+  assert.match(directory,/href="#external" class="directory-more"/);
+  assert.match(directory,/id="tool-shortcuts"/);
+  assert.match(directory,/id="external-links"/);
+});
+test('V.223 dynamic external references remain separated from local tool navigation',()=>{
+ const ext=JSON.parse(readFileSync(new URL('../data/external-links.json',import.meta.url),'utf8'));
+ assert.deepEqual(ext.links.map(x=>x.url),['https://snapcomplete.com/','https://marvelsnapzone.com/','https://snap.untapped.gg/','https://snap.fan/']);
+ assert.deepEqual(ext.shortcuts.map(x=>x.url),['https://snap.fan/cards/','https://snap.untapped.gg/ko/cards','https://snapcomplete.com/play/decks']);
+ assert.ok([...ext.links,...ext.shortcuts].every(x=>x.title.endsWith('↗')));
+});
+test('V.223 directory styles use shared theme tokens and scope responsive rules to the directory',()=>{
+ const css=readFileSync(new URL('../css/site.css',import.meta.url),'utf8').split('/* V.223 T02')[1];
+ assert.match(css,/background:var\(--ui-card\)/);assert.match(css,/var\(--ui-border\)/);
+ assert.match(css,/border-inline-start:3px solid var\(--tone-accent\)/);
+ assert.match(css,/min-height:var\(--ui-control-size\)/);
+ assert.match(css,/#page-tools \.tool-destinations \{ grid-template-columns:minmax\(0,1fr\); \}/);
+ assert.match(css,/#page-tools #external-links \{ grid-template-columns:repeat\(2,minmax\(0,1fr\)\); \}/);
 });

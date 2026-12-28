@@ -1466,3 +1466,80 @@ body { line-height: 1.6; }
     scroll-margin-block-end:calc(var(--ui-bottom-space) + .5rem + env(safe-area-inset-bottom));
   }
 }
+
+/* V.223 T02 — data & tools directory only. A-style surface hierarchy. */
+#page-tools { min-width:0; }
+#page-tools #tools-title { margin-block:clamp(1.1rem,3vw,2rem) 0; }
+#page-tools #tools-title h1 { margin:0 0 1.05rem; }
+#page-tools .tools-group { margin-block:0 1.3rem; }
+#page-tools .directory-heading {
+  display:flex; align-items:center; gap:.48rem; color:inherit;
+  font-weight:800; line-height:1.35; font-size:clamp(1.05rem,2.2vw,1.25rem);
+  margin:0 0 .65rem; word-break:keep-all; overflow-wrap:anywhere;
+}
+#page-tools .directory-heading .a-icon { color:var(--ui-accent); width:1.25rem; height:1.25rem; }
+#page-tools .tool-destinations, #page-tools .service-destinations {
+  display:grid; gap:.55rem; padding:0; list-style:none;
+}
+#page-tools .tool-destinations { grid-template-columns:repeat(3,minmax(0,1fr)); }
+#page-tools .service-destinations { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#page-tools .tool-destinations a.directory-card,
+#page-tools .service-destinations a.directory-card {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center; justify-content:normal; gap:.75rem;
+  background:var(--ui-card); border:1px solid var(--ui-border); border-inline-start:3px solid var(--tone-accent);
+  border-radius:var(--radius-panel); color:inherit; text-decoration:none; text-align:start;
+  height:100%; min-width:0; min-height:94px; padding:.8rem;
+}
+#page-tools .service-destinations a.directory-card { min-height:62px; }
+#page-tools .directory-copy { display:grid; gap:.22rem; min-width:0; }
+#page-tools .directory-copy strong { font-size:var(--type-card); font-weight:800; line-height:1.35; }
+#page-tools .directory-copy small { font-size:var(--type-note); line-height:1.45; font-weight:450; color:var(--muted); }
+#page-tools .directory-icon {
+  display:grid; place-items:center; width:2.75rem; height:2.75rem;
+  background:var(--ui-icon-bg); border:1px solid var(--ui-border); border-radius:var(--radius-control); color:var(--tone-ink);
+}
+#page-tools .directory-icon .a-icon { width:1.45rem; height:1.45rem; }
+#page-tools .directory-arrow { color:var(--muted); font-size:1.35rem; font-weight:650; flex:none; line-height:1; }
+#page-tools .service-destinations .directory-arrow { font-size:1rem; }
+#page-tools a.directory-card:hover { border-color:var(--ui-accent); background:var(--surface-raised); text-decoration:none; }
+#page-tools .tool-links {
+  padding:.85rem; background:var(--surface-inset); border:1px solid var(--ui-border); border-radius:var(--radius-panel);
+}
+#page-tools #tool-shortcuts, #page-tools #external-links {
+  display:grid; gap:.45rem; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; padding:0;
+}
+#page-tools #external-links { grid-template-columns:repeat(4,minmax(0,1fr)); }
+#page-tools #tool-shortcuts li, #page-tools #external-links li { min-width:0; }
+#page-tools #tool-shortcuts a, #page-tools #external-links a {
+  display:flex; align-items:center; min-height:var(--ui-control-size); height:100%; width:100%; padding:.5rem .65rem;
+  border:1px solid var(--ui-border); border-radius:var(--radius-control);
+  background:var(--ui-card); color:inherit; font-size:var(--type-note); font-weight:650; text-decoration:none;
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+#page-tools #tool-shortcuts a:hover, #page-tools #external-links a:hover { border-color:var(--ui-accent); background:var(--surface-raised); }
+#page-tools .directory-more { display:inline-flex; align-items:center; gap:.4rem; min-height:var(--ui-control-size);
+  color:var(--muted); text-decoration:none; font-size:var(--type-note); margin-top:.2rem; font-weight:650; }
+#page-tools .directory-more:hover { color:var(--ui-accent); text-decoration:underline; }
+#page-tools #external { margin-block:1.2rem 1.5rem; }
+#page-tools #external > .section-heading { padding:0; background:transparent; border:0; margin-bottom:.55rem; }
+#page-tools #external > .section-heading h2 { margin:0; }
+@media(max-width:60rem) {
+  #page-tools .tool-destinations { grid-template-columns:minmax(0,1fr); }
+  #page-tools .tool-destinations a.directory-card { min-height:72px; }
+}
+@media(max-width:38rem) {
+  #page-tools #tools-title h1 { margin-bottom:.85rem; }
+  #page-tools .tools-group { margin-bottom:1rem; }
+  #page-tools .tool-destinations, #page-tools .service-destinations { gap:.4rem; }
+  #page-tools .tool-destinations a.directory-card, #page-tools .service-destinations a.directory-card {
+    padding:.62rem; gap:.55rem; }
+  #page-tools .directory-icon { width:2.35rem; height:2.35rem; }
+  #page-tools .directory-icon .a-icon { width:1.25rem; height:1.25rem; }
+  #page-tools .directory-copy strong { font-size:1rem; }
+  #page-tools .directory-copy small { font-size:.8rem; }
+  #page-tools .service-destinations { grid-template-columns:minmax(0,1fr); }
+  #page-tools .service-destinations a.directory-card { min-height:54px; }
+  #page-tools #tool-shortcuts { grid-template-columns:minmax(0,1fr); }
+  #page-tools #external-links { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
