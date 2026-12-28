@@ -49,3 +49,103 @@
 .book-result-head { scroll-margin-block-start: .65rem; }
 .book-result-head:focus-visible { outline: 2px solid var(--tone-accent); outline-offset: 4px; border-radius: .3rem; }
 .book-pagination-top { margin: .35rem 0 .75rem; }
+
+/* V.227 — A concept card catalog. Scoped to this tool, semantic stat colors stay intact. */
+.book-page .book-heading { gap:.65rem; margin:1rem 0 .75rem; }
+.book-page .book-heading h1 { color:var(--ui-accent); font-weight:850; }
+.book-page .book-actions { gap:.4rem; }
+.book-page .book-import-button, .book-page button, .book-page .book-import > summary {
+  min-height:var(--ui-control-size); background:var(--surface-inset);
+  color:inherit; border:1px solid var(--ui-border); border-radius:var(--radius-control);
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+.book-page .book-import-button, .book-page #book-apply {
+  background:var(--ui-primary); border-color:var(--ui-primary);
+  color:var(--ui-primary-ink); font-weight:800;
+}
+.book-page :is(.book-import-button,button,.book-import > summary):hover:not(:disabled) { border-color:var(--ui-accent); }
+.book-page .book-import {
+  background:var(--section-surface); border:1px solid var(--ui-border);
+  border-radius:var(--radius-panel);
+}
+.book-page .book-import > summary {
+  width:auto; border:0; border-radius:var(--radius-panel);
+  background:var(--ui-card); color:var(--ui-accent); font-weight:750;
+}
+.book-page .book-import[open] { padding:0 .75rem .65rem; }
+.book-page .book-import[open] > summary {
+  margin-inline:-.75rem; border-radius:var(--radius-panel) var(--radius-panel) 0 0;
+  border-bottom:1px solid var(--ui-border);
+}
+.book-page .book-import textarea { border-color:var(--ui-border); border-radius:var(--radius-control); }
+.book-page .book-import label { font-weight:700; }
+.book-page .book-error {
+  background:var(--surface-inset); border:1px solid #d15757;
+  border-inline-start:4px solid #d15757; border-radius:var(--radius-panel); font-weight:650;
+}
+.book-page .book-controls {
+  background:var(--ui-card); border:1px solid var(--ui-border);
+  border-radius:var(--radius-panel); padding:.8rem;
+}
+.book-page .book-search { font-weight:800; }
+.book-page .book-search input, .book-page .book-controls select {
+  color:inherit; background:var(--surface-inset); border-color:var(--ui-border);
+  border-radius:var(--radius-control); min-height:var(--ui-control-size);
+}
+.book-page .book-search input { font-weight:500; }
+.book-page .book-controls select { padding-inline:.5rem; }
+.book-page .book-filters { gap:.5rem; }
+.book-page .book-result-head {
+  padding:.35rem 0; border-bottom:1px solid var(--divider);
+  scroll-margin-block-start:calc(var(--ui-header-height) + .75rem + env(safe-area-inset-top));
+  scroll-margin-block-end:var(--ui-bottom-space);
+}
+.book-page #book-count { font-weight:800; color:var(--ui-accent); }
+.book-page .book-source:not(:empty) {
+  border:1px solid var(--tone-accent); color:var(--tone-ink);
+  background:var(--tone-surface); padding:.18rem .5rem; border-radius:var(--radius-control);
+}
+.book-page .book-card {
+  background:var(--ui-card); border:1px solid var(--ui-border);
+  border-inline-start:3px solid var(--tone-accent);
+  border-radius:var(--radius-panel); padding:.8rem; gap:.55rem;
+}
+.book-page .book-name { min-width:0; align-self:center; }
+.book-page .book-name h2 { font-size:var(--type-card); font-weight:800; }
+.book-page .book-en { overflow-wrap:anywhere; }
+.book-page .book-stat {
+  background:var(--surface-inset); border-color:var(--ui-border); border-radius:var(--radius-control);
+}
+.book-page .book-stat strong { font-weight:850; }
+.book-page .book-effect {
+  background:var(--surface-inset); border-radius:var(--radius-control);
+  padding:.5rem .6rem; border-inline-start:2px solid var(--tone-accent);
+  line-height:var(--reading-leading); word-break:keep-all; overflow-wrap:anywhere;
+}
+.book-page .book-tags li { border:1px solid var(--tone-accent); font-weight:650; }
+.book-page .book-detail { border-top-color:var(--divider); }
+.book-page .book-detail summary { color:var(--ui-accent); font-weight:750; }
+.book-page .book-detail[open] dl {
+  background:var(--surface-inset); border:1px solid var(--ui-border);
+  border-radius:var(--radius-control); padding:.6rem;
+}
+.book-page .book-detail dt { font-weight:800; }
+.book-page .book-detail dd { line-height:1.6; overflow-wrap:anywhere; word-break:keep-all; }
+.book-page .book-pagination {
+  gap:.7rem; font-variant-numeric:tabular-nums; font-weight:750;
+  background:var(--surface-inset); border:1px solid var(--ui-border);
+  padding:.35rem .45rem; border-radius:var(--radius-panel);
+}
+.book-page .book-pagination button { min-width:4rem; background:var(--ui-card); }
+.book-page .book-empty {
+  background:var(--ui-card); border-color:var(--ui-border); border-radius:var(--radius-panel);
+  padding:1.05rem .65rem; line-height:1.6; word-break:keep-all; overflow-wrap:anywhere;
+}
+@media(max-width:26rem) {
+  .book-page .book-heading { margin:.8rem 0 .6rem; }
+  .book-page .book-controls { padding:.6rem; }
+  .book-page .book-search input { padding-inline:.6rem; font-size:.9rem; }
+  .book-page .book-card { padding:.65rem; }
+  .book-page .book-card-title { grid-template-columns:2.75rem minmax(0,1fr) 2.75rem; }
+  .book-page .book-effect { padding:.45rem .5rem; }
+}

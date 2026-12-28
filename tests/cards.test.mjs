@@ -35,8 +35,8 @@ test('conflicting reconciliation values remain blank',()=>{
 });
 test('public data contains no private card material; page and home link exist',()=>{
  assert.equal(parseCatalog(JSON.parse(read('data/cards.json')),{published:true}).cards.length,0);
- const page=read('cards.html');assert.match(page,/V\.226/);assert.doesNotMatch(page,/미완성|진척도/);
- assert.match(read('index.html'),/href="\.\/cards\.html\?v=226" data-tone="tools"/);
+ const page=read('cards.html');assert.match(page,/V\.227/);assert.doesNotMatch(page,/미완성|진척도/);
+ assert.match(read('index.html'),/href="\.\/cards\.html\?v=227" data-tone="tools"/);
  assert.match(read('tests/cards-viewport.html'),/width="320"/);assert.match(read('tests/cards-viewport.html'),/width="390"/);
 });
 
@@ -73,4 +73,13 @@ test('both pagination bars are wired together and only page actions move result 
  assert.ok(app.includes("$('book-prev'+suffix).addEventListener('click',()=>changePage(-1));"));
  assert.ok(app.includes("$('book-next'+suffix).addEventListener('click',()=>changePage(1));"));
  assert.ok(css.includes('.book-result-head { scroll-margin-block-start: .65rem; }'));
+});
+
+test('V.227 scoped A concept preserves card stat semantics and 44px controls',()=>{
+ const css=read('css/cards.css').split('/* V.227')[1];
+ assert.match(css,/\.book-page \.book-card \{[\s\S]*?background:var\(--ui-card\)/);
+ assert.match(css,/\.book-page \.book-effect \{[\s\S]*?background:var\(--surface-inset\)/);
+ assert.match(css,/scroll-margin-block-start:calc\(var\(--ui-header-height\)/);
+ assert.match(css,/min-height:var\(--ui-control-size\)/);
+ assert.doesNotMatch(css,/\.book-(cost|power) strong|line-clamp|text-overflow|overflow:\s*hidden/);
 });

@@ -29,8 +29,8 @@ test('home direct guide shortcuts follow the existing placement category',()=>{
 test('primary and secondary function shortcuts, external tools and calendar share semantic tone mapping',()=>{
   const mappings=[
     ['href="#guides=beginner"','beginner'],['href="https://snap-deck-maker.longberyl1.chatgpt.site/"','strategy'],
-    ['href="./ota.html?v=226"','updates'],['href="./patch-notes.html?v=226"','updates'],['href="#season"','updates'],['href="#guides=modes"','modes'],
-    ['href="https://shop.marvelsnap.com/ko-KR"','economy'],['href="./currency.html?v=226"','economy'],['href="./meta.html?v=226"','strategy'],['href="./cards.html?v=226"','tools'],
+    ['href="./ota.html?v=227"','updates'],['href="./patch-notes.html?v=227"','updates'],['href="#season"','updates'],['href="#guides=modes"','modes'],
+    ['href="https://shop.marvelsnap.com/ko-KR"','economy'],['href="./currency.html?v=227"','economy'],['href="./meta.html?v=227"','strategy'],['href="./cards.html?v=227"','tools'],
     ['class="tool-links"','tools'],['aria-labelledby="starter-title"','beginner'],
     ['id="season"','updates'],['id="updates"','updates'],['id="external"','tools']
   ];
