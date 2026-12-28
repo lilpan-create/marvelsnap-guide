@@ -1,11 +1,12 @@
-import { categoryTitleIcon, guideTitleIcon, scheduleTitleIcon, serviceTitleIcon, withTitleIcon } from './title-icons.js?v=217';
+import { categoryTitleIcon, guideTitleIcon, scheduleTitleIcon, serviceTitleIcon, withTitleIcon } from './title-icons.js?v=218';
 import { pageRoute } from './navigation.js?v=129';
-import { filterGuideResults, searchContext, searchRecovery } from './search.js?v=217';
+import { filterGuideResults, searchContext, searchRecovery } from './search.js?v=218';
 import { calendarMonths, monthWeeks, calendarDay, calendarRange, weekBands, koreaDate } from './calendar.js?v=131';
 import { guideDisplay } from './presentation.js?v=203';
 import { scheduleTone } from './tones.js?v=117';
 import { createFoldState, bindFold, bindDescription } from './disclosures.js?v=116';
 import { STORAGE_KEY, readPreferences, writePreferences, toggleBookmark, recordRecent } from './preferences.js?v=110';
+import { GUIDE_VIEW_PREFIX, createGuideViews, guideViewLabel, isGuideOpen } from './guide-views.js?v=218';
 
 const byId = id => document.getElementById(id);
 const search = byId('query');
@@ -73,6 +74,27 @@ function make(tag, text, className) {
 const initialPreferences = readPreferences();
 let preferences = initialPreferences.state;
 let storageAvailable = initialPreferences.available;
+const guideViews = createGuideViews();
+
+function updateGuideViewCount(node) {
+  const state = guideViews.read(node.dataset.viewCountId);
+  node.textContent = guideViewLabel(state);
+  node.title = state.persistent ? '이 브라우저에서 원문 링크를 연 횟수' : '브라우저 저장이 불가능하여 현재 탭의 원문 열람 횟수만 표시';
+}
+
+function syncGuideViewCounts() {
+  const nodes = document.querySelectorAll('[data-view-count-id]');
+  const wasPersistent = guideViews.isPersistent();
+  for (const node of nodes) updateGuideViewCount(node);
+  if (wasPersistent && !guideViews.isPersistent()) for (const node of nodes) updateGuideViewCount(node);
+}
+
+function guideViewCount(id) {
+  const node = make('span', '', 'guide-view-count');
+  node.dataset.viewCountId = id;
+  updateGuideViewCount(node);
+  return node;
+}
 
 function showStorageStatus() {
   const status = byId('personal-status');
@@ -127,11 +149,16 @@ function bookmarkButton(id) {
 function wireGuideLink(link, id) {
   const opened = event => {
     if (event.defaultPrevented || (event.type === 'auxclick' && event.button !== 1)) return;
+    if (isGuideOpen(event)) {
+      guideViews.record(id);
+      syncGuideViewCounts();
+    }
     preferences = recordRecent(preferences, id);
     savePreferences();
     // Keep the activated anchor in place until the native navigation has started.
     setTimeout(renderPersonal, 0);
   };
+  link.dataset.guideOpenId = id;
   link.addEventListener('click', opened);
   link.addEventListener('auxclick', opened);
 }
@@ -179,6 +206,7 @@ function initializePreferences() {
     renderPersonal();
   });
   window.addEventListener('storage', event => {
+    if (event.key === null || event.key?.startsWith(GUIDE_VIEW_PREFIX)) syncGuideViewCounts();
     if (event.key !== STORAGE_KEY && event.key !== null) return;
     const loaded = readPreferences();
     if (!loaded.available) return;
@@ -246,7 +274,9 @@ function card(item) {
     descriptionControllers.set(node, bindDescription(node, link, button, detail, view.title));
   }
   actions.append(bookmarkButton(item.id));
-  meta.append(label, actions);
+  const stats = make('div', '', 'card-stats');
+  stats.append(label, guideViewCount(item.id));
+  meta.append(stats, actions);
   node.append(heading);
   if (preview) node.append(preview);
   if (context) node.append(context);
