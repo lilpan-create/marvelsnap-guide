@@ -27,15 +27,15 @@ test('OTA source links are preserved, patch page contains official links only',(
 });
 test('home navigation and notice panel provide separate destinations, pages cross-link',()=>{
  const home=read('index.html');
- assert.equal([...home.matchAll(/href="\.\/ota\.html\?v=225"/g)].length,2);
- assert.equal([...home.matchAll(/href="\.\/patch-notes\.html\?v=225"/g)].length,2);
+ assert.equal([...home.matchAll(/href="\.\/ota\.html\?v=226"/g)].length,2);
+ assert.equal([...home.matchAll(/href="\.\/patch-notes\.html\?v=226"/g)].length,2);
  for(const [file,type] of [['ota.html','ota'],['patch-notes.html','patch']]){
   const html=read(file);
   assert.match(html,new RegExp('data-update-type="'+type+'"'));
-  assert.match(html,/href="\.\/ota\.html\?v=225"/);
-  assert.match(html,/href="\.\/patch-notes\.html\?v=225"/);
+  assert.match(html,/href="\.\/ota\.html\?v=226"/);
+  assert.match(html,/href="\.\/patch-notes\.html\?v=226"/);
   assert.equal([...html.matchAll(/aria-current="page"/g)].length,2);
-  assert.match(html,/href="\.\/\?v=225#updates"/);
+  assert.match(html,/href="\.\/\?v=226#updates"/);
  }
  assert.match(home,/id="update-content"/);
 });

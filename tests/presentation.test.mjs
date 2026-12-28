@@ -76,7 +76,7 @@ test('narrow home typography uses scoped word wrapping and nonshrinking link ind
   assert.match(mobile,/\.hero-copy h1,\s*\.hero-copy p,\s*\.primary-shortcuts a,\s*\.more-shortcuts a\s*\{\s*word-break: keep-all;/);
   assert.match(mobile,/\.hero-art\s*\{\s*inset-inline-start: 64%;/);
   assert.match(mobile,/\.primary-shortcuts a > span\[aria-hidden="true"\]\s*\{\s*flex: none;/);
-  assert.match(home,/site\.css\?v=225/);
+  assert.match(home,/site\.css\?v=226/);
 });
 
 test('active result conditions distinguish query, category, both and cleared state',()=>{
@@ -177,7 +177,7 @@ test('data tools separate local tool destinations from external service links wi
   const external = html.match(/<ul class="shortcuts service-destinations">([\s\S]*?)<\/ul>/)?.[1];
   assert.ok(local && external);
   assert.deepEqual([...local.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
-    ['./currency.html?v=225', './meta.html?v=225', './cards.html?v=225']);
+    ['./currency.html?v=226', './meta.html?v=226', './cards.html?v=226']);
   assert.equal([...local.matchAll(/<small>[^<]+<\/small>/g)].length, 3);
   assert.deepEqual([...external.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
     ['https://shop.marvelsnap.com/ko-KR', 'https://snap-deck-maker.longberyl1.chatgpt.site/']);
@@ -299,4 +299,14 @@ test('V.223 directory styles use shared theme tokens and scope responsive rules 
  assert.match(css,/min-height:var\(--ui-control-size\)/);
  assert.match(css,/#page-tools \.tool-destinations \{ grid-template-columns:minmax\(0,1fr\); \}/);
  assert.match(css,/#page-tools #external-links \{ grid-template-columns:repeat\(auto-fit,minmax\(min\(100%,10rem\),1fr\)\); \}/);
+});
+
+test('V.226 guide library uses scoped A surfaces and semantic accents',()=>{
+ const css=readFileSync(new URL('../css/site.css',import.meta.url),'utf8').split('/* V.226')[1];
+ assert.ok(css);
+ assert.match(css,/#page-guides \.card \{[\s\S]*?display:flex; flex-direction:column;[\s\S]*?background:var\(--ui-card\)/);
+ assert.match(css,/#page-guides \.card \.guide-preview \{[\s\S]*?background:var\(--surface-inset\)/);
+ assert.match(css,/#page-guides #filters \.category-filter\[data-tone\]\[aria-pressed="true"\] \{[\s\S]*?background:var\(--tone-surface\)/);
+ assert.match(css,/#page-guides \.bookmark-toggle\[aria-pressed="true"\]/);
+ assert.doesNotMatch(css,/text-overflow|line-clamp|overflow:\s*hidden/);
 });

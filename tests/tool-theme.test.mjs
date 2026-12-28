@@ -39,10 +39,10 @@ test('all tool pages share five header destinations and four bottom tabs, catego
   assert.deepEqual([...header.matchAll(/<a [^>]+>([^<]+)<\/a>/g)].map(m=>m[1]),['시즌·홈','공략','데이터·도구','OTA','패치노트']);
   assert.deepEqual([...tabs.matchAll(/<span>([^<]+)<\/span>/g)].map(m=>m[1]),['시즌·홈','공략','데이터·도구','내 공략']);
   assert.equal([...tabs.matchAll(/aria-current="location"/g)].length,1);
-  assert.match(html,/class="guide-shell tool-shell"/);assert.match(html,/tool-theme\.js\?v=225/);
-  assert.match(html,/id="theme-toggle" hidden/);assert.match(html,/class="header-search" href="\.\/\?v=225#guides"/);
+  assert.match(html,/class="guide-shell tool-shell"/);assert.match(html,/tool-theme\.js\?v=226/);
+  assert.match(html,/id="theme-toggle" hidden/);assert.match(html,/class="header-search" href="\.\/\?v=226#guides"/);
   assert.match(html,/viewport-fit=cover/);assert.match(html,/id="main" tabindex="-1"/);
-  assert.match(html,/V\.225/);
+  assert.match(html,/V\.226/);
  }
  assert.match(readFile('currency.html'),/href="\.\/#guides=economy"/);
  assert.match(readFile('meta.html'),/href="\.\/#guides=strategy"/);
