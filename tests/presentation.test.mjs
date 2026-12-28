@@ -76,7 +76,7 @@ test('narrow home typography uses scoped word wrapping and nonshrinking link ind
   assert.match(mobile,/\.hero-copy h1,\s*\.hero-copy p,\s*\.primary-shortcuts a,\s*\.more-shortcuts a\s*\{\s*word-break: keep-all;/);
   assert.match(mobile,/\.hero-art\s*\{\s*inset-inline-start: 64%;/);
   assert.match(mobile,/\.primary-shortcuts a > span\[aria-hidden="true"\]\s*\{\s*flex: none;/);
-  assert.match(home,/site\.css\?v=223/);
+  assert.match(home,/site\.css\?v=224/);
 });
 
 test('active result conditions distinguish query, category, both and cleared state',()=>{
@@ -177,7 +177,7 @@ test('data tools separate local tool destinations from external service links wi
   const external = html.match(/<ul class="shortcuts service-destinations">([\s\S]*?)<\/ul>/)?.[1];
   assert.ok(local && external);
   assert.deepEqual([...local.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
-    ['./currency.html?v=223', './meta.html?v=223', './cards.html?v=223']);
+    ['./currency.html?v=224', './meta.html?v=224', './cards.html?v=224']);
   assert.equal([...local.matchAll(/<small>[^<]+<\/small>/g)].length, 3);
   assert.deepEqual([...external.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
     ['https://shop.marvelsnap.com/ko-KR', 'https://snap-deck-maker.longberyl1.chatgpt.site/']);
@@ -298,5 +298,5 @@ test('V.223 directory styles use shared theme tokens and scope responsive rules 
  assert.match(css,/border-inline-start:3px solid var\(--tone-accent\)/);
  assert.match(css,/min-height:var\(--ui-control-size\)/);
  assert.match(css,/#page-tools \.tool-destinations \{ grid-template-columns:minmax\(0,1fr\); \}/);
- assert.match(css,/#page-tools #external-links \{ grid-template-columns:repeat\(2,minmax\(0,1fr\)\); \}/);
+ assert.match(css,/#page-tools #external-links \{ grid-template-columns:repeat\(auto-fit,minmax\(min\(100%,10rem\),1fr\)\); \}/);
 });

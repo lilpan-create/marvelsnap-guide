@@ -1541,5 +1541,5 @@ body { line-height: 1.6; }
   #page-tools .service-destinations { grid-template-columns:minmax(0,1fr); }
   #page-tools .service-destinations a.directory-card { min-height:54px; }
   #page-tools #tool-shortcuts { grid-template-columns:minmax(0,1fr); }
-  #page-tools #external-links { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #page-tools #external-links { grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); }
 }
