@@ -76,7 +76,7 @@ test('narrow home typography uses scoped word wrapping and nonshrinking link ind
   assert.match(mobile,/\.hero-copy h1,\s*\.hero-copy p,\s*\.primary-shortcuts a,\s*\.more-shortcuts a\s*\{\s*word-break: keep-all;/);
   assert.match(mobile,/\.hero-art\s*\{\s*inset-inline-start: 64%;/);
   assert.match(mobile,/\.primary-shortcuts a > span\[aria-hidden="true"\]\s*\{\s*flex: none;/);
-  assert.match(home,/site\.css\?v=220/);
+  assert.match(home,/site\.css\?v=221/);
 });
 
 test('active result conditions distinguish query, category, both and cleared state',()=>{
@@ -133,7 +133,7 @@ test('empty search results and clearing restore correct counts',()=>{
 
 test('mobile guide filters use a two-column equal-row grid with full label/count and 48px hit area', () => {
   const css = readFileSync(new URL('../css/site.css',import.meta.url),'utf8');
-  const rule = css.slice(css.indexOf('/* Mobile guide filters:'));
+  const rule = css.slice(css.indexOf('/* Mobile guide filters:'), css.indexOf('/* V.221'));
   assert.match(rule, /@media \(max-width: 38rem\)/);
   assert.match(rule, /#filters \{[\s\S]*?grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);[\s\S]*?grid-auto-rows: 1fr/);
   assert.match(rule, /#filters \.category-filter \{[\s\S]*?min-height: 48px/);
@@ -177,7 +177,7 @@ test('data tools separate local tool destinations from external service links wi
   const external = html.match(/<ul class="shortcuts service-destinations">([\s\S]*?)<\/ul>/)?.[1];
   assert.ok(local && external);
   assert.deepEqual([...local.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
-    ['./currency.html?v=220', './meta.html?v=220', './cards.html?v=220']);
+    ['./currency.html?v=221', './meta.html?v=221', './cards.html?v=221']);
   assert.equal([...local.matchAll(/<small>[^<]+<\/small>/g)].length, 3);
   assert.deepEqual([...external.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
     ['https://shop.marvelsnap.com/ko-KR', 'https://snap-deck-maker.longberyl1.chatgpt.site/']);

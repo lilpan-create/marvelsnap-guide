@@ -8,11 +8,13 @@ test('all legacy share links and new navigation map to the intended view', () =>
   for (const hash of ['#guides','#guides=beginner','#guides=economy','#guides=tools','#guides=strategy','#guides=updates','#guides=modes','#guides=lore','#personal','#starter']) assert.equal(pageRoute(hash),'guides');
   for (const hash of ['#tools','#external']) assert.equal(pageRoute(hash),'tools');
 });
-test('calendar is the first home content and only home is initially visible', () => {
-  assert.match(html, /id="page-home" data-page="home">\s*<section id="season"/);
+test('approved season banner is the first home content; all prior anchors remain', () => {
+  assert.match(html, /id="page-home" data-page="home">\s*<section class="hero season-hero"/);
   assert.match(html, /id="page-guides" data-page="guides" hidden/);
   assert.match(html, /id="page-tools" data-page="tools" hidden/);
   assert.equal([...html.matchAll(/data-page-link="/g)].length,3);
+  assert.deepEqual([...html.matchAll(/data-bottom-link="([^"]+)"/g)].map(m=>m[1]),['home','guides','tools','personal']);
+  assert.ok(html.indexOf('id="season"')>html.indexOf('id="home-title"'));
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(ids.length,new Set(ids).size);
 });

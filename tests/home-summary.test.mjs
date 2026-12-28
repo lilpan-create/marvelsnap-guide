@@ -1,0 +1,38 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {homeSeason,latestWeekly,latestNotice,activeMainEvent,shortDate} from '../js/home-summary.js';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const season=JSON.parse(read('data/season.json')), weekly=JSON.parse(read('data/weekly-decks.json')), notices=JSON.parse(read('data/updates.json'));
+test('hero reads the registered season title; switches art for any other season',()=>{
+ assert.deepEqual(homeSeason(season),{label:'2026년 12월 시즌',title:'Doomsday: Unleashed',poster:true});
+ assert.equal(homeSeason({title:'2027년 1월 · Next Season'}).poster,false);
+ assert.equal(homeSeason(null).title,'마블스냅 통합 가이드');
+ assert.ok(existsSync(new URL('../assets/banners/season-doomsday.jpg',import.meta.url)));
+});
+test('weekly preview is derived from the ranked archive, newest report and first tier only',()=>{
+ const summary=latestWeekly(weekly); const report=weekly.reports.find(r=>r.date==='2026-12-28');
+ assert.equal(summary.date,report.date); assert.equal(summary.season,report.season); assert.equal(summary.source,report.sourceName);
+ assert.deepEqual(summary.decks,report.decks.filter(d=>d.tier===1).slice(0,2).map(d=>d.name));
+ assert.equal(latestWeekly(null),null);
+});
+test('latest notice dates derive from each notice type, no fallback made-up date',()=>{
+ assert.equal(latestNotice(notices,'밸런스 조정 (OTA)'),'2026-12-17');
+ assert.equal(latestNotice(notices,'클라이언트 패치'),'2026-12-15');
+ assert.equal(latestNotice(notices,'other'),null); assert.equal(shortDate('2026-12-17'),'12.17');
+});
+test('event preview only uses explicit active scheduled timestamps; never date-only estimates',()=>{
+ assert.equal(activeMainEvent(season,Date.parse('2026-12-28T12:00:00+09:00')).id,'draft');
+ assert.equal(activeMainEvent(season,Date.parse('2027-01-03T04:59:00+09:00')),null);
+ assert.equal(activeMainEvent({mainEventIds:['fake'],events:[{id:'fake',startDate:'2026-12-01',endDate:'2027-01-01'}]},Date.parse('2026-12-28')),null);
+});
+test('home layout preserves all eight fold controls, anchor routes and destination links',()=>{
+ const html=read('index.html'); const app=read('js/app.js'); const css=read('css/site.css');
+ assert.match(html,/id="page-home"[^>]*>\s*<section class="hero season-hero"/);
+ for(const id of ['hero-image','hero-season','home-title','home-meta-name','home-meta-chips','home-event','home-ota-date','home-patch-date','season-content','update-content','shortcuts-body','season-links','update-links','query','personal']) assert.equal([...html.matchAll(new RegExp('id="'+id+'"','g'))].length,1,id);
+ assert.match(html,/href="#guides=beginner" data-tone="beginner" class="home-starter"/);
+ assert.match(html,/class="header-search" href="#guides" aria-label="공략 검색"/);
+ assert.match(app,/data-bottom-link/);assert.match(app,/loadData\('weekly-decks'\)/);
+ assert.match(css,/\.mobile-tabs \{ position:fixed; display:grid; grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+ assert.match(css,/env\(safe-area-inset-bottom\)/);
+});

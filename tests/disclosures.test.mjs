@@ -91,7 +91,7 @@ test('main controls have eight distinct existing section targets and preserve al
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
   const matches=[...html.matchAll(/data-fold-key="([^"]+)"[^>]*aria-controls="([^"]+)"/g)];
   assert.equal(matches.length,8);
-  assert.deepEqual(matches.map(m=>m[1]),['season','shortcuts','updates','guides','personal','starter','external','feedback']);
+  assert.deepEqual(matches.map(m=>m[1]),['shortcuts','updates','season','guides','personal','starter','external','feedback']);
   for(const m of matches) assert.equal([...html.matchAll(new RegExp('id="'+m[2]+'"','g'))].length,1);
   const catalog=JSON.parse(readFileSync(new URL('../data/guides.json',import.meta.url),'utf8'));
   const categories=JSON.parse(readFileSync(new URL('../data/categories.json',import.meta.url),'utf8'));

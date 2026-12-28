@@ -1,12 +1,13 @@
-import { categoryTitleIcon, guideTitleIcon, scheduleTitleIcon, serviceTitleIcon, withTitleIcon } from './title-icons.js?v=220';
+import { homeSeason, latestWeekly, latestNotice, activeMainEvent, shortDate } from './home-summary.js?v=221';
+import { categoryTitleIcon, guideTitleIcon, scheduleTitleIcon, serviceTitleIcon, withTitleIcon } from './title-icons.js?v=221';
 import { pageRoute } from './navigation.js?v=129';
-import { filterGuideResults, searchContext, searchRecovery } from './search.js?v=220';
+import { filterGuideResults, searchContext, searchRecovery } from './search.js?v=221';
 import { calendarMonths, monthWeeks, calendarDay, calendarRange, weekBands, koreaDate } from './calendar.js?v=131';
 import { guideDisplay } from './presentation.js?v=203';
 import { scheduleTone } from './tones.js?v=117';
 import { createFoldState, bindFold, bindDescription } from './disclosures.js?v=116';
 import { STORAGE_KEY, readPreferences, writePreferences, toggleBookmark, recordRecent } from './preferences.js?v=110';
-import { GUIDE_VIEW_PREFIX, createGuideViews, guideViewLabel, isGuideOpen } from './guide-views.js?v=220';
+import { GUIDE_VIEW_PREFIX, createGuideViews, guideViewLabel, isGuideOpen } from './guide-views.js?v=221';
 
 const byId = id => document.getElementById(id);
 const search = byId('query');
@@ -49,12 +50,13 @@ function initializeFolds() {
       byId('main').scrollIntoView();
       return;
     }
-    if (hash === location.hash && (link.hasAttribute('data-page-link') || ['#personal','#starter','#season','#updates','#external','#feedback'].includes(hash))) {
+    if (hash === location.hash && (link.hasAttribute('data-page-link') || link.hasAttribute('data-bottom-link') || ['#personal','#starter','#season','#updates','#external','#feedback'].includes(hash))) {
       event.preventDefault();
       navigate();
     }
     const key = hash.startsWith('#guides=') ? 'guides' : hash.slice(1);
     expandSection(key);
+    if (hash === '#season') { const calendar = document.querySelector('.season-calendar'); if (calendar) calendar.open = true; }
   });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
@@ -110,6 +112,7 @@ function savePreferences() {
 function setTheme() {
   document.documentElement.dataset.theme = preferences.theme;
   byId('theme-toggle').textContent = preferences.theme === 'light' ? '어두운 테마' : '밝은 테마';
+  byId('theme-toggle').setAttribute('aria-label', byId('theme-toggle').textContent);
 }
 
 function updateBookmarkButton(button) {
@@ -349,6 +352,11 @@ function showPage() {
   for (const panel of document.querySelectorAll('[data-page]')) panel.hidden = panel.dataset.page !== page;
   for (const link of document.querySelectorAll('[data-page-link]')) {
     if (link.dataset.pageLink === page) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  const bottom = hash === '#personal' ? 'personal' : page;
+  for (const link of document.querySelectorAll('[data-bottom-link]')) {
+    if (link.dataset.bottomLink === bottom) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
   byId('feedback').hidden = hash !== '#feedback';
@@ -597,6 +605,23 @@ function seasonCalendar(events, verifiedAt, mainIds=[]) {
 }
 
 function showSeason(data) {
+  const summary = homeSeason(data);
+  byId('hero-season').textContent = summary.label;
+  byId('home-title').textContent = summary.title;
+  const hero = document.querySelector('.season-hero');
+  hero.dataset.poster = String(summary.poster);
+  if (!summary.poster) {
+    const img=byId('hero-image');
+    img.src='./assets/banners/home-banner-wide.jpg';
+    img.width=1920; img.height=640;
+  }
+  const active = activeMainEvent(data);
+  byId('home-event').hidden = !active;
+  if (active) {
+    byId('home-event-name').textContent = active.title + ' 진행 중';
+    byId('home-event-date').textContent = shortDate(active.endsAt) + ' ' + active.endsAt.slice(11,16) + ' KST';
+    byId('home-event').title = '등록된 일정 기준 · 실제 서버 운영 여부와 구분';
+  }
   const target = byId('season-content');
   if (!data.events?.length) {
     target.replaceChildren(make('p', '확인된 일정이 아직 등록되지 않았습니다.'));
@@ -626,6 +651,12 @@ function showSeason(data) {
 }
 
 function showUpdates(data) {
+  for (const [id, kind] of [['home-ota-date','밸런스 조정 (OTA)'],['home-patch-date','클라이언트 패치']]) {
+    const date = latestNotice(data,kind);
+    const time = byId(id);
+    time.textContent = shortDate(date);
+    if (date) time.dateTime=date;
+  }
   const target = byId('update-content');
   if (!data.entries?.length) {
     target.replaceChildren(make('p', '등록된 업데이트가 없습니다.'));
@@ -635,6 +666,18 @@ function showUpdates(data) {
     scheduleList([...data.entries].sort((a, b) => b.date.localeCompare(a.date)), item => sourceDate(item.date)));
 }
 
+function showWeeklySummary(data) {
+  const summary = latestWeekly(data);
+  if (!summary) return;
+  byId('home-meta-source').textContent = shortDate(summary.date) + ' · ' + summary.source;
+  byId('home-meta-name').textContent = summary.season + ' 티어 덱';
+  byId('home-meta-chips').replaceChildren(...summary.decks.map(name => make('span', name)));
+  // Do not display an old month's week as a new season's week.
+  if (byId('hero-season').textContent.startsWith(summary.date.slice(0,4)+'년 '+Number(summary.date.slice(5,7))+'월')) {
+    byId('hero-week').textContent = summary.season;
+    byId('hero-week').hidden = false;
+  }
+}
 function loadSupplementary() {
   return Promise.all([
     ['season-links', 'season'], ['update-links', 'updates'], ['external-links', 'external-links']
@@ -647,7 +690,7 @@ function loadSupplementary() {
       byId(id).replaceChildren(make('li', '링크를 불러오지 못했습니다.'));
       if (file === 'season') byId('season-content').replaceChildren(make('p', '시즌 일정을 불러오지 못했습니다.'));
       if (file === 'updates') byId('update-content').replaceChildren(make('p', '패치 정보를 불러오지 못했습니다.'));
-    })));
+    })).concat(loadData('weekly-decks').catch(() => null))).then(results => showWeeklySummary(results.at(-1)));
 }
 
 async function initialize() {
@@ -716,6 +759,13 @@ async function initialize() {
 
 initializeFolds();
 initializePreferences();
+document.querySelector('.header-search').addEventListener('click', event => {
+  event.preventDefault();
+  if (location.hash !== '#guides') location.hash = 'guides';
+  showPage();
+  search.focus({preventScroll:true});
+  byId('search-form').scrollIntoView({block:'start'});
+});
 window.addEventListener('hashchange', navigate);
 showPage();
 const initialHash = location.hash;

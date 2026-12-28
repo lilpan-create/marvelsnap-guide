@@ -112,7 +112,7 @@ test('event stripes are keyboard-accessible buttons sharing event selection, wit
 
 test('V.202 calendar keeps the timing disclosure and 44px mobile day controls',()=>{
  const app=readFileSync(new URL('../js/app.js',import.meta.url),'utf8');
- const css=readFileSync(new URL('../css/site.css',import.meta.url),'utf8').split('/* V.202')[1];
+ const css=readFileSync(new URL('../css/site.css',import.meta.url),'utf8').split('/* V.202')[1].split('/* V.221')[0];
  assert.match(app,/KST · 점선: 시각 미확인/);
  assert.match(app,/일정 표시 및 시각 기준/);
  assert.match(app,/등록 일정은 실제 운영 상태가 아닙니다/);
