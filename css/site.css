@@ -1220,3 +1220,9 @@ body { line-height: 1.6; }
   .update-panel .schedule-row { grid-template-columns:minmax(0,1fr); gap:.25rem; padding:.7rem .75rem; }
   .update-destinations a { padding:.5rem .55rem; }
 }
+/* Keep the two new notice destinations together on mobile. */
+@media(max-width:38rem) {
+  .bar .page-nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .bar .page-nav a { justify-content:center; padding-inline:.25rem; min-width:0; }
+  .bar .page-nav #theme-toggle { margin-inline-start:0; width:100%; }
+}
