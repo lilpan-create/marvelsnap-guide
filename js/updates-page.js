@@ -1,5 +1,5 @@
-import { selectUpdates, updateSourceLinks } from './update-records.js?v=214';
-import { withTitleIcon } from './title-icons.js?v=214';
+import { selectUpdates, updateSourceLinks } from './update-records.js?v=215';
+import { withTitleIcon } from './title-icons.js?v=215';
 
 const byId = id => document.getElementById(id);
 const make = (tag, text = '', cls = '') => {

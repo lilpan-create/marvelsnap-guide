@@ -56,24 +56,17 @@ test('sort returns newest first without mutating input',()=>{
 });
 test('home link, semantic tone, separate preview and references present',()=>{
  const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
- assert.match(read('../index.html'),/href="\.\/meta\.html\?v=214" data-tone="strategy"/);
+ assert.match(read('../index.html'),/href="\.\/meta\.html\?v=215" data-tone="strategy"/);
  const page=read('../meta.html');for(const k of ['meta-records','meta-references','meta-input','preview-apply','preview-reset'])assert.match(page,new RegExp('id="'+k+'"'));
  const guide=JSON.parse(read('../data/guides.json'));for(const id of ['dc-659445','dc-644938','dc-663005','dc-665234'])assert.ok(guide.guides.some(g=>g.id===id));
 });
 
-test('weekly deck reference catalogue has 21 unique individual source links, grouped by source tiers',()=>{
+test('weekly deck archive is distinct from public statistics and author evaluations',()=>{
  const html=readFileSync(new URL('../meta.html',import.meta.url),'utf8');
  const section=html.split('<section id="weekly-decks"')[1].split('</section>')[0];
- assert.match(section,/data-week="2026-12-28"/);
- assert.match(section,/marvel-snap-ranked-meta-tier-list-december-28-2026/);
- assert.match(section,/den · 랭크 · 21개/);
- const groups=[...section.matchAll(/<details class="weekly-tier" data-tier="([123])" open>([\s\S]*?)<\/details>/g)];
- assert.deepEqual(groups.map(g=>Number(g[1])),[1,2,3]);
- const decks=groups.map(g=>[...g[2].matchAll(/<a href="(https:\/\/marvelsnapzone\.com\/decks\/[^"]+\/)" target="_blank" rel="noopener noreferrer">([^<]+)<\/a>/g)]);
- assert.deepEqual(decks.map(x=>x.length),[2,9,10]);
- assert.equal(new Set(decks.flat().map(x=>x[1])).size,21);
- assert.ok(decks[2].some(x=>x[2]==='좀비 갤럭티'));
+ assert.match(section,/id="weekly-report"/);
+ assert.match(section,/id="weekly-content"/);
  assert.match(html,/href="#weekly-decks"/);
+ assert.match(html,/weekly-decks-page\.js\?v=215/);
  assert.doesNotMatch(section,/data-deck-code|data-win-rate|data-cube-average/);
- assert.match(section,/카드 구성과 덱 코드는 개별 덱 링크에서 확인/);
 });

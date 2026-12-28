@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>주차별 메타 기록 · 마블스냅 통합 가이드</title>
 <script>try { if (JSON.parse(localStorage.getItem('marvelsnap-guide:v1:preferences'))?.theme === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
-<link rel="stylesheet" href="./css/site.css?v=214-2">
-<link rel="stylesheet" href="./css/meta.css?v=214">
-<script type="module" src="./js/meta-page.js?v=214"></script>
-<script type="module" src="./js/meta-evaluations-page.js?v=214"></script>
+<link rel="stylesheet" href="./css/site.css?v=215">
+<link rel="stylesheet" href="./css/meta.css?v=215">
+<script type="module" src="./js/meta-page.js?v=215"></script>
+<script type="module" src="./js/meta-evaluations-page.js?v=215"></script>
+<script type="module" src="./js/weekly-decks-page.js?v=215"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 이동</a>
@@ -67,43 +68,11 @@
 </section>
 <section id="weekly-decks" class="meta-panel weekly-decks-panel" aria-labelledby="weekly-decks-title">
 <div class="meta-panel-head"><h2 id="weekly-decks-title" data-title-icon="cards">주간 덱</h2><span class="meta-tag">원문 링크</span></div>
-<article class="weekly-deck-week" data-week="2026-12-28">
-<h3 data-title-icon="calendar"><time datetime="2026-12-28">2026.12.28</time> · 둠스데이 4주차</h3>
-<p class="weekly-source"><a href="https://marvelsnapzone.com/marvel-snap-ranked-meta-tier-list-december-28-2026/" target="_blank" rel="noopener noreferrer">Marvel Snap Zone</a> · den · 랭크 · 21개</p>
-<p class="meta-muted weekly-note">원문 티어 기준입니다. 카드 구성과 덱 코드는 개별 덱 링크에서 확인하세요(새 탭).</p>
-<div class="weekly-tier-grid">
-<details class="weekly-tier" data-tier="1" open><summary>Tier 1 <span class="weekly-count">2개</span></summary>
-<ul>
-<li><a href="https://marvelsnapzone.com/decks/discounted-4costs-december-27/" target="_blank" rel="noopener noreferrer">비용 감소 4코</a></li>
-<li><a href="https://marvelsnapzone.com/decks/4costs-2099-27-december/" target="_blank" rel="noopener noreferrer">2099 4코</a></li>
-</ul></details>
-<details class="weekly-tier" data-tier="2" open><summary>Tier 2 <span class="weekly-count">9개</span></summary>
-<ul>
-<li><a href="https://marvelsnapzone.com/decks/big-4cost-cards-december-27/" target="_blank" rel="noopener noreferrer">빅 4코</a></li>
-<li><a href="https://marvelsnapzone.com/decks/small-buffed-cards-december-27/" target="_blank" rel="noopener noreferrer">저코스트 버프</a></li>
-<li><a href="https://marvelsnapzone.com/decks/toxic-surfer-december-27/" target="_blank" rel="noopener noreferrer">독성 서퍼</a></li>
-<li><a href="https://marvelsnapzone.com/decks/high-evo-controls-december-27/" target="_blank" rel="noopener noreferrer">하이에볼 컨트롤</a></li>
-<li><a href="https://marvelsnapzone.com/decks/sinister-galactus-december-27/" target="_blank" rel="noopener noreferrer">시니스터 갤럭투스</a></li>
-<li><a href="https://marvelsnapzone.com/decks/buffs-december-27/" target="_blank" rel="noopener noreferrer">버프</a></li>
-<li><a href="https://marvelsnapzone.com/decks/4costs-afflict-december-27/" target="_blank" rel="noopener noreferrer">디버프 4코</a></li>
-<li><a href="https://marvelsnapzone.com/decks/zombie-horde-december-27/" target="_blank" rel="noopener noreferrer">좀비 호드</a></li>
-<li><a href="https://marvelsnapzone.com/decks/dormammu-on-reveal-december-27/" target="_blank" rel="noopener noreferrer">도르마무 출현</a></li>
-</ul></details>
-<details class="weekly-tier" data-tier="3" open><summary>Tier 3 <span class="weekly-count">10개</span></summary>
-<ul>
-<li><a href="https://marvelsnapzone.com/decks/kazootriot-december-27/" target="_blank" rel="noopener noreferrer">카주 패트리어트</a></li>
-<li><a href="https://marvelsnapzone.com/decks/created-discard-december-27/" target="_blank" rel="noopener noreferrer">생성 버리기</a></li>
-<li><a href="https://marvelsnapzone.com/decks/wiccan-curves-december-27/" target="_blank" rel="noopener noreferrer">위칸 커브</a></li>
-<li><a href="https://marvelsnapzone.com/decks/miracle-control-december-27/" target="_blank" rel="noopener noreferrer">미라클 컨트롤</a></li>
-<li><a href="https://marvelsnapzone.com/decks/galactus-december-27/" target="_blank" rel="noopener noreferrer">갤럭투스</a></li>
-<li><a href="https://marvelsnapzone.com/decks/bullseye-december-27/" target="_blank" rel="noopener noreferrer">불스아이</a></li>
-<li><a href="https://marvelsnapzone.com/decks/zombie-galacti-december-27/" target="_blank" rel="noopener noreferrer">좀비 갤럭티</a></li>
-<li><a href="https://marvelsnapzone.com/decks/hela-discard-december-27/" target="_blank" rel="noopener noreferrer">헬라 버리기</a></li>
-<li><a href="https://marvelsnapzone.com/decks/double-thanos-december-27/" target="_blank" rel="noopener noreferrer">더블 타노스</a></li>
-<li><a href="https://marvelsnapzone.com/decks/buff-surfer-december-27/" target="_blank" rel="noopener noreferrer">버프 서퍼</a></li>
-</ul></details>
+<div class="weekly-archive-controls" id="weekly-controls" hidden>
+<label for="weekly-report">발행 주차</label><select id="weekly-report" aria-controls="weekly-content"></select>
+<p class="meta-muted" id="weekly-report-count" role="status"></p>
 </div>
-</article>
+<div id="weekly-content" aria-busy="true"><p role="status">주간 덱 기록을 불러오는 중입니다.</p></div>
 </section>
 <section class="meta-panel" aria-labelledby="records-title">
 <div class="meta-panel-head"><h2 id="records-title" data-title-icon="stats">공개 통계 기록</h2><span id="record-origin" class="meta-tag">공개 데이터</span></div>
@@ -145,6 +114,6 @@
 <p id="eval-leave-status" role="status" class="meta-muted"></p>
 </dialog>
 </main>
-<footer class="wrap"><a href="./">가이드 홈</a><span>V.214 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
+<footer class="wrap"><a href="./">가이드 홈</a><span>V.215 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
 </body>
 </html>
