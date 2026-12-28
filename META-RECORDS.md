@@ -58,8 +58,14 @@ V.119 승인 범위: 자체 메타 기록 시스템, 허가된 자료만 사용.
 
 ## 주간 덱 아카이브 (V.215 이후)
 
-공개 파일은 `data/weekly-decks.json`이다. 기존 2026-12-28 den 랭크 리포트 21개를 원문 제목·URL·원문 티어 그대로 이전했다. 공개 데이터에는 기사 발행일을 사용하며 정확한 집계 기간이나 실제 순위를 추정하지 않는다.
-- 최상위 `schemaVersion: 1`, `reports` 배열. 리포트 필드: id(고유), date(기사 발행일 YYYY-MM-DD), season(시즌·주차 명시), sourceId, sourceName, author, mode(ranked/conquest/other), tierSystem(출처 등급 체계의 안정적 식별자), sourceUrl(기사), decks 배열. 덱 필드: archetypeId(동일 원리의 아키타입에 수동 확인한 안정적 ID), name, tier(원문 Tier 1~3), url(개별 덱 원문).
+공개 파일은 `data/weekly-decks.json`이다. 기존 2026-12-28 den 랭크 리포트 21개를 원문 제목·URL·원문 티어 그대로 이전했다. 리포트 제목의 기준 날짜를 사용하며 게시·수정일 및 정확한 집계 기간과 구분한다. 12/21·12/28 리포트 제목 기준일과 본문 업데이트 표시(12/20·12/27)는 하루 차이가 있다. 실제 순위를 추정하지 않는다.
+- 최상위 `schemaVersion: 1`, `reports` 배열. 리포트 필드: id(고유), date(리포트 제목 기준일 YYYY-MM-DD), season(시즌·주차 명시), sourceId, sourceName, author, mode(ranked/conquest/other), tierSystem(출처 등급 체계의 안정적 식별자), sourceUrl(기사), decks 배열. 덱 필드: archetypeId(동일 원리의 아키타입에 수동 확인한 안정적 ID), name, tier(원문 Tier 1~3), url(개별 덱 원문).
 - 새 주차는 기존 reports에 추가한다. 같은 기사 URL·리포트 ID·동일 날짜/출처/작성자/모드/등급 체계 조합을 중복 등록하지 않는다. 한 리포트 내 동일 아키타입 ID 및 덱 URL도 중복 금지. 다른 주차 이름 변경 시 동일성이 확인된 경우만 기존 ID를 재사용하며 명칭 유사도만으로 합치지 않는다.
-- 정확히 7일 전 발행일, 동일 sourceId/sourceName/author/mode/tierSystem인 기록과 같은 archetypeId만 비교한다. 티어 숫자는 원문 표기 변화만 나타낸다. 이번 기록에만 포함/직전 기록에만 포함은 덱 신규 출시, 실제 사용률 0, 메타 퇴출을 의미하지 않는다. 동일 조건의 비교 기록이 없으면 생략 의도나 하락으로 간주하지 않는다. 통계·카드 구성·코드는 복제하지 않는다.
+- 정확히 7일 전 리포트 기준일, 동일 sourceId/sourceName/author/mode/tierSystem인 기록과 같은 archetypeId만 비교한다. 티어 숫자는 원문 표기 변화만 나타낸다. 이번 기록에만 포함/직전 기록에만 포함은 덱 신규 출시, 실제 사용률 0, 메타 퇴출을 의미하지 않는다. 동일 조건의 비교 기록이 없으면 생략 의도나 하락으로 간주하지 않는다. 통계·카드 구성·코드는 복제하지 않는다.
 - 과거 자료는 확인 후 승인 등록한다. node scripts/validate_weekly_decks.mjs 및 node --test tests/weekly-decks.test.mjs로 형식·중복·이전본 보존을 점검한다. 등록 근거, 원문 접근 및 아키타입 동일성은 수동 확인 대상이며 검증 도구로 보장되지 않는다. 자동 수집 또는 배포 승인은 추가하지 않는다.
+
+### V.217 등록 근거 — 2026-12-28
+
+- [12/21 둠스데이 3주차 den 랭크 리포트](https://marvelsnapzone.com/marvel-snap-ranked-meta-tier-list-december-21-2026/) 검색 색인에서 Tier 1/2/3 각각 2/5/8개와 개별 덱 링크를 대조했다. 덱 목록의 표기·링크만 등록하며 카드 목록·코드·승률·큐브율·본문은 저장하지 않는다.
+- 3주차 Galactus Destroy와 4주차 Galactus는 같은 작성자의 핵심 파괴형 구성을 확인해 같은 ID로 연결했다. Buffed Surfer/Buff Surfer 역시 같은 작성자의 동일 구성으로 연결했다. 이름이 다른 Big Cards와 Discounted 4-Costs는 별도 ID로 유지했다. 기존 4주차 ID·이름·티어·URL·순서 변경 없음.
+- 비교 결과는 출처의 포함 및 티어 변화만 나타내며 자체 평가·실측 등급이 아니다. 한국어 신규 아키타입 제목은 가이드용 표기다. 원문 페이지 직접 접속 상태 및 인게임 정확성은 미검증이다.

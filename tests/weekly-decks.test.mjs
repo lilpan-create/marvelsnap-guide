@@ -40,7 +40,7 @@ test('do not compare nonadjacent or unlike source, author, mode, tier scale',()=
  for(const p of [previous({date:'2026-12-21'}),previous({date:'2026-12-29'}),previous({sourceId:'other'}),previous({sourceName:'other'}),previous({author:'other'}),previous({mode:'conquest'}),previous({tierSystem:'other'})]){
   const cmp=compareWeekly(mk(),[p]);assert.equal(cmp.previous,null);assert.equal(cmp.changes.size,0);assert.deepEqual(cmp.previousOnly,[]);
  }
- assert.equal(compareWeekly(baseline,archive.reports).previous,null);
+ assert.equal(compareWeekly(baseline,[baseline]).previous,null);
 });
 test('reject invalid and duplicate report metadata',()=>{
  for(const r of [mk({date:'2026-02-30'}),mk({id:''}),mk({sourceUrl:'javascript:alert(1)'}),mk({mode:'unknown'}),mk({sourceUrl:'https://a:b@example.com'}),mk({extra:'invalid'})])assert.ok(validateWeekly(data(r)).length);
@@ -98,4 +98,21 @@ test('actual page renderer selects latest, switches to older week, and renders o
  }finally{
   for(const [k,v] of Object.entries(originals)){if(v===undefined)delete globalThis[k];else globalThis[k]=v;}
  }
+});
+
+test('real adjacent weeks preserve original 4th-week references and compare reviewed archetype IDs',()=>{
+ const prior=archive.reports.find(r=>r.id==='msz-den-ranked-2026-12-21');
+ assert.equal(archive.reports.length,2);
+ assert.deepEqual([1,2,3].map(t=>prior.decks.filter(d=>d.tier===t).length),[2,5,8]);
+ assert.deepEqual(sortedReports(archive.reports).map(r=>r.date),['2026-12-28','2026-12-21']);
+ const cmp=compareWeekly(baseline,archive.reports);
+ assert.equal(cmp.previous,prior);
+ assert.deepEqual([...cmp.changes].filter(([id,x])=>x.type==='changed').map(([id,x])=>[id,x.from,x.to]),[
+  ['4costs-2099',3,1],['big-4cost-cards',1,2],['buffs',3,2],['kazootriot',2,3],['galactus',2,3],['buff-surfer',2,3]
+ ]);
+ assert.equal([...cmp.changes.values()].filter(x=>x.type==='same').length,2);
+ assert.equal([...cmp.changes.values()].filter(x=>x.type==='current-only').length,13);
+ assert.equal(cmp.previousOnly.length,7);
+ assert.ok(cmp.previousOnly.some(d=>d.archetypeId==='big-cards'));
+ assert.equal(compareWeekly(prior,archive.reports).previous,null);
 });

@@ -139,6 +139,109 @@
           "url": "https://marvelsnapzone.com/decks/buff-surfer-december-27/"
         }
       ]
+    },
+    {
+      "id": "msz-den-ranked-2026-12-21",
+      "date": "2026-12-21",
+      "season": "둠스데이 3주차",
+      "sourceId": "marvel-snap-zone",
+      "sourceName": "Marvel Snap Zone",
+      "author": "den",
+      "mode": "ranked",
+      "tierSystem": "den-ranked-tier-1-3",
+      "sourceUrl": "https://marvelsnapzone.com/marvel-snap-ranked-meta-tier-list-december-21-2026/",
+      "decks": [
+        {
+          "archetypeId": "big-cards",
+          "name": "빅 카드",
+          "tier": 1,
+          "url": "https://marvelsnapzone.com/decks/big-cards-december-20/"
+        },
+        {
+          "archetypeId": "big-4cost-cards",
+          "name": "빅 4코",
+          "tier": 1,
+          "url": "https://marvelsnapzone.com/decks/big-4cost-cards-december-20/"
+        },
+        {
+          "archetypeId": "kazootriot",
+          "name": "카주 패트리어트",
+          "tier": 2,
+          "url": "https://marvelsnapzone.com/decks/kazootriot-december-20/"
+        },
+        {
+          "archetypeId": "buff-surfer",
+          "name": "버프 서퍼",
+          "tier": 2,
+          "url": "https://marvelsnapzone.com/decks/buffed-surfer-december-20/"
+        },
+        {
+          "archetypeId": "small-buffed-cards",
+          "name": "저코스트 버프",
+          "tier": 2,
+          "url": "https://marvelsnapzone.com/decks/small-buffed-cards-december-20/"
+        },
+        {
+          "archetypeId": "galactus",
+          "name": "갤럭투스",
+          "tier": 2,
+          "url": "https://marvelsnapzone.com/decks/galactus-destroy-december-20/"
+        },
+        {
+          "archetypeId": "fantomex",
+          "name": "팬토멕스",
+          "tier": 2,
+          "url": "https://marvelsnapzone.com/decks/fantomex-december-20/"
+        },
+        {
+          "archetypeId": "agatha-discards",
+          "name": "아가사 버리기",
+          "tier": 3,
+          "url": "https://marvelsnapzone.com/decks/agatha-discards-december-20/"
+        },
+        {
+          "archetypeId": "buffs",
+          "name": "버프",
+          "tier": 3,
+          "url": "https://marvelsnapzone.com/decks/buffs-december-20/"
+        },
+        {
+          "archetypeId": "rocks-and-cards",
+          "name": "바위·카드",
+          "tier": 3,
+          "url": "https://marvelsnapzone.com/decks/rocks-and-cards-december-20/"
+        },
+        {
+          "archetypeId": "afflict-miracle",
+          "name": "디버프 미라클",
+          "tier": 3,
+          "url": "https://marvelsnapzone.com/decks/afflict-miracle-december-20/"
+        },
+        {
+          "archetypeId": "ongoing-tribunal",
+          "name": "지속 트리뷰널",
+          "tier": 3,
+          "url": "https://marvelsnapzone.com/decks/ongoing-tribunal-december-20/"
+        },
+        {
+          "archetypeId": "4costs-2099",
+          "name": "2099 4코",
+          "tier": 3,
+          "url": "https://marvelsnapzone.com/decks/4costs-2099-december-20/"
+        },
+        {
+          "archetypeId": "created-discard",
+          "name": "생성 버리기",
+          "tier": 3,
+          "url": "https://marvelsnapzone.com/decks/created-discard-december-20/"
+        },
+        {
+          "archetypeId": "vampirism-rocks",
+          "name": "흡혈 바위",
+          "tier": 3,
+          "url": "https://marvelsnapzone.com/decks/vampirism-rocks-december-20/"
+        }
+      ]
     }
   ]
 }
