@@ -143,3 +143,14 @@ test('OTA schedule uses approximate PST conversion on the following KST day only
  assert.match(app,/ota-schedule' \? '경'/);
  assert.match(app,/신규 콘텐츠·OTA/);
 });
+
+test('V.225 season calendar uses scoped A concept surfaces without overriding semantic bands',()=>{
+ const css=readFileSync(new URL('../css/site.css',import.meta.url),'utf8').split('/* V.225')[1];
+ assert.ok(css);
+ assert.match(css,/#season \.calendar-day \{[\s\S]*?background:var\(--ui-card\)/);
+ assert.match(css,/#season \.calendar-day\[aria-pressed="true"\] \{[\s\S]*?border-color:var\(--ui-accent\)/);
+ assert.match(css,/#season \.calendar-filter\[data-tone\]\[aria-pressed="true"\] \{[\s\S]*?background:var\(--tone-surface\)/);
+ assert.match(css,/#season \.schedule-row\[data-tone\] \{ border-inline-start:3px solid var\(--tone-accent\)/);
+ assert.match(css,/#season \.calendar-day \{ min-height:44px/);
+ assert.doesNotMatch(css,/\.calendar-event-band\s*\{|\.calendar-week\s*\{|overflow:\s*hidden|text-overflow|line-clamp/);
+});
