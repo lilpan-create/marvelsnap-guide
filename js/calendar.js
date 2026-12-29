@@ -1,4 +1,4 @@
-import { scheduleTone } from './tones.js?v=117';
+import { scheduleTone } from './tones.js?v=dev';
 
 // Only explicit KST timestamps change a published date. A single timestamp
 // marks its own boundary day, not an inferred period using another time basis.

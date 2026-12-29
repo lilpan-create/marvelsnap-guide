@@ -1,4 +1,4 @@
-import { STORAGE_KEY, readPreferences, writePreferences } from './preferences.js?v=110';
+import { STORAGE_KEY, readPreferences, writePreferences } from './preferences.js?v=dev';
 
 // Same preference record as the guide; read the latest bookmarks/recent before
 // writing only a changed theme. If storage fails, retain the in-tab theme.
