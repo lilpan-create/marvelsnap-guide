@@ -41,7 +41,9 @@
       "note": "4풀 보상: Doom Witch",
       "url": "https://marvelsnap.helpshift.com/hc/en/3-marvel-snap/faq/715-limited-time-game-mode-grand-arena-1796500866/",
       "startsAt": "2026-12-05T04:00:00+09:00",
-      "endsAt": "2026-12-12T03:59:00+09:00"
+      "endsAt": "2026-12-12T03:59:00+09:00",
+      "mode": "arena",
+      "card": "DoomWitch"
     },
     {
       "id": "rush-1207",
@@ -64,7 +66,8 @@
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
       "startsAt": "2026-12-09T04:00:00+09:00",
       "timeBasis": "weekly-reset",
-      "timeSource": "https://marvelsnapzone.com/packs/"
+      "timeSource": "https://marvelsnapzone.com/packs/",
+      "card": "YelenaBelovaDoomsday"
     },
     {
       "id": "system",
@@ -115,7 +118,8 @@
       "endsAt": "2026-12-18T04:00:00+09:00",
       "timeBasis": "server-reset",
       "timeSource": "https://marvelsnapzone.com/events/",
-      "timeNote": "공식 시즌 공지의 예정 기간을 환산한 값이며 실제 운영 기간은 별도 확인되지 않음."
+      "timeNote": "공식 시즌 공지의 예정 기간을 환산한 값이며 실제 운영 기간은 별도 확인되지 않음.",
+      "mode": "team-clash"
     },
     {
       "id": "release-professor",
@@ -126,7 +130,8 @@
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
       "startsAt": "2026-12-16T04:00:00+09:00",
       "timeBasis": "weekly-reset",
-      "timeSource": "https://marvelsnapzone.com/packs/"
+      "timeSource": "https://marvelsnapzone.com/packs/",
+      "card": "ProfessorXDoomsday"
     },
     {
       "id": "winterverse",
@@ -159,7 +164,9 @@
       "url": "https://marvelsnap.helpshift.com/hc/en/3-marvel-snap/faq/723-limited-time-game-mode-draft/",
       "startsAt": "2026-12-18T05:00:00+09:00",
       "endsAt": "2027-01-03T04:59:00+09:00",
-      "timeNote": "상세 FAQ의 12:00 PT 기준. 공식 영상의 11:00 PT 표기와 불일치하여 FAQ 시각을 우선함."
+      "timeNote": "상세 FAQ의 12:00 PT 기준. 공식 영상의 11:00 PT 표기와 불일치하여 FAQ 시각을 우선함.",
+      "mode": "draft",
+      "card": "IncursionEvent"
     },
     {
       "id": "twitch",
@@ -376,6 +383,17 @@
       "startDate": "2027-01-04",
       "url": "https://marvelsnap.helpshift.com/hc/en/3-marvel-snap/faq/723-limited-time-game-mode-draft/",
       "endsAt": "2027-01-05T04:59:00+09:00"
+    },
+    {
+      "id": "season-end",
+      "kind": "시즌",
+      "title": "둠스데이: 해방 시즌 종료",
+      "startDate": "2027-01-05",
+      "url": "https://marvelsnapzone.com/season-passes/",
+      "endsAt": "2027-01-06T04:00:00+09:00",
+      "timeBasis": "server-reset",
+      "timeSource": "https://marvelsnapzone.com/season-passes/",
+      "timeNote": "공식 시즌 공지에는 종료일이 없어 마블스냅존 시즌 일정표의 날짜(1월 5일)를 한국 시간으로 환산했습니다."
     }
   ],
   "links": [
