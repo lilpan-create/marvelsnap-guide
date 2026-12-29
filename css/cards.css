@@ -222,7 +222,6 @@
 .book-page .book-card[data-type="skill"] .book-en { color:#111; }
 .book-page .book-skill-mark { justify-self:end; padding:.3rem .5rem; background:#111; color:#fff; border-radius:4px; font-size:.95rem; line-height:1.2; white-space:nowrap; }
 .book-page .book-synergy { white-space:normal; }
-.book-synergy p { margin:.15rem 0 .5rem; }
 .book-synergy strong { display:block; font-weight:750; }
 @media(max-width:26rem) { .book-page .book-card[data-type="skill"] .book-card-title { margin-inline:-.65rem; padding:.55rem .65rem; } }
 
@@ -232,3 +231,14 @@
 
 .book-credit { margin:0 0 1.2rem; font-size:.88rem; line-height:1.6; color:var(--muted); word-break:keep-all; }
 .book-page .book-credit a { display:inline-flex; align-items:center; min-height:44px; margin-block:-11px; color:inherit; font-weight:750; }
+
+/* Links between cards, and a single card view */
+.book-synergy-row { margin:.15rem 0 .5rem; }
+.book-synergy ul { display:flex; flex-wrap:wrap; gap:.35rem; margin:.25rem 0 0; padding:0; list-style:none; }
+.book-page .book-synergy a { display:inline-flex; align-items:center; min-height:44px; padding:0 .6rem; color:inherit; background:var(--ui-card); border:1.5px solid var(--book-line); border-radius:6px; font-weight:700; text-decoration:none; overflow-wrap:anywhere; }
+.book-page .book-synergy a:hover { text-decoration:underline; }
+.book-page .book-synergy a:focus-visible, .book-page .book-focus:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.book-focus { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem .8rem; margin:.5rem 0; scroll-margin-block-start:calc(var(--ui-header-height) + .75rem + env(safe-area-inset-top)); }
+.book-focus p { margin:0; font-weight:700; }
+.book-tools { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.4rem; }
+.book-page .book-link { display:block; width:100%; min-height:44px; margin-top:.5rem; padding:0 .6rem; font:inherit; color:#111; background:#fff; border:2px solid #111; border-radius:6px; }

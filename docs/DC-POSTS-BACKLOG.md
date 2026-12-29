@@ -134,7 +134,6 @@
 | [5풀 획득 우선순위 티어리스트 (+4풀)](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=664627) (12-14) | 등록된 획득 티어표(664671)와 내용이 겹치는지 확인 |
 | [카드별 대표덱 2](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=649691) (08-22) | 1편(643774)만 등록됨. 글 안에서 서로 연결되는지 확인 |
 | [덱 메이커 — 메타와 테크](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=666148) (12-23) | 등록된 시리즈 색인(665234)보다 늦게 올린 글. 색인에 있는지 확인 |
-| [스냅컴플·인게임·스냅존 호환용 카드 코드](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=665242) (12-18) | 카드 521종의 이름과 검색 코드. PR #16 덱 만들기와 겹치는지 확인 |
 | [둠스데이 캘린더](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=662924) (12-01) | 시즌 캘린더 대조용. 12월이 지나면 가치가 떨어짐 |
 | [유체이탈 판정](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=636672) (04-08) | 카드 판정. 현재도 같은지 게임에서 확인 |
 
@@ -171,6 +170,7 @@
 
 - 「스냅존&언탭 긁」 주간 글: 덱 통계의 원자료가 외부 사이트이고 사용 문의 답변을 기다리는 중이다. 기존처럼 외부 링크로 둔다.
 - 8월 티어표(648168)와 개인 덱 공유 글: 시점이 지난 자료다.
+- 카드 코드 표(665242): V.308 덱 만들기의 규칙 검사에 이미 쓰였다.
 - 잡담, 질문, 이벤트 추첨 글.
 
 ## 6. 확인 범위

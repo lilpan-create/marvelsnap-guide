@@ -124,3 +124,36 @@ export function paginateCards(cards, requestedPage=1) {
   const page=Math.max(1,Math.min(Number.isSafeInteger(requestedPage)?requestedPage:1,pages));
   return {page,pages,items:cards.slice((page-1)*pageSize,page*pageSize)};
 }
+
+// Search settings live in the address fragment, so a link opens the same list.
+export const SORTS=['cost','cost-high','power-high','power','release-new','release-old','name'];
+export function viewHash({query='',sort='cost',chosen={},card=''}={}){
+  const out=new URLSearchParams();
+  if(card)out.set('card',card);
+  else{
+    if(query.trim())out.set('q',query.trim());
+    for(const k of Object.keys(facets))for(const v of chosen[k]??[])out.append(k,v);
+    if(sort!=='cost')out.set('sort',sort);
+  }
+  const text=out.toString();return text?'#'+text:'';
+}
+// Unknown names and values are dropped. Ordinary fragments such as #main give null.
+export function readView(hash,cards){
+  if(!/^#[a-zA-Z]+=/.test(hash??''))return null;
+  const input=new URLSearchParams(hash.slice(1)),options=facetOptions(cards),chosen={};
+  const card=cards.find(c=>c.id.toLowerCase()===(input.get('card')??'').toLowerCase())?.id??'';
+  for(const k of Object.keys(facets)){
+    const known=new Set(options[k].map(o=>o.value)),list=[...new Set(input.getAll(k))].filter(v=>known.has(v));
+    if(list.length)chosen[k]=k==='type'?list.slice(0,1):list;
+  }
+  return {card,query:(input.get('q')??'').slice(0,100),sort:SORTS.includes(input.get('sort'))?input.get('sort'):'cost',chosen};
+}
+// Splits a synergy line into its reason and names, with the card id where one matches.
+export function synergyRows(text,cards){
+  const ids=new Map(cards.flatMap(c=>[[c.nameEn,c.id],[c.nameKo,c.id]]));
+  return text.split('\n').filter(Boolean).map(line=>{
+    const at=line.indexOf(': ');
+    if(at<0)return {reason:'',names:[{name:line,id:''}]};
+    return {reason:line.slice(0,at),names:line.slice(at+2).split(', ').map(name=>({name,id:ids.get(name)??''}))};
+  });
+}

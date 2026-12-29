@@ -32,7 +32,7 @@ test('unavailable or write-blocked storage still allows toggling in the current 
  }
 });
 test('all tool pages share seven header destinations and five bottom tabs, category context preserved',()=>{
- for(const file of ['cards','currency','meta','ota','patch-notes']) {
+ for(const file of ['cards','currency','meta','ota','patch-notes','deck']) {
   const html=readFile(file+'.html');
   const header=html.match(/<nav aria-label="주 메뉴" class="page-nav">([\s\S]*?)<\/nav>/)[1];
   const tabs=html.match(/<nav class="mobile-tabs"[^>]*>([\s\S]*?)<\/nav>/)[1];
