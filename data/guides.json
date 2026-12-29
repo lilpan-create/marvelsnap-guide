@@ -942,6 +942,202 @@
         "원작 해설",
         "코믹스 캐릭터"
       ]
+    },
+    {
+      "id": "dc-667230",
+      "title": "2027 이전 공략 모음",
+      "description": "공략 74편 분류별 링크 모음",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667230",
+      "categories": [
+        "strategy"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-12-29T12:29:16+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "reference-index",
+      "freshnessNote": "공략 74편을 7개 분류로 묶은 색인. 각 글의 카드 수치와 메타는 작성 당시 기준.",
+      "display": {
+        "title": "2027 이전 공략 모음 (74편)",
+        "description": "입문, 덱 구성, 아키타입, 카드 메커니즘, 게임 모드, 재화, 편의 기능의 일곱 가지로 나눠 2027년 이전에 올라온 공략 74편을 모은 색인.",
+        "context": "2026.12.29 게시 · 공략 색인",
+        "preview": "입문부터 아키타입·재화까지 공략 74편 링크"
+      },
+      "aliases": [
+        "공략 색인",
+        "아키타입 공략",
+        "공략 링크"
+      ]
+    },
+    {
+      "id": "dc-646982",
+      "title": "모르면 당하는 시니스터 공략",
+      "description": "시니스터 식스 운영과 마무리",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=646982",
+      "categories": [
+        "strategy"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-07-31T03:57:43+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-07-31 작성. 카드 수치와 상성은 작성 당시 기준.",
+      "display": {
+        "title": "시니스터 식스 덱 공략",
+        "description": "시니스터 식스 덱에서 패스트볼 스페셜과 아다만티움 주입을 찾는 방법, 마지막 턴의 순서와 자리 배치, 스냅할 때와 상성을 설명하는 공략.",
+        "context": "2026.07.31 게시 · 덱 공략",
+        "preview": "마지막 턴 순서·자리 배치·스냅 시점"
+      },
+      "aliases": [
+        "시니스터 식스",
+        "시니덱",
+        "패스트볼 스페셜"
+      ]
+    },
+    {
+      "id": "dc-646482",
+      "title": "◻ 하에볼 파헤치기 ◻",
+      "description": "하이 에볼루셔너리 덱 갈래와 운영",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=646482",
+      "categories": [
+        "strategy"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-07-26T00:53:11+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-07-26 작성. 카드 수치와 덱 사례는 작성 당시 기준.",
+      "display": {
+        "title": "하에볼 파헤치기",
+        "description": "에너지를 남기는 구성과 상대 파워를 깎는 구성을 나눠 하이 에볼루셔너리 덱의 핵심 카드와 마무리, 추가로 넣을 카드를 설명하는 아키타입 공략.",
+        "context": "2026.07.26 게시 · 아키타입 공략",
+        "preview": "에너지 남기기·파워 깎기 구성과 마무리"
+      },
+      "aliases": [
+        "하이 에볼루셔너리",
+        "하에볼덱",
+        "무능력"
+      ]
+    },
+    {
+      "id": "dc-634649",
+      "title": "◻ 세레 파헤치기 ◻",
+      "description": "세레브로 파워별 구성",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=634649",
+      "categories": [
+        "strategy"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-03-15T16:59:06+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-03-15 작성. 기준 파워별 카드의 현재 수치는 카드 도감에서 확인 필요.",
+      "display": {
+        "title": "세레브로 파헤치기",
+        "description": "같은 파워로 맞추는 세레브로 덱을 기준 파워 2부터 6까지 나눠, 각각 넣기 좋은 카드와 장단점을 비교하는 아키타입 공략.",
+        "context": "2026.03.15 게시 · 아키타입 공략",
+        "preview": "기준 파워 2~6별 구성과 장단점"
+      },
+      "aliases": [
+        "세레브로",
+        "세레덱",
+        "3공 세레"
+      ]
+    },
+    {
+      "id": "dc-629250",
+      "title": "◻ 좀비 파헤치기 ◻",
+      "description": "좀비 덱 필수 조합과 갈래",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629250",
+      "categories": [
+        "strategy"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-01-17T21:25:16+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-01-17 작성. 좀비 카드의 비용과 파워가 이후 바뀌었을 수 있음.",
+      "display": {
+        "title": "좀비 파헤치기",
+        "description": "헝거와 좀비 자이언트맨을 중심으로 좀비 덱의 최소 구성을 소개하고, 함께 쓰는 카드에 따라 갈리는 덱 종류와 마무리 방법을 다루는 아키타입 공략.",
+        "context": "2026.01.17 게시 · 아키타입 공략",
+        "preview": "필수 조합과 갈래별 마무리 방법"
+      },
+      "aliases": [
+        "좀비덱",
+        "헝거",
+        "좀비 자이언트맨"
+      ]
+    },
+    {
+      "id": "dc-625105",
+      "title": "◻ 네거 파헤치기 ◻",
+      "description": "미스터 네거티브 덱 다섯 갈래",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=625105",
+      "categories": [
+        "strategy"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2025-12-05T23:46:03+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2025-12-05 작성. 카드 수치와 메타는 작성 당시 기준.",
+      "display": {
+        "title": "네거티브 파헤치기",
+        "description": "미스터 네거티브 덱을 출현, 지속, 파괴, 템포, 맨스파이더의 다섯 갈래로 나눠 핵심 카드와 운영 요령을 설명하는 아키타입 공략.",
+        "context": "2025.12.05 게시 · 아키타입 공략",
+        "preview": "출현·지속·파괴·템포·맨스파이더 갈래"
+      },
+      "aliases": [
+        "미스터 네거티브",
+        "네거덱",
+        "라보나"
+      ]
+    },
+    {
+      "id": "dc-623202",
+      "title": "◻ 위칸 파헤치기 ◻",
+      "description": "위칸 덱 에너지 활용과 구성",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=623202",
+      "categories": [
+        "strategy"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2025-11-16T23:01:44+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2025-11-16 작성. 카드 수치와 메타는 작성 당시 기준.",
+      "display": {
+        "title": "위칸 파헤치기",
+        "description": "6비용 카드를 넣을지에 따라 위칸 덱의 구성을 나누고, 늘어난 에너지를 남기지 않고 쓰는 방법과 잘 맞는 카드를 설명하는 아키타입 공략.",
+        "context": "2025.11.16 게시 · 아키타입 공략",
+        "preview": "6비용 채용 여부에 따른 구성과 에너지 활용"
+      },
+      "aliases": [
+        "위칸덱",
+        "퀵실버",
+        "에너지 활용"
+      ]
     }
   ],
   "placements": [
@@ -1091,6 +1287,55 @@
       "title": "4, 5풀 없는 복귀/뉴비 추천 덱 - 3",
       "description": "3풀 이하 덱 모음 (1·2편 링크 포함)",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644250"
+    },
+    {
+      "id": "dc-667230",
+      "category": "strategy",
+      "title": "2027 이전 공략 모음",
+      "description": "공략 74편 분류별 링크 모음",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667230"
+    },
+    {
+      "id": "dc-646982",
+      "category": "strategy",
+      "title": "모르면 당하는 시니스터 공략",
+      "description": "시니스터 식스 운영과 마무리",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=646982"
+    },
+    {
+      "id": "dc-646482",
+      "category": "strategy",
+      "title": "◻ 하에볼 파헤치기 ◻",
+      "description": "하이 에볼루셔너리 덱 갈래와 운영",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=646482"
+    },
+    {
+      "id": "dc-634649",
+      "category": "strategy",
+      "title": "◻ 세레 파헤치기 ◻",
+      "description": "세레브로 파워별 구성",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=634649"
+    },
+    {
+      "id": "dc-629250",
+      "category": "strategy",
+      "title": "◻ 좀비 파헤치기 ◻",
+      "description": "좀비 덱 필수 조합과 갈래",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629250"
+    },
+    {
+      "id": "dc-625105",
+      "category": "strategy",
+      "title": "◻ 네거 파헤치기 ◻",
+      "description": "미스터 네거티브 덱 다섯 갈래",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=625105"
+    },
+    {
+      "id": "dc-623202",
+      "category": "strategy",
+      "title": "◻ 위칸 파헤치기 ◻",
+      "description": "위칸 덱 에너지 활용과 구성",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=623202"
     },
     {
       "id": "dc-662855",
