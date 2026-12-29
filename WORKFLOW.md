@@ -4,7 +4,7 @@
 
 ## 현재 상태
 
-- 공개 버전: V.303 (2026-12-29). [사이트](https://lilpan-create.github.io/marvelsnap-guide/) · [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)
+- 공개 버전: V.304 (2026-12-29). [사이트](https://lilpan-create.github.io/marvelsnap-guide/) · [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)
 - 디자인: B 코믹 패널. 규격은 [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md).
 - 공개 카드 자료: 0장. 이용 허가 전에는 외부 카드 자료와 개인 자료를 저장소에 넣지 않는다.
 
@@ -29,12 +29,14 @@
 
 | 작업 | 진행도 | 상태 | 남은 일 |
 |---|---:|---|---|
-| V.303 도구 탭 B 코믹 패널 통일 | 4/6 | 일부 완료 | PR #8. 작은 제목 크기를 누르던 옛 규칙 제거, 실제 화면 검증 완료. 병합과 공개 확인이 남음. |
+| V.304 상세 페이지 B 코믹 패널 통일 | 4/6 | 일부 완료 | PR #9, #10, #11. 320, 390, 1280px와 두 테마의 실제 화면 검증 완료. 병합과 공개 확인이 남음. |
+| V.303 도구 탭 B 코믹 패널 통일 | 5/6 | 일부 완료 | PR #8 병합, 배포, 공개 버전 확인 완료. 실제 휴대폰 확인이 남음. |
 | V.302 카드 도감 캐릭터·스킬 구분 | 5/6 | 일부 완료 | PR #7 병합, 배포, 공개 버전 확인 완료. 실제 휴대폰 확인이 남음. |
 | V.301 공략 탭 B 코믹 패널 통일 | 5/6 | 일부 완료 | PR #6 병합, 배포, 공개 버전 확인 완료. 실제 휴대폰 확인이 남음. |
 | V.233 B 코믹 홈과 시즌 캘린더 | 5/6 | 일부 완료 | PR #3 병합, 배포, 공개 버전 확인 완료. 실제 휴대폰의 화면과 터치 확인이 남음. |
 | V.231 카드 도감 | 5/6 | 일부 완료 | 실제 휴대폰 확인이 남음. |
-| 카드 자료 공개 허가 | 3/6 | 차단 | SnapComplete, DotGG(Marvel Snap Zone), 공식 크리에이터팀의 답장 대기. Snap.Fan은 메일이 반송되어 X로 문의해야 함. |
+| 카드 자료 공개 허가 | 3/6 | 일부 완료 | SnapComplete 기본 카드 자료는 2026-12-29 운영자 수신 회신으로 사이트·GitHub 사용 허가 확인(출처 링크 필수). DotGG(Marvel Snap Zone), 공식 크리에이터팀의 답장 대기. Snap.Fan은 메일이 반송되어 X로 문의해야 함. |
+| SnapComplete 기본 카드 자료 등록 (별도) | 1/6 | 진행 중 | [제공 JSON](https://snapcomplete.com/data/v1/cards.json)의 released·collectible 필터 및 ID/수치/출시일 대조, [출처](https://snapcomplete.com) 링크·자체 효과 요약·검증 기준 확인 후 별도 등록. 개인 자료·이미지·효과 원문·외부 통계는 제외하며 실제 자료 등록/병합은 별도 승인. |
 | 카드 도감 자료 등록 | 4/6 | 차단 | [등록 절차](CARD-CATALOG-INTAKE.md)와 검사 도구는 준비됨. 자료 허가와 최신 수치 확인이 필요. |
 
 ## 남은 확인과 보류

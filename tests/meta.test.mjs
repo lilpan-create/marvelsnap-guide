@@ -71,14 +71,19 @@ test('weekly deck archive is distinct from public statistics and author evaluati
  assert.doesNotMatch(section,/data-deck-code|data-win-rate|data-cube-average/);
 });
 
-test('V.229 presentation keeps public records, tier changes, and draft controls separately styled',()=>{
+test('B comic presentation keeps public records, tier changes, and draft controls separately styled',()=>{
  const html=readFileSync(new URL('../meta.html',import.meta.url),'utf8');
- const css=readFileSync(new URL('../css/meta.css',import.meta.url),'utf8').split('/* V.229')[1];
+ const css=readFileSync(new URL('../css/meta.css',import.meta.url),'utf8');
  assert.match(html,/meta\.css\?v=dev/);
  for(const id of ['eval-public','eval-save','eval-drafts','eval-leave-dialog','weekly-report','meta-records','meta-import']) assert.match(html,new RegExp('id="'+id+'"'));
- for(const item of ['.meta-panel','.weekly-tier','.eval-tier','.eval-attribution','.meta-metric','.eval-draft-tools','#eval-leave-dialog','var(--ui-primary)','var(--surface-inset)','var(--ui-border)','var(--ui-control-size)']) assert.ok(css.includes(item),item);
+ for(const item of ['.meta-panel','.weekly-tier','.eval-tier','.eval-attribution','.meta-metric','.eval-draft-tools','#eval-leave-dialog','var(--comic-yellow)','var(--comic-paper)','var(--comic-panel-border)','var(--comic-panel-shadow)']) assert.ok(css.includes(item),item);
  assert.match(css,/weekly-change\[data-change="rise"\]\s*\{ color:var\(--meta-rise\)/);
  assert.match(css,/weekly-change\[data-change="fall"\]\s*\{ color:var\(--meta-fall\)/);
  assert.match(css,/\.eval-attribution\s*\{ font-size:\.8rem/);
  assert.match(css,/:root\[data-theme="light"\] \.meta-page/);
+ assert.match(css,/--meta-small-title:23px/);
+ assert.match(css,/--meta-small-title:20px/);
+ assert.match(css,/\.meta-page details\[open\] > summary \{[^}]*background:var\(--comic-yellow\)/);
+ assert.match(css,/\.meta-page #meta-import\[open\] > summary \{[^}]*background:var\(--comic-yellow\)/);
+ assert.match(css,/\.meta-page \.meta-error \{[^}]*color:var\(--meta-alert\)/);
 });
