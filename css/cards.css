@@ -193,10 +193,8 @@
 .book-page .book-stat { border:2px solid var(--book-line); padding:.15rem; }
 .book-page .book-stat small { font-size:.75rem; color:inherit; }
 .book-page .book-stat strong { font-size:1.55rem; line-height:1.2; font-weight:400; }
-.book-page .book-power-none { background:var(--surface-inset); color:inherit; }
-.book-page .book-power-none strong { font-size:1.05rem; line-height:1.75; white-space:nowrap; }
 .book-page .book-cost { background:#1f4fd8; color:#fff; }
-.book-page .book-power:not(.book-power-none) { background:#f5a300; color:#111; }
+.book-page .book-power { background:#f5a300; color:#111; }
 :root .book-page .book-stat strong { color:inherit; }
 .book-page .book-effect { background:none; border:0; padding:0; }
 .book-page .book-tags li { font-size:.8rem; border:1.5px solid var(--book-line); background:var(--surface-inset); color:inherit; }
@@ -209,3 +207,21 @@
   .book-page .book-result-head { padding:0; border:0; }
 }
 #book-more-count { margin-inline-start:.4rem; color:var(--muted); }
+
+/* Characters and skills */
+.book-types { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); margin-top:.75rem; }
+.book-page .book-type { border-radius:0; padding:0 .4rem; font-weight:800; }
+.book-page .book-type:not(:first-child) { border-inline-start:0; }
+.book-page .book-type:first-child { border-radius:6px 0 0 6px; }
+.book-page .book-type:last-child { border-radius:0 6px 6px 0; }
+.book-page .book-type:active:not(:disabled) { transform:none; }
+.book-type small { margin-inline-start:.35rem; font-weight:500; opacity:.8; }
+.book-page .book-type[aria-pressed="true"] { background:var(--book-yellow); color:#111; }
+.book-page .book-card[data-type="skill"] { padding-top:0; }
+.book-page .book-card[data-type="skill"] .book-card-title { margin-inline:-.8rem; padding:.6rem .8rem; background:#5bc8f5; color:#111; border-bottom:3px solid var(--book-line); border-radius:3px 3px 0 0; }
+.book-page .book-card[data-type="skill"] .book-en { color:#111; }
+.book-page .book-skill-mark { justify-self:end; padding:.3rem .5rem; background:#111; color:#fff; border-radius:4px; font-size:.95rem; line-height:1.2; white-space:nowrap; }
+.book-page .book-synergy { white-space:normal; }
+.book-synergy p { margin:.15rem 0 .5rem; }
+.book-synergy strong { display:block; font-weight:750; }
+@media(max-width:26rem) { .book-page .book-card[data-type="skill"] .book-card-title { margin-inline:-.65rem; padding:.55rem .65rem; } }

@@ -49,7 +49,7 @@ export function parseLocal(input) {
 const normalize = value => String(value??'').normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 // Filter order follows the operator's catalog specification.
 export const POWER_GROUPS=['0 이하','1','2','3','4','5','6','7','8','9','10 이상','없음'];
-export const TYPE_LABELS={character:'캐릭터',skill:'기술'};
+export const TYPE_LABELS={character:'캐릭터',skill:'스킬'};
 const KEYWORDS=['출현','지속','활성화','턴 종료','턴 시작','버려졌을 때','파괴되었을 때','게임 시작','목표','합체','빨리뽑기','이동 가능','무리','강화'];
 const ABILITIES=['이동','파괴','버리기','무능력','게임 종료','생성 (손)','생성 (덱)','생성 (필드)','파워 감소','제외','훔치기','비용 감소','비용 증가','추가 에너지','최대 에너지','복사','텍스트 복사·변경','텍스트 제거','감염','변신'];
 const ACQUISITION=['시리즈 1','시리즈 2','시리즈 3','시리즈 4','시리즈 5'];

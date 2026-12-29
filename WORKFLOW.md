@@ -4,7 +4,7 @@
 
 ## 현재 상태
 
-- 공개 버전: V.233 (2026-12-29). [사이트](https://lilpan-create.github.io/marvelsnap-guide/) · [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)
+- 공개 버전: V.302 (2026-12-29). [사이트](https://lilpan-create.github.io/marvelsnap-guide/) · [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)
 - 디자인: B 코믹 패널. 규격은 [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md).
 - 공개 카드 자료: 0장. 이용 허가 전에는 외부 카드 자료와 개인 자료를 저장소에 넣지 않는다.
 
@@ -29,8 +29,8 @@
 
 | 작업 | 진행도 | 상태 | 남은 일 |
 |---|---:|---|---|
-| V.301 공략 탭 B 코믹 패널 통일 | 3/6 | 일부 완료 | 제목 위 8px 여백 및 선택 컨트롤 우선순위 수정. 전체 JS 165개·Python 74개 테스트와 데이터 검증 통과. 실제 320/390/1280px 밝은·어두운 테마 화면 검증 및 승인된 병합·배포 대기. |
-| V.300 CSS와 문서 정리 | 4/6 | 일부 완료 | 화면 변화 없이 안 쓰는 CSS를 지우고 검토 문서를 `docs/`로 모음. 운영자 승인과 병합이 남음. `data/guides.json`은 원문 문구와 화면용 문구를 따로 보존하는 구조라 그대로 둠. |
+| V.302 카드 도감 캐릭터·스킬 구분 | 4/6 | 일부 완료 | PR #7. 전환 버튼, 스킬 카드 표시, 시너지 줄 나눔. 병합과 공개 확인이 남음. |
+| V.301 공략 탭 B 코믹 패널 통일 | 5/6 | 일부 완료 | PR #6 병합, 배포, 공개 버전 확인 완료. 실제 휴대폰 확인이 남음. |
 | V.233 B 코믹 홈과 시즌 캘린더 | 5/6 | 일부 완료 | PR #3 병합, 배포, 공개 버전 확인 완료. 실제 휴대폰의 화면과 터치 확인이 남음. |
 | V.231 카드 도감 | 5/6 | 일부 완료 | 실제 휴대폰 확인이 남음. |
 | 카드 자료 공개 허가 | 3/6 | 차단 | SnapComplete, DotGG(Marvel Snap Zone), 공식 크리에이터팀의 답장 대기. Snap.Fan은 메일이 반송되어 X로 문의해야 함. |
