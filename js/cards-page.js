@@ -1,25 +1,38 @@
-import {parseCatalog,parseLocal,selectCards,filterOptions,displayValue,roleTitle,paginateCards} from './cards.js?v=231';
+import {parseCatalog,parseLocal,selectCards,facetOptions,TYPE_LABELS,displayValue,roleTitle,paginateCards} from './cards.js?v=231';
 const $=id=>document.getElementById(id);
-const keys=['power','series','tag','role'];
+const FACETS={energy:'에너지',powerGroup:'파워',type:'카드 유형',keywords:'키워드',abilities:'능력',acquisition:'출처'};
+const keys=Object.keys(FACETS);
+let chosen={};
+const facetLabel=(k,v)=>k==='type'?TYPE_LABELS[v]??v:v;
 const SAVED_KEY='marvelsnap-guide:v1:card-catalog';
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node;};
 const maxSize=8*1024*1024;
 let published={cards:[]},active=published,local=false,page=1;
-let requestId=0,cost='',saved=false;
+let requestId=0,saved=false;
 function error(message){$('book-error').textContent=message;$('book-error').hidden=!message;}
 function status(message){$('book-status').textContent=message;$('book-status').hidden=!message;}
 function fillOptions(){
-  const values=filterOptions(active.cards);
-  $('book-costs').replaceChildren(...['',...values.cost].map(v=>{
-    const chip=el('button','book-cost-chip',v||'전체');chip.type='button';chip.dataset.cost=v;
-    chip.setAttribute('aria-label',v?'비용 '+v:'모든 비용');return chip;
-  }));
-  for(const k of keys){const sel=$('book-'+k);sel.replaceChildren(new Option('전체',''),...values[k].map(v=>new Option(k==='role'?roleTitle(v):v,v)));}
+  const values=facetOptions(active.cards);
+  for(const k of keys){
+    const box=$('facet-'+k);box.hidden=!values[k].length;
+    const head=el('h3','',FACETS[k]);head.id='facet-title-'+k;
+    if(k==='keywords'||k==='abilities')head.append(el('small','',' 고른 것을 모두 가진 카드'));
+    const group=el('div','book-chips');group.setAttribute('role','group');group.setAttribute('aria-labelledby',head.id);
+    group.append(...values[k].map(({value,count})=>{
+      const chip=el('button','book-chip',facetLabel(k,value));chip.type='button';chip.dataset.facet=k;chip.dataset.value=value;
+      chip.setAttribute('aria-label',FACETS[k]+' '+facetLabel(k,value)+', '+count+'장');
+      if(k!=='energy')chip.append(el('small','',String(count)));return chip;
+    }));
+    box.replaceChildren(head,group);
+  }
+}
+function toggleFacet(k,v){
+  const list=chosen[k]??[];
+  chosen={...chosen,[k]:list.includes(v)?list.filter(x=>x!==v):[...list,v]};page=1;render();
 }
 function clearFilters(){
-  $('book-query').value='';$('book-sort').value='name';
-  for(const k of keys)$('book-'+k).value='';
-  cost='';page=1;
+  $('book-query').value='';$('book-sort').value='cost';
+  chosen={};page=1;
 }
 function stat(label,value,cls){
   const wrapper=el('div','book-stat '+cls);wrapper.append(el('small','',label),el('strong','',displayValue(value)));return wrapper;
@@ -29,10 +42,12 @@ function renderCard(c){
   const heading=el('div','book-card-title');
   const names=el('div','book-name');names.append(el('h2','',c.nameKo||c.nameEn));
   if(c.nameKo&&c.nameEn)names.append(el('p','book-en',c.nameEn));
-  heading.append(stat('비용',c.cost,'book-cost'),names,stat('파워',c.power,'book-power'));
+  heading.append(stat('에너지',c.cost,'book-cost'),names,stat('파워',c.power===null&&c.type==='skill'?'없음':c.power,c.type==='skill'?'book-power book-power-none':'book-power'));
   card.append(heading);if(c.effectSummary)card.append(el('p','book-effect',c.effectSummary));
-  if(c.series)card.append(el('div','book-series',c.series));
-  const tags=[...new Set([...c.tags,...c.roles.map(roleTitle),...c.archetypes])];
+  const origin=[c.type==='skill'?'기술 카드':'',...(c.acquisition.length?c.acquisition:[c.series]),c.releasedDate&&c.releasedDate.replaceAll('-','.')+' 출시'].filter(Boolean);
+  if(origin.length)card.append(el('div','book-series',origin.join(' · ')));
+  const own=[...c.keywords,...c.abilities];
+  const tags=[...new Set([...(own.length?own:c.tags),...c.roles.map(roleTitle),...c.archetypes])];
   if(tags.length){const ul=el('ul','book-tags');for(const v of tags)ul.append(el('li','',v));card.append(ul);}
   const info=[['시너지',c.synergies],['제약 조건',c.constraints],['카운터',c.counter],['기존 티어',c.tier],['기준일',c.observedDate]].filter(([,v])=>v);
   if(info.length){
@@ -42,8 +57,7 @@ function renderCard(c){
   return card;
 }
 function render(){
-  const filters={query:$('book-query').value,sort:$('book-sort').value,cost};
-  for(const k of keys)filters[k]=$('book-'+k).value;
+  const filters={query:$('book-query').value,sort:$('book-sort').value,facets:chosen};
   const found=selectCards(active.cards,filters);
   const pagination=paginateCards(found,page);page=pagination.page;
   $('book-list').replaceChildren(...pagination.items.map(renderCard));
@@ -52,10 +66,15 @@ function render(){
   $('book-start').hidden=!empty;$('book-load').hidden=empty;$('book-controls').hidden=empty;$('book-result-head').hidden=empty;
   $('book-empty').hidden=empty||found.length>0;
   $('book-empty').textContent='검색 조건에 맞는 카드가 없습니다. 필터를 초기화해 보세요.';
-  for(const chip of $('book-costs').children)chip.setAttribute('aria-pressed',String(chip.dataset.cost===cost));
-  const extra=keys.filter(k=>filters[k]).length;
+  for(const chip of document.querySelectorAll('.book-chip'))chip.setAttribute('aria-pressed',String((chosen[chip.dataset.facet]??[]).includes(chip.dataset.value)));
+  const picked=keys.flatMap(k=>(chosen[k]??[]).map(v=>[k,v])),extra=picked.filter(([k])=>k!=='energy').length;
   $('book-more-count').textContent=extra?' '+extra+'개 적용':'';
-  $('book-clear').disabled=!(filters.query||cost||extra||filters.sort!=='name');
+  $('book-chosen').hidden=!picked.length;
+  $('book-chosen').replaceChildren(...picked.map(([k,v])=>{
+    const li=el('li'),off=el('button','',(k==='energy'||k==='powerGroup'?FACETS[k]+' ':'')+facetLabel(k,v)+' ×');
+    off.type='button';off.dataset.facet=k;off.dataset.value=v;off.setAttribute('aria-label',FACETS[k]+' '+facetLabel(k,v)+' 필터 빼기');li.append(off);return li;
+  }));
+  $('book-clear').disabled=!(filters.query||picked.length);
   for(const suffix of ['', '-top']){
     $('book-pagination'+suffix).hidden=pagination.pages<=1;
     $('book-page-number'+suffix).textContent=page+' / '+pagination.pages;
@@ -115,10 +134,10 @@ $('book-file').addEventListener('change',async event=>{
 $('book-apply').addEventListener('click',()=>{++requestId;try{loadText($('book-json').value);$('book-json').value='';$('book-import').open=false;}catch(err){error(err instanceof SyntaxError?'올바른 JSON을 입력해 주세요.':err.message);}});
 $('book-reset').addEventListener('click',()=>{++requestId;activate(published,false);$('book-json').value='';status('');});
 $('book-save').addEventListener('click',toggleSaved);
-$('book-costs').addEventListener('click',event=>{const chip=event.target.closest('[data-cost]');if(chip){cost=chip.dataset.cost;page=1;render();}});
+$('book-controls').addEventListener('click',event=>{const chip=event.target.closest('[data-facet]');if(chip)toggleFacet(chip.dataset.facet,chip.dataset.value);});
 $('book-clear').addEventListener('click',()=>{clearFilters();render();});
 $('book-query').addEventListener('input',()=>{page=1;render();});
-for(const k of [...keys,'sort'])$('book-'+k).addEventListener('change',()=>{page=1;render();});
+$('book-sort').addEventListener('change',()=>{page=1;render();});
 for(const suffix of ['', '-top']){
   $('book-prev'+suffix).addEventListener('click',()=>changePage(-1));
   $('book-next'+suffix).addEventListener('click',()=>changePage(1));

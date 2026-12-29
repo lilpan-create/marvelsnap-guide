@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {parseCatalog,parseLocal,selectCards,filterOptions,displayValue,paginateCards} from '../js/cards.js';
+import {parseCatalog,parseLocal,selectCards,filterOptions,displayValue,paginateCards,facetOptions,powerGroup} from '../js/cards.js';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const fixture={schemaVersion:1,kind:'private-card-catalog',cards:[
 {id:'zero',nameKo:'테스트 A',nameEn:'Test A',aliases:['별칭'],cost:0,power:-2,series:'5',tags:['출현'],roles:['tech'],effectSummary:'테스트 효과'},
@@ -92,4 +92,19 @@ test('V.231 saves only on request and guides an empty catalog',()=>{
  assert.ok(app.includes("$('book-save').addEventListener('click',toggleSaved);"));
  const {cards}=parseLocal(fixture);
  assert.deepEqual(parseCatalog(JSON.parse(JSON.stringify({schemaVersion:1,kind:'private-card-catalog',cards}))).cards,cards);
+});
+
+test('operator filter groups, skill power and release sorting',()=>{
+ const make=(id,over)=>({id,nameKo:id,nameEn:id,cost:1,power:1,type:'character',...over});
+ const {cards}=parseLocal({schemaVersion:1,kind:'private-card-catalog',cards:[
+  make('neg',{power:-8,keywords:['출현'],abilities:['이동'],releasedDate:'2026-12-01'}),make('zero',{power:0,cost:9}),
+  make('ten',{power:10,keywords:['출현','지속'],abilities:['이동','파괴'],releasedDate:'2026-12-15'}),make('skill',{power:null,type:'skill',abilities:['제외']}),make('unknown',{power:null})]});
+ const ids=f=>selectCards(cards,{sort:'name',facets:f}).map(c=>c.id);
+ assert.deepEqual(ids({powerGroup:['0 이하']}),['neg','zero']);assert.deepEqual(ids({powerGroup:['10 이상','없음']}),['skill','ten']);
+ assert.deepEqual(ids({keywords:['출현','지속']}),['ten']);assert.deepEqual(ids({abilities:['이동'],keywords:['출현']}),['neg','ten']);
+ assert.deepEqual(ids({energy:['9'],type:['character']}),['zero']);assert.equal(powerGroup(cards.find(c=>c.id==='unknown')),null);
+ assert.deepEqual(selectCards(cards,{sort:'release-new'}).slice(0,2).map(c=>c.id),['ten','neg']);
+ assert.deepEqual(selectCards(cards,{sort:'release-old'}).slice(0,2).map(c=>c.id),['neg','ten']);
+ assert.deepEqual(facetOptions(cards).powerGroup.map(x=>x.value),['0 이하','10 이상','없음']);
+ assert.throws(()=>parseLocal({schemaVersion:1,kind:'private-card-catalog',cards:[make('bad',{type:'token'})]}));
 });

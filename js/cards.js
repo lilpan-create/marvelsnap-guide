@@ -12,7 +12,9 @@ function checkRecord(r, published) {
     if(r[k]!=null && !label(r[k], 20000)) throw Error('카드 문자열 형식을 확인해 주세요.');
   if(!text(r.nameKo) && !text(r.nameEn)) throw Error('카드 이름을 입력해 주세요.');
   for(const k of ['cost','power']) if(r[k]!=null && number(r[k])===null) throw Error('비용과 파워는 정수 또는 null이어야 합니다.');
-  for(const k of ['aliases','tags','roles','archetypes']) if(r[k]!=null && (!Array.isArray(r[k])||r[k].length>100||!r[k].every(x=>label(x,500)))) throw Error('카드 분류 형식을 확인해 주세요.');
+  if(r.type!=null && !['character','skill'].includes(r.type)) throw Error('카드 유형을 확인해 주세요.');
+  if(r.releasedDate!=null && !date(r.releasedDate)) throw Error('출시일 형식을 확인해 주세요.');
+  for(const k of ['aliases','tags','roles','archetypes','keywords','abilities','acquisition']) if(r[k]!=null && (!Array.isArray(r[k])||r[k].length>100||!r[k].every(x=>label(x,500)))) throw Error('카드 분류 형식을 확인해 주세요.');
   if(r.observedDate!=null && !date(r.observedDate)) throw Error('기준일 형식을 확인해 주세요.');
   if(published){
     const s=r.rights;
@@ -21,7 +23,7 @@ function checkRecord(r, published) {
   return {
     id:text(r.id), nameKo:text(r.nameKo),nameEn:text(r.nameEn),aliases:list(r.aliases),cost:number(r.cost),power:number(r.power),series:text(r.series),
     effectSummary:text(r.effectSummary),tags:list(r.tags),roles:list(r.roles),archetypes:list(r.archetypes),synergies:text(r.synergies),constraints:text(r.constraints),counter:text(r.counter),tier:text(r.tier),
-    observedDate:date(r.observedDate)
+    observedDate:date(r.observedDate),type:r.type??null,keywords:list(r.keywords),abilities:list(r.abilities),acquisition:list(r.acquisition),releasedDate:date(r.releasedDate)
   };
 }
 export function parseCatalog(input, {published=false}={}) {
@@ -45,19 +47,53 @@ export function parseLocal(input) {
   return parseCatalog({schemaVersion:1,kind:'private-card-catalog',cards,snapshotDate:input.sources?.[1]?.date,analysisDate:input.sources?.[0]?.date});
 }
 const normalize = value => String(value??'').normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+// Filter order follows the operator's catalog specification.
+export const POWER_GROUPS=['0 이하','1','2','3','4','5','6','7','8','9','10 이상','없음'];
+export const TYPE_LABELS={character:'캐릭터',skill:'기술'};
+const KEYWORDS=['출현','지속','활성화','턴 종료','턴 시작','버려졌을 때','파괴되었을 때','게임 시작','목표','합체','빨리뽑기','이동 가능','무리','강화'];
+const ABILITIES=['이동','파괴','버리기','무능력','게임 종료','생성 (손)','생성 (덱)','생성 (필드)','파워 감소','제외','훔치기','비용 감소','비용 증가','추가 에너지','최대 에너지','복사','텍스트 복사·변경','텍스트 제거','감염','변신'];
+const ACQUISITION=['시리즈 1','시리즈 2','시리즈 3','시리즈 4','시리즈 5'];
+export function powerGroup(card){
+  if(card.power===null)return card.type==='skill'?'없음':null;
+  return card.power<=0?'0 이하':card.power>=10?'10 이상':String(card.power);
+}
+const facets={
+  energy:c=>c.cost===null?[]:[String(c.cost)],powerGroup:c=>[powerGroup(c)].filter(Boolean),type:c=>c.type?[c.type]:[],
+  keywords:c=>c.keywords,abilities:c=>c.abilities,acquisition:c=>c.acquisition
+};
+// Keywords and abilities narrow together; the other groups accept any chosen value.
+const matchAll=new Set(['keywords','abilities']);
+export function matchesFacets(card,chosen={}){
+  return Object.entries(facets).every(([k,read])=>{
+    const wanted=chosen[k]??[];if(!wanted.length)return true;
+    const values=read(card);return matchAll.has(k)?wanted.every(v=>values.includes(v)):wanted.some(v=>values.includes(v));
+  });
+}
+export function facetOptions(cards){
+  const order={energy:null,powerGroup:POWER_GROUPS,type:['character','skill'],keywords:KEYWORDS,abilities:ABILITIES,acquisition:ACQUISITION};
+  return Object.fromEntries(Object.entries(facets).map(([k,read])=>{
+    const counts=new Map();for(const c of cards)for(const v of read(c))counts.set(v,(counts.get(v)??0)+1);
+    const rank=v=>{const i=order[k]?.indexOf(v)??-1;return i<0?999:i;};
+    return [k,[...counts].map(([value,count])=>({value,count})).sort((a,b)=>k==='energy'?a.value-b.value:rank(a.value)-rank(b.value)||a.value.localeCompare(b.value,'ko'))];
+  }));
+}
 export function selectCards(cards, filters={}) {
   const query=normalize(filters.query);
   const selected=cards.filter(c=>{
-    if(query && ![c.id,c.nameKo,c.nameEn,c.effectSummary,...c.aliases,...c.tags,...c.roles,...c.roles.map(roleTitle)].some(v=>normalize(v).includes(query))) return false;
+    if(query && ![c.id,c.nameKo,c.nameEn,c.effectSummary,...c.aliases,...c.tags,...c.keywords,...c.abilities,...c.roles,...c.roles.map(roleTitle)].some(v=>normalize(v).includes(query))) return false;
     if(filters.cost && (c.cost===null||String(c.cost)!==filters.cost)) return false;
     if(filters.power && (c.power===null||String(c.power)!==filters.power)) return false;
     if(filters.series && c.series!==filters.series) return false;
     if(filters.tag && !c.tags.includes(filters.tag)) return false;
     if(filters.role && !c.roles.includes(filters.role)) return false;
+    if(filters.facets && !matchesFacets(c,filters.facets)) return false;
     return true;
   });
   const cmp=(a,b)=>(a.nameKo||a.nameEn).localeCompare(b.nameKo||b.nameEn,'ko')||a.id.localeCompare(b.id);
   const compareNumeric=(a,b,k)=>a[k]===null?(b[k]===null?cmp(a,b):1):b[k]===null?-1:(a[k]-b[k]||cmp(a,b));
+  const compareValue=(a,b,k,down)=>a[k]===null?(b[k]===null?cmp(a,b):1):b[k]===null?-1:((a[k]<b[k]?-1:a[k]>b[k]?1:0)*(down?-1:1)||cmp(a,b));
+  const ordered={'release-new':['releasedDate',true],'release-old':['releasedDate',false],'cost-high':['cost',true],'power-high':['power',true]}[filters.sort];
+  if(ordered) return selected.sort((a,b)=>compareValue(a,b,...ordered));
   return selected.sort((a,b)=>filters.sort==='cost'?compareNumeric(a,b,'cost'):filters.sort==='power'?compareNumeric(a,b,'power'):cmp(a,b));
 }
 export function filterOptions(cards){
