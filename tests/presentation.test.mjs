@@ -291,13 +291,19 @@ test('V.223 dynamic external references remain separated from local tool navigat
  assert.deepEqual(ext.shortcuts.map(x=>x.url),['https://snap.fan/cards/','https://snap.untapped.gg/ko/cards','https://snapcomplete.com/play/decks']);
  assert.ok([...ext.links,...ext.shortcuts].every(x=>x.title.endsWith('↗')));
 });
-test('V.223 directory styles use shared theme tokens and scope responsive rules to the directory',()=>{
- const css=readFileSync(new URL('../css/site.css',import.meta.url),'utf8').split('/* V.223 T02')[1];
- assert.match(css,/background:var\(--ui-card\)/);assert.match(css,/var\(--ui-border\)/);
- assert.match(css,/border-inline-start:3px solid var\(--tone-accent\)/);
- assert.match(css,/min-height:var\(--ui-control-size\)/);
+test('B comic tools directory uses scoped panel, semantic colors and responsive rules',()=>{
+ const source=readFileSync(new URL('../css/site.css',import.meta.url),'utf8');
+ const css=source.split('/* V.dev B — data & tools directory only.')[1].split('/* V.225')[0];
+ assert.ok(css);
+ assert.match(css,/#page-tools #tools-title \{ margin-block:0; padding-top:8px; \}/);
+ assert.match(css,/#page-tools \.service-destinations a\.directory-card \{[\s\S]*?background:var\(--comic-surface\); color:var\(--comic-ink\)/);
+ assert.match(css,/border:var\(--comic-panel-border\); border-inline-start:6px solid var\(--tone-accent\)/);
+ assert.match(css,/#page-tools \.directory-icon \{[\s\S]*?background:var\(--category\); color:var\(--comic-white\)/);
+ assert.match(css,/#page-tools \.directory-more \{[\s\S]*?min-height:44px;[\s\S]*?background:var\(--comic-yellow\)/);
  assert.match(css,/#page-tools \.tool-destinations \{ grid-template-columns:minmax\(0,1fr\); \}/);
  assert.match(css,/#page-tools #external-links \{ grid-template-columns:repeat\(auto-fit,minmax\(min\(100%,10rem\),1fr\)\); \}/);
+ assert.match(source,/\.guide-shell:has\(#page-tools:not\(\[hidden\]\)\)/);
+ assert.doesNotMatch(css,/text-overflow|line-clamp|overflow:\s*hidden/);
 });
 
 test('B comic guide library preserves scoped panels, semantic category colors and full text',()=>{
