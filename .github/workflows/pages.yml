@@ -26,6 +26,8 @@ jobs:
           python-version: '3.12'
       - name: Test validation including invalid fixtures
         run: python -m unittest discover -s tests -p test_validate_data.py -v
+      - name: Test version stamping
+        run: python -m unittest discover -s tests -p test_stamp_version.py -v
       - name: Validate catalog and references
         run: python scripts/validate_data.py
       - uses: actions/setup-node@v6
@@ -49,6 +51,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Fill VERSION into the deployment copy
+        run: python3 scripts/stamp_version.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

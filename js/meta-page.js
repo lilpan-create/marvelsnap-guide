@@ -1,6 +1,6 @@
-import { guideTitleIcon, withTitleIcon } from './title-icons.js?v=221';
-import {validateMeta,compareRecord,sortRecords,MODES,RIGHTS,FILTER_KEYS} from './meta.js?v=119';
-import {readPreferences,STORAGE_KEY} from './preferences.js?v=110';
+import { guideTitleIcon, withTitleIcon } from './title-icons.js?v=dev';
+import {validateMeta,compareRecord,sortRecords,MODES,RIGHTS,FILTER_KEYS} from './meta.js?v=dev';
+import {readPreferences,STORAGE_KEY} from './preferences.js?v=dev';
 const $=id=>document.getElementById(id);
 const node=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e};
 const version=new URL(import.meta.url).search;

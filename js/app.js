@@ -1,13 +1,13 @@
-import { homeSeason, latestWeekly, latestNotice, activeMainEvent, shortDate } from './home-summary.js?v=221';
-import { categoryTitleIcon, guideTitleIcon, scheduleTitleIcon, serviceTitleIcon, withTitleIcon } from './title-icons.js?v=221';
-import { pageRoute } from './navigation.js?v=129';
-import { filterGuideResults, searchContext, searchRecovery } from './search.js?v=221';
-import { calendarMonths, monthWeeks, calendarDay, calendarRange, weekBands, koreaDate } from './calendar.js?v=131';
-import { guideDisplay } from './presentation.js?v=203';
-import { scheduleTone } from './tones.js?v=117';
-import { createFoldState, bindFold, bindDescription } from './disclosures.js?v=116';
-import { STORAGE_KEY, readPreferences, writePreferences, toggleBookmark, recordRecent } from './preferences.js?v=110';
-import { GUIDE_VIEW_PREFIX, createGuideViews, guideViewLabel, isGuideOpen } from './guide-views.js?v=221';
+import { homeSeason, latestWeekly, latestNotice, activeMainEvent, shortDate } from './home-summary.js?v=dev';
+import { categoryTitleIcon, guideTitleIcon, scheduleTitleIcon, serviceTitleIcon, withTitleIcon } from './title-icons.js?v=dev';
+import { pageRoute } from './navigation.js?v=dev';
+import { filterGuideResults, searchContext, searchRecovery } from './search.js?v=dev';
+import { calendarMonths, monthWeeks, calendarDay, calendarRange, weekBands, koreaDate } from './calendar.js?v=dev';
+import { guideDisplay } from './presentation.js?v=dev';
+import { scheduleTone } from './tones.js?v=dev';
+import { createFoldState, bindFold, bindDescription } from './disclosures.js?v=dev';
+import { STORAGE_KEY, readPreferences, writePreferences, toggleBookmark, recordRecent } from './preferences.js?v=dev';
+import { GUIDE_VIEW_PREFIX, createGuideViews, guideViewLabel, isGuideOpen } from './guide-views.js?v=dev';
 
 const byId = id => document.getElementById(id);
 const search = byId('query');
