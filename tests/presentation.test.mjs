@@ -308,7 +308,7 @@ test('B comic guide library preserves scoped panels, semantic category colors an
  assert.match(css,/#page-guides \.card \.guide-preview \{[\s\S]*?background:var\(--comic-paper\)/);
  assert.match(css,/#page-guides #filters \.category-filter\[data-tone\]\[aria-pressed="true"\] \{[\s\S]*?background:var\(--category\); color:var\(--comic-white\)/);
  assert.match(css,/#page-guides \.guide-group \.group-heading \{[\s\S]*?background:var\(--category\)/);
- assert.match(css,/#page-guides \.bookmark-toggle\[aria-pressed="true"\]/);
+ assert.match(css,/#page-guides :is\(\.summary-switch:has\(input:checked\),\.description-toggle\[aria-expanded="true"\],\.bookmark-toggle\[aria-pressed="true"\],#search-recovery\)/);
  assert.match(css,/#page-guides #filters \{ grid-template-columns:repeat\(2,minmax\(0,1fr\)\); \}/);
  assert.match(css,/#page-guides #filters \.category-filter \{ min-height:48px;/);
  assert.match(source,/\.guide-shell:has\(#page-guides:not\(\[hidden\]\)\)/);

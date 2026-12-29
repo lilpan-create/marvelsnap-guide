@@ -1477,7 +1477,7 @@ body { line-height: 1.6; }
 /* V.dev B — guide library: scoped comic panels, unchanged data and controls. */
 #page-guides .page-title {
   font:400 25px/1.2 var(--comic-title); color:var(--comic-ink);
-  margin:0 0 14px; letter-spacing:-.02em;
+  margin:8px 0 14px; letter-spacing:-.02em;
 }
 #page-guides .guide-jumps { gap:10px; }
 #page-guides .guide-jumps > a {
@@ -1552,10 +1552,7 @@ body { line-height: 1.6; }
   text-decoration:underline;
 }
 #page-guides .section-toggle::after { color:inherit; }
-#page-guides .summary-switch:has(input:checked),
-#page-guides .description-toggle[aria-expanded="true"],
-#page-guides .bookmark-toggle[aria-pressed="true"],
-#page-guides #search-recovery {
+#page-guides :is(.summary-switch:has(input:checked),.description-toggle[aria-expanded="true"],.bookmark-toggle[aria-pressed="true"],#search-recovery) {
   color:var(--comic-black); background:var(--comic-yellow); border-color:var(--comic-black);
 }
 #page-guides .summary-switch input { accent-color:var(--comic-blue); }
