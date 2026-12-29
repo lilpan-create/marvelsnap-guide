@@ -44,11 +44,11 @@ test('page uses same local data and preserves date, notes and exact source URL',
  for (const code of ["new URL('../data/updates.json'","selectUpdates(data, type)","item.date","item.note","link.href = item.url","data.verifiedAt","등록된 기록이 없습니다.","업데이트 기록을 불러오지 못했습니다."]) assert.ok(js.includes(code),code);
  assert.doesNotMatch(js,/fetch\(['"]https?:/);
 });
-test('mobile header aligns OTA and patch notes beside each other in the second row',()=>{
+test('desktop preserves OTA/patch destinations; mobile uses the five-tab navigation',()=>{
  const home=read('index.html');
  const menu=home.match(/<nav aria-label="주 메뉴" class="page-nav">([\s\S]*?)<\/nav>/)[1];
  const labels=[...menu.matchAll(/<a [^>]+>([^<]+)<\/a>/g)].map(x=>x[1]);
- assert.deepEqual(labels,['시즌·홈','공략','데이터·도구','OTA','패치노트']);
+ assert.deepEqual(labels,['홈','캘린더','공략','도구','내 공략','OTA','패치노트']);
  assert.match(read('css/site.css'),/\.bar \.page-nav \{ display:grid; grid-template-columns:repeat\(3,minmax\(0,1fr\)\); \}/);
 });
 

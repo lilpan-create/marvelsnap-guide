@@ -1768,3 +1768,379 @@ body { line-height: 1.6; }
   #page-guides .card { padding:.65rem .7rem; }
   #page-guides .card .guide-preview { padding:.45rem .5rem; }
 }
+
+/* V.dev B — comic shell and HOME / SEASON ONLY. Body tokens for the old
+   library, tools, detail pages and semantic data remain unchanged. */
+@font-face {
+  font-family:"Black Han Sans"; src:url("../assets/fonts/BlackHanSans-Regular.woff2?v=dev") format("woff2");
+  font-style:normal; font-weight:400; font-display:swap;
+}
+@font-face {
+  font-family:Bangers; src:url("../assets/fonts/Bangers-Regular.woff2?v=dev") format("woff2");
+  font-style:normal; font-weight:400; font-display:swap;
+}
+@font-face {
+  font-family:"Barlow Condensed"; src:url("../assets/fonts/BarlowCondensed-ExtraBold.woff2?v=dev") format("woff2");
+  font-style:normal; font-weight:800; font-display:swap;
+}
+.guide-shell {
+  --comic-yellow:#FFD02E; --comic-red:#D91F27; --comic-blue:#1F4FD8; --comic-sky:#5BC8F5;
+  --comic-black:#111111; --comic-white:#FFFFFF; --comic-dot:#F5A300;
+  --comic-paper:#111111; --comic-surface:#1D1D1F; --comic-ink:#FFFFFF;
+  --comic-line:#F2F2F2; --comic-shadow:#F2F2F2; --comic-muted:#D0D0D0;
+  --comic-panel-radius:6px; --comic-panel-border:3px solid var(--comic-line);
+  --comic-panel-shadow:4px 4px 0 var(--comic-shadow);
+  --comic-title:"Black Han Sans",Pretendard,"Noto Sans KR",sans-serif;
+  --comic-headline:Bangers,"Black Han Sans",Pretendard,"Noto Sans KR",sans-serif;
+  --comic-num:"Barlow Condensed",Pretendard,"Noto Sans KR",sans-serif;
+}
+:root[data-theme="light"] .guide-shell {
+  --comic-paper:#FFFFFF; --comic-surface:#FFFFFF; --comic-ink:#111111;
+  --comic-line:#111111; --comic-shadow:#111111; --comic-muted:#464646;
+}
+.guide-shell:has(#page-home:not([hidden])),.guide-shell:has(#page-season:not([hidden])) {
+  background:var(--comic-paper); color:var(--comic-ink); min-height:100vh;
+}
+.guide-shell .comic-icon { width:24px; height:24px; flex:none; display:inline-block; vertical-align:middle; }
+.guide-shell .bar { background:var(--comic-surface); color:var(--comic-ink); border-bottom:3px solid var(--comic-line); }
+:root[data-theme="light"] .guide-shell .bar { background:var(--comic-surface); }
+.guide-shell .bar .wrap { gap:10px; min-height:var(--ui-header-height); padding-block:.35rem; }
+.guide-shell .bar .wrap > .site-brand {
+  flex:none; min-width:0; display:inline-flex; align-items:center; font:400 21px/1.05 var(--comic-title);
+  color:var(--comic-ink)!important; letter-spacing:-.03em; white-space:nowrap;
+}
+.guide-shell .bar .site-brand strong {
+  color:var(--comic-white); background:var(--comic-red); border:2px solid var(--comic-black);
+  display:inline-block; padding:4px 5px 2px; border-radius:2px; font-weight:400;
+}
+.guide-shell .bar .page-nav { gap:4px; min-width:0; align-items:center; }
+.guide-shell .bar .page-nav a { min-height:44px; display:inline-flex; align-items:center; font-size:14px; padding:4px 8px; border:2px solid transparent; color:var(--comic-ink); border-radius:4px; }
+.guide-shell .bar .page-nav a:is([aria-current="page"],[aria-current="location"]) {
+  background:var(--comic-yellow); color:var(--comic-black); border-color:var(--comic-black); box-shadow:2px 2px 0 var(--comic-line);
+}
+.guide-shell .header-actions > a,.guide-shell .header-actions > button,.guide-shell .header-actions > #theme-toggle {
+  width:44px; min-width:44px; height:44px; min-height:44px; background:var(--comic-surface);
+  color:var(--comic-ink); border:2px solid var(--comic-line); border-radius:6px; box-shadow:2px 2px 0 var(--comic-shadow);
+}
+.guide-shell .header-actions > a.header-search { background:var(--comic-yellow); color:var(--comic-black); border-color:var(--comic-line); }
+.guide-shell .header-actions #theme-toggle::before,
+:root[data-theme="light"] .guide-shell .header-actions #theme-toggle::before {
+  content:""; display:block; width:24px; height:24px; background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+:root[data-theme="light"] .guide-shell .header-actions #theme-toggle::before {
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M20.5 14.5A9 9 0 0 1 9.5 3.5 9 9 0 1 0 20.5 14.5Z'/%3E%3C/svg%3E");
+}
+.guide-shell :is(.bar,.mobile-tabs,#page-home,#page-season) :is(a,button,summary):focus-visible {
+  outline:3px solid var(--comic-blue); outline-offset:3px;
+}
+:root:not([data-theme="light"]) .guide-shell :is(.bar,.mobile-tabs,#page-home,#page-season) :is(a,button,summary):focus-visible { outline-color:var(--comic-sky); }
+.guide-shell :is(.bar,.mobile-tabs) a:active,.guide-shell .header-actions button:active { transform:translate(2px,2px); box-shadow:none; }
+@media(max-width:68rem) {
+  .guide-shell .bar .page-nav a { font-size:13px; padding-inline:5px; }
+}
+@media(max-width:56rem) {
+  .guide-shell .bar .page-nav { display:none; }
+  .guide-shell { padding-bottom:calc(var(--ui-bottom-space) + env(safe-area-inset-bottom)); }
+  .guide-shell .bar .wrap { justify-content:space-between; padding-top:max(.35rem,env(safe-area-inset-top)); }
+  .guide-shell .mobile-tabs {
+    position:fixed; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); bottom:0; left:0; right:0;
+    z-index:20; gap:0; padding:4px 5px calc(4px + env(safe-area-inset-bottom)); background:var(--comic-surface);
+    border-top:3px solid var(--comic-line); box-shadow:none;
+  }
+  .guide-shell .mobile-tabs a {
+    display:flex; flex-direction:column; justify-content:center; align-items:center; gap:2px; min-width:0;
+    min-height:52px; line-height:1.2; color:var(--comic-ink); font-size:12px; font-weight:700;
+    border:2px solid transparent; border-radius:4px; text-decoration:none; text-align:center;
+  }
+  .guide-shell .mobile-tabs a:is([aria-current="page"],[aria-current="location"]) {
+    color:var(--comic-black); background:var(--comic-yellow); border-color:var(--comic-black); box-shadow:none;
+  }
+  .guide-shell .mobile-tabs .comic-icon { width:22px; height:22px; }
+}
+@media(max-width:360px) {
+  .guide-shell .bar .wrap > .site-brand { font-size:18px; }
+  .guide-shell .bar .wrap { gap:6px; }
+  .guide-shell .header-actions { gap:6px; }
+}
+/* Home panels share only local comic tokens; old A-style selectors remain
+   intact for protected views. Layout is content-driven (no absolute text). */
+#page-home[hidden],#page-season[hidden] { display:none !important; }
+#page-home { display:grid; grid-template-columns:minmax(0,1fr); gap:21px; font-size:15px; line-height:1.45; align-items:start; padding:14px 0 20px; }
+#page-home > * { grid-column:1; grid-row:auto; min-width:0; }
+#page-home :is(h1,h2,h3,p,ul),#page-season :is(h1,h2,h3,p) { overflow-wrap:anywhere; }
+#page-home :is(h2,.home-section-title),#page-season h1 { font:400 23px/1.2 var(--comic-title); margin:0; color:inherit; letter-spacing:-.02em; }
+#page-home small,#page-season small { font-size:13px; }
+#page-home .comic-panel,#page-season .comic-panel {
+  border:var(--comic-panel-border); border-radius:var(--comic-panel-radius); box-shadow:var(--comic-panel-shadow);
+  padding:14px; margin:0; background:var(--comic-surface); color:var(--comic-ink); min-width:0;
+}
+#page-home .comic-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; }
+#page-home .comic-heading h2,#page-home .home-section-title { display:flex; align-items:center; gap:7px; min-width:0; }
+#page-home .comic-kst { font:800 17px/1 var(--comic-num); letter-spacing:.04em; }
+#page-home .comic-text-link,#page-home .home-more-link { display:inline-flex; color:inherit; align-items:center; justify-content:flex-end; gap:4px; font-size:13px; font-weight:750; min-height:44px; text-decoration:none; flex:none; }
+#page-home .comic-text-link .comic-icon,#page-home .home-more-link .comic-icon { width:16px; height:16px; }
+#page-home > .season-hero {
+  display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr); grid-template-rows:auto auto;
+  align-items:start; align-content:space-between; gap:6px 8px; width:100%; min-height:0; margin:0; padding:14px;
+  background:var(--comic-yellow); color:var(--comic-black); border:3px solid var(--comic-line);
+  border-radius:6px; box-shadow:5px 5px 0 var(--comic-shadow); isolation:isolate;
+}
+#page-home > .season-hero[data-poster="false"]::after {
+  content:""; position:absolute; z-index:-1; inset:35% 0 0 36%; pointer-events:none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='100' viewBox='0 0 160 100'%3E%3Cdefs%3E%3Cpattern id='a' width='10' height='10' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='5' cy='5' r='1.7' fill='%23F5A300'/%3E%3C/pattern%3E%3Cpattern id='b' width='10' height='10' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='5' cy='5' r='3' fill='%23F5A300'/%3E%3C/pattern%3E%3Cpattern id='c' width='10' height='10' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='5' cy='5' r='4' fill='%23F5A300'/%3E%3C/pattern%3E%3C/defs%3E%3Cpath d='M0 100 160 0V100Z' fill='url(%23a)'/%3E%3Cpath d='M45 100 160 30V100Z' fill='url(%23b)'/%3E%3Cpath d='M90 100 160 58V100Z' fill='url(%23c)'/%3E%3C/svg%3E") right bottom/100% 100% no-repeat;
+}
+#page-home .season-hero .hero-copy {
+  width:100%; max-width:none; min-width:0; grid-column:1; grid-row:1 / 3; display:flex;
+  flex-direction:column; align-items:flex-start; justify-content:space-between; gap:7px;
+}
+#page-home .season-hero .hero-week {
+  margin:0; display:inline-block; color:var(--comic-white); background:var(--comic-black);
+  border-radius:3px; font-weight:750; font-size:13px; line-height:1.25; padding:4px 7px;
+}
+#page-home .season-hero .hero-week[hidden] { display:none; }
+#page-home .season-hero .season-kicker { color:var(--comic-black); margin:0; font-size:13px; font-weight:750; }
+#page-home .season-hero h1 {
+  font:400 clamp(34px,5vw,40px)/.98 var(--comic-headline); color:var(--comic-black);
+  text-transform:uppercase; letter-spacing:.01em; margin:0; overflow-wrap:anywhere; word-break:normal;
+}
+#page-home .season-hero .hero-calendar {
+  font-size:14px; font-weight:800; color:var(--comic-black)!important; background:var(--comic-white);
+  min-height:44px; display:inline-flex; align-items:center; gap:6px; border:2px solid var(--comic-black);
+  border-radius:5px; padding:5px 8px; margin-top:5px; box-shadow:3px 3px 0 var(--comic-black);
+}
+#page-home .hero-calendar .comic-icon { width:20px;height:20px;color:inherit; }
+#page-home .season-hero[data-poster="false"] .hero-art {
+  position:relative; grid-column:2; grid-row:2; z-index:1; align-self:end; justify-self:end; display:block;
+  inset:auto; width:min(100%,220px); max-width:100%; transform:rotate(-4deg); margin:4px 2px 2px 0;
+  border:3px solid var(--comic-black); box-shadow:3px 3px 0 var(--comic-black); background:var(--comic-black);
+}
+#page-home .season-hero[data-poster="false"] .hero-art img { width:100%; height:auto; display:block; object-fit:contain; }
+#page-home .comic-burst {
+  --burst:polygon(50% 0,60% 11%,73% 3%,77% 19%,94% 15%,91% 33%,100% 42%,91% 54%,99% 69%,84% 74%,83% 91%,66% 86%,55% 100%,44% 90%,29% 98%,23% 84%,6% 86%,11% 69%,0 56%,9% 43%,0 29%,17% 24%,15% 10%,35% 14%);
+  grid-column:2;grid-row:1; position:relative; margin:0; padding:15px 10px; min-height:82px; min-width:0;
+  border:0; background:var(--comic-black); color:var(--comic-white)!important; clip-path:var(--burst);
+  isolation:isolate; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:1px;
+}
+#page-home .comic-burst::before { content:"";position:absolute;inset:3px;clip-path:var(--burst);background:var(--comic-red);z-index:-1; }
+#page-home .comic-burst[hidden] { display:none; }
+#page-home #home-event-name { font-size:13px; line-height:1.1; font-weight:750; word-break:keep-all; overflow-wrap:anywhere; }
+#page-home #home-event-date { margin:0; color:var(--comic-white); font:800 28px/.96 var(--comic-num); white-space:normal; letter-spacing:.01em; }
+#page-home .comic-burst:focus-visible { outline:0; filter:drop-shadow(0 0 3px var(--comic-blue)); background:var(--comic-blue); }
+#page-home > section:not(.hero) { margin-block:0; }
+#page-home .home-urgent { height:auto; align-self:stretch; }
+#page-home .home-urgent-list { list-style:none;margin:0;padding:0;display:grid;gap:12px; }
+#page-home .urgent-item { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center; }
+#page-home .urgent-item a { color:inherit;text-decoration:none; font-weight:750; min-height:44px; display:flex;flex-direction:column;justify-content:center; }
+#page-home .urgent-item small { font-size:13px;color:var(--comic-muted);font-weight:500;display:block; }
+#page-home .comic-dday { background:var(--comic-red);color:var(--comic-white);padding:5px 7px;border:2px solid var(--comic-black);border-radius:3px;font:800 20px/1.1 var(--comic-num);text-align:center; }
+#page-home .urgent-track { grid-column:1/-1; width:100%;height:12px; border:2px solid var(--comic-line);border-radius:2px;appearance:none;background:var(--comic-surface);overflow:hidden; }
+#page-home .urgent-track::-webkit-progress-bar { background:var(--comic-surface); }
+#page-home .urgent-track::-webkit-progress-value { background:var(--comic-yellow); }
+#page-home .urgent-track::-moz-progress-bar { background:var(--comic-yellow); }
+#page-home .home-week-days { display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-bottom:12px; }
+#page-home .home-week-day { border:2px solid var(--comic-line);border-radius:4px;min-height:58px;min-width:0;padding:5px 0;background:var(--comic-surface);color:var(--comic-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1; }
+#page-home .home-week-day small { font-size:13px;color:inherit; }
+#page-home .home-week-day strong { font:800 23px/1 var(--comic-num); }
+#page-home .home-week-day[aria-current="date"] { background:var(--comic-yellow);color:var(--comic-black);border-color:var(--comic-black); }
+#page-home .home-week-day[aria-pressed="true"] { box-shadow:inset 0 -4px 0 var(--comic-blue); }
+#page-home .home-week-detail { border-top:2px solid var(--comic-line);padding-top:9px; }
+#page-home .home-week-detail h3 { margin:0 0 4px;font-size:15px;font-weight:800; }
+#page-home .home-week-detail ul { list-style:none;padding:0;margin:0;display:grid; }
+#page-home .home-week-detail li { border-top:1px solid var(--comic-line); }
+#page-home .home-week-detail li:first-child { border-top:0; }
+#page-home .home-week-detail a { display:flex;min-height:44px;align-items:center;justify-content:space-between;gap:8px;color:inherit;text-decoration:none;font-weight:650; }
+#page-home .home-week-detail .week-kind { font-size:13px;font-weight:600;color:var(--comic-muted);white-space:nowrap; }
+#page-home .home-week-detail li[data-status="ended"] a { color:var(--comic-muted);font-weight:500; }
+#page-home .home-starter { padding:14px; background:var(--comic-red); color:var(--comic-white)!important; gap:9px; align-items:center; }
+#page-home .home-starter .comic-icon:first-child { width:28px;height:28px; }
+#page-home .home-starter > .comic-icon:last-child { margin-inline-start:auto; }
+#page-home .home-starter small { margin:0 0 3px;color:inherit;font-size:13px;font-weight:750; }
+#page-home .home-starter strong { font:400 21px/1.15 var(--comic-title);letter-spacing:-.02em; }
+#page-home .home-tools,#page-home > #updates,#page-home .home-meta { padding:0;margin:0; }
+#page-home .home-tools .section-heading,#page-home #updates .section-heading { margin:0 0 9px; }
+#page-home .home-tools .section-toggle,#page-home #updates .section-toggle {
+  background:var(--comic-surface); color:var(--comic-ink); border:2px solid var(--comic-line);border-radius:4px;min-height:44px;
+}
+#page-home .primary-shortcuts { display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0; }
+#page-home .primary-shortcuts li { min-width:0;grid-column:span 2; }
+#page-home .primary-shortcuts li:nth-child(1),#page-home .primary-shortcuts li:nth-child(4) { grid-column:span 3; }
+:root #page-home .primary-shortcuts li a[data-tone] {
+  display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;position:relative;
+  min-height:112px;padding:14px;gap:7px;border:var(--comic-panel-border);border-radius:6px;box-shadow:var(--comic-panel-shadow);
+  background:var(--comic-surface);color:var(--comic-ink);text-decoration:none;overflow-wrap:anywhere;
+}
+:root #page-home .primary-shortcuts li:nth-child(1) a { background:var(--comic-blue);color:var(--comic-white); }
+:root #page-home .primary-shortcuts li:nth-child(4) a { background:var(--comic-sky);color:var(--comic-black); }
+#page-home .shortcut-copy { display:block; min-width:0; }
+#page-home .shortcut-copy strong { display:block; font:400 21px/1.1 var(--comic-title); color:inherit; }
+#page-home .shortcut-copy small { display:block;font-size:13px;line-height:1.32;margin-top:4px;color:inherit; }
+#page-home .primary-shortcuts .comic-icon { width:27px;height:27px; }
+#page-home .primary-shortcuts a > .comic-icon:last-child:not(:nth-child(2)) { position:absolute;right:11px;bottom:11px;width:22px;height:22px; }
+#page-home .home-meta { padding:14px;background:var(--comic-black);color:var(--comic-white); }
+#page-home .home-meta h2 { color:var(--comic-yellow); }
+#page-home .home-meta .comic-heading { margin-bottom:4px; }
+#page-home .home-meta-name { margin:0;font-size:15px;font-weight:700; }
+#page-home #home-meta-source { color:#E2E2E2;display:block;font-size:13px;margin:3px 0 10px; }
+#page-home .home-meta-chips { display:grid;gap:8px; }
+#page-home .home-meta-chips a { display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:8px 10px;color:var(--comic-black);background:var(--comic-white);border:2px solid var(--comic-line);border-radius:4px;text-decoration:none;font-weight:800;overflow-wrap:anywhere; }
+#page-home .home-meta-chips p { margin:0;color:var(--comic-white); }
+#page-home .update-destinations { gap:14px; }
+:root #page-home .update-destinations a {
+  border:var(--comic-panel-border);border-radius:6px;box-shadow:var(--comic-panel-shadow);min-height:104px;background:var(--comic-surface);color:var(--comic-ink);
+  padding:14px;display:flex;align-items:flex-start;gap:6px;justify-content:space-between;text-decoration:none;
+}
+#page-home .notice-title { flex-wrap:wrap;width:100%;gap:5px; }
+#page-home .notice-title strong { font:400 20px/1.1 var(--comic-title);color:inherit; }
+#page-home .notice-title time { font:800 18px/1 var(--comic-num);color:inherit; }
+#page-home .update-destinations small { font-size:13px;line-height:1.4;color:inherit; }
+#page-home .update-destinations .comic-icon { width:18px;height:18px;align-self:flex-end; }
+#page-home .home-more { margin:0;padding:0 14px; }
+#page-home .home-more > summary { font-size:15px;font-weight:750;color:var(--comic-ink);min-height:44px;list-style:none; }
+#page-home .home-more .home-more { padding:0;border:0;box-shadow:none;background:transparent; }
+#page-home .home-more :is(.shortcuts a,.schedule-row) { color:var(--comic-ink);background:var(--comic-surface);border-color:var(--comic-line);font-size:15px; }
+#page-home .home-more .shortcuts a { min-height:44px; }
+#page-home [data-title-icon]::before,#page-season [data-title-icon]::before { content:none; }
+#page-home :is(.home-starter,.hero-calendar,.primary-shortcuts a,.update-destinations a):active,
+#page-home :is(.home-week-day,.comic-burst):active { transform:translate(2px,2px);box-shadow:2px 2px 0 var(--comic-shadow); }
+#page-home .home-starter:hover { background:var(--comic-red); }
+:root #page-home .primary-shortcuts li:nth-child(1) a:hover { background:var(--comic-blue); }
+:root #page-home .primary-shortcuts li:nth-child(4) a:hover { background:var(--comic-sky); }
+:root #page-home .primary-shortcuts li:is(:nth-child(2),:nth-child(3)) a:hover { background:var(--comic-surface); }
+@media(min-width:768px) {
+  #page-home { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:21px 18px; }
+  #page-home > * { grid-column:1/-1;grid-row:auto; }
+  #page-home > .season-hero { grid-column:1; min-height:252px; padding:16px;align-self:stretch; }
+  #page-home > .home-urgent { grid-column:2; }
+  #page-home .season-hero .hero-copy { align-self:stretch;justify-content:center; }
+  #page-home .season-hero .hero-art { width:min(100%,220px); }
+  #page-home .comic-burst { width:114px; justify-self:end; min-height:88px; }
+  #page-home .primary-shortcuts li a[data-tone] { min-height:118px; }
+}
+@media(min-width:1000px) {
+  #page-home > .season-hero { min-height:270px; }
+  #page-home .season-hero .hero-art { width:min(100%,245px); }
+  #page-home .season-hero h1 { font-size:40px; }
+  #page-home > .home-tools { grid-column:1;grid-row:4 / 6; }
+  #page-home > .home-meta { grid-column:2;grid-row:4; }
+  #page-home > #updates { grid-column:2;grid-row:5; }
+  #page-home > .home-starter { grid-column:1/-1;grid-row:3; }
+  #page-home .home-week-detail ul { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:20px; }
+  #page-home .home-week-detail li:nth-child(2) { border-top:0; }
+}
+@media(max-width:360px) {
+  #page-home > .season-hero { padding:11px;grid-template-columns:minmax(0,1.35fr) minmax(0,.76fr);gap:5px; }
+  #page-home .season-hero h1 { font-size:34px; }
+  #page-home .comic-burst { min-height:84px;padding:15px 7px; }
+  #page-home #home-event-name { font-size:13px; }
+  #page-home #home-event-date { font-size:25px; }
+  #page-home .comic-panel { padding:12px; }
+  #page-home .comic-heading h2 { font-size:20px; }
+  #page-home .comic-heading .comic-icon { width:19px;height:19px; }
+  #page-home .primary-shortcuts li a[data-tone] { padding:12px; }
+}
+/* Independent calendar: preserve tone classification / grid / band lanes. */
+#page-season { padding:14px 0 20px;font-size:15px;line-height:1.45; }
+#page-season #season {
+  border:0;border-radius:0;background:transparent;color:var(--comic-ink);padding:0;margin:0;box-shadow:none;
+}
+#page-season #season > .section-heading { margin:0 0 12px;padding:0;border:0;background:none; }
+#page-season #season h1 { font-size:30px; }
+#page-season .section-toggle { display:none; }
+#page-season #season-content > .schedule-heading { color:var(--comic-ink);font:400 22px/1.25 var(--comic-title);margin:0 0 6px; }
+#page-season .schedule-meta { color:var(--comic-muted);font-size:13px; }
+#page-season #season .season-calendar { border:0;box-shadow:none;background:transparent;border-radius:0;margin:14px 0 21px; }
+#page-season #season .calendar-panel { display:grid;grid-template-columns:minmax(0,1fr);gap:14px;border:0;padding:0;background:transparent; }
+#page-season #season .calendar-grid-panel,#page-season #season .calendar-day-panel {
+  min-width:0;background:var(--comic-surface);color:var(--comic-ink);border:var(--comic-panel-border);
+  border-radius:6px;box-shadow:var(--comic-panel-shadow);padding:12px;margin:0;
+}
+#page-season #season .calendar-header {
+  background:var(--comic-yellow);color:var(--comic-black);border:2px solid var(--comic-black);border-radius:4px;
+  display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:4px;align-items:center;padding:4px;
+}
+#page-season #season .calendar-month { color:var(--comic-black);font:400 24px/1.1 var(--comic-title);margin:0; }
+#page-season #season .calendar-nav,#page-season #season .calendar-detail-back {
+  color:var(--comic-ink);background:var(--comic-surface);font-size:15px;font-weight:750;min-height:44px;border:2px solid var(--comic-line);border-radius:4px;padding:4px;
+}
+#page-season #season .calendar-header .calendar-nav { color:var(--comic-black);background:white;border-color:var(--comic-black);width:44px;font-size:25px;line-height:1; }
+#page-season #season .calendar-today { margin-top:7px;min-height:44px;min-width:44px;justify-self:end;padding-inline:12px; }
+#page-season #season .calendar-filters { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0; }
+#page-season #season .calendar-filter { color:var(--comic-ink);background:var(--comic-surface);border:2px solid var(--comic-line);border-radius:4px;min-height:44px;font-size:13px;font-weight:700; }
+#page-season #season .calendar-filter[aria-pressed="true"] { background:var(--comic-yellow);color:var(--comic-black);border-color:var(--comic-black);box-shadow:inset 0 -3px 0 var(--comic-blue); }
+#page-season #season .calendar-filter[data-tone="updates"]::before,#page-season .calendar-marker[data-tone="updates"] { background:var(--comic-blue); }
+#page-season #season .calendar-filter[data-tone="modes"]::before,#page-season .calendar-marker[data-tone="modes"] { background:var(--comic-red); }
+#page-season #season .calendar-filter[data-tone="economy"]::before,#page-season .calendar-marker[data-tone="economy"] { background:var(--comic-dot); }
+#page-season #season .calendar-hint { color:var(--comic-muted);font-size:13px;line-height:1.4; margin:8px 0; }
+#page-season #season .calendar-weekdays { color:var(--comic-ink);font-size:13px;gap:3px;border-bottom:2px solid var(--comic-line); }
+#page-season #season .calendar-weekdays > * { color:var(--comic-ink); }
+#page-season #season .calendar-week { gap:3px; }
+#page-season #season .calendar-day { background:var(--comic-surface);color:var(--comic-ink);border:2px solid var(--comic-line);border-radius:4px;min-width:0;min-height:56px;padding:3px 0;gap:1px; }
+#page-season #season .calendar-day > span:first-child { font:800 20px/1 var(--comic-num);color:inherit; }
+#page-season #season .calendar-day .calendar-count { color:inherit;font-size:13px;line-height:1; }
+#page-season #season .calendar-day[aria-current="date"] { color:var(--comic-black);background:var(--comic-yellow);border-color:var(--comic-black); }
+#page-season #season .calendar-day[aria-current="date"] > span:first-child,#page-season #season .calendar-day[aria-pressed="true"] > span:first-child { color:inherit; }
+#page-season #season .calendar-day[aria-pressed="true"] { box-shadow:inset 0 -4px 0 var(--comic-blue);border-color:var(--comic-blue); }
+#page-season #season .calendar-blank { border:1px dashed var(--comic-line);border-radius:4px; }
+#page-season .calendar-event-band { min-height:44px;border:2px solid var(--comic-line);border-radius:4px;font-size:13px;padding:3px 2px;line-height:1.13;white-space:normal;overflow-wrap:anywhere;text-overflow:clip; }
+#page-season .calendar-event-band[data-tone="updates"] { color:white;background:var(--comic-blue); }
+#page-season .calendar-event-band[data-tone="modes"] { color:white;background:var(--comic-red); }
+#page-season .calendar-event-band[data-tone="economy"] { color:var(--comic-black);background:var(--comic-yellow); }
+#page-season .calendar-event-band[data-uncertain="true"] { border-style:dashed; }
+#page-season .calendar-event-band .band-full,#page-season .calendar-event-band .band-short { overflow:visible;white-space:normal;overflow-wrap:anywhere; }
+#page-season #season .calendar-detail-heading { font:400 22px/1.15 var(--comic-title);color:var(--comic-ink);border-bottom:2px solid var(--comic-line);margin:0 0 10px;padding-bottom:8px; }
+#page-season #season .schedule-row,#page-home .schedule-row {
+  border:2px solid var(--comic-line);border-radius:4px;box-shadow:none;background:var(--comic-surface);color:var(--comic-ink);padding:10px;
+}
+#page-season #season .schedule-row[data-tone] { border-inline-start:5px solid var(--comic-blue); }
+#page-season #season .schedule-row[data-tone="modes"] { border-inline-start-color:var(--comic-red); }
+#page-season #season .schedule-row[data-tone="economy"] { border-inline-start-color:var(--comic-dot); }
+#page-season #season .schedule-row[data-status="ended"] { opacity:.72; }
+#page-season #season .schedule-row .schedule-title,#page-home .schedule-row .schedule-title { color:var(--comic-ink);font-size:15px;font-weight:750;min-height:44px;display:flex;align-items:center; }
+#page-season #season .schedule-date,#page-season #season .schedule-kind,#page-season #season .schedule-body p,
+#page-season #season .schedule-time-source,#page-home .schedule-date,#page-home .schedule-kind,#page-home .schedule-body p { color:var(--comic-ink);font-size:13px; }
+#page-season #season .schedule-status { display:inline-block;background:var(--comic-surface);color:var(--comic-ink);border:2px solid var(--comic-line);border-radius:3px;padding:1px 5px;font-size:13px;font-weight:700;margin:0 8px 3px 0; }
+#page-season #season [data-status="active"] .schedule-status { background:var(--comic-yellow);color:var(--comic-black);border-color:var(--comic-black); }
+#page-season #season .calendar-detail > p { color:var(--comic-muted);font-size:15px; }
+#page-season #season .calendar-help,#page-season #season .schedule-history > summary,#page-season #season .season-cards,#page-season #season .shortcuts a {
+  color:var(--comic-ink);background:var(--comic-surface);border-color:var(--comic-line);font-size:15px;
+}
+#page-season #season .schedule-subheading { font:400 22px/1.2 var(--comic-title);color:var(--comic-ink); }
+#page-season #season .calendar-help summary,#page-season #season .shortcuts a { min-height:44px; }
+#page-season #season :is(.calendar-day,.calendar-nav,.calendar-filter,.calendar-event-band):active { transform:translate(2px,2px); }
+@media(min-width:768px) {
+  #page-season #season .calendar-panel { grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:16px;align-items:start; }
+}
+@media(min-width:1050px) { #page-season #season .calendar-filters { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+@media(max-width:390px) {
+  #page-season #season .calendar-grid-panel { padding:8px; }
+  #page-season #season .calendar-day { min-height:54px; }
+  #page-season #season .calendar-month { font-size:21px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .guide-shell :is(.bar,.mobile-tabs,#page-home,#page-season) * { transition:none!important; animation:none!important; }
+  .guide-shell :is(.bar,.mobile-tabs,#page-home,#page-season) :is(a,button):active { transform:none!important; }
+}
+/* Do not hide the entire footer/last content beneath the fixed mobile bar. */
+.guide-shell :is(#page-home,#page-season) { scroll-margin-top:calc(var(--ui-header-height) + 10px + env(safe-area-inset-top)); }
+
+/* The five primary routes remain in the fixed bar on every width.
+   At desktop the compact horizontal bar leaves the two update shortcuts above. */
+@media(min-width:56.001rem) {
+  .guide-shell { padding-bottom:calc(var(--ui-bottom-space) + env(safe-area-inset-bottom)); }
+  .guide-shell .bar .page-nav :is([href$="#home"],[href$="#season"],[href$="#guides"],[href$="#tools"],[href$="#personal"]) { display:none; }
+  .guide-shell .mobile-tabs {
+    position:fixed;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));bottom:0;left:0;right:0;
+    z-index:20;background:var(--comic-surface);border-top:3px solid var(--comic-line);
+    padding:4px max(16px,calc((100% - 920px)/2)) calc(4px + env(safe-area-inset-bottom));gap:5px;
+  }
+  .guide-shell .mobile-tabs a {
+    display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;min-height:48px;
+    border:2px solid transparent;border-radius:4px;line-height:1.2;color:var(--comic-ink);
+    font-size:12px;font-weight:750;text-decoration:none;
+  }
+  .guide-shell .mobile-tabs a:is([aria-current="page"],[aria-current="location"]) {
+    color:var(--comic-black);background:var(--comic-yellow);border-color:var(--comic-black);
+  }
+  .guide-shell .mobile-tabs .comic-icon { width:22px;height:22px; }
+}

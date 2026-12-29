@@ -26,13 +26,13 @@ test('event preview only uses explicit active scheduled timestamps; never date-o
  assert.equal(activeMainEvent(season,Date.parse('2027-01-03T04:59:00+09:00')),null);
  assert.equal(activeMainEvent({mainEventIds:['fake'],events:[{id:'fake',startDate:'2026-12-01',endDate:'2027-01-01'}]},Date.parse('2026-12-28')),null);
 });
-test('home layout preserves all eight fold controls, anchor routes and destination links',()=>{
+test('home layout preserves core controls and five bottom destinations',()=>{
  const html=read('index.html'); const app=read('js/app.js'); const css=read('css/site.css');
  assert.match(html,/id="page-home"[^>]*>\s*<section class="hero season-hero"/);
  for(const id of ['hero-image','hero-season','home-title','home-meta-name','home-meta-chips','home-event','home-ota-date','home-patch-date','season-content','update-content','shortcuts-body','season-links','update-links','query','personal']) assert.equal([...html.matchAll(new RegExp('id="'+id+'"','g'))].length,1,id);
- assert.match(html,/href="#guides=beginner" data-tone="beginner" class="home-starter"/);
+ assert.match(html,/href="#guides=beginner" data-tone="beginner" class="home-starter comic-panel"/);
  assert.match(html,/class="header-search" href="#guides" aria-label="공략 검색"/);
  assert.match(app,/data-bottom-link/);assert.match(app,/loadData\('weekly-decks'\)/);
- assert.match(css,/\.mobile-tabs \{ position:fixed; display:grid; grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+ assert.match(css,/\.mobile-tabs \{[\s\S]*?grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
  assert.match(css,/env\(safe-area-inset-bottom\)/);
 });

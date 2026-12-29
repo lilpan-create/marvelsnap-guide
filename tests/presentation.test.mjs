@@ -302,7 +302,7 @@ test('V.223 directory styles use shared theme tokens and scope responsive rules 
 });
 
 test('V.226 guide library uses scoped A surfaces and semantic accents',()=>{
- const css=readFileSync(new URL('../css/site.css',import.meta.url),'utf8').split('/* V.226')[1];
+ const css=readFileSync(new URL('../css/site.css',import.meta.url),'utf8').split('/* V.226')[1].split('/* V.dev B')[0];
  assert.ok(css);
  assert.match(css,/#page-guides \.card \{[\s\S]*?display:flex; flex-direction:column;[\s\S]*?background:var\(--ui-card\)/);
  assert.match(css,/#page-guides \.card \.guide-preview \{[\s\S]*?background:var\(--surface-inset\)/);
