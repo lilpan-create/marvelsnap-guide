@@ -979,12 +979,6 @@ body { line-height: 1.6; }
 }
 
 /* V.204 — distinguish local data tools from external service links. */
-#page-tools .tools-group h2 {
-  font-size: 1.05rem;
-  font-weight: 750;
-  line-height: 1.45;
-  margin: 0 0 .55rem;
-}
 #page-tools .tool-destinations,
 #page-tools .service-destinations { margin: 0; }
 #page-tools .tool-destinations li,
