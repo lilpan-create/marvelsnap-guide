@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {parseCatalog,parseLocal,selectCards,filterOptions,displayValue,paginateCards,facetOptions,TYPE_LABELS,powerGroup,applySeries} from '../js/cards.js';
+import {parseCatalog,parseLocal,selectCards,filterOptions,displayValue,paginateCards,facetOptions,TYPE_LABELS,powerGroup,applySeries,viewHash,readView,synergyRows} from '../js/cards.js';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const fixture={schemaVersion:1,kind:'private-card-catalog',cards:[
 {id:'zero',nameKo:'테스트 A',nameEn:'Test A',aliases:['별칭'],cost:0,power:-2,series:'5',tags:['출현'],roles:['tech'],effectSummary:'테스트 효과'},
@@ -131,4 +131,19 @@ test('every public card has one series, kept in its own dated file',()=>{
  assert.ok(base.cards.every(c=>!c.acquisition.length));
  for(const series of [{6:[]},{1:['NoSuchCard']},{1:['AntMan'],2:['AntMan']},{1:'AntMan'}])assert.throws(()=>applySeries(base,{...file,series}));
  assert.throws(()=>applySeries(base,{...file,observedDate:'2026-13-01'}));
+});
+
+test('a filter link restores the same view and drops anything unknown',()=>{
+ const {cards}=applySeries(parseCatalog(JSON.parse(read('data/cards.json')),{published:true}),JSON.parse(read('data/card-series.json')));
+ const view={query:'베놈 & 카니지',sort:'power-high',chosen:{energy:['2','3'],type:['character'],keywords:['출현'],acquisition:['시리즈 5']},card:''};
+ assert.deepEqual(readView(viewHash(view),cards),view);
+ assert.equal(viewHash(),'');assert.equal(viewHash({card:'Venom',query:'무시'}),'#card=Venom');
+ assert.equal(readView('#card=venom',cards).card,'Venom');assert.equal(readView('#card=Nope',cards).card,'');
+ for(const hash of ['','#main','#book-query',undefined])assert.equal(readView(hash,cards),null);
+ assert.deepEqual(readView('#energy=99&sort=bad&type=character&type=skill&x=1',cards),{card:'',query:'',sort:'cost',chosen:{type:['character']}});
+});
+test('every public synergy name links to a card, and notes without names stay text',()=>{
+ const {cards}=parseCatalog(JSON.parse(read('data/cards.json')),{published:true});
+ for(const c of cards)for(const row of synergyRows(c.synergies,cards)){assert.ok(row.reason,c.id);for(const n of row.names)assert.ok(n.id&&n.id!==c.id,c.id+': '+n.name);}
+ assert.deepEqual(synergyRows('설명만 있는 줄\n이유: 베놈, 없는 카드',cards),[{reason:'',names:[{name:'설명만 있는 줄',id:''}]},{reason:'이유',names:[{name:'베놈',id:'Venom'},{name:'없는 카드',id:''}]}]);
 });

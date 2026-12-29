@@ -1,4 +1,4 @@
-import {parseCatalog,applySeries,parseLocal,selectCards,facetOptions,TYPE_LABELS,displayValue,roleTitle,paginateCards} from './cards.js?v=dev';
+import {parseCatalog,applySeries,viewHash,readView,synergyRows,parseLocal,selectCards,facetOptions,TYPE_LABELS,displayValue,roleTitle,paginateCards} from './cards.js?v=dev';
 const $=id=>document.getElementById(id);
 const FACETS={energy:'에너지',powerGroup:'파워',type:'카드 유형',keywords:'키워드',abilities:'능력',acquisition:'시리즈'};
 const keys=Object.keys(FACETS);
@@ -9,7 +9,7 @@ const SAVED_KEY='marvelsnap-guide:v1:card-catalog';
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node;};
 const maxSize=8*1024*1024;
 let published={cards:[]},active=published,local=false,page=1;
-let requestId=0,saved=false;
+let requestId=0,saved=false,focusId='',starting=true;
 function error(message){$('book-error').textContent=message;$('book-error').hidden=!message;}
 function status(message){$('book-status').textContent=message;$('book-status').hidden=!message;}
 function fillOptions(){
@@ -48,13 +48,18 @@ function clearFilters(){
 function stat(label,value,cls){
   const wrapper=el('div','book-stat '+cls);wrapper.append(el('small','',label),el('strong','',displayValue(value)));return wrapper;
 }
-// One line per link, written as "reason: card, card".
+// One line per link. Each known card name opens that card.
 function synergyText(value){
   const dd=el('dd','book-synergy');
-  for(const line of value.split('\n')){
-    const at=line.indexOf(': '),row=el('p');
-    if(at>0)row.append(el('strong','',line.slice(0,at)),el('span','',line.slice(at+2)));else row.textContent=line;
-    dd.append(row);
+  for(const {reason,names} of synergyRows(value,active.cards)){
+    const row=el('div','book-synergy-row');if(reason)row.append(el('strong','',reason));
+    const list=el('ul');
+    for(const {name,id} of names){
+      const li=el('li');
+      if(id){const a=el('a','',name);a.href=viewHash({card:id});a.dataset.card=id;li.append(a);}else li.textContent=name;
+      list.append(li);
+    }
+    row.append(list);dd.append(row);
   }
   return dd;
 }
@@ -79,12 +84,12 @@ function renderCard(c){
 }
 function render(){
   const filters={query:$('book-query').value,sort:$('book-sort').value,facets:chosen};
-  const found=selectCards(active.cards,filters);
+  const found=focusId?active.cards.filter(c=>c.id===focusId):selectCards(active.cards,filters);
   const pagination=paginateCards(found,page);page=pagination.page;
   $('book-list').replaceChildren(...pagination.items.map(renderCard));
   $('book-count').textContent=active.cards.length?found.length.toLocaleString('ko-KR')+'장':'';
   const empty=!active.cards.length;
-  $('book-start').hidden=!empty;$('book-load').hidden=empty;$('book-controls').hidden=empty;$('book-result-head').hidden=empty;
+  $('book-start').hidden=!empty;$('book-load').hidden=empty;$('book-controls').hidden=empty||!!focusId;$('book-focus').hidden=!focusId;$('book-result-head').hidden=empty;
   $('book-empty').hidden=empty||found.length>0;
   $('book-empty').textContent='검색 조건에 맞는 카드가 없습니다. 필터를 초기화해 보세요.';
   for(const chip of document.querySelectorAll('.book-chip'))chip.setAttribute('aria-pressed',String((chosen[chip.dataset.facet]??[]).includes(chip.dataset.value)));
@@ -97,11 +102,50 @@ function render(){
     off.type='button';off.dataset.facet=k;off.dataset.value=v;off.setAttribute('aria-label',FACETS[k]+' '+facetLabel(k,v)+' 필터 빼기');li.append(off);return li;
   }));
   $('book-clear').disabled=!(filters.query||picked.length||chosen.type?.length);
+  $('book-share').disabled=!viewHash(view());
+  if(!starting)writeHash();
   for(const suffix of ['', '-top']){
     $('book-pagination'+suffix).hidden=pagination.pages<=1;
     $('book-page-number'+suffix).textContent=page+' / '+pagination.pages;
     $('book-prev'+suffix).disabled=page<=1;
     $('book-next'+suffix).disabled=page>=pagination.pages;
+  }
+}
+const view=()=>({query:$('book-query').value,sort:$('book-sort').value,chosen,card:focusId});
+const address=hash=>location.pathname+location.search+hash;
+function writeHash(){
+  const hash=viewHash(view());
+  if(hash!==location.hash&&(hash||location.hash.includes('=')))try{history.replaceState(history.state,'',address(hash));}catch{}
+}
+function applyView(next){
+  focusId=next?.card??'';if(focusId)return;
+  clearFilters();$('book-query').value=next?.query??'';$('book-sort').value=next?.sort??'cost';chosen=next?.chosen??{};
+}
+// Keeps the place in the list, so the back button returns to it.
+function openCard(id){
+  const list=$('book-list'),opened=[...list.querySelectorAll('details[open]')].map(d=>d.closest('article').dataset.cardId);
+  const depth=history.state?.depth??0;
+  history.replaceState({depth,page,y:scrollY,opened},'',address(location.hash));
+  history.pushState({depth:depth+1},'',address(viewHash({card:id})));
+  focusId=id;render();showFocus();
+}
+function showFocus(){
+  const details=$('book-list').querySelector('details');if(details)details.open=true;
+  $('book-focus').focus({preventScroll:true});$('book-focus').scrollIntoView({block:'start',behavior:'auto'});
+}
+addEventListener('popstate',event=>{
+  const next=readView(location.hash,active.cards);if(!next&&location.hash)return;
+  applyView(next);page=event.state?.page??1;render();
+  if(focusId){showFocus();if(event.state?.y!=null)scrollTo(0,event.state.y);return;}
+  for(const id of event.state?.opened??[])$('book-list').querySelector('[data-card-id="'+CSS.escape(id)+'"] details')?.setAttribute('open','');
+  if(event.state?.y!=null)scrollTo(0,event.state.y);
+});
+async function share(){
+  const url=new URL(address(viewHash(view())),location.href).href;
+  try{await navigator.clipboard.writeText(url);status('링크를 복사했습니다. 열면 같은 카드 목록이 나옵니다.');}
+  catch{
+    const field=el('input','book-link');field.readOnly=true;field.value=url;field.setAttribute('aria-label','복사할 링크');
+    status('자동으로 복사하지 못했습니다. 아래 링크를 길게 눌러 복사해 주세요.');$('book-status').append(field);field.focus();field.select();
   }
 }
 function changePage(delta){
@@ -115,7 +159,9 @@ function changePage(delta){
   start.scrollIntoView({block:'start',behavior:'auto'});
 }
 function activate(catalog,isLocal){
-  active=catalog;local=isLocal;fillOptions();fillTypes();clearFilters();render();error('');
+  active=catalog;local=isLocal;fillOptions();fillTypes();focusId='';clearFilters();
+  if(starting)applyView(readView(location.hash,active.cards));
+  render();error('');if(focusId)showFocus();
   showSaved();
   const dates=[active.snapshotDate&&'카드 목록 '+active.snapshotDate,active.seriesDate&&'시리즈 '+active.seriesDate,active.namesDate&&'한글명 '+active.namesDate,active.analysisDate&&'능력치·분석 '+active.analysisDate].filter(Boolean);
   $('book-date').textContent=dates.join(' · ');$('book-date').hidden=!dates.length;
@@ -159,6 +205,16 @@ $('book-save').addEventListener('click',toggleSaved);
 $('book-controls').addEventListener('click',event=>{const chip=event.target.closest('[data-facet]');if(chip)toggleFacet(chip.dataset.facet,chip.dataset.value);});
 $('book-types').addEventListener('click',event=>{const button=event.target.closest('[data-type]');if(button){chosen={...chosen,type:button.dataset.type?[button.dataset.type]:[]};page=1;render();}});
 $('book-clear').addEventListener('click',()=>{clearFilters();render();});
+$('book-share').addEventListener('click',share);
+$('book-all').addEventListener('click',()=>{
+  if(history.state?.depth)return history.go(-history.state.depth);
+  focusId='';clearFilters();render();$('book-result-head').focus({preventScroll:true});scrollTo(0,0);
+});
+$('book-list').addEventListener('click',event=>{
+  const link=event.target.closest('a[data-card]');
+  if(!link||event.metaKey||event.ctrlKey||event.shiftKey)return;
+  event.preventDefault();openCard(link.dataset.card);
+});
 $('book-query').addEventListener('input',()=>{page=1;render();});
 $('book-sort').addEventListener('change',()=>{page=1;render();});
 for(const suffix of ['', '-top']){
@@ -173,3 +229,4 @@ try{
   try{const extra=await fetch('./data/card-series.json?v=dev');if(extra.ok)published=applySeries(published,await extra.json());}catch{}
   if(!local)activate(published,false);
 }catch(err){if(!local){activate({cards:[]},false);error('기본 카드 자료를 열 수 없습니다. 개인 파일은 불러올 수 있습니다.');}}
+starting=false;if(active.cards.length)writeHash();
