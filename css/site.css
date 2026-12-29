@@ -2063,7 +2063,11 @@ body { line-height: 1.6; }
 .season-today li > a, .season-today .today-modes, .schedule-more a { min-height:44px;display:inline-flex;align-items:center;font-size:14px;font-weight:750;color:var(--comic-ink); }
 .season-today li > a { flex:none; }
 .season-today .today-modes { margin-top:6px; }
-.season-today .today-event:hover strong { text-decoration:underline; }
+@media(hover:hover) and (pointer:fine) { .season-today .today-event:hover strong { text-decoration:underline; } }
+.season-today .today-event:active { background:var(--comic-yellow);color:var(--comic-black); }
+.season-today .today-event:active small { color:inherit; }
+.season-today .today-event, #page-season :is(.calendar-day,.calendar-nav,.calendar-filter,.calendar-event-band) { touch-action:manipulation; }
+.season-today :is(small,.today-dday,.today-season), #page-season .schedule-date { font-variant-numeric:tabular-nums; }
 .season-today :is(button,a):focus-visible { outline:3px solid var(--comic-sky);outline-offset:-2px; }
 :root[data-theme="light"] .season-today :is(button,a):focus-visible { outline-color:var(--comic-blue); }
 .schedule-body .schedule-more { display:flex;flex-wrap:wrap;gap:0 16px;margin:0; }

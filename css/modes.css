@@ -13,11 +13,11 @@
 .mode-list { display:grid; gap:1.1rem; }
 .mode-card { min-width:0; padding:.9rem; color:var(--comic-ink); background:var(--comic-surface); border:var(--comic-panel-border); border-radius:var(--comic-panel-radius); box-shadow:var(--comic-panel-shadow); scroll-margin-top:calc(var(--ui-header-height) + .75rem + env(safe-area-inset-top)); }
 .mode-card > header { display:flex; flex-wrap:wrap; align-items:center; gap:.2rem .6rem; }
-.mode-card h2 { margin:0; color:var(--comic-ink); font:400 1.55rem/1.15 var(--comic-title); word-break:keep-all; }
+.mode-card h2 { margin:0; color:var(--comic-ink); font:400 1.55rem/1.15 var(--comic-title); word-break:keep-all; text-wrap:balance; }
 .mode-card h3 { margin:.85rem 0 .3rem; color:var(--comic-ink); font-size:.95rem; font-weight:800; }
 .mode-en { margin:0; font-size:.82rem; color:var(--comic-muted); }
 .mode-now { margin:0 0 0 auto; padding:.2rem .5rem; font-size:.85rem; font-weight:800; color:var(--comic-black); background:var(--comic-yellow); border:2px solid var(--comic-black); border-radius:4px; }
-.mode-summary { margin:.5rem 0 .7rem; font-size:1rem; font-weight:700; line-height:1.5; word-break:keep-all; }
+.mode-summary { margin:.5rem 0 .7rem; font-size:1rem; font-weight:700; line-height:1.5; word-break:keep-all; text-wrap:pretty; }
 .mode-facts { margin:0; border-top:2px solid var(--comic-line); }
 .mode-facts > div { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:.6rem; padding:.5rem 0; border-bottom:1px solid var(--comic-line); font-size:.93rem; line-height:1.5; }
 .mode-facts dt { font-weight:800; word-break:keep-all; }
@@ -31,3 +31,6 @@
 .modes-page :is(a,.mode-card):focus-visible { outline:3px solid var(--comic-sky); outline-offset:2px; }
 :root[data-theme="light"] .modes-page :is(a,.mode-card):focus-visible { outline-color:var(--comic-blue); }
 @media(min-width:900px) { .mode-list { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; } }
+.mode-jumps a { touch-action:manipulation; }
+.mode-jumps a:active { transform:translate(2px,2px); }
+@media(hover:hover) and (pointer:fine) { .mode-jumps a:hover { border-color:var(--comic-blue); } }
