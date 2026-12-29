@@ -52,12 +52,15 @@ test('desktop preserves OTA/patch destinations; mobile uses the five-tab navigat
  assert.match(read('css/site.css'),/\.bar \.page-nav \{ display:grid; grid-template-columns:repeat\(3,minmax\(0,1fr\)\); \}/);
 });
 
-test('OTA and patch use scoped A-design styles without changing the shared schedule logic',()=>{
+test('OTA and patch use scoped B comic styles without changing the shared schedule logic',()=>{
  const style=read('css/updates.css');
  for(const file of ['ota.html','patch-notes.html']) assert.match(read(file),/href="\.\/css\/updates\.css\?v=dev"/);
  assert.doesNotMatch(read('index.html'),/css\/updates\.css/);
- for(const token of ['--ui-card','--ui-border','--ui-accent','--ui-control-size','--tone-accent','--surface-inset']) assert.ok(style.includes('var('+token+')'),token);
+ for(const token of ['--comic-surface','--comic-panel-border','--comic-panel-shadow','--comic-title','--comic-yellow','--comic-red']) assert.ok(style.includes('var('+token+')'),token);
  assert.match(style,/\.update-page \.schedule-row/);
  assert.match(style,/\.update-page a:focus-visible/);
  assert.match(style,/@media\(max-width:38rem\)/);
+ assert.match(style,/--update-small-title:23px/);
+ assert.match(style,/--update-small-title:20px/);
+ assert.match(style,/\.update-page \.update-destinations a\[aria-current="page"\] \{[^}]*background:var\(--comic-yellow\)/);
 });
