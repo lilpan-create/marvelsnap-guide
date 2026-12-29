@@ -320,3 +320,14 @@ test('B comic guide library preserves scoped panels, semantic category colors an
  assert.match(source,/\.guide-shell:has\(#page-guides:not\(\[hidden\]\)\)/);
  assert.doesNotMatch(css,/text-overflow|line-clamp|overflow:\s*hidden/);
 });
+
+test('every page has an icon, a description and a share preview that exists',()=>{
+ const site='https://lilpan-create.github.io/marvelsnap-guide/';
+ for(const file of ['index.html','cards.html','deck.html','currency.html','meta.html','ota.html','patch-notes.html']){
+  const page=readFileSync(new URL('../'+file,import.meta.url),'utf8');
+  assert.match(page,/<meta name="description" content="[^"]{10,}">/,file);
+  assert.ok(page.includes('property="og:url" content="'+site+(file==='index.html'?'':file)+'"'),file);
+  const image=page.match(/property="og:image" content="([^"]+)"/)[1];assert.ok(image.startsWith(site),file);
+  for(const path of [image.slice(site.length),...[...page.matchAll(/rel="(?:icon|apple-touch-icon)"[^>]*href="\.\/([^"?]+)/g)].map(m=>m[1])])assert.ok(readFileSync(new URL('../'+path,import.meta.url)).length>500,path);
+ }
+});
