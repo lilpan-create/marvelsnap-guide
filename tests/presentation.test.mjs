@@ -176,8 +176,8 @@ test('data tools separate local tool destinations from external service links wi
   const external = html.match(/<ul class="shortcuts service-destinations">([\s\S]*?)<\/ul>/)?.[1];
   assert.ok(local && external);
   assert.deepEqual([...local.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
-    ['./currency.html?v=dev', './meta.html?v=dev', './cards.html?v=dev', './deck.html?v=dev', './modes.html?v=dev']);
-  assert.equal([...local.matchAll(/<small>[^<]+<\/small>/g)].length, 5);
+    ['./currency.html?v=dev', './meta.html?v=dev', './cards.html?v=dev', './deck.html?v=dev', './my-decks.html?v=dev', './modes.html?v=dev']);
+  assert.equal([...local.matchAll(/<small>[^<]+<\/small>/g)].length, 6);
   assert.deepEqual([...external.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
     ['https://shop.marvelsnap.com/ko-KR', 'https://snap-deck-maker.longberyl1.chatgpt.site/']);
   assert.match(html, /id="tool-shortcuts"/);
@@ -234,7 +234,7 @@ test('V.210 icon decoration stays separate from title data, compact calendar str
  for(const [key,emoji] of Object.entries(TITLE_ICONS)){
   assert.ok(css.includes('[data-title-icon="'+key+'"]::before { content: "'+emoji+'\\2060"; content: "'+emoji+'\\2060" / ""; }'));
  }
- for(const file of ['index.html','cards.html','currency.html','meta.html','deck.html','modes.html']){
+ for(const file of ['index.html','cards.html','currency.html','meta.html','deck.html','modes.html','my-decks.html']){
   const html=read(file);
   const found=[...html.matchAll(/data-title-icon="([^"]+)"/g)].map(x=>x[1]);
   assert.ok(found.length,file);
@@ -273,12 +273,12 @@ test('recovery action is conditional and neither category recovery nor query edi
   assert.doesNotMatch(action,/search.value\s*=/);
 });
 
-test('V.223 directory uses seven unified cards with icons and explicit destination arrows', () => {
+test('V.223 directory uses eight unified cards with icons and explicit destination arrows', () => {
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
   const directory=html.slice(html.indexOf('<div id="page-tools"'),html.indexOf('<section id="feedback"'));
-  assert.equal([...directory.matchAll(/class="ui-card directory-card"/g)].length,7);
-  assert.equal([...directory.matchAll(/class="directory-icon"/g)].length,7);
-  assert.equal([...directory.matchAll(/class="directory-arrow" aria-hidden="true">›/g)].length,5);
+  assert.equal([...directory.matchAll(/class="ui-card directory-card"/g)].length,8);
+  assert.equal([...directory.matchAll(/class="directory-icon"/g)].length,8);
+  assert.equal([...directory.matchAll(/class="directory-arrow" aria-hidden="true">›/g)].length,6);
   assert.equal([...directory.matchAll(/class="directory-arrow" aria-hidden="true">↗/g)].length,2);
   assert.match(directory,/data-fold-key="external"[^>]*aria-controls="external-body"/);
   assert.match(directory,/href="#external" class="directory-more"/);
@@ -323,7 +323,7 @@ test('B comic guide library preserves scoped panels, semantic category colors an
 
 test('every page has an icon, a description and a share preview that exists',()=>{
  const site='https://lilpan-create.github.io/marvelsnap-guide/';
- for(const file of ['index.html','cards.html','deck.html','currency.html','meta.html','ota.html','patch-notes.html','modes.html']){
+ for(const file of ['index.html','cards.html','deck.html','currency.html','meta.html','ota.html','patch-notes.html','modes.html','my-decks.html']){
   const page=readFileSync(new URL('../'+file,import.meta.url),'utf8');
   assert.match(page,/<meta name="description" content="[^"]{10,}">/,file);
   assert.ok(page.includes('property="og:url" content="'+site+(file==='index.html'?'':file)+'"'),file);

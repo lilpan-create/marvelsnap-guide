@@ -1,0 +1,473 @@
+{
+ "schemaVersion": 1,
+ "verifiedAt": "2026-12-30",
+ "sources": [
+  {
+   "id": "dc-644217",
+   "title": "4, 5풀 없는 복귀/뉴비 추천 덱 - 1",
+   "author": "냥꾼유저",
+   "date": "2026-06-29",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644217"
+  },
+  {
+   "id": "dc-644219",
+   "title": "4, 5풀 없는 복귀/뉴비 추천 덱 - 2",
+   "author": "냥꾼유저",
+   "date": "2026-06-29",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644219"
+  },
+  {
+   "id": "dc-644250",
+   "title": "4, 5풀 없는 복귀/뉴비 추천 덱 - 3",
+   "author": "냥꾼유저",
+   "date": "2026-06-29",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644250"
+  },
+  {
+   "id": "dc-660724",
+   "title": "자작덱 4가지 버전",
+   "author": "익명 이용자",
+   "date": "2026-11-14",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=660724"
+  }
+ ],
+ "decks": [
+  {
+   "id": "dc-644217-1",
+   "name": "짱룡",
+   "source": "dc-644217",
+   "cards": [
+    "Quinjet",
+    "Agent13",
+    "MariaHill",
+    "Snowguard",
+    "Cable",
+    "Mirage",
+    "TheCollector",
+    "Cosmo",
+    "MobiusMMobius",
+    "Mystique",
+    "AgentCoulson",
+    "DevilDinosaur"
+   ]
+  },
+  {
+   "id": "dc-644217-2",
+   "name": "출현",
+   "source": "dc-644217",
+   "cards": [
+    "RocketRaccoon",
+    "Iceman",
+    "Medusa",
+    "ScarletWitch",
+    "Ironheart",
+    "Crystal",
+    "Wong",
+    "WhiteTiger",
+    "BlackPanther",
+    "ArnimZola",
+    "DrDoom",
+    "Odin"
+   ]
+  },
+  {
+   "id": "dc-644217-3",
+   "name": "이동",
+   "source": "dc-644217",
+   "cards": [
+    "Heimdall",
+    "MilesMorales",
+    "HumanTorch",
+    "Hercules",
+    "MultipleMan",
+    "Kraven",
+    "Cloak",
+    "DoctorStrange",
+    "GhostSpider",
+    "Vulture",
+    "IronFist",
+    "Hulkbuster"
+   ]
+  },
+  {
+   "id": "dc-644217-4",
+   "name": "버리기",
+   "source": "dc-644217",
+   "cards": [
+    "Swarm",
+    "Blade",
+    "BlackCat",
+    "Morbius",
+    "ColleenWing",
+    "MoonKnight",
+    "Gambit",
+    "LadySif",
+    "Dracula",
+    "Apocalypse",
+    "Modok",
+    "Wong"
+   ]
+  },
+  {
+   "id": "dc-644217-5",
+   "name": "지속",
+   "source": "dc-644217",
+   "cards": [
+    "Warpath",
+    "OmegaRed",
+    "Spectrum",
+    "IronMan",
+    "Klaw",
+    "Lizard",
+    "Armor",
+    "CaptainAmerica",
+    "Cosmo",
+    "AntMan",
+    "HowardTheDuck",
+    "Destroyer"
+   ]
+  },
+  {
+   "id": "dc-644217-6",
+   "name": "파괴",
+   "source": "dc-644217",
+   "cards": [
+    "Death",
+    "ArnimZola",
+    "Knull",
+    "Deadpool",
+    "Nova",
+    "Wolverine",
+    "Carnage",
+    "Venom",
+    "BuckyBarnes",
+    "Deathlok",
+    "Killmonger",
+    "Hulkbuster"
+   ]
+  },
+  {
+   "id": "dc-644217-7",
+   "name": "서퍼",
+   "source": "dc-644217",
+   "cards": [
+    "SilverSurfer",
+    "Wolfsbane",
+    "Killmonger",
+    "Brood",
+    "Storm",
+    "Groot",
+    "Polaris",
+    "Crystal",
+    "Nova",
+    "Goose",
+    "Debrii",
+    "Sera"
+   ]
+  },
+  {
+   "id": "dc-644217-8",
+   "name": "패트리어트",
+   "source": "dc-644217",
+   "cards": [
+    "Onslaught",
+    "Ultron",
+    "BlueMarvel",
+    "KaZar",
+    "Mystique",
+    "Patriot",
+    "Cosmo",
+    "Armor",
+    "Shocker",
+    "Dazzler",
+    "MistyKnight",
+    "SquirrelGirl"
+   ]
+  },
+  {
+   "id": "dc-644217-9",
+   "name": "네거티브",
+   "source": "dc-644217",
+   "cards": [
+    "Zabu",
+    "Psylocke",
+    "Magik",
+    "Ironheart",
+    "Mystique",
+    "MrNegative",
+    "Wong",
+    "JaneFoster",
+    "IronMan",
+    "Knull",
+    "ArnimZola",
+    "BlackPanther"
+   ]
+  },
+  {
+   "id": "dc-644217-10",
+   "name": "3파워 세레브로",
+   "source": "dc-644217",
+   "cards": [
+    "Valkyrie",
+    "ShangChi",
+    "Cosmo",
+    "Mystique",
+    "Cerebro",
+    "LukeCage",
+    "Quake",
+    "ScarletWitch",
+    "Armor",
+    "Nightcrawler",
+    "Bast",
+    "MBaku"
+   ]
+  },
+  {
+   "id": "dc-644219-1",
+   "name": "또또롱가이",
+   "source": "dc-644219",
+   "cards": [
+    "Sauron",
+    "Zero",
+    "Angela",
+    "Bishop",
+    "Lizard",
+    "StrongGuy",
+    "Dracula",
+    "TyphoidMary",
+    "RedSkull",
+    "Infinaut",
+    "Blade",
+    "BlackCat"
+   ]
+  },
+  {
+   "id": "dc-644219-2",
+   "name": "헬라",
+   "source": "dc-644219",
+   "cards": [
+    "Blade",
+    "Morbius",
+    "InvisibleWoman",
+    "TheCollector",
+    "LadySif",
+    "Crystal",
+    "Jubilee",
+    "DevilDinosaur",
+    "Modok",
+    "Helicarrier",
+    "Death",
+    "Hela"
+   ]
+  },
+  {
+   "id": "dc-644219-3",
+   "name": "미라클",
+   "source": "dc-644219",
+   "cards": [
+    "Bishop",
+    "Beast",
+    "Cable",
+    "Angela",
+    "Mirage",
+    "Falcon",
+    "Snowguard",
+    "Iceman",
+    "Hood",
+    "KittyPryde",
+    "Quinjet",
+    "TheCollector"
+   ]
+  },
+  {
+   "id": "dc-644219-4",
+   "name": "미라클 2",
+   "source": "dc-644219",
+   "cards": [
+    "Nova",
+    "Lizard",
+    "ScarletWitch",
+    "Goose",
+    "Cable",
+    "Angela",
+    "Maximus",
+    "Cosmo",
+    "Bishop",
+    "Killmonger",
+    "ShangChi",
+    "Sera"
+   ]
+  },
+  {
+   "id": "dc-644219-5",
+   "name": "3파워 세레브로 네거티브 서퍼",
+   "source": "dc-644219",
+   "cards": [
+    "IronMan",
+    "Sera",
+    "MrNegative",
+    "Cerebro",
+    "Mystique",
+    "Storm",
+    "SilverSurfer",
+    "Brood",
+    "Magik",
+    "LukeCage",
+    "Bast",
+    "MrFantastic"
+   ]
+  },
+  {
+   "id": "dc-644250-1",
+   "name": "로난",
+   "source": "dc-644250",
+   "cards": [
+    "SpiderHam",
+    "Iceman",
+    "Korg",
+    "MasterMold",
+    "Scorpion",
+    "Maximus",
+    "Mystique",
+    "BlackWidow",
+    "Cosmo",
+    "MobiusMMobius",
+    "Ronan",
+    "Sandman"
+   ]
+  },
+  {
+   "id": "dc-644250-2",
+   "name": "슈리 님로드",
+   "source": "dc-644250",
+   "cards": [
+    "Shuri",
+    "Nimrod",
+    "ArnimZola",
+    "Destroyer",
+    "Deathlok",
+    "Venom",
+    "Wolverine",
+    "Carnage",
+    "BuckyBarnes",
+    "Nova",
+    "AmericaChavez",
+    "Elektra"
+   ]
+  },
+  {
+   "id": "dc-644250-3",
+   "name": "방해",
+   "source": "dc-644250",
+   "cards": [
+    "Hood",
+    "Nebula",
+    "Iceman",
+    "Selene",
+    "Titania",
+    "GreenGoblin",
+    "Storm",
+    "LukeCage",
+    "Hazmat",
+    "Viper",
+    "Wong",
+    "Hobgoblin"
+   ]
+  },
+  {
+   "id": "dc-644250-4",
+   "name": "블롭 스타츄",
+   "source": "dc-644250",
+   "cards": [
+    "Zabu",
+    "Iceman",
+    "Swarm",
+    "Cable",
+    "Wong",
+    "ShangChi",
+    "MoonGirl",
+    "SilverSamurai",
+    "OmegaRed",
+    "DoctorOctopus",
+    "Stature",
+    "BlackBolt"
+   ]
+  },
+  {
+   "id": "dc-660724-1",
+   "name": "위칸 시니스터 쌍노스",
+   "source": "dc-660724",
+   "cards": [
+    "SinisterSix",
+    "Thanos",
+    "ThanosFracturedFrontier",
+    "Wiccan",
+    "Cosmo",
+    "JoaquinTorres",
+    "StrangeSupreme",
+    "AdamWarlock",
+    "KingEitri",
+    "MerlinOfAvalon",
+    "JaneFosterFracturedFrontier",
+    "SpiderManBrandNewDay"
+   ]
+  },
+  {
+   "id": "dc-660724-2",
+   "name": "위칸 시니스터 쌍노스 (코스믹 고스트 라이더, 제인 포스터)",
+   "source": "dc-660724",
+   "cards": [
+    "CosmicGhostRider",
+    "Cosmo",
+    "GrandMaster",
+    "JaneFosterFracturedFrontier",
+    "JoaquinTorres",
+    "KingEitri",
+    "MerlinOfAvalon",
+    "SinisterSix",
+    "StrangeSupreme",
+    "Thanos",
+    "ThanosFracturedFrontier",
+    "Wiccan"
+   ]
+  },
+  {
+   "id": "dc-660724-3",
+   "name": "위칸 시니스터 쌍노스 (레드 울프)",
+   "source": "dc-660724",
+   "cards": [
+    "AdamWarlock",
+    "Cosmo",
+    "GrandMaster",
+    "JoaquinTorres",
+    "KingEitri",
+    "MerlinOfAvalon",
+    "RedWolfFracturedFrontier",
+    "SinisterSix",
+    "SpiderManBrandNewDay",
+    "StrangeSupreme",
+    "Thanos",
+    "ThanosFracturedFrontier"
+   ]
+  },
+  {
+   "id": "dc-660724-4",
+   "name": "위칸 시니스터 쌍노스 (사일록)",
+   "source": "dc-660724",
+   "cards": [
+    "CosmicGhostRider",
+    "Cosmo",
+    "GrandMaster",
+    "JoaquinTorres",
+    "KingEitri",
+    "MerlinOfAvalon",
+    "PsylockeFracturedFrontier",
+    "SinisterSix",
+    "StrangeSupreme",
+    "Thanos",
+    "ThanosFracturedFrontier",
+    "Wiccan"
+   ]
+  }
+ ]
+}
