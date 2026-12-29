@@ -4,11 +4,11 @@
 
 ## 작업 흐름
 
-[작업 흐름](WORKFLOW.md)에서 현재 상태와 남은 일을, [보관 기록](WORKFLOW-ARCHIVE.md)에서 끝난 작업의 근거와 배너 이미지 적용 절차를 확인할 수 있습니다.
+[작업 흐름](WORKFLOW.md)에서 현재 상태와 남은 일을, [보관 기록](docs/WORKFLOW-ARCHIVE.md)에서 끝난 작업의 근거와 배너 이미지 적용 절차를 확인할 수 있습니다.
 
 ## 데이터
 
-`data/guides.json`에는 고유 공략 34개와 분류별 배치 35개가 있습니다. `guides`의 ID는 유지하고 원문 순서는 `placements`에서 관리합니다. 분류는 `data/categories.json`에서 관리합니다. 시즌·패치·외부 링크는 별도 JSON으로 관리합니다. 확인된 일정이나 패치가 없을 때는 원문으로 이동할 수 있습니다. 날짜와 링크 검증 상태는 확인 후 기록합니다. [원문 검증 기록](SOURCE-AUDIT.md)에서 게시일과 최신성 판단 근거를 확인할 수 있습니다. `link-verified`는 해당 원문의 접근·식별을 뜻하며 `freshness` 및 `freshnessNote`와 구분합니다. `verifiedAt`은 확인일(KST), `publishedAt`은 확인된 게시 메타데이터, `updatedAt`은 확인된 수정일이며 알 수 없으면 null입니다. 검색은 제목, 설명, 분류와 등록된 태그·별칭을 대상으로 합니다. 카드 이름과 약칭은 출처를 확인한 공략부터 등록합니다.
+`data/guides.json`에는 고유 공략 34개와 분류별 배치 35개가 있습니다. `guides`의 ID는 유지하고 원문 순서는 `placements`에서 관리합니다. 분류는 `data/categories.json`에서 관리합니다. 시즌·패치·외부 링크는 별도 JSON으로 관리합니다. 확인된 일정이나 패치가 없을 때는 원문으로 이동할 수 있습니다. 날짜와 링크 검증 상태는 확인 후 기록합니다. [원문 검증 기록](docs/SOURCE-AUDIT.md)에서 게시일과 최신성 판단 근거를 확인할 수 있습니다. `link-verified`는 해당 원문의 접근·식별을 뜻하며 `freshness` 및 `freshnessNote`와 구분합니다. `verifiedAt`은 확인일(KST), `publishedAt`은 확인된 게시 메타데이터, `updatedAt`은 확인된 수정일이며 알 수 없으면 null입니다. 검색은 제목, 설명, 분류와 등록된 태그·별칭을 대상으로 합니다. 카드 이름과 약칭은 출처를 확인한 공략부터 등록합니다.
 
 ### 시즌과 패치 수동 등록
 
@@ -84,4 +84,4 @@ Actions 실행 요약 및 30일 보존되는 `guide-link-check` 아티팩트(JSO
 
 ## 주차별 메타 기록
 
-[주차별 메타 기록](https://lilpan-create.github.io/marvelsnap-guide/meta.html?v=119)은 자체 또는 명시적 재공개 허가 자료만 등록합니다. 최초 공개 수치는 0건이며 기존 공략은 원문 링크만 제공합니다. [등록 형식과 비교 기준](META-RECORDS.md) 및 [출처 검토](META-REVIEW.md)를 참조하세요. 공개 기록 추가는 수동 검토와 승인 후 Git으로 반영하고, 브라우저 JSON 미리보기는 페이지 내에서만 처리합니다. CI의 스키마 검증은 사용 권한 증빙의 진위나 통계 사실성을 자동 판단하지 않습니다.
+[주차별 메타 기록](https://lilpan-create.github.io/marvelsnap-guide/meta.html?v=119)은 자체 또는 명시적 재공개 허가 자료만 등록합니다. 최초 공개 수치는 0건이며 기존 공략은 원문 링크만 제공합니다. [등록 형식과 비교 기준](META-RECORDS.md) 및 [출처 검토](docs/META-REVIEW.md)를 참조하세요. 공개 기록 추가는 수동 검토와 승인 후 Git으로 반영하고, 브라우저 JSON 미리보기는 페이지 내에서만 처리합니다. CI의 스키마 검증은 사용 권한 증빙의 진위나 통계 사실성을 자동 판단하지 않습니다.
