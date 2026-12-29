@@ -61,11 +61,18 @@ export function readDeckHash(hash,cards){
 }
 
 // Game deck codes: base64 of comma separated short names. A short name is the
-// card id without lowercase vowels and y, followed by its length in hex.
+// card id without lowercase vowels and y, followed by its length in hex. The
+// rule matches the operator's table taken from in-game codes (DC post 665242).
 export const shortName=id=>id.replace(/[aeiouy]/g,'')+id.length.toString(16).toUpperCase();
 export function deckCode(ids){
   if(ids.length!==DECK_SIZE)throw Error('덱 코드는 12장을 모두 채워야 만들 수 있습니다.');
   return btoa(ids.map(shortName).join(','));
+}
+// Untapped reads the longer form, a JSON list of card ids.
+export function longDeckCode(ids,name=''){
+  if(ids.length!==DECK_SIZE)throw Error('덱 코드는 12장을 모두 채워야 만들 수 있습니다.');
+  const text=JSON.stringify({Name:cleanName(name)||'Deck',Cards:ids.map(CardDefId=>({CardDefId}))});
+  return btoa(String.fromCharCode(...new TextEncoder().encode(text)));
 }
 export function parseDeckCode(value,cards){
   const fail=()=>Error('덱 코드를 읽지 못했습니다. 게임에서 복사한 내용을 그대로 붙여넣어 주세요.');

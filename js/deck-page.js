@@ -1,5 +1,5 @@
 import {parseCatalog,applySeries,selectCards,facetOptions,TYPE_LABELS} from './cards.js?v=dev';
-import {DECK_SIZE,DECK_LIMIT,DECK_KEY,nameOf,sortDeck,deckStats,synergyLinks,recommend,deckHash,readDeckHash,deckCode,parseDeckCode,readDecks,cleanName} from './deck.js?v=dev';
+import {DECK_SIZE,DECK_LIMIT,DECK_KEY,nameOf,sortDeck,deckStats,synergyLinks,recommend,deckHash,readDeckHash,deckCode,longDeckCode,parseDeckCode,readDecks,cleanName} from './deck.js?v=dev';
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node;};
 const STEP=20;
@@ -69,7 +69,7 @@ function renderDeck(){
   $('deck-words').replaceChildren(...stats.words.map(([w,n])=>el('li','',w+' '+n)));
   $('deck-words').hidden=!stats.words.length;
   $('deck-clear').disabled=$('deck-link').disabled=!stats.count;
-  $('deck-code').disabled=stats.count!==DECK_SIZE;
+  $('deck-code').disabled=$('deck-long').disabled=stats.count!==DECK_SIZE;
   $('deck-save').querySelector('button').disabled=!stats.count;
   $('deck-bar').hidden=panelSeen||!stats.count;
   $('deck-bar-count').textContent=stats.count+' / '+DECK_SIZE;
@@ -133,6 +133,7 @@ function setup(){
   $('deck-clear').addEventListener('click',()=>{const before=deck;change([]);status('덱을 비웠습니다.','되돌리기',()=>{change(before);status('');});});
   $('deck-link').addEventListener('click',()=>copy(new URL(location.pathname+deckHash(sortDeck(deck,cards).map(c=>c.id)),location.href).href,'공유 링크를 복사했습니다.'));
   $('deck-code').addEventListener('click',()=>copy(deckCode(sortDeck(deck,cards).map(c=>c.id)),'덱 코드를 복사했습니다. 게임의 덱 편집 화면에서 붙여넣으세요.'));
+  $('deck-long').addEventListener('click',()=>copy(longDeckCode(sortDeck(deck,cards).map(c=>c.id),$('deck-name').value),'언탭용 덱 코드를 복사했습니다.'));
   $('deck-save').addEventListener('submit',event=>{
     event.preventDefault();if(!deck.length)return;
     let n=1;while(decks.some(d=>d.name==='덱 '+n))n++;

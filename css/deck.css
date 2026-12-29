@@ -61,6 +61,7 @@
 .deck-words li { padding:.15rem .45rem; border:1.5px solid var(--comic-line); border-radius:4px; font-size:.85rem; font-weight:650; }
 .deck-share { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; margin-top:.9rem; }
 .deck-page .deck-share button { padding-inline:.4rem; }
+.deck-page #deck-code { grid-column:1/-1; }
 .deck-page #deck-code { background:var(--comic-red); color:#fff; }
 .deck-page .deck-save { margin:.8rem 0 0; padding:0; }
 .deck-page .deck-label { margin:.7rem 0 .3rem; font-size:.9rem; font-weight:700; }

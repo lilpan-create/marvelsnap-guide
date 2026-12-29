@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {parseCatalog} from '../js/cards.js';
-import {DECK_SIZE,DECK_LIMIT,cleanDeck,sortDeck,deckStats,synergyLinks,recommend,deckHash,readDeckHash,shortName,deckCode,parseDeckCode,readDecks,cleanName,nameOf} from '../js/deck.js';
+import {DECK_SIZE,DECK_LIMIT,cleanDeck,sortDeck,deckStats,synergyLinks,recommend,deckHash,readDeckHash,shortName,deckCode,longDeckCode,parseDeckCode,readDecks,cleanName,nameOf} from '../js/deck.js';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const {cards}=parseCatalog(JSON.parse(read('data/cards.json')),{published:true});
 const twelve=['AntMan','Agent13','Quinjet','Angela','Okoye','Armor','Falcon','Mystique','Lockjaw','KaZar','DevilDinosaur','Thanos'];
@@ -60,4 +60,42 @@ test('the page credits its source and is linked from tools and the catalog',()=>
  assert.match(page,/class="deck-credit">[^\n]*<a href="https:\/\/snapcomplete\.com">SnapComplete<\/a>/);
  assert.match(page,/승률이 아닙니다/);assert.match(read('cards.html'),/href="\.\/deck\.html\?v=dev"/);
  assert.doesNotMatch(read('js/deck-page.js'),/innerHTML/);
+});
+
+test('codes match the operator table taken from in-game deck codes, at every alignment',()=>{
+ const rows=`Abomination QWJtbnRuQ LEFibW50bkI xBYm1udG5C
+Agony QWduN LEFnbjU xBZ241
+Apocalypse QXBjbHBzQ LEFwY2xwc0E xBcGNscHNB
+Agent13 QWdudDEzN LEFnbnQxMzc xBZ250MTM3
+AuntMay QW50TTc LEFudE03 xBbnRNN
+BuckyBarnes QmNrQnJuc0I LEJja0JybnNC xCY2tCcm5zQ
+DrDoomDoomsday RHJEbURtc2RF LERyRG1EbXNkR xEckRtRG1zZEU
+EbonyMaw RWJuTXc4 LEVibk13O xFYm5Ndzg
+HighEvolutionary SGdoRXZsdG5yMTA LEhnaEV2bHRucjEw xIZ2hFdmx0bnIxM
+HydraBob SGRyQmI4 LEhkckJiO xIZHJCYjg
+FriendlyNeighborhoodCarnage RnJuZGxOZ2hicmhkQ3JuZzFC LEZybmRsTmdoYnJoZENybmcxQ xGcm5kbE5naGJyaGRDcm5nMUI
+USAgent VVNBZ250N LFVTQWdudDc xVU0FnbnQ3
+X23 WDIzM LFgyMzM xYMjMz
+KidOmega S2RPbWc4 LEtkT21nO xLZE9tZzg
+MsMarvel TXNNcnZsO LE1zTXJ2bDg xNc01ydmw4
+Magneto TWdudDc LE1nbnQ3 xNZ250N
+Mystique TXN0cTg LE1zdHE4 xNc3RxO
+RogueScionOfDivision UmdTY25PZkR2c24xN LFJnU2NuT2ZEdnNuMTQ xSZ1Njbk9mRHZzbjE0
+ScarletWitchQueenOfChaos U2NybHRXdGNoUW5PZkNoczE4 LFNjcmx0V3RjaFFuT2ZDaHMxO xTY3JsdFd0Y2hRbk9mQ2hzMTg
+SpiderMan2099 U3Bkck1uMjA5OUQ LFNwZHJNbjIwOTlE xTcGRyTW4yMDk5R
+TheAncientOne VGhBbmNudE9uR LFRoQW5jbnRPbkQ xUaEFuY250T25E
+Yellowjacket WWxsd2pja3RD LFlsbHdqY2t0Q xZbGx3amNrdEM
+YelenaBelovaDoomsday WWxuQmx2RG1zZDE0 LFlsbkJsdkRtc2QxN xZbG5CbHZEbXNkMTQ
+Zero WnI0 LFpyN xacjQ`.split('\n').map(l=>l.split(' '));
+ assert.equal(rows.length,24);
+ for(const [id,...parts] of rows){
+  const n=shortName(id),whole=[btoa(n),btoa(','+n),btoa('?,'+n).slice(2)];
+  parts.forEach((part,i)=>assert.ok(whole[i].startsWith(part),id+' '+part));
+ }
+});
+test('the long code for other sites round trips, Korean deck names included',()=>{
+ const code=longDeckCode(twelve,'타노스 덱');
+ assert.deepEqual(parseDeckCode(code,cards),{ids:twelve,missing:0});
+ assert.equal(JSON.parse(Buffer.from(code,'base64').toString('utf8')).Name,'타노스 덱');
+ assert.throws(()=>longDeckCode(twelve.slice(1)));
 });
