@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {parseCatalog,parseLocal,selectCards,filterOptions,displayValue,paginateCards,facetOptions,powerGroup} from '../js/cards.js';
+import {parseCatalog,parseLocal,selectCards,filterOptions,displayValue,paginateCards,facetOptions,TYPE_LABELS,powerGroup} from '../js/cards.js';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const fixture={schemaVersion:1,kind:'private-card-catalog',cards:[
 {id:'zero',nameKo:'테스트 A',nameEn:'Test A',aliases:['별칭'],cost:0,power:-2,series:'5',tags:['출현'],roles:['tech'],effectSummary:'테스트 효과'},
@@ -107,4 +107,10 @@ test('operator filter groups, skill power and release sorting',()=>{
  assert.deepEqual(selectCards(cards,{sort:'release-old'}).slice(0,2).map(c=>c.id),['neg','ten']);
  assert.deepEqual(facetOptions(cards).powerGroup.map(x=>x.value),['0 이하','10 이상','없음']);
  assert.throws(()=>parseLocal({schemaVersion:1,kind:'private-card-catalog',cards:[make('bad',{type:'token'})]}));
+});
+
+test('characters and skills are switched at the top and skills are labelled',()=>{
+ const page=read('cards.html'),app=read('js/cards-page.js');
+ assert.match(page,/id="book-types" role="group" aria-label="카드 유형"/);assert.doesNotMatch(page,/id="facet-type"/);
+ assert.equal(TYPE_LABELS.skill,'스킬');assert.match(app,/book-skill-mark/);
 });

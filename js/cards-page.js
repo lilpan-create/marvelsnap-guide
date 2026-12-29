@@ -14,6 +14,7 @@ function status(message){$('book-status').textContent=message;$('book-status').h
 function fillOptions(){
   const values=facetOptions(active.cards);
   for(const k of keys){
+    if(k==='type')continue;
     const box=$('facet-'+k);box.hidden=!values[k].length;
     const head=el('h3','',FACETS[k]);head.id='facet-title-'+k;
     if(k==='keywords'||k==='abilities')head.append(el('small','',' 고른 것을 모두 가진 카드'));
@@ -26,6 +27,15 @@ function fillOptions(){
     box.replaceChildren(head,group);
   }
 }
+// Characters and skills are two kinds of card, so this switch picks one at a time.
+function fillTypes(){
+  const counts=new Map(facetOptions(active.cards).type.map(o=>[o.value,o.count])),box=$('book-types');
+  box.hidden=counts.size<2;
+  box.replaceChildren(...[['','전체',active.cards.length],...[...counts].map(([v,n])=>[v,TYPE_LABELS[v],n])].map(([value,label,count])=>{
+    const button=el('button','book-type',label);button.type='button';button.dataset.type=value;
+    button.setAttribute('aria-label',label+', '+count+'장');button.append(el('small','',String(count)));return button;
+  }));
+}
 function toggleFacet(k,v){
   const list=chosen[k]??[];
   chosen={...chosen,[k]:list.includes(v)?list.filter(x=>x!==v):[...list,v]};page=1;render();
@@ -37,14 +47,24 @@ function clearFilters(){
 function stat(label,value,cls){
   const wrapper=el('div','book-stat '+cls);wrapper.append(el('small','',label),el('strong','',displayValue(value)));return wrapper;
 }
+// One line per link, written as "reason: card, card".
+function synergyText(value){
+  const dd=el('dd','book-synergy');
+  for(const line of value.split('\n')){
+    const at=line.indexOf(': '),row=el('p');
+    if(at>0)row.append(el('strong','',line.slice(0,at)),el('span','',line.slice(at+2)));else row.textContent=line;
+    dd.append(row);
+  }
+  return dd;
+}
 function renderCard(c){
-  const card=el('article','book-card');card.dataset.cardId=c.id;
+  const card=el('article','book-card');card.dataset.cardId=c.id;if(c.type)card.dataset.type=c.type;
   const heading=el('div','book-card-title');
   const names=el('div','book-name');names.append(el('h2','',c.nameKo||c.nameEn));
   if(c.nameKo&&c.nameEn)names.append(el('p','book-en',c.nameEn));
-  heading.append(stat('에너지',c.cost,'book-cost'),names,stat('파워',c.power===null&&c.type==='skill'?'없음':c.power,c.type==='skill'?'book-power book-power-none':'book-power'));
+  heading.append(stat('에너지',c.cost,'book-cost'),names,c.type==='skill'?el('strong','book-skill-mark',TYPE_LABELS.skill):stat('파워',c.power,'book-power'));
   card.append(heading);if(c.effectSummary)card.append(el('p','book-effect',c.effectSummary));
-  const origin=[c.type==='skill'?'기술 카드':'',...(c.acquisition.length?c.acquisition:[c.series]),c.releasedDate&&c.releasedDate.replaceAll('-','.')+' 출시'].filter(Boolean);
+  const origin=[...(c.acquisition.length?c.acquisition:[c.series]),c.releasedDate&&c.releasedDate.replaceAll('-','.')+' 출시'].filter(Boolean);
   if(origin.length)card.append(el('div','book-series',origin.join(' · ')));
   const own=[...c.keywords,...c.abilities];
   const tags=[...new Set([...(own.length?own:c.tags),...c.roles.map(roleTitle),...c.archetypes])];
@@ -52,7 +72,7 @@ function renderCard(c){
   const info=[['시너지',c.synergies],['제약 조건',c.constraints],['카운터',c.counter],['기존 티어',c.tier],['기준일',c.observedDate]].filter(([,v])=>v);
   if(info.length){
     const details=el('details','book-detail');details.append(el('summary','','전략 정보'));const dl=el('dl');
-    for(const [k,v] of info){const part=el('div');part.append(el('dt','',k),el('dd','',v));dl.append(part);}details.append(dl);card.append(details);
+    for(const [k,v] of info){const part=el('div');part.append(el('dt','',k),k==='시너지'?synergyText(v):el('dd','',v));dl.append(part);}details.append(dl);card.append(details);
   }
   return card;
 }
@@ -67,14 +87,15 @@ function render(){
   $('book-empty').hidden=empty||found.length>0;
   $('book-empty').textContent='검색 조건에 맞는 카드가 없습니다. 필터를 초기화해 보세요.';
   for(const chip of document.querySelectorAll('.book-chip'))chip.setAttribute('aria-pressed',String((chosen[chip.dataset.facet]??[]).includes(chip.dataset.value)));
-  const picked=keys.flatMap(k=>(chosen[k]??[]).map(v=>[k,v])),extra=picked.filter(([k])=>k!=='energy').length;
+  for(const button of $('book-types').children)button.setAttribute('aria-pressed',String((chosen.type?.[0]??'')===button.dataset.type));
+  const picked=keys.filter(k=>k!=='type').flatMap(k=>(chosen[k]??[]).map(v=>[k,v])),extra=picked.filter(([k])=>k!=='energy').length;
   $('book-more-count').textContent=extra?' '+extra+'개 적용':'';
   $('book-chosen').hidden=!picked.length;
   $('book-chosen').replaceChildren(...picked.map(([k,v])=>{
     const li=el('li'),off=el('button','',(k==='energy'||k==='powerGroup'?FACETS[k]+' ':'')+facetLabel(k,v)+' ×');
     off.type='button';off.dataset.facet=k;off.dataset.value=v;off.setAttribute('aria-label',FACETS[k]+' '+facetLabel(k,v)+' 필터 빼기');li.append(off);return li;
   }));
-  $('book-clear').disabled=!(filters.query||picked.length);
+  $('book-clear').disabled=!(filters.query||picked.length||chosen.type?.length);
   for(const suffix of ['', '-top']){
     $('book-pagination'+suffix).hidden=pagination.pages<=1;
     $('book-page-number'+suffix).textContent=page+' / '+pagination.pages;
@@ -93,7 +114,7 @@ function changePage(delta){
   start.scrollIntoView({block:'start',behavior:'auto'});
 }
 function activate(catalog,isLocal){
-  active=catalog;local=isLocal;fillOptions();clearFilters();render();error('');
+  active=catalog;local=isLocal;fillOptions();fillTypes();clearFilters();render();error('');
   showSaved();
   const dates=[active.snapshotDate&&'카드 목록 '+active.snapshotDate,active.namesDate&&'한글명 '+active.namesDate,active.analysisDate&&'능력치·분석 '+active.analysisDate].filter(Boolean);
   $('book-date').textContent=dates.join(' · ');$('book-date').hidden=!dates.length;
@@ -135,6 +156,7 @@ $('book-apply').addEventListener('click',()=>{++requestId;try{loadText($('book-j
 $('book-reset').addEventListener('click',()=>{++requestId;activate(published,false);$('book-json').value='';status('');});
 $('book-save').addEventListener('click',toggleSaved);
 $('book-controls').addEventListener('click',event=>{const chip=event.target.closest('[data-facet]');if(chip)toggleFacet(chip.dataset.facet,chip.dataset.value);});
+$('book-types').addEventListener('click',event=>{const button=event.target.closest('[data-type]');if(button){chosen={...chosen,type:button.dataset.type?[button.dataset.type]:[]};page=1;render();}});
 $('book-clear').addEventListener('click',()=>{clearFilters();render();});
 $('book-query').addEventListener('input',()=>{page=1;render();});
 $('book-sort').addEventListener('change',()=>{page=1;render();});
