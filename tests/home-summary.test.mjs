@@ -5,8 +5,15 @@ import {homeSeason,latestWeekly,latestNotice,activeMainEvent,shortDate} from '..
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const season=JSON.parse(read('data/season.json')), weekly=JSON.parse(read('data/weekly-decks.json')), notices=JSON.parse(read('data/updates.json'));
 test('hero reads the registered season title; switches art for any other season',()=>{
- assert.deepEqual(homeSeason(season),{label:'2026년 12월 시즌',title:'Doomsday: Unleashed',poster:true});
+ assert.deepEqual(homeSeason(season),{label:'2026년 12월 시즌',title:'Doomsday: Unleashed',poster:true,theme:'doomsday'});
+ // The page starts in the registered season's look, so it does not flash another color.
+ assert.ok(read('index.html').includes('data-season="'+homeSeason(season).theme+'"'));
+ const look=read('css/season-doomsday.css');
+ assert.ok([...look.matchAll(/^[#.][^{]+\{/gm)].every(m=>m[0].includes('[data-season="doomsday"]')));
+ assert.match(look,/prefers-reduced-motion:reduce/);assert.doesNotMatch(look,/infinite/);
  assert.equal(homeSeason({title:'2027년 1월 · Next Season'}).poster,false);
+ assert.equal(homeSeason({title:'2027년 1월 · Next Season'}).theme,'');
+ assert.equal(homeSeason({title:'2027년 1월 · Doomsday: Reckoning'}).theme,'doomsday');
  assert.equal(homeSeason(null).title,'마블스냅 통합 가이드');
  assert.ok(existsSync(new URL('../assets/banners/season-doomsday.jpg',import.meta.url)));
 });

@@ -6,7 +6,9 @@ export function homeSeason(data) {
   return {
     label: parts ? parts[1] + ' 시즌' : '마블스냅 시즌',
     title: parts ? parts[2] : title || '마블스냅 통합 가이드',
-    poster: parts?.[2].toLowerCase() === 'doomsday: unleashed'
+    poster: parts?.[2].toLowerCase() === 'doomsday: unleashed',
+    // Seasons of one story share a look; any other season has the plain hero.
+    theme: /^doomsday\b/i.test(parts?.[2] ?? '') ? 'doomsday' : ''
   };
 }
 export function latestWeekly(data) {

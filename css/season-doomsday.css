@@ -1,0 +1,42 @@
+/* Doomsday season hero: a green aurora printed as a comic panel.
+   On only while the registered season is a Doomsday one (data-season).
+   Based on the operator's aurora option B. */
+#page-home .season-hero[data-season="doomsday"] {
+  --doom-night:#06140E; --doom-green:#12B85A; --doom-lime:#7CFF6B;
+  background:var(--doom-night); color:var(--comic-white); overflow:hidden;
+}
+/* Curtains: long, sharp at one side and soft at the other. */
+#page-home .season-hero[data-season="doomsday"]::before {
+  content:""; position:absolute; inset:-12px -6%; z-index:-1; pointer-events:none;
+  background:
+    linear-gradient(98deg,transparent 4%,#0A5C3666 8%,#12B85A88 12%,#7CFF6B 14%,#12B85A 16%,#0A5C3666 23%,transparent 29%),
+    linear-gradient(83deg,transparent 27%,#0A5C3666 33%,#1FD1A5AA 38%,#7CFF6BDD 41%,#12B85AEE 43%,#0A5C3655 49%,transparent 54%),
+    linear-gradient(80deg,transparent 52%,#0A5C3677 57%,#12B85ABB 61%,#7CFF6BE6 63%,#12B85A8A 65%,transparent 73%),
+    linear-gradient(103deg,transparent 62%,#0A5C3655 67%,#1FD1A5F2 73%,#7CFF6BBF 75%,#0A5C3666 81%,#12B85A99 88%,#1FD1A5BA 91%,transparent 98%);
+  -webkit-mask-image:linear-gradient(0deg,transparent 0,#000 34%,#000 72%,#0008 100%);
+  mask-image:linear-gradient(0deg,transparent 0,#000 34%,#000 72%,#0008 100%);
+  transform-origin:50% 100%;
+  animation:doom-aurora 4.8s cubic-bezier(.77,0,.175,1) both;
+}
+/* Shade behind the words, and halftone dots where the light meets the ground. */
+#page-home > .season-hero[data-season="doomsday"]::after {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:
+    linear-gradient(90deg,#06140EA8 0,#06140E8C 38%,transparent 64%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='100' viewBox='0 0 160 100'%3E%3Cdefs%3E%3Cpattern id='a' width='10' height='10' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='5' cy='5' r='1.5' fill='%2312B85A'/%3E%3C/pattern%3E%3Cpattern id='b' width='10' height='10' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='5' cy='5' r='2.8' fill='%2312B85A'/%3E%3C/pattern%3E%3Cpattern id='c' width='10' height='10' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='5' cy='5' r='4' fill='%237CFF6B'/%3E%3C/pattern%3E%3C/defs%3E%3Cpath d='M0 100 160 0V100Z' fill='url(%23a)'/%3E%3Cpath d='M45 100 160 30V100Z' fill='url(%23b)'/%3E%3Cpath d='M90 100 160 58V100Z' fill='url(%23c)'/%3E%3C/svg%3E") right bottom/66% 66% no-repeat;
+}
+#page-home .season-hero[data-season="doomsday"] .hero-week { color:var(--comic-black); background:var(--doom-green); }
+#page-home .season-hero[data-season="doomsday"] .season-kicker { color:var(--comic-white); }
+#page-home .season-hero[data-season="doomsday"] h1 {
+  color:var(--comic-white); line-height:1.02; padding:2px 4px 5px 0;
+  text-shadow:1px 1px 0 var(--doom-green),2px 2px 0 var(--doom-green),3px 3px 0 var(--doom-green);
+}
+/* The light sweeps in once and rests, so nothing keeps moving beside the text. */
+@keyframes doom-aurora {
+  from { transform:translate3d(-5%,0,0) skewX(-7deg); opacity:0; }
+  45% { opacity:1; }
+  to { transform:none; opacity:1; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #page-home .season-hero[data-season="doomsday"]::before { animation:none; }
+}
