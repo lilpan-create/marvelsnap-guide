@@ -57,6 +57,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      # The new artifact is not always listed right after the upload.
+      - run: sleep 15
       - uses: actions/deploy-pages@v4
         id: deployment
 

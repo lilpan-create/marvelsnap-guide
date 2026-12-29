@@ -225,3 +225,6 @@
 .book-synergy p { margin:.15rem 0 .5rem; }
 .book-synergy strong { display:block; font-weight:750; }
 @media(max-width:26rem) { .book-page .book-card[data-type="skill"] .book-card-title { margin-inline:-.65rem; padding:.55rem .65rem; } }
+
+.book-credit { margin:0 0 1.2rem; font-size:.88rem; line-height:1.6; color:var(--muted); word-break:keep-all; }
+.book-page .book-credit a { display:inline-flex; align-items:center; min-height:44px; margin-block:-11px; color:inherit; font-weight:750; }

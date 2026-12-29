@@ -33,8 +33,15 @@ test('conflicting reconciliation values remain blank',()=>{
  const input={status:'private_reconciliation_not_publishable',cards:[{cardId:'test',baselineRows:[{fields:{'비용':0}},{fields:{'비용':2}}]}]};
  assert.equal(parseLocal(input).cards[0].cost,null);
 });
-test('public data contains no private card material; page and home link exist',()=>{
- assert.equal(parseCatalog(JSON.parse(read('data/cards.json')),{published:true}).cards.length,0);
+test('public data is credited, holds only permitted fields; page and home link exist',()=>{
+ const raw=JSON.parse(read('data/cards.json')),{cards}=parseCatalog(raw,{published:true});
+ assert.ok(cards.length>=523);assert.ok(cards.every(c=>c.cost!==null&&(c.power!==null||c.type==='skill')));
+ const allowed=new Set(['id','nameKo','nameEn','aliases','cost','power','type','keywords','abilities','effectSummary','synergies','releasedDate','observedDate','source','rights']);
+ for(const r of raw.cards){
+  assert.deepEqual(Object.keys(r).filter(k=>!allowed.has(k)),[],r.id);
+  assert.equal(r.source,'https://snapcomplete.com');assert.doesNotMatch(r.synergies??'',/[1-3]티어|덱에서 자주/);
+ }
+ assert.match(read('cards.html'),/class="book-credit">[^\n]*<a href="https:\/\/snapcomplete\.com">SnapComplete<\/a>/);
  const page=read('cards.html');assert.match(page,/V\.dev/);assert.doesNotMatch(page,/미완성|진척도/);
  assert.match(read('index.html'),/href="\.\/cards\.html\?v=dev" data-tone="tools"/);
  assert.match(read('tests/cards-viewport.html'),/width="320"/);assert.match(read('tests/cards-viewport.html'),/width="390"/);
