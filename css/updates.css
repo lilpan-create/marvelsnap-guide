@@ -91,7 +91,7 @@
 .update-page #update-links a:active { background:var(--comic-yellow); color:var(--comic-black); border-color:var(--comic-black); }
 /* The existing failure renderer emits a source-list item without an anchor.
    Empty histories and loading messages do not emit that item. */
-.update-page .update-panel:has(#update-links li:not(:has(a))) #update-content > p,
+.update-page .update-panel:has(#update-links li):not(:has(#update-links a)) #update-content > p,
 .update-page #update-links li:not(:has(a)) {
   background:var(--comic-red); color:var(--comic-white); border:2px solid var(--comic-line);
   border-radius:4px; padding:12px; overflow-wrap:anywhere;
@@ -117,3 +117,9 @@
 @media(prefers-reduced-motion:reduce) {
   .update-page .update-destinations a:active { transform:none; }
 }
+
+/* Same page background as the other comic pages. */
+:root:has(.update-page), body:has(.update-page) { background:#111; }
+:root[data-theme="light"]:has(.update-page), :root[data-theme="light"] body:has(.update-page) { background:#fff; }
+/* The shared light theme still paints links with its old blue. */
+:root[data-theme="light"] .update-page a { color:var(--comic-ink); }
