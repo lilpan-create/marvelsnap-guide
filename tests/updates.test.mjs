@@ -27,15 +27,15 @@ test('OTA source links are preserved, patch page contains official links only',(
 });
 test('home navigation and notice panel provide separate destinations, pages cross-link',()=>{
  const home=read('index.html');
- assert.equal([...home.matchAll(/href="\.\/ota\.html\?v=230"/g)].length,2);
- assert.equal([...home.matchAll(/href="\.\/patch-notes\.html\?v=230"/g)].length,2);
+ assert.equal([...home.matchAll(/href="\.\/ota\.html\?v=231"/g)].length,2);
+ assert.equal([...home.matchAll(/href="\.\/patch-notes\.html\?v=231"/g)].length,2);
  for(const [file,type] of [['ota.html','ota'],['patch-notes.html','patch']]){
   const html=read(file);
   assert.match(html,new RegExp('data-update-type="'+type+'"'));
-  assert.match(html,/href="\.\/ota\.html\?v=230"/);
-  assert.match(html,/href="\.\/patch-notes\.html\?v=230"/);
+  assert.match(html,/href="\.\/ota\.html\?v=231"/);
+  assert.match(html,/href="\.\/patch-notes\.html\?v=231"/);
   assert.equal([...html.matchAll(/aria-current="page"/g)].length,2);
-  assert.match(html,/href="\.\/\?v=230#updates"/);
+  assert.match(html,/href="\.\/\?v=231#updates"/);
  }
  assert.match(home,/id="update-content"/);
 });
@@ -54,7 +54,7 @@ test('mobile header aligns OTA and patch notes beside each other in the second r
 
 test('OTA and patch use scoped A-design styles without changing the shared schedule logic',()=>{
  const style=read('css/updates.css');
- for(const file of ['ota.html','patch-notes.html']) assert.match(read(file),/href="\.\/css\/updates\.css\?v=230"/);
+ for(const file of ['ota.html','patch-notes.html']) assert.match(read(file),/href="\.\/css\/updates\.css\?v=231"/);
  assert.doesNotMatch(read('index.html'),/css\/updates\.css/);
  for(const token of ['--ui-card','--ui-border','--ui-accent','--ui-control-size','--tone-accent','--surface-inset']) assert.ok(style.includes('var('+token+')'),token);
  assert.match(style,/\.update-page \.schedule-row/);

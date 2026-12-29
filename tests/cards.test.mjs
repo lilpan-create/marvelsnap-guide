@@ -35,8 +35,8 @@ test('conflicting reconciliation values remain blank',()=>{
 });
 test('public data contains no private card material; page and home link exist',()=>{
  assert.equal(parseCatalog(JSON.parse(read('data/cards.json')),{published:true}).cards.length,0);
- const page=read('cards.html');assert.match(page,/V\.230/);assert.doesNotMatch(page,/미완성|진척도/);
- assert.match(read('index.html'),/href="\.\/cards\.html\?v=230" data-tone="tools"/);
+ const page=read('cards.html');assert.match(page,/V\.231/);assert.doesNotMatch(page,/미완성|진척도/);
+ assert.match(read('index.html'),/href="\.\/cards\.html\?v=231" data-tone="tools"/);
  assert.match(read('tests/cards-viewport.html'),/width="320"/);assert.match(read('tests/cards-viewport.html'),/width="390"/);
 });
 
@@ -82,4 +82,14 @@ test('V.227 scoped A concept preserves card stat semantics and 44px controls',()
  assert.match(css,/scroll-margin-block-start:calc\(var\(--ui-header-height\)/);
  assert.match(css,/min-height:var\(--ui-control-size\)/);
  assert.doesNotMatch(css,/\.book-(cost|power) strong|line-clamp|text-overflow|overflow:\s*hidden/);
+});
+
+test('V.231 saves only on request and guides an empty catalog',()=>{
+ const page=read('cards.html'),app=read('js/cards-page.js');
+ assert.match(page,/id="book-start"[^>]*hidden/);assert.match(page,/id="book-save" hidden/);
+ assert.match(page,/https:\/\/snap\.untapped\.gg\/ko\/cards/);
+ assert.equal(app.match(/localStorage\.setItem/g).length,1);
+ assert.ok(app.includes("$('book-save').addEventListener('click',toggleSaved);"));
+ const {cards}=parseLocal(fixture);
+ assert.deepEqual(parseCatalog(JSON.parse(JSON.stringify({schemaVersion:1,kind:'private-card-catalog',cards}))).cards,cards);
 });

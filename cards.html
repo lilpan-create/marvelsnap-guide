@@ -5,43 +5,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>카드 도감 · 마블스냅 통합 가이드</title>
 <script>try { if (JSON.parse(localStorage.getItem('marvelsnap-guide:v1:preferences'))?.theme === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
-<link rel="stylesheet" href="./css/site.css?v=230">
-<link rel="stylesheet" href="./css/cards.css?v=230">
-<script type="module" src="./js/cards-page.js?v=230"></script>
-<script type="module" src="./js/tool-theme.js?v=230"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&amp;display=swap">
+<link rel="stylesheet" href="./css/site.css?v=231">
+<link rel="stylesheet" href="./css/cards.css?v=231">
+<script type="module" src="./js/cards-page.js?v=231"></script>
+<script type="module" src="./js/tool-theme.js?v=231"></script>
 </head>
 <body class="guide-shell tool-shell">
 <a class="skip" href="#main">본문으로 이동</a>
-<header class="bar"><div class="wrap"><a href="./" class="site-brand"><span class="brand-mark" aria-hidden="true"></span><span>마블스냅 <strong>가이드</strong></span></a><nav aria-label="주 메뉴" class="page-nav"><a href="./?v=230#home" data-tone="updates">시즌·홈</a><a href="./?v=230#guides" data-tone="beginner">공략</a><a href="./?v=230#tools" aria-current="location" data-tone="tools">데이터·도구</a><a href="./ota.html?v=230" data-tone="updates">OTA</a><a href="./patch-notes.html?v=230" data-tone="updates">패치노트</a></nav><div class="header-actions"><a class="header-search" href="./?v=230#guides" aria-label="공략 검색"><span class="a-icon icon-search" aria-hidden="true"></span></a><button type="button" id="theme-toggle" hidden>밝은 테마</button></div></div></header>
+<header class="bar"><div class="wrap"><a href="./" class="site-brand"><span class="brand-mark" aria-hidden="true"></span><span>마블스냅 <strong>가이드</strong></span></a><nav aria-label="주 메뉴" class="page-nav"><a href="./?v=231#home" data-tone="updates">시즌·홈</a><a href="./?v=231#guides" data-tone="beginner">공략</a><a href="./?v=231#tools" aria-current="location" data-tone="tools">데이터·도구</a><a href="./ota.html?v=231" data-tone="updates">OTA</a><a href="./patch-notes.html?v=231" data-tone="updates">패치노트</a></nav><div class="header-actions"><a class="header-search" href="./?v=231#guides" aria-label="공략 검색"><span class="a-icon icon-search" aria-hidden="true"></span></a><button type="button" id="theme-toggle" hidden>밝은 테마</button></div></div></header>
 <main class="wrap book-page" id="main" tabindex="-1" data-tone="tools">
 <header class="book-heading"><div><h1 data-title-icon="cards">카드 도감</h1><p id="book-date" class="book-date" hidden></p></div>
-<div class="book-actions"><label for="book-file" class="book-import-button">자료 불러오기</label><input id="book-file" type="file" accept=".json,application/json" class="book-file"><button type="button" id="book-reset" hidden>기본 자료</button></div></header>
-<details id="book-import" class="book-import"><summary>JSON 직접 입력</summary><label for="book-json">카드 자료 JSON</label><textarea id="book-json" rows="5" spellcheck="false"></textarea><button type="button" id="book-apply">불러오기</button><p class="book-help">개인 자료는 현재 페이지에서만 읽으며 서버로 전송하지 않습니다.</p></details>
+<div class="book-actions"><label for="book-file" id="book-load" class="book-import-button">자료 불러오기</label><input id="book-file" type="file" accept=".json,application/json" class="book-file"><button type="button" id="book-save" hidden>이 기기에 저장</button><button type="button" id="book-reset" hidden>자료 닫기</button></div></header>
 <p id="book-error" class="book-error" role="alert" hidden></p>
-<section class="book-controls" aria-label="카드 검색 및 필터">
+<p id="book-status" class="book-status" role="status" hidden></p>
+<section id="book-start" class="book-start" aria-labelledby="book-start-title" hidden>
+<h2 id="book-start-title">카드 자료를 불러오세요</h2>
+<p>갖고 있는 카드 JSON을 열면 여기서 검색하고 골라볼 수 있어요. 한 번 저장하면 다음부터 자동으로 열려요.</p>
+<label for="book-file" class="book-start-button">자료 불러오기</label>
+<h3>자료가 없다면</h3>
+<ul><li><a href="https://snap.untapped.gg/ko/cards">언탭 한글 카드 도감 <span aria-hidden="true">↗</span></a></li><li><a href="https://snap.fan/cards/">스냅팬 카드 도감 <span aria-hidden="true">↗</span></a></li></ul>
+</section>
+<section class="book-controls" id="book-controls" aria-label="카드 검색 및 필터" hidden>
 <label class="book-search">카드 검색<input id="book-query" type="search" autocomplete="off" placeholder="한글명, 영문명, 약칭, 효과"></label>
+<div class="book-costs" role="group" aria-label="비용" id="book-costs"></div>
+<details class="book-more" id="book-more"><summary>상세 필터<span id="book-more-count"></span></summary>
 <div class="book-filters">
-<label>비용<select id="book-cost"><option value="">전체</option></select></label>
 <label>파워<select id="book-power"><option value="">전체</option></select></label>
 <label>시리즈<select id="book-series"><option value="">전체</option></select></label>
 <label>효과 분류<select id="book-tag"><option value="">전체</option></select></label>
 <label>역할<select id="book-role"><option value="">전체</option></select></label>
-<label>정렬<select id="book-sort"><option value="name">이름순</option><option value="cost">비용순</option><option value="power">파워순</option></select></label>
-</div><button id="book-clear" type="button">필터 초기화</button>
+</div></details>
+<div class="book-sort-row"><label>정렬<select id="book-sort"><option value="name">이름순</option><option value="cost">비용순</option><option value="power">파워순</option></select></label><button id="book-clear" type="button" disabled>필터 초기화</button></div>
 </section>
 <div class="book-result-head" id="book-result-head" tabindex="-1" role="group" aria-label="카드 검색 결과"><p id="book-count" role="status" aria-live="polite"></p><span id="book-source" class="book-source"></span></div>
 <div id="book-empty" class="book-empty" hidden></div>
 <nav id="book-pagination-top" class="book-pagination book-pagination-top" aria-label="카드 목록 위 페이지 이동" hidden><button id="book-prev-top" type="button">이전</button><span id="book-page-number-top" aria-live="polite" aria-atomic="true"></span><button id="book-next-top" type="button">다음</button></nav>
 <div id="book-list" class="book-list"></div>
 <nav id="book-pagination" class="book-pagination" aria-label="카드 목록 아래 페이지 이동" hidden><button id="book-prev" type="button">이전</button><span id="book-page-number"></span><button id="book-next" type="button">다음</button></nav>
+<details id="book-import" class="book-import"><summary>JSON 직접 입력</summary><label for="book-json">카드 자료 JSON</label><textarea id="book-json" rows="5" spellcheck="false"></textarea><button type="button" id="book-apply">불러오기</button><p class="book-help">자료는 서버로 전송하지 않습니다. 이 기기에 저장을 눌러야만 브라우저에 남습니다.</p></details>
 <noscript><p>카드 검색과 자료 읽기는 JavaScript가 필요합니다.</p></noscript>
 </main>
-<footer class="wrap"><a href="./?v=230">가이드 홈</a><span>V.230 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
+<footer class="wrap"><a href="./?v=231">가이드 홈</a><span>V.231 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
 <nav class="mobile-tabs" aria-label="모바일 주 메뉴">
-<a href="./?v=230#home"><span class="a-icon icon-home" aria-hidden="true"></span><span>시즌·홈</span></a>
-<a href="./?v=230#guides"><span class="a-icon icon-book" aria-hidden="true"></span><span>공략</span></a>
-<a href="./?v=230#tools" aria-current="location"><span class="a-icon icon-tools" aria-hidden="true"></span><span>데이터·도구</span></a>
-<a href="./?v=230#personal"><span class="a-icon icon-bookmark" aria-hidden="true"></span><span>내 공략</span></a>
+<a href="./?v=231#home"><span class="a-icon icon-home" aria-hidden="true"></span><span>시즌·홈</span></a>
+<a href="./?v=231#guides"><span class="a-icon icon-book" aria-hidden="true"></span><span>공략</span></a>
+<a href="./?v=231#tools" aria-current="location"><span class="a-icon icon-tools" aria-hidden="true"></span><span>데이터·도구</span></a>
+<a href="./?v=231#personal"><span class="a-icon icon-bookmark" aria-hidden="true"></span><span>내 공략</span></a>
 </nav>
 </body>
 </html>
