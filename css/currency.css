@@ -175,3 +175,15 @@
 @media(prefers-reduced-motion:reduce) {
   .calculator :is(.calc-reset,.calc-reference a,.calc-mobile-detail):active { transform:none; }
 }
+
+/* Same page background as the other comic pages. */
+:root:has(.calculator), body:has(.calculator) { background:#111; }
+:root[data-theme="light"]:has(.calculator), :root[data-theme="light"] body:has(.calculator) { background:#fff; }
+/* The shared light theme still paints links with its old blue. */
+:root[data-theme="light"] .calculator a { color:var(--comic-ink); }
+/* Keep the field label clear of the taller sticky summary. */
+@media (max-width: 46rem) {
+  .tool-shell .calculator #resource-form :is(input,select,button), .tool-shell .calculator #result-title {
+    scroll-margin-block-start:calc(var(--ui-header-height) + 7.25rem + env(safe-area-inset-top));
+  }
+}
