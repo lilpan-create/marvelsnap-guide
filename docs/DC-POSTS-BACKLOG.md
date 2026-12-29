@@ -89,6 +89,24 @@
 | [둠스데이 캘린더](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=662924) (12-01) | 시즌 캘린더 대조용. 12월이 지나면 가치가 떨어짐 |
 | [유체이탈 판정](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=636672) (04-08) | 카드 판정. 현재도 같은지 게임에서 확인 |
 
+### 이어서 찾은 후보 (2026-12-30)
+
+| 글 | 볼 이유 |
+|---|---|
+| [털보형이 알려주는 인피 등반팁](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=641766) (06-05) | 랭크 등반 요령 |
+| [털보가 매기는 카드 티어](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=642210) (06-08) | 당시 평가. 현재 티어로 쓰지 않음 |
+| [논란의 티어리스트](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=640429) (05-21) | 당시 평가. 현재 티어로 쓰지 않음 |
+| [주관적인 카드 티어](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=632825) (02-23) | 당시 평가. 현재 티어로 쓰지 않음 |
+| [뉴비) 이벤트와 가성비 카드 (1)](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=632735) (02-22) | 적은 재화로 카드 고르기 |
+| [뉴비) 이벤트와 가성비 카드 (2)](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=632781) (02-22) | 1편의 다음 글 |
+| [아레나 덱 기본정보](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=631969) (02-13) | 게임 모드 입문 |
+| [선로드 카드수집 테크트리](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=631471) (02-07) | 카드 수집 순서 |
+| [뉴비) 냅계명 10선](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=630869) (02-03) | 뉴비 요령 |
+| [노베 입문 가이드](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629976) (01-27) | 4번 색인에도 있음. 운영자 글로 확인 |
+| [파스토스 매커니즘](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=642883) (06-13) | 카드 판정 |
+| [퀵샌드 추가 에너지와 기본 에너지](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=642782) (06-12) | 카드 판정 |
+| [바스 + 좀비 매커니즘](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=642403) (06-09) | 카드 판정 |
+
 ## 4. 「2027 이전 공략 모음」 가운데 미등록 글
 
 색인에 있는 74편 중 2편은 이미 등록돼 있고 6편은 1번에 정리했다. 나머지는 아래와 같다. **다른 이용자가 쓴 글이 섞여 있을 수 있고 작성자는 확인하지 않았다.** 등록할 때는 링크와 작성자만 쓰고 본문을 옮기지 않는다.
@@ -114,8 +132,8 @@
 | 글 번호 | 목록 확인 |
 |---|---|
 | 647168 이상 (2026-08-01 이후) | 검색된 목록 전체 |
-| 646982 이하, 대략 6월까지 | 일부. 최신순 첫 쪽과 덱 글 첫 쪽 |
-| 637012 이하, 대략 4월까지 | 일부. 최신순 첫 쪽 |
+| 637849~646982 (4월 하순~7월) | 6쪽까지 확인. 7쪽은 조회 제한으로 남음 |
+| 627423~637012 (1월~4월 초) | 1·3·4·5쪽 확인. 2쪽은 조회 제한으로 남음 |
 | 그 이전 | 확인하지 않음. 4번 색인에 있는 글만 앎 |
 
 - 본문까지 읽은 글은 1번의 6편이다. 5편은 2026-11-13에 저장된 사본으로 읽었으므로 이후 수정은 반영되지 않았을 수 있다.
