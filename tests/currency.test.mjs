@@ -136,8 +136,8 @@ test('mobile summary is visual-only, has an accessible detail link and is hidden
   assert.match(page,/id="calc-total" aria-live="polite" aria-atomic="true"/);
   assert.equal((page.match(/aria-live=/g)||[]).length,1);
   assert.match(css,/\.calc-mobile-summary \{ display: none; \}/);
-  assert.match(css,/@media \(max-width: 46rem\) \{\s*\.calc-mobile-summary \{[\s\S]*?position: sticky;/);
-  assert.match(css,/#resource-form :is\(input, select, button\), #result-title \{ scroll-margin-block-start: 6rem; \}/);
+  assert.match(css,/@media \(max-width: 46rem\) \{\s*\.calculator \.calc-mobile-summary \{[\s\S]*?position: sticky;/);
+  assert.match(css,/:where\(\.calculator\) #resource-form :is\(input,select,button\), :where\(\.calculator\) #result-title \{ scroll-margin-block-start:6rem; \}/);
 });
 test('homepage link and calculator controls, resources and verification frames exist',()=>{
   const home=readFileSync(new URL('../index.html',import.meta.url),'utf8');
@@ -152,11 +152,14 @@ test('homepage link and calculator controls, resources and verification frames e
   assert.match(page,/V\.dev/); assert.match(home,/V\.dev/);
 });
 
-test('V.228 scoped A concept distinguishes balances, shortfalls and invalid results',()=>{
- const css=readFileSync(new URL('../css/currency.css',import.meta.url),'utf8').split('/* V.228')[1];
- assert.match(css,/\.calculator \.calc-panel \{[\s\S]*?background:var\(--ui-card\)/);
- assert.match(css,/\.calc-total\[data-state="balance"\] \{[\s\S]*?background:var\(--tone-surface\)/);
- assert.match(css,/\.calc-total:is\(\[data-state="shortfall"\],\[data-state="invalid"\]\) \{[\s\S]*?border-color:var\(--calc-warning-border\)/);
- assert.match(css,/\.calc-mobile-summary:is\(\[data-state="shortfall"\],\[data-state="invalid"\]\)/);
- assert.doesNotMatch(css,/position:\s*(fixed|sticky)|inset-block-start|line-clamp|text-overflow|overflow:\s*hidden/);
+test('scoped B comic panels distinguish balances, shortfalls and invalid results',()=>{
+ const css=readFileSync(new URL('../css/currency.css',import.meta.url),'utf8');
+ assert.match(css,/\.calculator \.calc-panel, \.calculator \.calc-reference \{[^}]*background:var\(--comic-surface\)/);
+ assert.match(css,/\.calculator :is\(\.calc-total,\.calc-mobile-summary\)\[data-state="balance"\] \{[^}]*background:var\(--comic-yellow\)/);
+ assert.match(css,/\.calculator :is\(\.calc-total,\.calc-mobile-summary\)\[data-state="shortfall"\] \{[^}]*background:var\(--comic-red\)/);
+ assert.match(css,/\.calculator :is\(\.calc-total,\.calc-mobile-summary\)\[data-state="invalid"\] \{[^}]*border-color:var\(--calc-warning-border\)/);
+ assert.match(css,/\.calculator #resource-form input\[aria-invalid="true"\] \{[^}]*border-color:var\(--calc-warning-border\)/);
+ assert.match(css,/--calc-small-title:23px/);
+ assert.match(css,/--calc-small-title:20px/);
+ assert.doesNotMatch(css,/position:\s*fixed|line-clamp|text-overflow|overflow:\s*hidden/);
 });
