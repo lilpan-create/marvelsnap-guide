@@ -30,12 +30,12 @@ test('primary and secondary function shortcuts, external tools and calendar shar
   const mappings=[
     ['href="#guides=beginner"','beginner'],['href="https://snap-deck-maker.longberyl1.chatgpt.site/"','strategy'],
     ['href="./ota.html?v=dev"','updates'],['href="./patch-notes.html?v=dev"','updates'],['href="#season"','updates'],['href="#guides=modes"','modes'],
-    ['href="https://shop.marvelsnap.com/ko-KR"','economy'],['href="./currency.html?v=dev"','economy'],['href="./meta.html?v=dev"','strategy'],['href="./cards.html?v=dev"','tools'],['href="./deck.html?v=dev"','strategy'],
+    ['href="https://shop.marvelsnap.com/ko-KR"','economy'],['href="./currency.html?v=dev"','economy'],['href="./meta.html?v=dev"','strategy'],['href="./cards.html?v=dev"','tools'],['href="./deck.html?v=dev"','strategy'],['href="./modes.html?v=dev"','modes'],
     ['class="tool-links"','tools'],['aria-labelledby="starter-title"','beginner'],
     ['id="season"','updates'],['id="updates"','updates'],['id="external"','tools']
   ];
   for(const [part,tone] of mappings) assert.ok(home.includes(part+' data-tone="'+tone+'"'),part);
-  assert.equal([...home.matchAll(/<a [^>]+data-tone="/g)].length,24);
+  assert.equal([...home.matchAll(/<a [^>]+data-tone="/g)].length,25);
   assert.match(home,/href="#season" data-page-link="season" data-tone="updates"/);
   assert.match(home,/href="#personal" data-page-link="personal" data-tone="beginner"/);
   assert.ok(currency.includes('class="wrap calculator" data-tone="economy"'));
@@ -44,9 +44,9 @@ test('season row tones preserve event, shop/reward and new-content distinctions'
   const expected={
     '게임 모드':'modes','미니 이벤트':'modes','대회':'modes',
     '상점':'economy','앨범·상점':'economy','이벤트 상점':'economy','출석 보상':'economy','보상':'economy',
-    '신규 카드':'updates','구역':'updates','밸런스 조정 (OTA)':'updates'
+    '신규 카드':'updates','구역':'updates','밸런스 조정 (OTA)':'updates','시즌':'updates'
   };
-  assert.equal(season.events.length,34);
+  assert.equal(season.events.length,35);
   for(const item of season.events) assert.equal(scheduleTone(item.kind),expected[item.kind],item.kind);
   assert.equal(updates.entries.length,3);
   for(const item of updates.entries) assert.equal(scheduleTone(item.kind),'updates');

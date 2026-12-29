@@ -1951,15 +1951,15 @@ body { line-height: 1.6; }
 }
 #page-season #season .calendar-header {
   background:var(--comic-yellow);color:var(--comic-black);border:2px solid var(--comic-black);border-radius:4px;
-  display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:4px;align-items:center;padding:4px;
+  display:grid;grid-template-columns:44px minmax(0,1fr) 44px 52px;gap:4px;align-items:center;padding:4px;
 }
 #page-season #season .calendar-month { color:var(--comic-black);font:400 24px/1.1 var(--comic-title);margin:0; }
 #page-season #season .calendar-nav,#page-season #season .calendar-detail-back {
   color:var(--comic-ink);background:var(--comic-surface);font-size:15px;font-weight:750;min-height:44px;border:2px solid var(--comic-line);border-radius:4px;padding:4px;
 }
 #page-season #season .calendar-header .calendar-nav { color:var(--comic-black);background:white;border-color:var(--comic-black);width:44px;font-size:25px;line-height:1; }
-#page-season #season .calendar-today { margin-top:7px;min-height:44px;min-width:44px;justify-self:end;padding-inline:12px; }
-#page-season #season .calendar-filters { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0; }
+#page-season #season .calendar-header .calendar-today { width:52px;font-size:15px; }
+#page-season #season .calendar-filters { display:grid;grid-template-columns:minmax(44px,.6fr) repeat(3,minmax(0,1fr));gap:4px;margin:8px 0; }
 #page-season #season .calendar-filter { color:var(--comic-ink);background:var(--comic-surface);border:2px solid var(--comic-line);border-radius:4px;min-height:44px;font-size:13px;font-weight:700; }
 #page-season #season .calendar-filter[aria-pressed="true"] { background:var(--comic-yellow);color:var(--comic-black);border-color:var(--comic-black);box-shadow:inset 0 -3px 0 var(--comic-blue); }
 #page-season #season .calendar-filter[data-tone="updates"]::before,#page-season .calendar-marker[data-tone="updates"] { background:var(--comic-blue); }
@@ -1969,14 +1969,14 @@ body { line-height: 1.6; }
 #page-season #season .calendar-weekdays { color:var(--comic-ink);font-size:13px;gap:3px;border-bottom:2px solid var(--comic-line); }
 #page-season #season .calendar-weekdays > * { color:var(--comic-ink); }
 #page-season #season .calendar-week { gap:3px; }
-#page-season #season .calendar-day { background:var(--comic-surface);color:var(--comic-ink);border:2px solid var(--comic-line);border-radius:4px;min-width:0;min-height:56px;padding:3px 0;gap:1px; }
+#page-season #season .calendar-day { background:var(--comic-surface);color:var(--comic-ink);border:2px solid var(--comic-line);border-radius:4px;min-width:0;min-height:48px;padding:3px 0;gap:1px; }
 #page-season #season .calendar-day > span:first-child { font:800 20px/1 var(--comic-num);color:inherit; }
 #page-season #season .calendar-day .calendar-count { color:inherit;font-size:13px;line-height:1; }
 #page-season #season .calendar-day[aria-current="date"] { color:var(--comic-black);background:var(--comic-yellow);border-color:var(--comic-black); }
 #page-season #season .calendar-day[aria-current="date"] > span:first-child,#page-season #season .calendar-day[aria-pressed="true"] > span:first-child { color:inherit; }
 #page-season #season .calendar-day[aria-pressed="true"] { box-shadow:inset 0 -4px 0 var(--comic-blue);border-color:var(--comic-blue); }
 #page-season #season .calendar-blank { border:1px dashed var(--comic-line);border-radius:4px; }
-#page-season .calendar-event-band { min-height:44px;border:2px solid var(--comic-line);border-radius:4px;font-size:13px;padding:3px 2px;line-height:1.13;white-space:normal;overflow-wrap:anywhere;text-overflow:clip; }
+#page-season .calendar-event-band { min-height:24px;border:2px solid var(--comic-line);border-radius:4px;font-size:13px;padding:3px 2px;line-height:1.13;white-space:normal;overflow-wrap:anywhere;text-overflow:clip; }
 #page-season .calendar-event-band[data-tone="updates"] { color:white;background:var(--comic-blue); }
 #page-season .calendar-event-band[data-tone="modes"] { color:white;background:var(--comic-red); }
 #page-season .calendar-event-band[data-tone="economy"] { color:var(--comic-black);background:var(--comic-yellow); }
@@ -2005,10 +2005,9 @@ body { line-height: 1.6; }
 @media(min-width:768px) {
   #page-season #season .calendar-panel { grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:16px;align-items:start; }
 }
-@media(min-width:1050px) { #page-season #season .calendar-filters { grid-template-columns:repeat(4,minmax(0,1fr)); } }
 @media(max-width:390px) {
   #page-season #season .calendar-grid-panel { padding:8px; }
-  #page-season #season .calendar-day { min-height:54px; }
+  #page-season #season .calendar-filter { font-size:12px;padding-inline:2px;gap:3px; }
   #page-season #season .calendar-month { font-size:21px; }
 }
 @media(prefers-reduced-motion:reduce) {
@@ -2044,3 +2043,39 @@ body { line-height: 1.6; }
 .guide-shell footer a { display:inline-flex; align-items:center; min-height:44px; }
 #page-season #season .schedule-time-source { min-height:44px; }
 .screen-reader-heading { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+/* Season page: what is on now, before the month grid */
+.season-today { margin:0 0 16px;padding:12px;background:var(--comic-surface);color:var(--comic-ink);border:var(--comic-panel-border);border-radius:var(--comic-panel-radius);box-shadow:var(--comic-panel-shadow); }
+.season-today .today-head { display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-bottom:10px; }
+.season-today h3 { margin:0;font:400 24px/1.1 var(--comic-title); }
+.season-today .today-season { margin:0;padding:4px 8px;font-size:14px;font-weight:800;color:var(--comic-black);background:var(--comic-yellow);border:2px solid var(--comic-black);border-radius:4px; }
+.season-today h4 { margin:0 0 4px;font-size:14px;font-weight:800;color:var(--comic-muted); }
+.season-today .today-group + .today-group { margin-top:12px; }
+.season-today .today-group > p { margin:0;font-size:14px;color:var(--comic-muted); }
+.season-today ul { list-style:none;margin:0;padding:0;border-top:2px solid var(--comic-line); }
+.season-today li { display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--comic-line);border-inline-start:5px solid var(--comic-blue); }
+.season-today li[data-tone="modes"] { border-inline-start-color:var(--comic-red); }
+.season-today li[data-tone="economy"] { border-inline-start-color:var(--comic-dot); }
+.season-today .today-event { flex:1;min-width:0;min-height:48px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 8px;align-items:center;padding:6px 0 6px 10px;text-align:start;color:inherit;background:none;border:0;font:inherit;cursor:pointer; }
+.season-today .today-event strong { font-size:15px;line-height:1.3;overflow-wrap:anywhere; }
+.season-today .today-event small { grid-column:1;font-size:13px;color:var(--comic-muted); }
+.season-today .today-dday { grid-column:2;grid-row:1 / span 2;font:800 18px/1 var(--comic-num);padding:4px 7px;color:var(--comic-white);background:var(--comic-red);border-radius:3px;white-space:nowrap; }
+.season-today li > a, .season-today .today-modes, .schedule-more a { min-height:44px;display:inline-flex;align-items:center;font-size:14px;font-weight:750;color:var(--comic-ink); }
+.season-today li > a { flex:none; }
+.season-today .today-modes { margin-top:6px; }
+@media(hover:hover) and (pointer:fine) { .season-today .today-event:hover strong { text-decoration:underline; } }
+.season-today .today-event:active { background:var(--comic-yellow);color:var(--comic-black); }
+.season-today .today-event:active small { color:inherit; }
+.season-today .today-event, #page-season :is(.calendar-day,.calendar-nav,.calendar-filter,.calendar-event-band) { touch-action:manipulation; }
+.season-today :is(small,.today-dday,.today-season), #page-season .schedule-date { font-variant-numeric:tabular-nums; }
+.season-today :is(button,a):focus-visible { outline:3px solid var(--comic-sky);outline-offset:-2px; }
+:root[data-theme="light"] .season-today :is(button,a):focus-visible { outline-color:var(--comic-blue); }
+.schedule-body .schedule-more { display:flex;flex-wrap:wrap;gap:0 16px;margin:0; }
+:root .guide-shell #page-season :is(.schedule-more a,.season-today a) { color:var(--comic-ink); }
+@media(min-width:768px) {
+  .season-today { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px; }
+  .season-today .today-head, .season-today .today-modes { grid-column:1 / -1; }
+  .season-today .today-group + .today-group { margin-top:0; }
+  .season-today .today-modes { justify-self:start; }
+}
+@media(max-width:359px) { #page-season #season .calendar-filter[data-tone]::before { display:none; } }

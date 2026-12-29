@@ -9,7 +9,7 @@ const ids=day=>eventsOnDay(events,day).map(e=>e.id);
 test('calendar spans both months without changing source dates',()=>{
  assert.deepEqual(calendarMonths(events),['2026-12','2027-01']);
  assert.deepEqual(calendarMonths([]),[]);
- assert.equal(events.length,34);
+ assert.equal(events.length,35);
 });
 test('month grid uses Sunday first, handles leap years and year transitions',()=>{
  assert.equal(monthDays('2026-12').blanks,2);
@@ -67,8 +67,8 @@ test('KST civil day changes at 15:00 UTC; date-only unknown remains a source dat
  assert.equal(item('team-clash').startsAt,'2026-12-15T04:00:00+09:00');
  assert.equal(item('twitch').endsAt,'2026-12-24T03:59:00+09:00');
  assert.equal(item('winterverse').startsAt,undefined);
- assert.equal(events.filter(e=>e.startsAt||e.endsAt).length,30);
- assert.equal(events.filter(e=>e.timeBasis==='server-reset').length,18);
+ assert.equal(events.filter(e=>e.startsAt||e.endsAt).length,31);
+ assert.equal(events.filter(e=>e.timeBasis==='server-reset').length,19);
 });
 test('approved 5 events only; spans clip at weeks and overlap without collisions',()=>{
  assert.deepEqual(season.mainEventIds,['arena','team-clash','draft','winterverse','twitch']);
@@ -92,7 +92,7 @@ test('full event names remain visible on wide mobile bands; only compact pieces 
  const app=readFileSync(new URL('../js/app.js',import.meta.url),'utf8');
  const css=readFileSync(new URL('../css/site.css',import.meta.url),'utf8');
  const bands=css.slice(css.indexOf('/* One aligned seven-column grid per week'));
- assert.match(app,/const narrow=to-from<2;/);
+ assert.match(app,/const narrow=to-from<3;/);
  assert.match(app,/make\('span',item.title,'band-full'\)/);
  assert.match(bands,/\.band-compact \.band-full \{ display: none; \}/);
  assert.match(bands,/\.band-compact \.band-short \{ display: inline; \}/);
@@ -116,7 +116,7 @@ test('V.202 calendar keeps the timing disclosure and 44px mobile day controls',(
  assert.match(app,/KST · 점선: 시각 미확인/);
  assert.match(app,/일정 표시 및 시각 기준/);
  assert.match(app,/등록 일정은 실제 운영 상태가 아닙니다/);
- assert.match(app,/calendarGrid\.append\(header, todayButton, typeFilters, calendarHint, weekdays, grid, calendarHelp\)/);
+ assert.match(app,/calendarGrid\.append\(header, typeFilters, calendarHint, weekdays, grid, calendarHelp\)/);
  assert.match(css,/\.calendar-day \{ min-height: 44px/);
  assert.match(css,/\.calendar-filter \{ min-height: 44px/);
  assert.doesNotMatch(css,/line-clamp|text-overflow|overflow:\s*hidden/);
