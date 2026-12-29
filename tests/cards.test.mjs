@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {parseCatalog,parseLocal,selectCards,filterOptions,displayValue,paginateCards,facetOptions,TYPE_LABELS,powerGroup} from '../js/cards.js';
+import {parseCatalog,parseLocal,selectCards,filterOptions,displayValue,paginateCards,facetOptions,TYPE_LABELS,powerGroup,applySeries} from '../js/cards.js';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const fixture={schemaVersion:1,kind:'private-card-catalog',cards:[
 {id:'zero',nameKo:'테스트 A',nameEn:'Test A',aliases:['별칭'],cost:0,power:-2,series:'5',tags:['출현'],roles:['tech'],effectSummary:'테스트 효과'},
@@ -120,4 +120,15 @@ test('characters and skills are switched at the top and skills are labelled',()=
  const page=read('cards.html'),app=read('js/cards-page.js');
  assert.match(page,/id="book-types" role="group" aria-label="카드 유형"/);assert.doesNotMatch(page,/id="facet-type"/);
  assert.equal(TYPE_LABELS.skill,'스킬');assert.match(app,/book-skill-mark/);
+});
+
+test('every public card has one series, kept in its own dated file',()=>{
+ const base=parseCatalog(JSON.parse(read('data/cards.json')),{published:true}),file=JSON.parse(read('data/card-series.json'));
+ const out=applySeries(base,file);
+ assert.equal(out.seriesDate,file.observedDate);assert.ok(out.cards.every(c=>/^시리즈 [1-5]$/.test(c.acquisition[0])&&c.acquisition.length===1));
+ assert.deepEqual(facetOptions(out.cards).acquisition.map(o=>o.value),['시리즈 1','시리즈 2','시리즈 3','시리즈 4','시리즈 5']);
+ assert.equal(selectCards(out.cards,{facets:{acquisition:['시리즈 1','시리즈 2']}}).length,file.series[1].length+file.series[2].length);
+ assert.ok(base.cards.every(c=>!c.acquisition.length));
+ for(const series of [{6:[]},{1:['NoSuchCard']},{1:['AntMan'],2:['AntMan']},{1:'AntMan'}])assert.throws(()=>applySeries(base,{...file,series}));
+ assert.throws(()=>applySeries(base,{...file,observedDate:'2026-13-01'}));
 });

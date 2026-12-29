@@ -31,11 +31,11 @@
 <label class="book-search">카드 검색<input id="book-query" type="search" autocomplete="off" placeholder="한글명, 영문명, 약칭, 효과"></label>
 <div class="book-types" id="book-types" role="group" aria-label="카드 유형" hidden></div>
 <div class="book-facet" id="facet-energy" hidden></div>
+<div class="book-facet" id="facet-acquisition" hidden></div>
 <details class="book-more" id="book-more"><summary>상세 필터<span id="book-more-count"></span></summary>
 <div class="book-facet" id="facet-powerGroup" hidden></div>
 <div class="book-facet" id="facet-keywords" hidden></div>
 <div class="book-facet" id="facet-abilities" hidden></div>
-<div class="book-facet" id="facet-acquisition" hidden></div>
 </details>
 <ul class="book-chosen" id="book-chosen" aria-label="적용한 필터" hidden></ul>
 <div class="book-sort-row"><label>정렬<select id="book-sort"><option value="cost">에너지 낮은순</option><option value="cost-high">에너지 높은순</option><option value="power-high">파워 높은순</option><option value="power">파워 낮은순</option><option value="release-new">출시일 최신순</option><option value="release-old">출시일 오래된순</option><option value="name">이름순</option></select></label><button id="book-clear" type="button" disabled>필터 초기화</button></div>
@@ -45,7 +45,7 @@
 <nav id="book-pagination-top" class="book-pagination book-pagination-top" aria-label="카드 목록 위 페이지 이동" hidden><button id="book-prev-top" type="button">이전</button><span id="book-page-number-top" aria-live="polite" aria-atomic="true"></span><button id="book-next-top" type="button">다음</button></nav>
 <div id="book-list" class="book-list"></div>
 <nav id="book-pagination" class="book-pagination" aria-label="카드 목록 아래 페이지 이동" hidden><button id="book-prev" type="button">이전</button><span id="book-page-number"></span><button id="book-next" type="button">다음</button></nav>
-<p class="book-credit">카드 이름, 비용, 파워, 출시일은 <a href="https://snapcomplete.com">SnapComplete</a>의 허락을 받아 사용합니다. 키워드, 능력, 시너지 분류는 이 가이드에서 직접 정리했습니다. 출시일은 한국 날짜입니다.</p>
+<p class="book-credit">카드 이름, 비용, 파워, 출시일은 <a href="https://snapcomplete.com">SnapComplete</a>의 허락을 받아 사용합니다. 시리즈, 키워드, 능력, 시너지 분류는 이 가이드에서 직접 정리했습니다. 출시일은 한국 날짜입니다.</p>
 <details id="book-import" class="book-import"><summary>JSON 직접 입력</summary><label for="book-json">카드 자료 JSON</label><textarea id="book-json" rows="5" spellcheck="false"></textarea><button type="button" id="book-apply">불러오기</button><p class="book-help">자료는 서버로 전송하지 않습니다. 이 기기에 저장을 눌러야만 브라우저에 남습니다.</p></details>
 <noscript><p>카드 검색과 자료 읽기는 JavaScript가 필요합니다.</p></noscript>
 </main>

@@ -1,9 +1,10 @@
-import {parseCatalog,parseLocal,selectCards,facetOptions,TYPE_LABELS,displayValue,roleTitle,paginateCards} from './cards.js?v=dev';
+import {parseCatalog,applySeries,parseLocal,selectCards,facetOptions,TYPE_LABELS,displayValue,roleTitle,paginateCards} from './cards.js?v=dev';
 const $=id=>document.getElementById(id);
-const FACETS={energy:'에너지',powerGroup:'파워',type:'카드 유형',keywords:'키워드',abilities:'능력',acquisition:'출처'};
+const FACETS={energy:'에너지',powerGroup:'파워',type:'카드 유형',keywords:'키워드',abilities:'능력',acquisition:'시리즈'};
 const keys=Object.keys(FACETS);
 let chosen={};
-const facetLabel=(k,v)=>k==='type'?TYPE_LABELS[v]??v:v;
+const facetLabel=(k,v)=>k==='type'?TYPE_LABELS[v]??v:k==='acquisition'?v.replace(/^시리즈 /,''):v;
+const numbered=(k,v)=>k==='energy'||k==='powerGroup'||(k==='acquisition'&&v.startsWith('시리즈 '));
 const SAVED_KEY='marvelsnap-guide:v1:card-catalog';
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node;};
 const maxSize=8*1024*1024;
@@ -88,11 +89,11 @@ function render(){
   $('book-empty').textContent='검색 조건에 맞는 카드가 없습니다. 필터를 초기화해 보세요.';
   for(const chip of document.querySelectorAll('.book-chip'))chip.setAttribute('aria-pressed',String((chosen[chip.dataset.facet]??[]).includes(chip.dataset.value)));
   for(const button of $('book-types').children)button.setAttribute('aria-pressed',String((chosen.type?.[0]??'')===button.dataset.type));
-  const picked=keys.filter(k=>k!=='type').flatMap(k=>(chosen[k]??[]).map(v=>[k,v])),extra=picked.filter(([k])=>k!=='energy').length;
+  const picked=keys.filter(k=>k!=='type').flatMap(k=>(chosen[k]??[]).map(v=>[k,v])),extra=picked.filter(([k])=>k!=='energy'&&k!=='acquisition').length;
   $('book-more-count').textContent=extra?' '+extra+'개 적용':'';
   $('book-chosen').hidden=!picked.length;
   $('book-chosen').replaceChildren(...picked.map(([k,v])=>{
-    const li=el('li'),off=el('button','',(k==='energy'||k==='powerGroup'?FACETS[k]+' ':'')+facetLabel(k,v)+' ×');
+    const li=el('li'),off=el('button','',(numbered(k,v)?FACETS[k]+' ':'')+facetLabel(k,v)+' ×');
     off.type='button';off.dataset.facet=k;off.dataset.value=v;off.setAttribute('aria-label',FACETS[k]+' '+facetLabel(k,v)+' 필터 빼기');li.append(off);return li;
   }));
   $('book-clear').disabled=!(filters.query||picked.length||chosen.type?.length);
@@ -116,7 +117,7 @@ function changePage(delta){
 function activate(catalog,isLocal){
   active=catalog;local=isLocal;fillOptions();fillTypes();clearFilters();render();error('');
   showSaved();
-  const dates=[active.snapshotDate&&'카드 목록 '+active.snapshotDate,active.namesDate&&'한글명 '+active.namesDate,active.analysisDate&&'능력치·분석 '+active.analysisDate].filter(Boolean);
+  const dates=[active.snapshotDate&&'카드 목록 '+active.snapshotDate,active.seriesDate&&'시리즈 '+active.seriesDate,active.namesDate&&'한글명 '+active.namesDate,active.analysisDate&&'능력치·분석 '+active.analysisDate].filter(Boolean);
   $('book-date').textContent=dates.join(' · ');$('book-date').hidden=!dates.length;
 }
 function showSaved(){
@@ -167,5 +168,8 @@ for(const suffix of ['', '-top']){
 restoreSaved();
 try{
   const res=await fetch('./data/cards.json?v=dev');if(!res.ok)throw Error('카드 자료를 열 수 없습니다.');
-  published=parseCatalog(await res.json(),{published:true});if(!local)activate(published,false);
+  published=parseCatalog(await res.json(),{published:true});
+  // Without the series file the rest of the catalog still works.
+  try{const extra=await fetch('./data/card-series.json?v=dev');if(extra.ok)published=applySeries(published,await extra.json());}catch{}
+  if(!local)activate(published,false);
 }catch(err){if(!local){activate({cards:[]},false);error('기본 카드 자료를 열 수 없습니다. 개인 파일은 불러올 수 있습니다.');}}
