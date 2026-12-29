@@ -34,6 +34,20 @@ export function parseCatalog(input, {published=false}={}) {
   for(const r of cards){const k=idKey(r.id);if(seen.has(k))throw Error('중복 카드 ID가 있습니다.');seen.add(k);}
   return {cards,analysisDate:date(input.analysisDate),snapshotDate:date(input.snapshotDate),namesDate:date(input.namesDate)};
 }
+// Series live in their own file because cards move between series often.
+export function applySeries(catalog,input){
+  if(input?.schemaVersion!==1||!date(input.observedDate)||!text(input.source)||!input.series||typeof input.series!=='object') throw Error('시리즈 자료 형식을 확인해 주세요.');
+  const known=new Set(catalog.cards.map(c=>c.id)),found=new Map();
+  for(const [name,ids] of Object.entries(input.series)){
+    if(!/^[1-5]$/.test(name)||!Array.isArray(ids)) throw Error('시리즈는 1부터 5까지 입력해 주세요.');
+    for(const id of ids){
+      if(!known.has(id)) throw Error('시리즈 자료에 없는 카드가 있습니다: '+id);
+      if(found.has(id)) throw Error('시리즈가 두 번 적힌 카드가 있습니다: '+id);
+      found.set(id,'시리즈 '+name);
+    }
+  }
+  return {...catalog,seriesDate:input.observedDate,cards:catalog.cards.map(c=>found.has(c.id)?{...c,acquisition:[found.get(c.id)]}:c)};
+}
 export function parseLocal(input) {
   if(input?.kind) return parseCatalog(input);
   if(input?.status!=='private_reconciliation_not_publishable'||!Array.isArray(input.cards)) throw Error('카드 도감 또는 개인 대조 JSON을 선택해 주세요.');
