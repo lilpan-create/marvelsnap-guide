@@ -300,12 +300,17 @@ test('V.223 directory styles use shared theme tokens and scope responsive rules 
  assert.match(css,/#page-tools #external-links \{ grid-template-columns:repeat\(auto-fit,minmax\(min\(100%,10rem\),1fr\)\); \}/);
 });
 
-test('V.226 guide library uses scoped A surfaces and semantic accents',()=>{
- const css=readFileSync(new URL('../css/site.css',import.meta.url),'utf8').split('/* V.226')[1].split('/* V.dev B')[0];
+test('B comic guide library preserves scoped panels, semantic category colors and full text',()=>{
+ const source=readFileSync(new URL('../css/site.css',import.meta.url),'utf8');
+ const css=source.split('/* V.dev B — guide library:')[1].split('/* V.dev B — comic shell')[0];
  assert.ok(css);
- assert.match(css,/#page-guides \.card \{[\s\S]*?display:flex; flex-direction:column;[\s\S]*?background:var\(--ui-card\)/);
- assert.match(css,/#page-guides \.card \.guide-preview \{[\s\S]*?background:var\(--surface-inset\)/);
- assert.match(css,/#page-guides #filters \.category-filter\[data-tone\]\[aria-pressed="true"\] \{[\s\S]*?background:var\(--tone-surface\)/);
+ assert.match(css,/#page-guides \.card \{[\s\S]*?display:flex; flex-direction:column;[\s\S]*?background:var\(--comic-surface\)/);
+ assert.match(css,/#page-guides \.card \.guide-preview \{[\s\S]*?background:var\(--comic-paper\)/);
+ assert.match(css,/#page-guides #filters \.category-filter\[data-tone\]\[aria-pressed="true"\] \{[\s\S]*?background:var\(--category\); color:var\(--comic-white\)/);
+ assert.match(css,/#page-guides \.guide-group \.group-heading \{[\s\S]*?background:var\(--category\)/);
  assert.match(css,/#page-guides \.bookmark-toggle\[aria-pressed="true"\]/);
+ assert.match(css,/#page-guides #filters \{ grid-template-columns:repeat\(2,minmax\(0,1fr\)\); \}/);
+ assert.match(css,/#page-guides #filters \.category-filter \{ min-height:48px;/);
+ assert.match(source,/\.guide-shell:has\(#page-guides:not\(\[hidden\]\)\)/);
  assert.doesNotMatch(css,/text-overflow|line-clamp|overflow:\s*hidden/);
 });
