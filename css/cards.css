@@ -149,3 +149,73 @@
   .book-page .book-card-title { grid-template-columns:2.75rem minmax(0,1fr) 2.75rem; }
   .book-page .book-effect { padding:.45rem .5rem; }
 }
+
+/* V.231 — B comic panels. Colours and shapes stay inside the card catalog. */
+:root:has(.book-page), body:has(.book-page) { background:#111; }
+:root[data-theme="light"]:has(.book-page), :root[data-theme="light"] body:has(.book-page) { background:#fff; }
+.book-page {
+  --book-line:#f2f2f2; --book-shadow:#5d5d66; --book-yellow:#ffd02e; --book-ink:#111;
+  --ui-card:#1d1d1f; --ui-border:#f2f2f2; --surface-inset:#2a2a2e; --divider:#5d5d66;
+  --muted:#c9c9d0; --ui-accent:#fff; --ui-primary:#ffd02e; --ui-primary-ink:#111;
+  --radius-panel:6px; --radius-control:6px; --accent:#5bc8f5; color:#fff;
+}
+:root[data-theme="light"] .book-page {
+  --book-line:#111; --book-shadow:#111; --ui-card:#fff; --ui-border:#111;
+  --surface-inset:#f3f3f1; --divider:#c9c9c4; --muted:#55565c; --ui-accent:#111; --accent:#1f4fd8; color:#111;
+}
+.book-page :is(h1,h2,h3), .book-page .book-stat strong, #facet-energy .book-chip { font-family:"Black Han Sans",Pretendard,"Noto Sans KR",sans-serif; font-weight:400; }
+.book-page [hidden] { display:none !important; }
+.book-page .book-heading h1 { font-size:clamp(1.9rem,7vw,3rem); font-weight:400; line-height:1.1; }
+.book-page :is(.book-import-button,.book-start-button,button,.book-import > summary,.book-more > summary) { border:2px solid var(--book-line); }
+.book-page :is(.book-import-button,.book-start-button,button):active:not(:disabled) { transform:translate(2px,2px); }
+.book-page :is(.book-controls,.book-card,.book-start,.book-import) { border:3px solid var(--book-line); box-shadow:4px 4px 0 var(--book-shadow); }
+.book-page .book-import { box-shadow:none; border-width:2px; }
+.book-page .book-import > summary { border:0; }
+.book-page .book-import[open] > summary { border-bottom:2px solid var(--book-line); }
+.book-page .book-status { background:var(--book-yellow); color:var(--book-ink); border:2px solid var(--book-line); border-radius:6px; padding:.6rem .75rem; margin:.75rem 0; font-weight:700; }
+.book-page .book-start { background:#ffd02e; color:#111; padding:1.1rem; border-radius:6px; margin:1rem 0 1.4rem; }
+.book-start h2 { font-size:1.6rem; line-height:1.2; margin:0 0 .5rem; }
+.book-start h3 { font-size:1.15rem; margin:1.3rem 0 .5rem; }
+.book-start p { margin:0 0 .9rem; max-width:34rem; word-break:keep-all; }
+.book-page .book-start-button { display:inline-flex; align-items:center; min-height:48px; padding:0 1.1rem; background:#d91f27; color:#fff; border-color:#111; border-radius:6px; font-weight:800; cursor:pointer; }
+.book-start ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.6rem; margin:0; padding:0; list-style:none; }
+.book-page .book-start a { display:flex; align-items:center; justify-content:space-between; min-height:48px; padding:0 .8rem; background:#fff; color:#111; border:2px solid #111; border-radius:6px; font-weight:750; text-decoration:none; }
+.book-facet { margin-top:.75rem; }
+.book-page .book-facet h3 { font-size:1.05rem; margin:0 0 .4rem; }
+.book-page .book-facet h3 small { font-family:Pretendard,"Noto Sans KR",sans-serif; font-size:.8rem; color:var(--muted); }
+.book-chips, .book-chosen { display:flex; flex-wrap:wrap; gap:.35rem; margin:0; padding:0; list-style:none; }
+.book-page .book-chip { padding:0 .65rem; font-size:.9rem; font-weight:700; }
+.book-chip small { margin-inline-start:.3rem; font-weight:500; opacity:.8; }
+.book-page #facet-energy .book-chips { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:.25rem; }
+.book-page #facet-energy .book-chip { padding:0; font-size:1.15rem; font-weight:400; }
+.book-page .book-chip[aria-pressed="true"] { background:#1f4fd8; color:#fff; }
+.book-chosen { margin:.3rem 0 .7rem; }
+.book-page .book-chosen button { background:var(--book-yellow); color:#111; padding:0 .65rem; font-size:.88rem; font-weight:700; }
+.book-page .book-more > summary { display:flex; align-items:center; min-height:44px; border:0; cursor:pointer; font-weight:750; }
+.book-more > summary::before { content:"+"; width:1.2rem; font-weight:900; }
+.book-more[open] > summary::before { content:"−"; }
+.book-more[open] { padding-bottom:.8rem; }
+.book-sort-row { display:flex; align-items:end; justify-content:space-between; gap:.6rem; }
+.book-sort-row label { flex:0 1 11rem; }
+.book-page .book-list { gap:1rem; margin-block:.8rem 1.4rem; grid-template-columns:repeat(auto-fill,minmax(min(100%,18.5rem),1fr)); }
+.book-page .book-card-title { align-items:center; }
+.book-page .book-name h2 { font-size:1.3rem; font-weight:400; line-height:1.2; }
+.book-page .book-stat { border:2px solid var(--book-line); padding:.15rem; }
+.book-page .book-stat small { font-size:.75rem; color:inherit; }
+.book-page .book-stat strong { font-size:1.55rem; line-height:1.2; font-weight:400; }
+.book-page .book-power-none { background:var(--surface-inset); color:inherit; }
+.book-page .book-power-none strong { font-size:1.05rem; line-height:1.75; white-space:nowrap; }
+.book-page .book-cost { background:#1f4fd8; color:#fff; }
+.book-page .book-power:not(.book-power-none) { background:#f5a300; color:#111; }
+:root .book-page .book-stat strong { color:inherit; }
+.book-page .book-effect { background:none; border:0; padding:0; }
+.book-page .book-tags li { font-size:.8rem; border:1.5px solid var(--book-line); background:var(--surface-inset); color:inherit; }
+.book-page .book-series { font-size:.85rem; }
+.book-page .book-source:not(:empty) { border-color:var(--book-line); background:var(--book-yellow); color:#111; font-weight:700; }
+@media(prefers-reduced-motion:reduce) { .book-page * { transition:none !important; } }
+@media(max-width:26rem) {
+  .book-page .book-heading :is(.book-import-button,button) { padding-inline:.6rem; font-size:.88rem; }
+  .book-page .book-pagination-top { padding:0; border:0; background:none; justify-content:space-between; }
+  .book-page .book-result-head { padding:0; border:0; }
+}
+#book-more-count { margin-inline-start:.4rem; color:var(--muted); }
