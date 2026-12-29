@@ -1,13 +1,13 @@
 # 디시 글 미반영 자료 정리
 
-- 확인일: 2026-12-30 (KST). 비교 기준: V.307, `data/guides.json`.
-- 대상: 마블스냅 갤러리에 운영자(lilpan)가 올린 글.
+- 확인일: 2026-12-30 (KST). 비교 기준: V.307 (공략 목록), `data/guides.json`.
+- 대상: 마블스냅 갤러리에 운영자(lilpan)가 올린 2026년 글. 2025년 글은 운영자 결정으로 제외한다. 제외하기 전에 읽은 네거티브·위칸 편만 남겼다.
 - 이 문서는 후보 정리다. 사이트 화면과 데이터는 바꾸지 않았다.
 - **전수 확인이 아니다.** 읽은 범위와 남은 범위는 맨 아래에 적었다.
 
-## 1. 우선 반영할 공략 6편
+## 1. 우선 반영할 공략
 
-본문을 읽었고 사이트에 등록되지 않은 글이다. 카드 약칭은 작성 당시 표현을 풀어 적었다. 비용과 파워는 이후 바뀌었을 수 있으므로 옮길 때 현재 도감과 대조한다.
+본문을 읽었고 사이트에 등록되지 않은 글 12편이다. 카드 약칭은 작성 당시 표현을 풀어 적었다. 비용과 파워는 이후 바뀌었을 수 있으므로 옮길 때 현재 도감과 대조한다.
 
 ### [모르면 당하는 시니스터 공략](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=646982) · 2026-07-31
 
@@ -67,6 +67,54 @@
 - 넣지 않는다면: 다크호크나 에이잭스 같은 5비용, 또는 3·4비용을 두 장씩 내는 구성을 쓴다.
 - 도감 상태: 6비용 쪽 짝은 V.307에 있다. 다크호크·에이잭스를 쓰는 구성은 없다.
 
+### [노베 입문 가이드](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629976) · 2026-01-27
+
+- 카드를 돈으로 급히 따라잡기보다 일일 임무, 얼라이언스, 시즌, 복귀 출석, 이벤트 보상을 꾸준히 받는다.
+- 이벤트 포탈풀은 없는 카드를, 이벤트 상점은 4풀 팩을 먼저 고른다. 이벤트 패스는 새 카드가 나오는 곳까지 올린다.
+- 효과 순서: 이동 → 출현 → 카드 효과 → 구역 효과(왼쪽부터) → 턴 종료 → 게임 종료. 등록 전에 게임에서 확인한다.
+- 카드 역할: 파워, 유틸, 테크, 콤보.
+- 확인할 점: 타노스 지급과 재시작 요령, 토큰 가격은 1월 기준이다.
+
+### [냅계명 10선](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=630869) · 2026-02-03
+
+짧은 체크리스트라 뉴비 화면에 넣기 좋다. 보상과 상품은 현재 기준으로 다시 확인한다.
+
+- 할 것: 리딤코드 받기, 없는 카드 골드 번들 확인, 흰 테두리 카드부터 업그레이드, 이벤트 신규 카드 챙기기, 결제는 웹상점에서.
+- 순서: 이벤트 팩은 변형을 먼저 얻은 뒤 연다. 테마팩은 필요한 카드가 충분한지 보고 연다.
+- 하지 말 것: 웹상점 이중 연동, 이벤트 3풀 팩보다 비싼 팩을 무리해서 열기, 질문하고 글 지우기.
+
+### [5풀 한 장 덱 정리 (1~3풀)](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=634175) · 2026-03-11
+
+등록된 추천 덱 글(644250)은 5풀이 없는 덱이다. 이 글은 그다음 단계로 이어진다. 덱 목록은 이미지라 옮기지 않았다.
+
+| 필요한 5풀 | 방향 | 함께 쓰는 카드 |
+|---|---|---|
+| 아리솀 | 테크 중심 | 샹치, 저거너트, 제시카 존스, 레스큐 |
+| 나이트메어 | 단점이 큰 카드를 활용 | 사우론, 제로, 일렉트로 |
+| 스크림 | 상대 카드 이동 | 킹핀, 크레이븐, 배트록 더 리퍼 |
+| 바스티온 | 3파워 세레브로 | 스웜 버리기형, 록조·음바쿠형 |
+| 하이 에볼루셔너리 | 파워 감소 또는 에너지 남기기 | 에이잭스 / 태양의 주인 스타로드, 워록 |
+| 웨어울프 바이 나이트 + 프라울러 | 이동·출현 | 휴먼 토치, 크레이븐 |
+| 라보나 + 고르 | 네거티브 | 사일록, 제인포스터 |
+| 갤럭티 + 루나 스노우 | 버프 | 나이트크롤러, 마터, 아담 워록 |
+| 문스톤 + 캡틴 카터 | 지속 | 미스틱, 아이언맨, 온슬로트 |
+
+### [이벤트와 가성비 카드 (1)](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=632735) · [(2)](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=632781) · 2026-02-22
+
+- 요지: 이벤트가 4풀 카드를 얻는 주된 길이므로, 이벤트에서 이길 덱을 갖추는 것이 수집에도 도움이 된다.
+- 생텀 결전: 매 턴 점수 구역이 바뀌므로 파워를 나눠 놓는 덱이 유리하다. 뉴비는 위니 덱으로 초반을 잡는다.
+- 그랜드 아레나: 금지되지 않은 범용 카드나 챔피언에 맞춘 덱을 쓴다.
+- 덱 분류: 굿스터프, 컨트롤(테크), 핵심 카드 한 장에 기대는 덱, 콤보, 메타·안티메타, 완성형.
+- 범용 카드 의견(당시): 리전, 드랙스 신규 카드, 아다만티움 주입, 챔버, 모킹버드, 매버릭.
+- 확인할 점: 금지 카드와 카드 평가는 2월 기준이다. 이벤트 차수마다 다시 확인한다.
+
+### [아레나 덱 기본정보](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=631969) · 2026-02-13
+
+- 공통: 스킬을 챔피언 구역에 먼저 놓고 파괴용 카드는 다른 구역에 둔다. 글은 챔피언 구역에서 스킬이 터지지 않기 때문이라고 설명한다.
+- 고스트 스파이더: 스킬은 되도록 늦게 쓰고 파워 카드를 구역마다 고르게 놓는다.
+- 헐크: 스킬을 한 번 쓰면 모든 헐크의 비용이 4가 된다고 적었다.
+- 확인할 점: 2월 차수 기준이고 덱 목록은 이미지다.
+
 ## 2. 운영자가 내용을 채워야 하는 글
 
 본문이 이미지나 영상이라 글자로 읽지 못했다. 내용을 추측해서 적지 않았다.
@@ -75,6 +123,7 @@
 |---|---|---|
 | [뉴비) 탕노스, 유기농, 목표 설명](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=658985) (10-29, 추천 32) | 확인한 목록 가운데 추천이 가장 많은 용어 설명 | 원본 이미지나 문구 |
 | [드래프트 증강 목록](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=661273) (11-20) | 게임 모드 자료 | 이미지 7장, 적용 차수 |
+| [털보형이 알려주는 인피 등반팁](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=641766) (06-05) | 랭크 등반 요령 | 이미지 2장. 원작자와 옮겨도 되는지도 확인 |
 | [클루가 직접 낸 게 아니어도 되네](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=653095) (09-09) | 카드 판정 자료 | 영상 속 조건 설명 |
 
 ## 3. 제목만 확인한 후보
@@ -93,32 +142,29 @@
 
 | 글 | 볼 이유 |
 |---|---|
-| [털보형이 알려주는 인피 등반팁](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=641766) (06-05) | 랭크 등반 요령 |
+| [뉴비 입장에서 4000토큰 아끼는 방법](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=635130) (03-20) | 재화 절약 |
+| [추가 카드 확률 (천장)](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=634928) (03-18) | 등록된 공식 확률표와 대조 |
+| [미스테리오는 변신한 카드와도 파워를 바꿀 수 있다](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=637507) (04-15) | 카드 판정. 현재도 같은지 확인 |
 | [털보가 매기는 카드 티어](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=642210) (06-08) | 당시 평가. 현재 티어로 쓰지 않음 |
 | [논란의 티어리스트](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=640429) (05-21) | 당시 평가. 현재 티어로 쓰지 않음 |
 | [주관적인 카드 티어](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=632825) (02-23) | 당시 평가. 현재 티어로 쓰지 않음 |
-| [뉴비) 이벤트와 가성비 카드 (1)](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=632735) (02-22) | 적은 재화로 카드 고르기 |
-| [뉴비) 이벤트와 가성비 카드 (2)](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=632781) (02-22) | 1편의 다음 글 |
-| [아레나 덱 기본정보](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=631969) (02-13) | 게임 모드 입문 |
 | [선로드 카드수집 테크트리](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=631471) (02-07) | 카드 수집 순서 |
-| [뉴비) 냅계명 10선](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=630869) (02-03) | 뉴비 요령 |
-| [노베 입문 가이드](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629976) (01-27) | 4번 색인에도 있음. 운영자 글로 확인 |
 | [파스토스 매커니즘](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=642883) (06-13) | 카드 판정 |
 | [퀵샌드 추가 에너지와 기본 에너지](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=642782) (06-12) | 카드 판정 |
 | [바스 + 좀비 매커니즘](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=642403) (06-09) | 카드 판정 |
 
 ## 4. 「2027 이전 공략 모음」 가운데 미등록 글
 
-색인에 있는 74편 중 2편은 이미 등록돼 있고 6편은 1번에 정리했다. 나머지는 아래와 같다. **다른 이용자가 쓴 글이 섞여 있을 수 있고 작성자는 확인하지 않았다.** 등록할 때는 링크와 작성자만 쓰고 본문을 옮기지 않는다.
+색인에 있는 74편 가운데 등록된 글, 1번에 정리한 글, 2025년 글을 뺀 목록이다. **다른 이용자가 쓴 글이 섞여 있을 수 있고 작성자는 확인하지 않았다.** 등록할 때는 링크와 작성자만 쓰고 본문을 옮기지 않는다.
 
 | 분류 | 글 |
 |---|---|
-| 입문·복귀 | [뉴비용 5풀 범용 카드 설명](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=654777) · [5풀 한 장으로 구성하는 덱](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=634175) · [뉴비 덱 가이드](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=630532) · [노베 입문 가이드](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629976) · [구스도 따라하는 직원교육용 비디오](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=626117) · [뉴비·복귀 질문글 정리](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=625337) · [뉴비를 위한 마블스냅 개요](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=620507) · [복귀 유저가 저지르는 15가지 실수](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=616711) |
-| 플레이 전략·덱 구성 | [카드 가치와 마나 커브, 카드 대체법](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=635451) · [50가지 덱 한줄 리뷰](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=634285) · [테크카드의 개념과 티어](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629833) · [프로필 정보로 플레이 스타일 분석하기](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629420) · [5풀 카드별 추천 덱 1편](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=620513) · [2편](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=620672) · [3편](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=621052) · [4편](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=621711) · [5편](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=622361) · [6편](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=622860) · [5풀 카드별 추천 덱 요청 모음](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=621110) · [아키타입별 상대법](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=622323) · [덱 빌딩 6-3-2-1 규칙](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=616691) |
+| 입문·복귀 | [뉴비용 5풀 범용 카드 설명](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=654777) · [뉴비 덱 가이드](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=630532) |
+| 플레이 전략·덱 구성 | [카드 가치와 마나 커브, 카드 대체법](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=635451) · [50가지 덱 한줄 리뷰](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=634285) · [테크카드의 개념과 티어](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629833) · [프로필 정보로 플레이 스타일 분석하기](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629420) |
 | 아키타입 | [둠둠덱](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=666997) · [짱룡덱 운영법](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=663656) · [원조탄환 불스아이덱](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=663103) · [판토맥스덱](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=662432) · [좀비덱](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=662296) · [뉴비용 서퍼덱](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=662145) · [위칸 시니스터 쌍노스 4가지 버전](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=660724) · [어떻게 이기는지 모르는 덱 — 심화편](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=657393) · [유기농 로키 탕노스](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=649344) · [시니스터 쌍노스 실전 공략](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=648069) · [웡갬빗의 모든 것](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=646033) · [아리솀 운용법](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=645328) · [아리솀 덱 구성 공략](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=645273) · [현재 메타에 맞는 아리솀 공략](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644908) · [헬라덱](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629801) · [테크 타노스](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629527) · [리빙 트리뷰널](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629385) · [타노스에 대한 이모저모](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629355) · [프로페서 X에 대한 거의 모든 것](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629332) · [아리솀덱](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=627883) |
-| 카드 메커니즘 | [슈퍼 자이언트 효과 메커니즘](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=637474) · [합체 메커니즘 1편](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=630736) · [합체 메커니즘 2편](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=630741) · [세르시의 변신 메커니즘](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629387) · [맨스파이더 합체 메커니즘](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=622753) · [이동 메커니즘](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=622240) · [인비저블 우먼·프로디지·조카스타 실험](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=618931) · [스타더스트가 막는 카드들](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=613748) |
+| 카드 메커니즘 | [슈퍼 자이언트 효과 메커니즘](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=637474) · [합체 메커니즘 1편](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=630736) · [합체 메커니즘 2편](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=630741) · [세르시의 변신 메커니즘](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629387) |
 | 게임 모드 | [드래프트 아키타입별 승리 플랜](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=655985) · [드래프트 5승 덱 리뷰 10선](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=650814) |
-| 재화·카드 획득 | [시즌 카드 획득 및 로테이션 팁](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=662933) · [추천 세트 5풀 기대값 계산](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=630488) · [무과금·소과금 현질 가이드](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=630443) · [가성비 잡학사전](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629681) · [토큰샵 로테이션 확인 방법](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629511) · [스플릿 최적화 하루 루틴](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629386) · [시즌 패스 구매 방법](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=627996) · [웹상점 문화상품권 결제 방법](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=627681) · [아키타입별 4풀 필수 카드](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=623903) · [5풀 정가 추천 카드](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=623856) |
+| 재화·카드 획득 | [시즌 카드 획득 및 로테이션 팁](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=662933) · [추천 세트 5풀 기대값 계산](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=630488) · [무과금·소과금 현질 가이드](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=630443) · [가성비 잡학사전](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629681) · [토큰샵 로테이션 확인 방법](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629511) · [스플릿 최적화 하루 루틴](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629386) · [시즌 패스 구매 방법](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=627996) · [웹상점 문화상품권 결제 방법](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=627681) |
 | 자료·편의 | [덱 참고용 X 계정 모음](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644306) · [이모티콘 정렬하기](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=634152) · [웹샵 로그인 오류 해결 방법](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=631272) · [외부 링크 모음집](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629877) · [덱 이미지에서 덱 코드 추출하기](https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629375) |
 
 ## 5. 넣지 않은 자료
@@ -129,20 +175,15 @@
 
 ## 6. 확인 범위
 
-| 글 번호 | 목록 확인 |
-|---|---|
-| 647168 이상 (2026-08-01 이후) | 검색된 목록 전체 |
-| 637849~646982 (4월 하순~7월) | 6쪽까지 확인. 7쪽은 조회 제한으로 남음 |
-| 627423~637012 (1월~4월 초) | 1·3·4·5쪽 확인. 2쪽은 조회 제한으로 남음 |
-| 그 이전 | 확인하지 않음. 4번 색인에 있는 글만 앎 |
-
-- 본문까지 읽은 글은 1번의 6편이다. 5편은 2026-11-13에 저장된 사본으로 읽었으므로 이후 수정은 반영되지 않았을 수 있다.
-- 본문은 자동 추출한 요약을 거쳐 읽었다. 사이트에 옮기기 전에 원문과 한 번 대조한다.
+- **목록:** 2026년 1월 1일부터 12월 29일까지 `lilpan` 검색 결과를 모두 확인했다(글 번호 627423~667230). 제목을 보고 볼 글을 골랐다.
+- **본문:** 1번의 12편을 읽었다. 2번의 이미지·영상 글 4건은 열었지만 내용을 읽지 못했다. 3번의 글은 아직 본문을 읽지 않았다.
+- **읽지 않기로 한 글:** 5번의 자료와 이미 사이트에 등록된 글.
+- 본문은 자동 추출한 요약을 거쳐 읽었고 일부는 2026-11-13에 저장된 사본이다. 사이트에 옮기기 전에 원문과 한 번 대조한다.
 - 댓글은 확인하지 않았다.
 
 ## 7. 다음 작업
 
-1. 667230 색인과 1번의 6편을 `data/guides.json`에 등록한다.
+1. 667230 색인과 1번의 글을 `data/guides.json`에 등록한다.
 2. 시니스터 식스의 빈 시너지와 위칸의 5비용 구성을 도감에 보완한다.
 3. 2번의 이미지 글은 운영자가 문구를 주면 용어 설명으로 옮긴다.
-4. 확인하지 못한 목록을 이어서 읽는다.
+4. 3번 후보의 본문을 이어서 읽는다.
