@@ -152,3 +152,28 @@ export function dayCount(items, day, now=Date.now()) {
   return {count:items.length-ended, ended,
     label:(items.length-ended)+'건'+(ended?' · 종료 '+ended+'건':'')};
 }
+
+// A release or a balance change has no end time to wait for, so its known
+// start is enough to say what happened. Other gaps stay marked as unconfirmed.
+const STARTED={'신규 카드':'출시됨','밸런스 조정 (OTA)':'적용됨'};
+export function eventStatus(item, now=Date.now()) {
+  const state=eventState(item,now), dday=ddayLabel(item,now);
+  const start=knownInstant(item.startsAt), today=koreaDate(new Date(now));
+  if (state==='active') return {state,label:'진행 중 · '+dday};
+  if (state==='upcoming') return {state,label:start===null&&dday?dday:'예정'};
+  if (start!==null && !item.endsAt && !item.endDate) {
+    // The OTA time is approximate, so its own day is not called finished yet.
+    if (item.timeBasis==='ota-schedule' && state!=='ended') return {state,label:'오늘 적용 예정'};
+    return {state:'released',label:STARTED[item.kind]??'시작됨'};
+  }
+  if (state==='ended') return {state,label:'종료'};
+  if (dday) return {state,label:dday};
+  if (item.startDate<today && item.endDate>today) return {state,label:'기간 중 · 시각 미확인'};
+  return {state,label:'시각 미확인'};
+}
+export function upcomingEvents(events, now=Date.now(), limit=3) {
+  return events.filter(item=>eventState(item,now)==='upcoming')
+    .sort((a,b)=>calendarRange(a)[0].localeCompare(calendarRange(b)[0])||
+      (knownInstant(a.startsAt??a.endsAt)??Infinity)-(knownInstant(b.startsAt??b.endsAt)??Infinity)||a.id.localeCompare(b.id))
+    .slice(0,limit);
+}
