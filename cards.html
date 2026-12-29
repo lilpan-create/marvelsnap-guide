@@ -37,8 +37,9 @@
 <div class="book-facet" id="facet-abilities" hidden></div>
 </details>
 <ul class="book-chosen" id="book-chosen" aria-label="적용한 필터" hidden></ul>
-<div class="book-sort-row"><label>정렬<select id="book-sort"><option value="cost">에너지 낮은순</option><option value="cost-high">에너지 높은순</option><option value="power-high">파워 높은순</option><option value="power">파워 낮은순</option><option value="release-new">출시일 최신순</option><option value="release-old">출시일 오래된순</option><option value="name">이름순</option></select></label><button id="book-clear" type="button" disabled>필터 초기화</button></div>
+<div class="book-sort-row"><label>정렬<select id="book-sort"><option value="cost">에너지 낮은순</option><option value="cost-high">에너지 높은순</option><option value="power-high">파워 높은순</option><option value="power">파워 낮은순</option><option value="release-new">출시일 최신순</option><option value="release-old">출시일 오래된순</option><option value="name">이름순</option></select></label><div class="book-tools"><button id="book-share" type="button" disabled>링크 복사</button><button id="book-clear" type="button" disabled>필터 초기화</button></div></div>
 </section>
+<div id="book-focus" class="book-focus" tabindex="-1" role="group" aria-label="카드 한 장 보기" hidden><button id="book-all" type="button">‹ 목록으로</button><p>카드 한 장만 보고 있습니다.</p></div>
 <div class="book-result-head" id="book-result-head" tabindex="-1" role="group" aria-label="카드 검색 결과"><p id="book-count" role="status" aria-live="polite"></p><span id="book-source" class="book-source"></span></div>
 <div id="book-empty" class="book-empty" hidden></div>
 <nav id="book-pagination-top" class="book-pagination book-pagination-top" aria-label="카드 목록 위 페이지 이동" hidden><button id="book-prev-top" type="button">이전</button><span id="book-page-number-top" aria-live="polite" aria-atomic="true"></span><button id="book-next-top" type="button">다음</button></nav>
