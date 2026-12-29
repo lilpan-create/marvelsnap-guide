@@ -36,7 +36,7 @@ test('conflicting reconciliation values remain blank',()=>{
 test('public data is credited, holds only permitted fields; page and home link exist',()=>{
  const raw=JSON.parse(read('data/cards.json')),{cards}=parseCatalog(raw,{published:true});
  assert.ok(cards.length>=523);assert.ok(cards.every(c=>c.cost!==null&&(c.power!==null||c.type==='skill')));
- const allowed=new Set(['id','nameKo','nameEn','aliases','cost','power','type','keywords','abilities','effectSummary','synergies','releasedDate','observedDate','source','rights']);
+ const allowed=new Set(['id','nameKo','nameEn','aliases','cost','power','type','keywords','abilities','effectSummary','synergies','constraints','counter','releasedDate','observedDate','source','rights']);
  for(const r of raw.cards){
   assert.deepEqual(Object.keys(r).filter(k=>!allowed.has(k)),[],r.id);
   assert.equal(r.source,'https://snapcomplete.com');assert.doesNotMatch(r.synergies??'',/[1-3]티어|덱에서 자주/);
@@ -146,4 +146,14 @@ test('every public synergy name links to a card, and notes without names stay te
  const {cards}=parseCatalog(JSON.parse(read('data/cards.json')),{published:true});
  for(const c of cards)for(const row of synergyRows(c.synergies,cards)){assert.ok(row.reason,c.id);for(const n of row.names)assert.ok(n.id&&n.id!==c.id,c.id+': '+n.name);}
  assert.deepEqual(synergyRows('설명만 있는 줄\n이유: 베놈, 없는 카드',cards),[{reason:'',names:[{name:'설명만 있는 줄',id:''}]},{reason:'이유',names:[{name:'베놈',id:'Venom'},{name:'없는 카드',id:''}]}]);
+});
+
+test('every public counter names another catalog card and says how it works',()=>{
+ const {cards}=parseCatalog(JSON.parse(read('data/cards.json')),{published:true}),names=new Set(cards.map(c=>c.nameKo));
+ for(const c of cards)for(const line of c.counter.split('\n').filter(Boolean)){
+  const at=line.indexOf(': ');assert.ok(at>0&&names.has(line.slice(0,at))&&line.slice(0,at)!==c.nameKo,c.id+': '+line);assert.ok(line.length>at+6);
+ }
+ assert.ok(cards.filter(c=>c.constraints).length>=500);
+ // A card that only blocks reveal effects cannot counter a card without one.
+ for(const [name,word] of [['고스트','턴 종료'],['슈퍼 어댑토이드','활성화']])for(const c of cards)if(c.counter.includes(name+': '))assert.ok(c.effectSummary.includes(word),c.id);
 });

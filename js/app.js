@@ -467,7 +467,7 @@ function seasonCalendar(events, verifiedAt, mainIds=[]) {
   prev.type = next.type = 'button';
   prev.setAttribute('aria-label', '이전 달');
   next.setAttribute('aria-label', '다음 달');
-  const title = make('h4', '', 'calendar-month');
+  const title = make('h3', '', 'calendar-month');
   title.id = 'calendar-month';
   header.append(prev, title, next);
   const weekdays = make('div', '', 'calendar-weekdays');
@@ -476,8 +476,8 @@ function seasonCalendar(events, verifiedAt, mainIds=[]) {
   const grid = make('div', '', 'calendar-days');
   grid.setAttribute('role','group');
   grid.setAttribute('aria-labelledby',title.id);
-  const detailHeading = make('h4', '', 'calendar-detail-heading');
-  detailHeading.setAttribute('role','status');
+  const detailHeading = make('h3', '', 'calendar-detail-heading');
+  detailHeading.setAttribute('aria-live','polite');
   detailHeading.tabIndex = -1;
   const detail = make('div', '', 'calendar-detail');
   detail.id = 'calendar-detail';
@@ -753,14 +753,14 @@ function showSeason(data) {
   else title.textContent=summary.title;
   renderUrgent(); renderHomeWeek(Date.now(),true);
   const target = byId('season-content');
-  target.replaceChildren(make('h3', data.title || '시즌 자료 없음', 'schedule-heading'),
+  target.replaceChildren(make('h2', data.title || '시즌 자료 없음', 'schedule-heading'),
     make('p', '일정 확인일 ' + (data.verifiedAt?sourceDate(data.verifiedAt):'미확인') + (data.timingVerifiedAt ? ' · 시각 근거 확인일 '+sourceDate(data.timingVerifiedAt) : '') + ' · KST', 'schedule-meta'));
   const cards = make('ul', '', 'season-cards');
   for (const item of data.passCards ?? []) cards.append(withTitleIcon(make('li', item.kind + ': ' + item.title),'cards'));
   for (const item of data.otherCards ?? []) cards.append(withTitleIcon(make('li', item.title + ' · ' + item.note),'cards'));
   const sorted = [...(data.events??[])].sort((a, b) => a.startDate.localeCompare(b.startDate));
   target.append(seasonCalendar(sorted, data.verifiedAt, data.mainEventIds??[]));
-  if (cards.children.length) target.append(withTitleIcon(make('h4', '시즌 패스 및 신규 카드', 'schedule-subheading'),'cards'), cards);
+  if (cards.children.length) target.append(withTitleIcon(make('h3', '시즌 패스 및 신규 카드', 'schedule-subheading'),'cards'), cards);
   const lastDate = item => calendarRange(item)[1];
   const remaining = sorted.filter(item => lastDate(item) >= data.verifiedAt);
   const earlier = sorted.filter(item => lastDate(item) < data.verifiedAt);
