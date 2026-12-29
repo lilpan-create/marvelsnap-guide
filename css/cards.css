@@ -235,10 +235,16 @@
 /* Links between cards, and a single card view */
 .book-synergy-row { margin:.15rem 0 .5rem; }
 .book-synergy ul { display:flex; flex-wrap:wrap; gap:.35rem; margin:.25rem 0 0; padding:0; list-style:none; }
-.book-page .book-synergy a { display:inline-flex; align-items:center; min-height:44px; padding:0 .6rem; color:inherit; background:var(--ui-card); border:1.5px solid var(--book-line); border-radius:6px; font-weight:700; text-decoration:none; overflow-wrap:anywhere; }
-.book-page .book-synergy a:hover { text-decoration:underline; }
-.book-page .book-synergy a:focus-visible, .book-page .book-focus:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.book-page :is(.book-synergy,.book-counter) a { display:inline-flex; align-items:center; min-height:44px; padding:0 .6rem; color:inherit; background:var(--ui-card); border:1.5px solid var(--book-line); border-radius:6px; font-weight:700; text-decoration:none; overflow-wrap:anywhere; }
+.book-page :is(.book-synergy,.book-counter) a:hover { text-decoration:underline; }
+.book-page :is(.book-synergy,.book-counter) a:focus-visible, .book-page .book-focus:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
 .book-focus { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem .8rem; margin:.5rem 0; scroll-margin-block-start:calc(var(--ui-header-height) + .75rem + env(safe-area-inset-top)); }
 .book-focus p { margin:0; font-weight:700; }
 .book-tools { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.4rem; }
 .book-page .book-link { display:block; width:100%; min-height:44px; margin-top:.5rem; padding:0 .6rem; font:inherit; color:#111; background:#fff; border:2px solid #111; border-radius:6px; }
+
+.book-page .book-counter { white-space:normal; }
+.book-counter p { display:flex; align-items:center; gap:.5rem; margin:.35rem 0 .5rem; }
+.book-page .book-counter a { flex:none; max-width:45%; }
+.book-page .tool-context-link { color:var(--book-line); font-weight:750; }
+@media(max-width:22.5rem) { .book-page #facet-energy .book-chips { grid-template-columns:repeat(5,minmax(0,1fr)); } }

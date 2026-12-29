@@ -3,7 +3,7 @@
 :root[data-theme="light"]:has(.deck-page), :root[data-theme="light"] body:has(.deck-page) { background:#fff; }
 .deck-page { max-width:72rem; color:var(--comic-ink); padding-bottom:1rem; }
 .deck-page [hidden] { display:none !important; }
-.deck-page .tool-context-link { color:var(--comic-ink); font-weight:750; }
+:root .deck-page .tool-context-link { color:var(--comic-ink); font-weight:750; }
 .deck-page h1 { margin:.2rem 0 .9rem; color:var(--comic-ink); font:400 clamp(1.9rem,7vw,3rem)/1.1 var(--comic-title); }
 .deck-page h2 { margin:0; color:var(--comic-ink); font:400 1.45rem/1.2 var(--comic-title); word-break:keep-all; }
 .deck-page button, .deck-page summary {
@@ -109,3 +109,4 @@
 }
 @media(max-width:22rem) { .deck-slots { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media(prefers-reduced-motion:reduce) { .deck-page * { transition:none !important; } }
+@media(max-width:22.5rem) { .deck-energy { grid-template-columns:repeat(5,minmax(0,1fr)); } }

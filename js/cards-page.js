@@ -63,6 +63,16 @@ function synergyText(value){
   }
   return dd;
 }
+// One counter per line, written as "card: how it stops this card".
+function counterText(value){
+  const ids=new Map(active.cards.map(c=>[c.nameKo||c.nameEn,c.id])),dd=el('dd','book-counter');
+  for(const line of value.split('\n').filter(Boolean)){
+    const at=line.indexOf(': '),id=at>0?ids.get(line.slice(0,at)):'',row=el('p');
+    if(id){const a=el('a','',line.slice(0,at));a.href=viewHash({card:id});a.dataset.card=id;row.append(a,' '+line.slice(at+2));}else row.textContent=line;
+    dd.append(row);
+  }
+  return dd;
+}
 function renderCard(c){
   const card=el('article','book-card');card.dataset.cardId=c.id;if(c.type)card.dataset.type=c.type;
   const heading=el('div','book-card-title');
@@ -78,7 +88,7 @@ function renderCard(c){
   const info=[['시너지',c.synergies],['제약 조건',c.constraints],['카운터',c.counter],['기존 티어',c.tier],['기준일',c.observedDate]].filter(([,v])=>v);
   if(info.length){
     const details=el('details','book-detail');details.append(el('summary','','전략 정보'));const dl=el('dl');
-    for(const [k,v] of info){const part=el('div');part.append(el('dt','',k),k==='시너지'?synergyText(v):el('dd','',v));dl.append(part);}details.append(dl);card.append(details);
+    for(const [k,v] of info){const part=el('div');part.append(el('dt','',k),k==='시너지'?synergyText(v):k==='카운터'?counterText(v):el('dd','',v));dl.append(part);}details.append(dl);card.append(details);
   }
   return card;
 }

@@ -2038,3 +2038,9 @@ body { line-height: 1.6; }
   }
   .guide-shell .mobile-tabs .comic-icon { width:22px;height:22px; }
 }
+
+/* Comfortable touch targets for the site name and footer links. */
+.guide-shell .bar .wrap > .site-brand { min-height:44px; }
+.guide-shell footer a { display:inline-flex; align-items:center; min-height:44px; }
+#page-season #season .schedule-time-source { min-height:44px; }
+.screen-reader-heading { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
