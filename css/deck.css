@@ -79,6 +79,7 @@
 .deck-page .deck-energy button { padding:0; font:400 1.15rem/1 var(--comic-title); }
 .deck-page .deck-energy button[aria-pressed="true"] { background:var(--comic-blue); color:#fff; }
 .deck-selects { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; margin-top:.7rem; }
+.deck-selects label:last-child:nth-child(odd):not([hidden] ~ *) { grid-column:1/-1; }
 .deck-found { margin:.8rem 0 0; font-weight:750; }
 .deck-page #deck-more { width:100%; margin-top:.5rem; }
 .deck-page #deck-saved-empty { margin:.4rem 0 0; color:var(--comic-muted); }

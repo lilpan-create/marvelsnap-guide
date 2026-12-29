@@ -1,4 +1,4 @@
-import {parseCatalog,selectCards,facetOptions,TYPE_LABELS} from './cards.js?v=dev';
+import {parseCatalog,applySeries,selectCards,facetOptions,TYPE_LABELS} from './cards.js?v=dev';
 import {DECK_SIZE,DECK_LIMIT,DECK_KEY,nameOf,sortDeck,deckStats,synergyLinks,recommend,deckHash,readDeckHash,deckCode,parseDeckCode,readDecks,cleanName} from './deck.js?v=dev';
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node;};
@@ -81,8 +81,8 @@ function renderTips(){
   $('deck-tip-list').replaceChildren(...tips.map(t=>row(t.card,(t.reason?t.reason+' · ':'')+'연결된 내 카드: '+t.with.map(id=>nameOf(byId.get(id))).join(', '))));
 }
 function renderList(){
-  const type=$('deck-type').value,word=$('deck-word').value;
-  const found=selectCards(cards,{query:$('deck-query').value,sort:'cost',facets:{energy:energy?[energy]:[],type:type?[type]:[]}})
+  const type=$('deck-type').value,series=$('deck-series').value,word=$('deck-word').value;
+  const found=selectCards(cards,{query:$('deck-query').value,sort:'cost',facets:{energy:energy?[energy]:[],type:type?[type]:[],acquisition:series?[series]:[]}})
     .filter(c=>!word||c.keywords.includes(word)||c.abilities.includes(word));
   $('deck-found').textContent=found.length?found.length.toLocaleString('ko-KR')+'장':'조건에 맞는 카드가 없습니다.';
   $('deck-list').replaceChildren(...found.slice(0,shown).map(c=>row(c)));
@@ -122,12 +122,13 @@ function setup(){
     const b=el('button','',value);b.type='button';b.dataset.energy=value;b.setAttribute('aria-label','에너지 '+value+', '+count+'장');return b;
   }));
   $('deck-type').append(option('','전체'),...options.type.map(o=>option(o.value,TYPE_LABELS[o.value])));
+  $('deck-series').append(option('','전체'),...options.acquisition.map(o=>option(o.value,o.value)));$('deck-series').parentElement.hidden=!options.acquisition.length;
   const group=(label,list)=>{const g=el('optgroup');g.label=label;g.append(...list.map(o=>option(o.value,o.value+' ('+o.count+')')));return g;};
   $('deck-word').append(option('','전체'),group('키워드',options.keywords),group('능력',options.abilities));
   for(const id of ['deck-slots','deck-tip-list','deck-list'])$(id).addEventListener('click',press);
   $('deck-energy').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;energy=energy===b.dataset.energy?'':b.dataset.energy;shown=STEP;renderList();});
   $('deck-query').addEventListener('input',()=>{shown=STEP;renderList();});
-  for(const id of ['deck-type','deck-word'])$(id).addEventListener('change',()=>{shown=STEP;renderList();});
+  for(const id of ['deck-series','deck-type','deck-word'])$(id).addEventListener('change',()=>{shown=STEP;renderList();});
   $('deck-more').addEventListener('click',()=>{const first=shown;shown+=STEP;renderList();$('deck-list').children[first]?.querySelector('button').focus({preventScroll:true});});
   $('deck-clear').addEventListener('click',()=>{const before=deck;change([]);status('덱을 비웠습니다.','되돌리기',()=>{change(before);status('');});});
   $('deck-link').addEventListener('click',()=>copy(new URL(location.pathname+deckHash(sortDeck(deck,cards).map(c=>c.id)),location.href).href,'공유 링크를 복사했습니다.'));
@@ -180,7 +181,10 @@ function openShared(){
 }
 try{
   const res=await fetch('./data/cards.json?v=dev');if(!res.ok)throw Error();
-  cards=parseCatalog(await res.json(),{published:true}).cards;links=synergyLinks(cards);
+  let catalog=parseCatalog(await res.json(),{published:true});
+  // Without the series file only the series filter is missing.
+  try{const extra=await fetch('./data/card-series.json?v=dev');if(extra.ok)catalog=applySeries(catalog,await extra.json());}catch{}
+  cards=catalog.cards;links=synergyLinks(cards);
   let raw=null;try{raw=localStorage.getItem(DECK_KEY);}catch{}
   ({draft,decks}=readDecks(raw,cards));deck=draft;
   setup();render();$('deck-body').hidden=false;openShared();
