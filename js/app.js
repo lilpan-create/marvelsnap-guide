@@ -800,6 +800,7 @@ function showSeason(data) {
   title.replaceChildren();
   if(parts.length===2) { title.append(document.createTextNode(parts[0]+':'),document.createElement('br'),document.createTextNode(parts[1])); }
   else title.textContent=summary.title;
+  title.closest('.season-hero').dataset.season=summary.theme;
   renderUrgent(); renderHomeWeek(Date.now(),true);
   const target = byId('season-content');
   target.replaceChildren(make('h2', data.title || '시즌 자료 없음', 'schedule-heading'),
