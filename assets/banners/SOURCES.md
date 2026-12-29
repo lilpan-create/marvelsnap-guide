@@ -13,3 +13,9 @@ Create an original high-resolution ultra-wide (about 3:1) website hero illustrat
 - 파일: `season-doomsday.jpg` (640 × 839, 83,188바이트).
 - 출처: 사용자 제공 원본 `IMG_2715.jpeg`, 2026-12-28 A안 적용 승인. 구체적인 원작자/라이선스는 제공되지 않아 독립 확인하지 않았음.
 - 원본 바이트를 보존하고 CSS의 객체 맞춤·위치 및 별도 그라데이션으로 홈 배너에 표시한다. 해당 시즌 데이터가 변경되면 기존 독자 제작 배너로 돌아간다.
+
+## V.311 코믹 이미지와 아이콘
+- 파일: `comic-home-compact.jpg`(560 × 420), `social-share.jpg`(1200 × 630), `../icons/`의 `icon-32.png`, `icon-192.png`, `apple-touch-icon.png`.
+- 출처: 운영자 요청으로 지피티(ChatGPT) 이미지 생성 도구가 이 프로젝트를 위해 만든 시안(PR #15). 공식 카드 그림, 마블 캐릭터, 공식 로고를 쓰지 않았다.
+- 바꾼 것: 용량 압축, 아이콘의 흰 모서리 제거와 크기 조정. 그림 내용은 바꾸지 않았다.
+- 이전 홈 배너 `home-banner-compact.jpg`는 되돌릴 때를 위해 남겨 둔다.
