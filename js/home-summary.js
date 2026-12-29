@@ -1,3 +1,4 @@
+import { activeEvents } from "./calendar.js?v=232";
 // The home page reads the same registered data as the archive pages.
 export function homeSeason(data) {
   const title = typeof data?.title === 'string' ? data.title : '';
@@ -15,7 +16,8 @@ export function latestWeekly(data) {
   if (!report) return null;
   const minimum = Math.min(...report.decks.map(d => Number(d.tier)).filter(Number.isFinite));
   return { date: report.date, season: report.season, source: report.sourceName,
-    decks: report.decks.filter(d => Number(d.tier) === minimum).slice(0,2).map(d => d.name) };
+    decks: report.decks.filter(d => Number(d.tier) === minimum).slice(0,2).map(d => d.name),
+    tierOne: report.decks.filter(d => Number(d.tier) === 1 && typeof d.url === "string" && d.url).slice(0,2), sourceUrl: report.sourceUrl };
 }
 export function latestNotice(data, kind) {
   const entries = Array.isArray(data?.entries) ? data.entries : [];
@@ -24,9 +26,7 @@ export function latestNotice(data, kind) {
 export function activeMainEvent(data, now=Date.now()) {
   const ids = data?.mainEventIds ?? [];
   // Never infer active status from dates without explicit KST instants.
-  return (data?.events ?? []).filter(e => ids.includes(e.id) && e.startsAt && e.endsAt &&
-    Date.parse(e.startsAt) <= now && now < Date.parse(e.endsAt))
-    .sort((a,b) => Date.parse(a.endsAt)-Date.parse(b.endsAt))[0] ?? null;
+  return activeEvents((data?.events ?? []).filter(e => ids.includes(e.id)), now)[0] ?? null;
 }
 export function shortDate(date) {
   const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(date ?? '');

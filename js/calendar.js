@@ -1,4 +1,4 @@
-import { scheduleTone } from './tones.js?v=117';
+import { scheduleTone } from './tones.js?v=232';
 
 // Only explicit KST timestamps change a published date. A single timestamp
 // marks its own boundary day, not an inferred period using another time basis.
@@ -85,4 +85,64 @@ export function weekBands(events, week, mainIds, tone = '') {
     laneEnds[lane]=b.to;
     return {...b,lane,continuesBefore:b.start<first,continuesAfter:b.end>last};
   });
+}
+
+// KST civil-day arithmetic uses UTC only to number civil dates, never to
+// infer missing event instants or use the device's local timezone.
+export function dateNumber(day) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(day ?? '') ? Date.parse(day + 'T00:00:00Z') / 86400000 : NaN;
+}
+export function addCivilDays(day, count) {
+  return new Date((dateNumber(day)+count)*86400000).toISOString().slice(0,10);
+}
+export function weekDates(day) {
+  const start=addCivilDays(day,-new Date(day+'T00:00:00Z').getUTCDay());
+  return Array.from({length:7},(_,i)=>addCivilDays(start,i));
+}
+export function monthShift(month, offset) {
+  const date=new Date(month+'-01T00:00:00Z');
+  date.setUTCMonth(date.getUTCMonth()+offset);
+  return date.toISOString().slice(0,7);
+}
+export function knownInstant(value) {
+  // A date or timezone-less ISO string must not turn into a local instant.
+  if (typeof value!=='string' || !/T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})$/.test(value)) return null;
+  const time=Date.parse(value);
+  return Number.isFinite(time)?time:null;
+}
+export function eventState(item, now=Date.now()) {
+  const start=knownInstant(item.startsAt), end=knownInstant(item.endsAt);
+  const today=koreaDate(new Date(now));
+  const first=start!==null?koreaDate(new Date(start)):item.startDate;
+  const last=end!==null?koreaDate(new Date(end)):(item.endDate??(start!==null?koreaDate(new Date(start)):item.startDate));
+  if (end!==null && now>=end) return 'ended';
+  if (start!==null && now<start) return 'upcoming';
+  if (start!==null && end!==null && start<=now && now<end) return 'active';
+  if (start===null && first && today<first) return 'upcoming';
+  if (end===null && last && today>last) return 'ended';
+  // Date-only and one-sided schedules cannot establish an active interval.
+  return 'unknown';
+}
+export function eventDDay(item, now=Date.now()) {
+  const end=knownInstant(item.endsAt);
+  if (end===null || now>=end) return null;
+  return dateNumber(koreaDate(new Date(end)))-dateNumber(koreaDate(new Date(now)));
+}
+export function ddayLabel(item, now=Date.now()) {
+  const d=eventDDay(item,now);
+  return d===null?'':d===0?'오늘 종료':'D-'+d;
+}
+export function eventProgress(item, now=Date.now()) {
+  const start=knownInstant(item.startsAt),end=knownInstant(item.endsAt);
+  return start===null || end===null || end<=start ? null : Math.max(0,Math.min(100,(now-start)/(end-start)*100));
+}
+export function activeEvents(events, now=Date.now()) {
+  return events.filter(item=>eventState(item,now)==='active')
+    .sort((a,b)=>knownInstant(a.endsAt)-knownInstant(b.endsAt)||a.id.localeCompare(b.id));
+}
+export function sortByEventState(events, now=Date.now()) {
+  const rank={active:0,upcoming:1,unknown:2,ended:3};
+  return [...events].sort((a,b)=>rank[eventState(a,now)]-rank[eventState(b,now)]||
+    (knownInstant(a.endsAt)??knownInstant(a.startsAt)??Infinity)-(knownInstant(b.endsAt)??knownInstant(b.startsAt)??Infinity)||
+    calendarRange(a)[0].localeCompare(calendarRange(b)[0])||a.id.localeCompare(b.id));
 }

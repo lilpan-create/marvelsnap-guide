@@ -5,54 +5,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>마블스냅 통합 가이드</title>
 <script>try { if (JSON.parse(localStorage.getItem('marvelsnap-guide:v1:preferences'))?.theme === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
-<link rel="stylesheet" href="./css/site.css?v=231">
-<script type="module" src="./js/app.js?v=231"></script>
+<link rel="stylesheet" href="./css/site.css?v=232">
+<script type="module" src="./js/app.js?v=232"></script>
 </head>
 <body class="guide-shell">
 <a class="skip" href="#main">본문으로 이동</a>
-<header class="bar"><div class="wrap"><a href="./" class="site-brand"><span class="brand-mark" aria-hidden="true"></span><span>마블스냅 <strong>가이드</strong></span></a><nav aria-label="주 메뉴" class="page-nav"><a href="#home" data-page-link="home" data-tone="updates">시즌·홈</a><a href="#guides" data-page-link="guides" data-tone="beginner">공략</a><a href="#tools" data-page-link="tools" data-tone="tools">데이터·도구</a><a href="./ota.html?v=231" data-tone="updates">OTA</a><a href="./patch-notes.html?v=231" data-tone="updates">패치노트</a></nav><div class="header-actions"><a class="header-search" href="#guides" aria-label="공략 검색"><span class="a-icon icon-search" aria-hidden="true"></span></a><button type="button" id="theme-toggle" hidden>밝은 테마</button></div></div></header>
+<header class="bar"><div class="wrap"><a href="./" class="site-brand"><span>마블스냅 <strong>가이드</strong></span></a><nav aria-label="주 메뉴" class="page-nav"><a href="#home" data-page-link="home" data-tone="updates">홈</a><a href="#season" data-page-link="season" data-tone="updates">캘린더</a><a href="#guides" data-page-link="guides" data-tone="beginner">공략</a><a href="#tools" data-page-link="tools" data-tone="tools">도구</a><a href="#personal" data-page-link="personal" data-tone="beginner">내 공략</a><a href="./ota.html?v=232" data-tone="updates">OTA</a><a href="./patch-notes.html?v=232" data-tone="updates">패치노트</a></nav><div class="header-actions"><a class="header-search" href="#guides" aria-label="공략 검색"><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a><button type="button" id="theme-toggle" hidden>밝은 테마</button></div></div></header>
 <main id="main" class="wrap" tabindex="-1">
 <p id="personal-status" role="status" hidden></p>
 <div id="page-home" data-page="home">
-<section class="hero season-hero" aria-labelledby="home-title">
-<picture class="hero-art"><img id="hero-image" src="./assets/banners/season-doomsday.jpg" alt="" width="640" height="839" fetchpriority="high"></picture>
+<section class="hero season-hero" aria-labelledby="home-title" data-poster="false">
 <div class="hero-copy">
-<p class="season-kicker" id="hero-season">마블스냅 시즌</p>
-<h1 id="home-title">마블스냅 통합 가이드</h1>
 <p id="hero-week" class="hero-week" hidden></p>
-<a href="#season" data-tone="updates" class="hero-calendar"><span class="a-icon icon-calendar" aria-hidden="true"></span>시즌 캘린더 <span aria-hidden="true">›</span></a>
+<p class="season-kicker" id="hero-season">시즌 정보 불러오는 중</p>
+<h1 id="home-title">마블스냅 가이드</h1>
+<a href="#season" data-tone="updates" class="hero-calendar"><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m4 0h2m-8 4h2"/></svg>캘린더 <svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 </div>
+<a class="home-event comic-burst" id="home-event" href="#season" hidden><span id="home-event-name"></span><strong id="home-event-date" class="comic-number"></strong></a>
+<picture class="hero-art"><img id="hero-image" src="./assets/banners/home-banner-compact.jpg" alt="" width="560" height="420" fetchpriority="high"></picture>
 </section>
-<a href="#guides=beginner" data-tone="beginner" class="home-starter"><span class="a-icon icon-book" aria-hidden="true"></span><span><strong>뉴비·복귀 필독 가이드</strong><small>게임 규칙부터 카드 획득·재화까지</small></span><span class="home-arrow" aria-hidden="true">→</span></a>
+<section id="home-urgent" class="comic-panel home-urgent" aria-labelledby="urgent-title">
+<div class="comic-heading"><h2 id="urgent-title"><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>지금 챙길 것</h2><span class="comic-kst">KST</span></div>
+<div id="home-urgent-content" role="status">일정을 불러오는 중입니다.</div>
+</section>
+<section id="home-week" class="comic-panel home-week" aria-labelledby="week-title">
+<div class="comic-heading"><h2 id="week-title"><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m4 0h2m-8 4h2"/></svg>이번 주 일정</h2><a class="comic-text-link" id="home-week-link" href="#season">월간 캘린더 <svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+<div id="home-week-dates" class="home-week-days" role="group" aria-label="이번 주 날짜"></div>
+<div id="home-week-detail" class="home-week-detail" aria-live="polite">일정을 불러오는 중입니다.</div>
+</section>
+<a href="#guides=beginner" data-tone="beginner" class="home-starter comic-panel"><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4h7a2 2 0 0 1 2 2v15a4 4 0 0 0-4-3H3zm18 0h-7a2 2 0 0 0-2 2v15a4 4 0 0 1 4-3h5z"/></svg><span><small>처음이라면 여기부터!</small><strong>뉴비·복귀 필독 가이드</strong></span><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 <nav class="home-tools" aria-labelledby="shortcuts-title">
-<div class="section-heading"><h2 id="shortcuts-title" class="home-section-title"><span class="a-icon icon-tools" aria-hidden="true"></span>주요 기능</h2><button class="section-toggle" type="button" data-fold-key="shortcuts" data-fold-title="주요 기능" aria-controls="shortcuts-body" aria-expanded="true" hidden>접기</button></div>
+<div class="section-heading"><h2 id="shortcuts-title" class="home-section-title"><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 4 7 7m2 2 7 7M15 4a5 5 0 0 0 5 5l-9 9-3 1 1-3 9-9a5 5 0 0 0-3-3z"/><path d="M4 4l2 1-1 2-1-3"/></svg>주요 기능</h2><button class="section-toggle" type="button" data-fold-key="shortcuts" data-fold-title="주요 기능" aria-controls="shortcuts-body" aria-expanded="true" hidden>접기</button></div>
 <div id="shortcuts-body">
 <ul class="primary-shortcuts" id="shortcuts">
-<li><a href="https://snap-deck-maker.longberyl1.chatgpt.site/" data-tone="strategy"><span class="tool-icon"><span class="a-icon icon-cards" aria-hidden="true"></span></span><span class="shortcut-copy"><strong>주간 덱 메이커</strong></span><span class="home-tool-external" aria-hidden="true">↗</span></a></li>
-<li><a href="./cards.html?v=231" data-tone="tools"><span class="tool-icon"><span class="a-icon icon-book" aria-hidden="true"></span></span><span class="shortcut-copy"><strong>카드 도감</strong></span></a></li>
-<li><a data-guide="dc-664671" data-tone="economy"><span class="tool-icon"><span class="a-icon icon-chart" aria-hidden="true"></span></span><span class="shortcut-copy"><strong>카드 획득 티어표</strong></span></a></li>
-<li><a href="./currency.html?v=231" data-tone="economy"><span class="tool-icon"><span class="a-icon icon-coin" aria-hidden="true"></span></span><span class="shortcut-copy"><strong>재화 계산기</strong></span></a></li>
+<li><a href="https://snap-deck-maker.longberyl1.chatgpt.site/" data-tone="strategy"><span class="shortcut-copy"><strong>덱 메이커</strong><small>이번 주 덱 바로 만들기</small></span><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="3" width="13" height="18" rx="2"/><path d="M4 5 2 18l3 1M11 7h5m-5 4h5m-5 4h3"/></svg><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li>
+<li><a href="./cards.html?v=232" data-tone="tools"><span class="shortcut-copy"><strong>카드 도감</strong></span><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4h7a2 2 0 0 1 2 2v15a4 4 0 0 0-4-3H3zm18 0h-7a2 2 0 0 0-2 2v15a4 4 0 0 1 4-3h5z"/></svg></a></li>
+<li><a href="./currency.html?v=232" data-tone="economy"><span class="shortcut-copy"><strong>재화 계산</strong></span><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15 8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9m3-10v12"/></svg></a></li>
+<li><a data-guide="dc-664671" data-tone="economy"><span class="shortcut-copy"><strong>획득 티어표</strong><small>어떤 카드부터 얻을까?</small></span><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18M7 16v-4m5 4V8m5 8V5"/></svg><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li>
 </ul>
-<details class="home-more"><summary>공략·도구 더 보기</summary>
-<ul class="shortcuts more-shortcuts" aria-label="공략·도구·상점">
-<li><a data-guide="dc-665234" data-tone="strategy"><span data-title-icon="library">덱 메이커 시리즈</span></a></li>
-<li><a href="#guides=modes" data-tone="modes"><span data-title-icon="modes">게임 모드별 공략</span></a></li>
-<li><a data-guide="dc-665458" data-tone="beginner"><span data-title-icon="beginner">리딤코드</span></a></li>
-</ul>
-</details>
 </div>
 </nav>
-<section class="home-meta" aria-labelledby="home-meta-title">
-<div class="section-heading"><h2 id="home-meta-title" class="home-section-title"><span class="a-icon icon-chart" aria-hidden="true"></span>주차별 메타 기록</h2><a class="home-more-link" href="./meta.html?v=231#weekly-decks">전체 보기 ›</a></div>
-<a class="home-meta-card" href="./meta.html?v=231#weekly-decks"><div class="home-meta-copy"><small id="home-meta-source">주간 덱 원문·아키타입 평가</small><strong id="home-meta-name">주간 덱 바로가기</strong><div class="home-meta-chips" id="home-meta-chips"></div></div><span aria-hidden="true">›</span></a>
+<section class="home-meta comic-panel" aria-labelledby="home-meta-title">
+<div class="comic-heading"><h2 id="home-meta-title"><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18M7 16v-4m5 4V8m5 8V5"/></svg>이번 주 1티어</h2><a class="home-more-link" href="./meta.html?v=232#weekly-decks">전체 보기 <svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+<p id="home-meta-name" class="home-meta-name">주간 덱 자료 불러오는 중</p>
+<small id="home-meta-source"></small>
+<div class="home-meta-chips" id="home-meta-chips" role="status"></div>
 </section>
-<section id="updates" data-tone="updates"><div class="section-heading"><h2 class="home-section-title"><span class="a-icon icon-bolt" aria-hidden="true"></span>최신 업데이트</h2><button class="section-toggle" type="button" data-fold-key="updates" data-fold-title="최신 업데이트 및 패치" aria-controls="updates-body" aria-expanded="true" hidden>접기</button></div>
+<section id="updates" data-tone="updates"><div class="section-heading"><h2 class="home-section-title"><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m13 2-9 12h7l-1 8 10-12h-7z"/></svg>최신 업데이트</h2><button class="section-toggle" type="button" data-fold-key="updates" data-fold-title="최신 업데이트 및 패치" aria-controls="updates-body" aria-expanded="true" hidden>접기</button></div>
 <div id="updates-body"><nav class="update-destinations" aria-label="업데이트 종류별 기록">
-<a href="./ota.html?v=231" data-tone="updates"><span class="notice-title"><strong>OTA</strong><time id="home-ota-date"></time></span><small>카드 밸런스 조정</small><span class="notice-arrow" aria-hidden="true">›</span></a>
-<a href="./patch-notes.html?v=231" data-tone="updates"><span class="notice-title"><strong>패치노트</strong><time id="home-patch-date"></time></span><small>기능 및 오류 수정</small><span class="notice-arrow" aria-hidden="true">›</span></a>
-</nav><details class="home-more" id="home-update-history"><summary>전체 공지 및 원문 링크</summary><div id="update-content"><p role="status">패치 정보를 불러오는 중입니다.</p></div><ul id="update-links" class="shortcuts"></ul></details></div></section>
-<a class="home-event" id="home-event" href="#season" hidden><span class="a-icon icon-calendar" aria-hidden="true"></span><span id="home-event-name"></span><span id="home-event-date"></span><span aria-hidden="true">›</span></a>
-<section id="season" data-tone="updates"><div class="section-heading"><h2 data-title-icon="calendar">현재 시즌 및 이벤트 일정</h2><button class="section-toggle" type="button" data-fold-key="season" data-fold-title="현재 시즌 및 이벤트 일정" aria-controls="season-body" aria-expanded="true" hidden>접기</button></div><div id="season-body"><div id="season-content"><p role="status">시즌 일정을 불러오는 중입니다.</p></div><ul id="season-links" class="shortcuts"></ul></div></section>
+<a href="./ota.html?v=232" data-tone="updates"><span class="notice-title"><strong>OTA</strong><time id="home-ota-date"></time></span><small id="home-ota-summary">불러오는 중</small><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="./patch-notes.html?v=232" data-tone="updates"><span class="notice-title"><strong>패치노트</strong><time id="home-patch-date"></time></span><small id="home-patch-summary">불러오는 중</small><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</nav></div></section>
+<details class="home-more comic-panel"><summary>더 보기</summary>
+<ul class="shortcuts more-shortcuts" aria-label="공략·도구·상점">
+<li><a data-guide="dc-665234" data-tone="strategy">덱 메이커 시리즈</a></li>
+<li><a href="#guides=modes" data-tone="modes">게임 모드별 공략</a></li>
+<li><a data-guide="dc-665458" data-tone="beginner">리딤코드</a></li>
+</ul>
+<details class="home-more" id="home-update-history"><summary>전체 공지 및 원문 링크</summary><div id="update-content"><p role="status">패치 정보를 불러오는 중입니다.</p></div><ul id="update-links" class="shortcuts"></ul></details>
+</details>
+</div>
+<div id="page-season" data-page="season" hidden>
+<section id="season" data-tone="updates"><div class="section-heading"><h1>시즌 캘린더</h1><button class="section-toggle" type="button" data-fold-key="season" data-fold-title="현재 시즌 및 이벤트 일정" aria-controls="season-body" aria-expanded="true" hidden>접기</button></div><div id="season-body"><div id="season-content"><p role="status">시즌 일정을 불러오는 중입니다.</p></div><ul id="season-links" class="shortcuts"></ul></div></section>
 </div>
 <div id="page-guides" data-page="guides" hidden data-summary="shown">
 <h1 class="page-title" data-title-icon="library">공략</h1>
@@ -79,9 +93,9 @@
 <div class="tools-group" aria-labelledby="own-tools-title">
 <h2 id="own-tools-title" class="directory-heading"><span class="a-icon icon-tools" aria-hidden="true"></span>가이드 도구</h2>
 <ul class="shortcuts tool-destinations">
-<li><a href="./currency.html?v=231" data-tone="economy" class="ui-card directory-card"><span class="directory-icon"><span class="a-icon icon-coin" aria-hidden="true"></span></span><span class="directory-copy"><strong>재화 계산기</strong><small>수입·지출 계획과 예상 잔액 계산</small></span><span class="directory-arrow" aria-hidden="true">›</span></a></li>
-<li><a href="./meta.html?v=231" data-tone="strategy" class="ui-card directory-card"><span class="directory-icon"><span class="a-icon icon-chart" aria-hidden="true"></span></span><span class="directory-copy"><strong>주차별 메타 기록</strong><small>주간 덱 원문·아키타입 평가·기록 조회</small></span><span class="directory-arrow" aria-hidden="true">›</span></a></li>
-<li><a href="./cards.html?v=231" data-tone="tools" class="ui-card directory-card"><span class="directory-icon"><span class="a-icon icon-book" aria-hidden="true"></span></span><span class="directory-copy"><strong>카드 도감</strong><small>카드 자료 불러오기 및 검색·필터</small></span><span class="directory-arrow" aria-hidden="true">›</span></a></li>
+<li><a href="./currency.html?v=232" data-tone="economy" class="ui-card directory-card"><span class="directory-icon"><span class="a-icon icon-coin" aria-hidden="true"></span></span><span class="directory-copy"><strong>재화 계산기</strong><small>수입·지출 계획과 예상 잔액 계산</small></span><span class="directory-arrow" aria-hidden="true">›</span></a></li>
+<li><a href="./meta.html?v=232" data-tone="strategy" class="ui-card directory-card"><span class="directory-icon"><span class="a-icon icon-chart" aria-hidden="true"></span></span><span class="directory-copy"><strong>주차별 메타 기록</strong><small>주간 덱 원문·아키타입 평가·기록 조회</small></span><span class="directory-arrow" aria-hidden="true">›</span></a></li>
+<li><a href="./cards.html?v=232" data-tone="tools" class="ui-card directory-card"><span class="directory-icon"><span class="a-icon icon-book" aria-hidden="true"></span></span><span class="directory-copy"><strong>카드 도감</strong><small>카드 자료 불러오기 및 검색·필터</small></span><span class="directory-arrow" aria-hidden="true">›</span></a></li>
 </ul></div>
 <div class="tools-group" aria-labelledby="service-tools-title">
 <h2 id="service-tools-title" class="directory-heading"><span class="a-icon icon-cards" aria-hidden="true"></span>외부 서비스</h2>
@@ -99,12 +113,13 @@
 <section id="feedback" hidden><div class="section-heading"><h2 data-title-icon="tools">링크 추가 및 수정 제보</h2><button class="section-toggle" type="button" data-fold-key="feedback" data-fold-title="링크 추가 및 수정 제보" aria-controls="feedback-body" aria-expanded="true" hidden>접기</button></div><div id="feedback-body"><a href="https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&amp;no=666672"><span data-title-icon="tools">갤러리 제보 글 ↗</span></a></div></section>
 <noscript><p>검색과 목록을 표시하려면 JavaScript가 필요합니다. <a href="https://m.dcinside.com/board/marvelsnap/666675">디시 가이드 모음 보기</a></p></noscript>
 </main>
-<footer class="wrap"><a href="#feedback">제보</a><a id="source" href="https://m.dcinside.com/board/marvelsnap/666675">가이드 모음 원문 ↗</a><span>V.231 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
+<footer class="wrap"><a href="#feedback">제보</a><a id="source" href="https://m.dcinside.com/board/marvelsnap/666675">가이드 모음 원문 ↗</a><span>V.232 · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
 <nav class="mobile-tabs" aria-label="모바일 주 메뉴">
-<a href="#home" data-bottom-link="home"><span class="a-icon icon-home" aria-hidden="true"></span><span>시즌·홈</span></a>
-<a href="#guides" data-bottom-link="guides"><span class="a-icon icon-book" aria-hidden="true"></span><span>공략</span></a>
-<a href="#tools" data-bottom-link="tools"><span class="a-icon icon-tools" aria-hidden="true"></span><span>데이터·도구</span></a>
-<a href="#personal" data-bottom-link="personal"><span class="a-icon icon-bookmark" aria-hidden="true"></span><span>내 공략</span></a>
+<a href="#home" data-bottom-link="home"><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-6h6v6"/></svg><span>홈</span></a>
+<a href="#season" data-bottom-link="season"><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m4 0h2m-8 4h2"/></svg><span>캘린더</span></a>
+<a href="#guides" data-bottom-link="guides"><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4h7a2 2 0 0 1 2 2v15a4 4 0 0 0-4-3H3zm18 0h-7a2 2 0 0 0-2 2v15a4 4 0 0 1 4-3h5z"/></svg><span>공략</span></a>
+<a href="#tools" data-bottom-link="tools"><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 4 7 7m2 2 7 7M15 4a5 5 0 0 0 5 5l-9 9-3 1 1-3 9-9a5 5 0 0 0-3-3z"/><path d="M4 4l2 1-1 2-1-3"/></svg><span>도구</span></a>
+<a href="#personal" data-bottom-link="personal"><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>내 공략</span></a>
 </nav>
 </body>
 </html>

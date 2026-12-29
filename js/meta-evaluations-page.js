@@ -1,5 +1,5 @@
-import { withTitleIcon } from './title-icons.js?v=221';
-import {EVAL_MODES,evalToday,evalKey,validateEvaluations,previousEvaluation,sortEvaluations,mergeDraftBackup,serializeDraftBackup,importDraftBackup,DRAFT_BACKUP_MAX_BYTES,splitEvaluationAttribution,draftNavigationTarget} from './meta-evaluations.js?v=221';
+import { withTitleIcon } from './title-icons.js?v=232';
+import {EVAL_MODES,evalToday,evalKey,validateEvaluations,previousEvaluation,sortEvaluations,mergeDraftBackup,serializeDraftBackup,importDraftBackup,DRAFT_BACKUP_MAX_BYTES,splitEvaluationAttribution,draftNavigationTarget} from './meta-evaluations.js?v=232';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const form=$('eval-form'),status=$('eval-status');
@@ -155,5 +155,5 @@ $('eval-copy-backup').addEventListener('click',async()=>{
 $('eval-query').addEventListener('input',renderPublished);$('eval-mode-filter').addEventListener('change',renderPublished);
 for(const key of ['periodStart','periodEnd'])control(key).max=evalToday();
 renderDrafts();updateGuard();
-try{const res=await fetch('./data/meta-evaluations.json?v=137');if(!res.ok)throw new Error('HTTP '+res.status);const data=await res.json(),errors=validateEvaluations(data);if(errors.length)throw new Error(errors[0]);published=data.records;renderPublished();}
+try{const res=await fetch('./data/meta-evaluations.json?v=232');if(!res.ok)throw new Error('HTTP '+res.status);const data=await res.json(),errors=validateEvaluations(data);if(errors.length)throw new Error(errors[0]);published=data.records;renderPublished();}
 catch(e){$('eval-count').textContent='평가 기록을 불러오지 못했습니다: '+e.message;}

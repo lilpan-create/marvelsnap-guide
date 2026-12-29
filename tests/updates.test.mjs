@@ -27,15 +27,15 @@ test('OTA source links are preserved, patch page contains official links only',(
 });
 test('home navigation and notice panel provide separate destinations, pages cross-link',()=>{
  const home=read('index.html');
- assert.equal([...home.matchAll(/href="\.\/ota\.html\?v=231"/g)].length,2);
- assert.equal([...home.matchAll(/href="\.\/patch-notes\.html\?v=231"/g)].length,2);
+ assert.equal([...home.matchAll(/href="\.\/ota\.html\?v=232"/g)].length,2);
+ assert.equal([...home.matchAll(/href="\.\/patch-notes\.html\?v=232"/g)].length,2);
  for(const [file,type] of [['ota.html','ota'],['patch-notes.html','patch']]){
   const html=read(file);
   assert.match(html,new RegExp('data-update-type="'+type+'"'));
-  assert.match(html,/href="\.\/ota\.html\?v=231"/);
-  assert.match(html,/href="\.\/patch-notes\.html\?v=231"/);
+  assert.match(html,/href="\.\/ota\.html\?v=232"/);
+  assert.match(html,/href="\.\/patch-notes\.html\?v=232"/);
   assert.equal([...html.matchAll(/aria-current="page"/g)].length,2);
-  assert.match(html,/href="\.\/\?v=231#updates"/);
+  assert.match(html,/href="\.\/\?v=232#updates"/);
  }
  assert.match(home,/id="update-content"/);
 });
@@ -44,17 +44,17 @@ test('page uses same local data and preserves date, notes and exact source URL',
  for (const code of ["new URL('../data/updates.json'","selectUpdates(data, type)","item.date","item.note","link.href = item.url","data.verifiedAt","등록된 기록이 없습니다.","업데이트 기록을 불러오지 못했습니다."]) assert.ok(js.includes(code),code);
  assert.doesNotMatch(js,/fetch\(['"]https?:/);
 });
-test('mobile header aligns OTA and patch notes beside each other in the second row',()=>{
+test('desktop preserves OTA/patch destinations; mobile uses the five-tab navigation',()=>{
  const home=read('index.html');
  const menu=home.match(/<nav aria-label="주 메뉴" class="page-nav">([\s\S]*?)<\/nav>/)[1];
  const labels=[...menu.matchAll(/<a [^>]+>([^<]+)<\/a>/g)].map(x=>x[1]);
- assert.deepEqual(labels,['시즌·홈','공략','데이터·도구','OTA','패치노트']);
+ assert.deepEqual(labels,['홈','캘린더','공략','도구','내 공략','OTA','패치노트']);
  assert.match(read('css/site.css'),/\.bar \.page-nav \{ display:grid; grid-template-columns:repeat\(3,minmax\(0,1fr\)\); \}/);
 });
 
 test('OTA and patch use scoped A-design styles without changing the shared schedule logic',()=>{
  const style=read('css/updates.css');
- for(const file of ['ota.html','patch-notes.html']) assert.match(read(file),/href="\.\/css\/updates\.css\?v=231"/);
+ for(const file of ['ota.html','patch-notes.html']) assert.match(read(file),/href="\.\/css\/updates\.css\?v=232"/);
  assert.doesNotMatch(read('index.html'),/css\/updates\.css/);
  for(const token of ['--ui-card','--ui-border','--ui-accent','--ui-control-size','--tone-accent','--surface-inset']) assert.ok(style.includes('var('+token+')'),token);
  assert.match(style,/\.update-page \.schedule-row/);

@@ -4,17 +4,19 @@ import { readFileSync } from 'node:fs';
 import { pageRoute } from '../js/navigation.js';
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 test('all legacy share links and new navigation map to the intended view', () => {
-  for (const hash of ['', '#home', '#season', '#updates', '#feedback']) assert.equal(pageRoute(hash),'home');
+  for (const hash of ['', '#home', '#updates', '#feedback']) assert.equal(pageRoute(hash),'home');
   for (const hash of ['#guides','#guides=beginner','#guides=economy','#guides=tools','#guides=strategy','#guides=updates','#guides=modes','#guides=lore','#personal','#starter']) assert.equal(pageRoute(hash),'guides');
+  for (const hash of ['#season','#season=2027-01-03']) assert.equal(pageRoute(hash),'season');
   for (const hash of ['#tools','#external']) assert.equal(pageRoute(hash),'tools');
 });
 test('approved season banner is the first home content; all prior anchors remain', () => {
   assert.match(html, /id="page-home" data-page="home">\s*<section class="hero season-hero"/);
   assert.match(html, /id="page-guides" data-page="guides" hidden/);
   assert.match(html, /id="page-tools" data-page="tools" hidden/);
-  assert.equal([...html.matchAll(/data-page-link="/g)].length,3);
-  assert.deepEqual([...html.matchAll(/data-bottom-link="([^"]+)"/g)].map(m=>m[1]),['home','guides','tools','personal']);
-  assert.ok(html.indexOf('id="season"')>html.indexOf('id="home-title"'));
+  assert.equal([...html.matchAll(/data-page-link="/g)].length,5);
+  assert.deepEqual([...html.matchAll(/data-bottom-link="([^"]+)"/g)].map(m=>m[1]),['home','season','guides','tools','personal']);
+  assert.match(html,/id="page-season" data-page="season" hidden/);
+  assert.ok(html.indexOf('id="season"')>html.indexOf('id="page-season"'));
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(ids.length,new Set(ids).size);
 });

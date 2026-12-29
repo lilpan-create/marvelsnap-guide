@@ -116,7 +116,7 @@ test('V.202 calendar keeps the timing disclosure and 44px mobile day controls',(
  assert.match(app,/KST · 점선: 시각 미확인/);
  assert.match(app,/일정 표시 및 시각 기준/);
  assert.match(app,/등록 일정은 실제 운영 상태가 아닙니다/);
- assert.match(app,/calendarGrid\.append\(header, typeFilters, calendarHint, weekdays, grid, calendarHelp\)/);
+ assert.match(app,/calendarGrid\.append\(header, todayButton, typeFilters, calendarHint, weekdays, grid, calendarHelp\)/);
  assert.match(css,/\.calendar-day \{ min-height: 44px/);
  assert.match(css,/\.calendar-filter \{ min-height: 44px/);
  assert.doesNotMatch(css,/line-clamp|text-overflow|overflow:\s*hidden/);
@@ -141,11 +141,11 @@ test('OTA schedule uses approximate PST conversion on the following KST day only
  }
  const app=readFileSync(new URL('../js/app.js',import.meta.url),'utf8');
  assert.match(app,/ota-schedule' \? '경'/);
- assert.match(app,/신규 콘텐츠·OTA/);
+ assert.match(app,/신규·OTA/);
 });
 
 test('V.225 season calendar uses scoped A concept surfaces without overriding semantic bands',()=>{
- const css=readFileSync(new URL('../css/site.css',import.meta.url),'utf8').split('/* V.225')[1];
+ const css=readFileSync(new URL('../css/site.css',import.meta.url),'utf8').split('/* V.225')[1].split('/* V.232 B')[0];
  assert.ok(css);
  assert.match(css,/#season \.calendar-day \{[\s\S]*?background:var\(--ui-card\)/);
  assert.match(css,/#season \.calendar-day\[aria-pressed="true"\] \{[\s\S]*?border-color:var\(--ui-accent\)/);

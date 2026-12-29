@@ -1,4 +1,4 @@
-import {parseCatalog,parseLocal,selectCards,facetOptions,TYPE_LABELS,displayValue,roleTitle,paginateCards} from './cards.js?v=231';
+import {parseCatalog,parseLocal,selectCards,facetOptions,TYPE_LABELS,displayValue,roleTitle,paginateCards} from './cards.js?v=232';
 const $=id=>document.getElementById(id);
 const FACETS={energy:'에너지',powerGroup:'파워',type:'카드 유형',keywords:'키워드',abilities:'능력',acquisition:'출처'};
 const keys=Object.keys(FACETS);
@@ -144,6 +144,6 @@ for(const suffix of ['', '-top']){
 }
 restoreSaved();
 try{
-  const res=await fetch('./data/cards.json?v=231');if(!res.ok)throw Error('카드 자료를 열 수 없습니다.');
+  const res=await fetch('./data/cards.json?v=232');if(!res.ok)throw Error('카드 자료를 열 수 없습니다.');
   published=parseCatalog(await res.json(),{published:true});if(!local)activate(published,false);
 }catch(err){if(!local){activate({cards:[]},false);error('기본 카드 자료를 열 수 없습니다. 개인 파일은 불러올 수 있습니다.');}}
