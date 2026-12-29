@@ -42,7 +42,7 @@ jobs:
       - name: Validate weekly deck source references
         run: node scripts/validate_weekly_decks.mjs
       - name: Test calculator, preferences, disclosures, tones, titles and meta
-        run: node --test tests/currency.test.mjs tests/preferences.test.mjs tests/guide-views.test.mjs tests/disclosures.test.mjs tests/tones.test.mjs tests/presentation.test.mjs tests/meta.test.mjs tests/cards.test.mjs tests/calendar.test.mjs tests/navigation.test.mjs tests/meta-evaluations.test.mjs tests/updates.test.mjs tests/weekly-decks.test.mjs tests/home-summary.test.mjs tests/tool-theme.test.mjs tests/comic-dates.test.mjs tests/deck.test.mjs tests/modes.test.mjs tests/collection.test.mjs
+        run: node --test tests/currency.test.mjs tests/preferences.test.mjs tests/guide-views.test.mjs tests/disclosures.test.mjs tests/tones.test.mjs tests/presentation.test.mjs tests/meta.test.mjs tests/cards.test.mjs tests/calendar.test.mjs tests/navigation.test.mjs tests/meta-evaluations.test.mjs tests/updates.test.mjs tests/weekly-decks.test.mjs tests/home-summary.test.mjs tests/tool-theme.test.mjs tests/comic-dates.test.mjs tests/deck.test.mjs tests/modes.test.mjs tests/collection.test.mjs tests/move.test.mjs
   deploy:
     needs: validate
     runs-on: ubuntu-latest
