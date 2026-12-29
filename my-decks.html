@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내 카드로 덱 찾기 · 마블스냅 통합 가이드</title>
+<meta name="description" content="가진 카드를 고르면 만들 수 있는 덱과 모자란 카드를 보여줍니다">
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/icon-32.png?v=dev">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png?v=dev">
+<link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png?v=dev">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="내 카드로 덱 찾기 · 마블스냅 통합 가이드">
+<meta property="og:description" content="가진 카드를 고르면 만들 수 있는 덱과 모자란 카드를 보여줍니다">
+<meta property="og:url" content="https://lilpan-create.github.io/marvelsnap-guide/my-decks.html">
+<meta property="og:image" content="https://lilpan-create.github.io/marvelsnap-guide/assets/banners/social-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { if (JSON.parse(localStorage.getItem('marvelsnap-guide:v1:preferences'))?.theme === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+<link rel="stylesheet" href="./css/site.css?v=dev">
+<link rel="stylesheet" href="./css/deck.css?v=dev">
+<link rel="stylesheet" href="./css/my-decks.css?v=dev">
+<script type="module" src="./js/my-decks-page.js?v=dev"></script>
+<script type="module" src="./js/tool-theme.js?v=dev"></script>
+</head>
+<body class="guide-shell tool-shell">
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="bar"><div class="wrap"><a href="./" class="site-brand"><span>마블스냅 <strong>가이드</strong></span></a><nav aria-label="주 메뉴" class="page-nav"><a href="./?v=dev#home" data-tone="updates">홈</a><a href="./?v=dev#season" data-tone="updates">캘린더</a><a href="./?v=dev#guides" data-tone="beginner">공략</a><a href="./?v=dev#tools" aria-current="location" data-tone="tools">도구</a><a href="./?v=dev#personal" data-tone="beginner">내 공략</a><a href="./ota.html?v=dev" data-tone="updates">OTA</a><a href="./patch-notes.html?v=dev" data-tone="updates">패치노트</a></nav><div class="header-actions"><a class="header-search" href="./?v=dev#guides" aria-label="공략 검색"><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a><button type="button" id="theme-toggle" hidden>밝은 테마</button></div></div></header>
+<main class="wrap deck-page my-decks" id="main" tabindex="-1" data-tone="strategy">
+<a class="tool-context-link" href="./deck.html?v=dev">덱 만들기 ›</a>
+<header class="deck-heading"><h1 data-title-icon="cards">내 카드로 덱 찾기</h1></header>
+<p id="deck-error" class="deck-error" role="alert" hidden></p>
+<p id="deck-status" class="deck-status" role="status" hidden></p>
+<div id="my-body" class="deck-body" hidden>
+<section id="my-cards" class="deck-panel" tabindex="-1" aria-labelledby="my-cards-title">
+<div class="deck-panel-head"><h2 id="my-cards-title">내 카드 <span id="my-count" class="my-number"></span></h2><button type="button" id="my-clear">비우기</button></div>
+<p class="my-help">다 모은 시리즈는 한 번에 넣고, 나머지는 카드를 눌러 고르세요. 이 기기에만 저장됩니다.</p>
+<ul id="my-series" class="my-series"></ul>
+<label class="deck-search">카드 검색<input id="my-query" type="search" autocomplete="off" placeholder="한글명, 영문명, 약칭"></label>
+<div id="my-found" class="my-chips" role="group" aria-label="검색 결과" hidden></div>
+<p id="my-found-note" class="my-help" role="status"></p>
+</section>
+<div class="deck-side">
+<section id="my-next" class="deck-box" aria-labelledby="my-next-title" hidden><h2 id="my-next-title">한 장만 더 있으면</h2><ul id="my-next-list" class="deck-rows"></ul></section>
+<section id="my-results" class="deck-box" tabindex="-1" aria-labelledby="my-results-title"><h2 id="my-results-title">만들 수 있는 덱</h2><p id="my-summary" class="deck-found" role="status"></p><div id="my-list"></div></section>
+</div>
+</div>
+<div id="my-bar" class="deck-bar" hidden><p>바로 가능 <strong id="my-bar-count"></strong></p><button type="button" id="my-bar-open">덱 보기</button></div>
+<p class="deck-credit">덱 구성은 이용자가 올린 글의 덱 코드를 풀어 옮겼고, 덱마다 원문을 연결했습니다. 글을 올린 뒤 카드 능력이 바뀌었을 수 있습니다. 대신 넣을 카드는 카드 도감의 시너지를 기준으로 하며 승률이 아닙니다. 카드 이름과 비용은 <a href="https://snapcomplete.com">SnapComplete</a>의 허락을 받아 사용합니다.</p>
+<noscript><p>내 카드로 덱 찾기는 JavaScript가 필요합니다.</p></noscript>
+</main>
+<footer class="wrap"><a href="./?v=dev">가이드 홈</a><span>V.dev · <a href="./CHANGELOG.md">업데이트 로그</a></span></footer>
+<nav class="mobile-tabs" aria-label="모바일 주 메뉴">
+<a href="./?v=dev#home"><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-6h6v6"/></svg><span>홈</span></a>
+<a href="./?v=dev#season"><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m4 0h2m-8 4h2"/></svg><span>캘린더</span></a>
+<a href="./?v=dev#guides"><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4h7a2 2 0 0 1 2 2v15a4 4 0 0 0-4-3H3zm18 0h-7a2 2 0 0 0-2 2v15a4 4 0 0 1 4-3h5z"/></svg><span>공략</span></a>
+<a href="./?v=dev#tools" aria-current="location"><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 4 7 7m2 2 7 7M15 4a5 5 0 0 0 5 5l-9 9-3 1 1-3 9-9a5 5 0 0 0-3-3z"/><path d="M4 4l2 1-1 2-1-3"/></svg><span>도구</span></a>
+<a href="./?v=dev#personal"><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>내 공략</span></a>
+</nav>
+</body>
+</html>

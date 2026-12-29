@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {parseCatalog,applySeries} from '../js/cards.js';
+import {synergyLinks,deckCode,parseDeckCode} from '../js/deck.js';
+import {seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,nextCards,standIns} from '../js/collection.js';
+const read=p=>JSON.parse(readFileSync(new URL('../data/'+p,import.meta.url),'utf8'));
+const cards=applySeries(parseCatalog(read('cards.json'),{published:true}),read('card-series.json')).cards,data=read('deck-lists.json'),decks=parseDeckLists(data,cards);
+const upTo=n=>new Set(cards.filter(c=>seriesOf(c)&&seriesOf(c)<=n).map(c=>c.id));
+
+test('registered decks hold twelve known cards, a source and no duplicate list',()=>{
+ assert.ok(decks.length>=20);
+ for(const s of data.sources)for(const key of ['title','author','date','url'])assert.ok(s[key],s.id+' '+key);
+ assert.equal(new Set(decks.map(d=>[...d.cards].sort().join())).size,decks.length);
+ for(const d of decks)assert.deepEqual(new Set(parseDeckCode(deckCode(d.cards),cards).ids),new Set(d.cards),d.id);
+ assert.throws(()=>parseDeckLists({sources:data.sources,decks:[{...data.decks[0],cards:data.decks[0].cards.slice(1)}]},cards));
+ assert.throws(()=>parseDeckLists({sources:data.sources,decks:[{...data.decks[0],cards:[...data.decks[0].cards.slice(1),'Nobody']}]},cards));
+});
+test('decks written for series 1 to 3 need nothing beyond them',()=>{
+ const gaps=deckGaps(decks,upTo(3));
+ assert.ok(gaps.filter(g=>g.deck.source.author==='냥꾼유저').every(g=>!g.missing.length));
+ assert.ok(gaps.some(g=>g.missing.length>2));
+ assert.deepEqual(gaps.map(g=>g.missing.length),gaps.map(g=>g.missing.length).sort((a,b)=>a-b));
+});
+test('a card that finishes more decks comes first, and stand-ins are owned',()=>{
+ const owned=upTo(3);owned.delete('Cosmo');const gaps=deckGaps(decks,owned),next=nextCards(gaps);
+ assert.equal(next[0].id,'Cosmo');assert.ok(next[0].decks.length>1);
+ const {deck}=gaps.find(g=>g.missing.length===1),other=standIns(deck,owned,cards,synergyLinks(cards));
+ assert.ok(other.length);for(const c of other)assert.ok(owned.has(c.id)&&!deck.cards.includes(c.id));
+});
+test('the saved collection survives bad data and drops unknown cards',()=>{
+ assert.equal(readCollection('oops',cards).size,0);assert.equal(readCollection(null,cards).size,0);
+ assert.deepEqual(readCollection('{"cards":["Cosmo","Nobody","Cosmo",3]}',cards),new Set(['Cosmo']));
+ assert.deepEqual(readCollection(writeCollection(upTo(2)),cards),upTo(2));
+});
