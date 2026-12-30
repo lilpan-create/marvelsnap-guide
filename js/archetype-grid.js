@@ -11,8 +11,9 @@ export function archetypeGrid(shelves,row,opened='',onOpen=()=>{}){
   const tiles=shelves.map((shelf,i)=>{
     const tile=el('button','kind-tile'),at=ART.indexOf(shelf.title),name=el('span','kind-name');tile.type='button';tile.append(name);
     if(at>=0){const art=el('span','kind-art');art.style.setProperty('--at',at);art.setAttribute('aria-hidden','true');tile.append(art);}else tile.classList.add('is-wide');
-    // The one name too long for a narrow tile may break here.
-    const [head,tail]=shelf.title.split('에볼루');name.append(head);if(tail){name.classList.add('is-long');name.append('에볼루',el('wbr'),tail);}
+    // Safari never breaks these names by itself, so the places are marked.
+    shelf.title.replace(/·|에볼루/g,'$&\n').split('\n').forEach((part,n)=>name.append(...(n?[el('wbr')]:[]),part));
+    if(shelf.title.includes('에볼루'))name.classList.add('is-long');
     tile.append(el('span','kind-count',shelf.decks.length+'개'));tile.setAttribute('aria-label',shelf.title.replace(/ 덱$/,'')+' 덱 '+shelf.decks.length+'개');
     tile.addEventListener('click',()=>show(tile.getAttribute('aria-expanded')==='true'?-1:i,true));return tile;
   });
