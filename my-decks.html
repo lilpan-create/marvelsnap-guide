@@ -38,13 +38,16 @@
 <p id="deck-error" class="deck-error" role="alert" hidden></p>
 <p id="deck-status" class="deck-status" role="status" hidden></p>
 <div id="my-body" class="deck-body" hidden>
+<nav class="my-quick" aria-label="덱 찾기 바로가기"><button type="button" id="my-quick-search">덱 검색</button><button type="button" id="my-quick-paste">덱 코드 붙여넣기</button></nav>
 <section id="my-cards" class="deck-panel" tabindex="-1" aria-labelledby="my-cards-title">
-<div class="deck-panel-head"><h2 id="my-cards-title">내 카드 <span id="my-count" class="my-number"></span></h2><button type="button" id="my-clear">비우기</button></div>
+<div class="deck-panel-head"><h2 id="my-cards-title">내 카드 <span id="my-count" class="my-number"></span></h2><div class="my-card-actions"><button type="button" id="my-card-fold" aria-controls="my-card-options" aria-expanded="true">접기</button><button type="button" id="my-clear">비우기</button></div></div>
+<div id="my-card-options">
 <p class="my-help">다 모은 시리즈는 한 번에 넣고, 나머지는 카드를 눌러 고르세요. 이 기기에만 저장됩니다.</p>
 <ul id="my-series" class="my-series"></ul>
 <label class="deck-search">카드 검색<input id="my-query" type="search" autocomplete="off" placeholder="한글명, 영문명, 약칭"></label>
 <div id="my-found" class="my-chips" role="group" aria-label="검색 결과" hidden></div>
 <p id="my-found-note" class="my-help" role="status"></p>
+</div>
 </section>
 <div class="deck-side">
 <section id="my-next" class="deck-box" aria-labelledby="my-next-title" hidden><h2 id="my-next-title">한 장만 더 있으면</h2><ul id="my-next-list" class="deck-rows"></ul></section>

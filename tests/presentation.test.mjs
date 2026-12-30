@@ -253,11 +253,11 @@ test('V.210 icon decoration stays separate from title data, compact calendar str
 
 test('search recovery preserves the query and distinguishes category misses from global misses',()=>{
   const mode=filter('T.F.F','modes');
-  assert.deepEqual(searchRecovery('T.F.F','modes',mode.shown.length,mode.counts.get('')),{action:'all',count:'선택한 분류에 검색 결과가 없습니다.',label:'전체 분류에서 1건 보기'});
+  assert.deepEqual(searchRecovery('T.F.F','modes',mode.shown.length,mode.counts.get('')),{action:'all',count:'선택한 분류에 맞는 공략이 없습니다.',label:'전체 분류에서 1건 보기'});
   const duplicate=filter('3풀 이하 추천 덱','modes');
   assert.equal(searchRecovery('3풀 이하 추천 덱','modes',duplicate.shown.length,duplicate.counts.get('')).label,'전체 분류에서 1건 보기');
   const miss=filter('실재하지않는카드명XYZ','strategy');
-  assert.deepEqual(searchRecovery('실재하지않는카드명XYZ','strategy',0,miss.counts.get('')),{action:'edit',count:'전체 분류에 검색 결과가 없습니다.',label:'검색어 수정'});
+  assert.deepEqual(searchRecovery('실재하지않는카드명XYZ','strategy',0,miss.counts.get('')),{action:'edit',count:'검색어에 맞는 공략이 없습니다.',label:'검색어 수정'});
   assert.equal(searchRecovery('XYZ','',0,0).action,'edit');
   assert.equal(searchRecovery('T.F.F','archetype',1,1),null);
   assert.equal(searchRecovery('  ','',35,35),null);

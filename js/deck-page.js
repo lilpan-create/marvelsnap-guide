@@ -47,11 +47,13 @@ function row(card,note){
   const button=el('button','deck-toggle',inDeck?'빼기':'넣기');button.type='button';button.dataset.card=card.id;
   button.setAttribute('aria-label',nameOf(card)+(inDeck?' 덱에서 빼기':' 덱에 넣기'));
   if(inDeck)li.className='is-in';
+  else if(deck.length>=DECK_SIZE){button.disabled=true;button.setAttribute('aria-describedby','deck-full-note');}
   li.append(cost(card),body,button);return li;
 }
 function renderDeck(){
   const sorted=sortDeck(deck,cards),stats=deckStats(sorted),average=stats.average===null?'':stats.average.toFixed(1);
   $('deck-count').textContent=stats.count+' / '+DECK_SIZE;
+  $('deck-full-note').hidden=stats.count!==DECK_SIZE;
   $('deck-slots').replaceChildren(...Array.from({length:DECK_SIZE},(_,i)=>{
     const card=sorted[i],li=el('li');
     if(!card){li.className='is-empty';li.setAttribute('aria-hidden','true');return li;}
