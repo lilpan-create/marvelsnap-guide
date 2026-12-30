@@ -27,8 +27,8 @@ test('OTA source links are preserved, patch page contains official links only',(
 });
 test('home navigation and notice panel provide separate destinations, pages cross-link',()=>{
  const home=read('index.html');
- assert.equal([...home.matchAll(/href="\.\/ota\.html\?v=dev"/g)].length,2);
- assert.equal([...home.matchAll(/href="\.\/patch-notes\.html\?v=dev"/g)].length,2);
+ assert.equal([...home.matchAll(/href="\.\/ota\.html\?v=dev"/g)].length,1);
+ assert.equal([...home.matchAll(/href="\.\/patch-notes\.html\?v=dev"/g)].length,1);
  for(const [file,type] of [['ota.html','ota'],['patch-notes.html','patch']]){
   const html=read(file);
   assert.match(html,new RegExp('data-update-type="'+type+'"'));
@@ -37,7 +37,8 @@ test('home navigation and notice panel provide separate destinations, pages cros
   assert.equal([...html.matchAll(/aria-current="page"/g)].length,2);
   assert.match(html,/href="\.\/\?v=dev#updates"/);
  }
- assert.match(home,/id="update-content"/);
+ // The news list links the latest notice of each kind; #updates still lands on it.
+ assert.match(home,/id="updates"/);const app=read('js/app.js');assert.match(app,/'OTA','\.\/ota\.html\?v=dev'/);assert.match(app,/'패치','\.\/patch-notes\.html\?v=dev'/);
 });
 test('page uses same local data and preserves date, notes and exact source URL',()=>{
  const js=read('js/updates-page.js');

@@ -9,10 +9,10 @@ const categories=JSON.parse(readFileSync(new URL('../data/categories.json', impo
 const names=new Map(categories.map(c=>[c.id,c.name]));
 const search=q=>catalog.guides.filter(g=>matches(g,catalog.placements.filter(p=>p.id===g.id),names,q));
 
-test('41 guides have unique, nonempty display labels and temporal/source context',()=>{
-  assert.equal(catalog.guides.length,41);
-  assert.equal(catalog.placements.length,42);
-  assert.equal(new Set(catalog.guides.map(g=>g.display.title)).size,41);
+test('42 guides have unique, nonempty display labels and temporal/source context',()=>{
+  assert.equal(catalog.guides.length,42);
+  assert.equal(catalog.placements.length,43);
+  assert.equal(new Set(catalog.guides.map(g=>g.display.title)).size,42);
   for(const g of catalog.guides) for(const key of ['title','description','context']) assert.ok(g.display[key].trim(),g.id+' '+key);
 });
 test('all placements use canonical display labels without changing original titles or links',()=>{
@@ -102,10 +102,10 @@ test('search context preserves Korean word boundaries on narrow screens',()=>{
 
 const placementMap=new Map(catalog.guides.map(g=>[g.id,catalog.placements.filter(p=>p.id===g.id)]));
 const filter=(q,selected='')=>filterGuideResults(catalog,placementMap,names,q,selected);
-test('filter counts retain 42 placements and the seven category totals when cleared',()=>{
+test('filter counts retain 43 placements and the seven category totals when cleared',()=>{
   const {shown,counts}=filter('');
   assert.deepEqual(shown,catalog.placements);
-  assert.deepEqual([...counts.entries()],[['',42],['beginner',6],['economy',6],['tools',3],['strategy',13],['updates',4],['modes',8],['lore',2]]);
+  assert.deepEqual([...counts.entries()],[['',43],['beginner',6],['economy',6],['tools',4],['strategy',13],['updates',4],['modes',8],['lore',2]]);
   assert.equal(filter('','modes').shown.length,8);
 });
 test('search counts and results agree, independently of selected category',()=>{
@@ -127,7 +127,7 @@ test('empty search results and clearing restore correct counts',()=>{
   const r=filter('실재하지않는카드명XYZ','strategy');
   assert.deepEqual(r.shown,[]);
   assert.deepEqual([...r.counts],[['',0]]);
-  assert.equal(filter(' ').counts.get(''),42);
+  assert.equal(filter(' ').counts.get(''),43);
 });
 
 test('mobile guide filters use a two-column equal-row grid with full label/count and 48px hit area', () => {
@@ -152,19 +152,20 @@ test('V.201 guide titles span both desktop columns and descriptions retain reada
   assert.match(app,/node\.append\(heading\);\s*if \(preview\) node\.append\(preview\);\s*if \(context\) node\.append\(context\);\s*node\.append\(meta\);/);
 });
 
-test('all 41 original guides have bounded topic previews, including the shared placement',()=>{
+test('all 42 original guides have bounded topic previews, including the shared placement',()=>{
  for(const g of catalog.guides) {
    assert.ok(g.display.preview.trim(),g.id);
    assert.ok(g.display.preview.length<=58,g.id);
    assert.equal(guideDisplay(g).preview,g.display.preview);
  }
- assert.equal(new Set(catalog.guides.map(g=>g.display.preview)).size,41);
+ assert.equal(new Set(catalog.guides.map(g=>g.display.preview)).size,42);
  assert.deepEqual(search('4·5풀 없이 구성한 덱').map(g=>g.id),['dc-644250']);
 });
 test('preview display is optional and independent of detail disclosure',()=>{
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  const app=readFileSync(new URL('../js/app.js',import.meta.url),'utf8');
- assert.match(html,/id="guide-preview-toggle" type="checkbox" checked/);
+ assert.match(html,/id="guide-preview-toggle" type="checkbox">/);
+ assert.match(html,/id="page-guides"[^>]*data-summary="hidden"/);
  assert.match(app,/preview\.hidden = !previewToggle\.checked/);
  assert.match(app,/detail\.hidden = true/);
  assert.match(app,/bindDescription\(node, link, button, detail, view\.title\)/);
@@ -176,7 +177,7 @@ test('data tools separate local tool destinations from external service links wi
   const external = html.match(/<ul class="shortcuts service-destinations">([\s\S]*?)<\/ul>/)?.[1];
   assert.ok(local && external);
   assert.deepEqual([...local.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
-    ['./currency.html?v=dev', './meta.html?v=dev', './cards.html?v=dev', './deck.html?v=dev', './my-decks.html?v=dev', './modes.html?v=dev']);
+    ['./my-decks.html?v=dev', './deck.html?v=dev', './cards.html?v=dev', './modes.html?v=dev', './meta.html?v=dev', './currency.html?v=dev']);
   assert.equal([...local.matchAll(/<small>[^<]+<\/small>/g)].length, 6);
   assert.deepEqual([...external.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
     ['https://shop.marvelsnap.com/ko-KR', 'https://snap-deck-maker.longberyl1.chatgpt.site/']);
