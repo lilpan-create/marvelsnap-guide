@@ -40,6 +40,18 @@ export function weekTiers(entry,decks=[]){
   const rows=entry.decks.map(d=>{const same=known.get(key(d.cards));return {name:d.name,rank:d.rank,cards:d.cards,archetype:same?.archetype??'',summary:same?.summary??''};});
   return [...new Set(rows.map(d=>d.rank))].sort((a,b)=>(a||9)-(b||9)).map(rank=>({rank,decks:rows.filter(d=>d.rank===rank)}));
 }
+// Tier decks nobody registered yet, for the finder and the search. The same
+// twelve cards count once, under the newest week that listed them.
+export const WEEK_KIND='주차별 티어 덱';
+export function weekDecks(file,decks,cards){
+  const key=list=>[...list].sort().join(),seen=new Set(decks.map(d=>key(d.cards))),known=new Set(cards.map(c=>c.id)),found=[];
+  for(const {week,url,decks:list} of [...(file?.weeks??[])].sort((a,b)=>b.week.localeCompare(a.week)))list.forEach((d,i)=>{
+    const k=key(d.cards);if(seen.has(k)||new Set(d.cards).size!==DECK_SIZE||!d.cards.every(id=>known.has(id)))return;seen.add(k);
+    const title=Number(week.slice(5,7))+'월 '+Number(week.slice(8))+'일 티어표 '+(d.rank?d.rank+'티어':'주목할 덱');
+    found.push({id:'tier-'+week+'-'+(i+1),name:d.name,summary:'',archetype:WEEK_KIND,tier:null,cards:d.cards,source:{id:'tier-'+week,title,author:'lilpan',date:week,url,shelf:'week'}});
+  });
+  return found;
+}
 export function deckShelves(decks,archetypes=[]){
   const week=latestWeek(decks),rank=d=>d.tier?.week===week?d.tier.rank:9;
   const latest=list=>[...list].sort((a,b)=>rank(a)-rank(b)||b.source.date.localeCompare(a.source.date));

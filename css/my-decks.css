@@ -67,3 +67,5 @@
 .my-decks .my-card-actions { display:flex; gap:.35rem; flex-wrap:wrap; justify-content:flex-end; }
 .my-decks .my-card-actions button { padding-inline:.5rem; }
 @media(min-width:900px) { .my-decks .my-quick { display:none; } }
+
+.my-deck > .my-deck-warning { margin-top:.4rem; padding:.45rem .6rem; border-inline-start:4px solid var(--comic-red); background:var(--comic-surface); font-weight:600; line-height:1.45; word-break:keep-all; }

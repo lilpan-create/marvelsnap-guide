@@ -1,6 +1,6 @@
 import { siteMatches, SITE_SEARCH_LIMIT } from './site-search.js?v=dev';
 import { sortDeck, deckHash, deckCode, readDecks, nameOf, deckStats, DECK_KEY, DECK_LIMIT, DECK_SIZE } from './deck.js?v=dev';
-import { tierDecks } from './collection.js?v=dev';
+import { tierDecks, weekDecks } from './collection.js?v=dev';
 import { countGuide, readCounts, visited } from './views.js?v=dev';
 import { homeSeason, newsRows, latestWeekly, latestNotice, activeMainEvent, shortDate } from './home-summary.js?v=dev';
 import { categoryTitleIcon, guideTitleIcon, scheduleTitleIcon, serviceTitleIcon, withTitleIcon } from './title-icons.js?v=dev';
@@ -330,8 +330,8 @@ async function showPublicCounts() {
 // Card and deck data load with the first query, not with the page.
 let siteData = null;
 async function loadSiteData() {
-  const [cards, decks, modes] = await Promise.all(['cards', 'deck-lists', 'modes'].map(loadData));
-  return { cards: cards.cards, decks: decks.decks, modes: modes.modes };
+  const [cards, decks, modes, past] = await Promise.all([...['cards', 'deck-lists', 'modes'].map(loadData), loadData('tier-weeks').catch(() => null)]);
+  return { cards: cards.cards, decks: [...decks.decks, ...weekDecks(past, decks.decks, cards.cards)], modes: modes.modes };
 }
 const getSiteData = () => siteData ??= loadSiteData().catch(() => { siteData = null; return {}; });
 
@@ -410,7 +410,7 @@ async function renderSiteSearch() {
   if (search.value !== query) return;
   const href = {
     카드: c => ['./cards.html?v=dev#card=' + c.id, c.nameKo || c.nameEn, c.type === 'skill' ? c.cost + '비용 스킬' : c.cost + '비용 ' + c.power + '파워', c.effectSummary],
-    덱: d => ['./deck.html?v=dev' + deckHash(sortDeck(d.cards, data.cards).map(c => c.id)), d.name, '카드 12장', ''],
+    덱: d => ['./deck.html?v=dev' + deckHash(sortDeck(d.cards, data.cards).map(c => c.id)), d.name, d.source?.shelf === 'week' ? d.source.title : '카드 12장', ''],
     모드: m => ['./modes.html?v=dev#' + m.id, m.name, '모드 요약', ''],
     일정: e => ['#season=' + (eventState(e) === 'active' ? koreaDate() : calendarRange(e)[0]), e.title, eventStatus(e).label, eventDate(e).split(' · ')[0]],
   };

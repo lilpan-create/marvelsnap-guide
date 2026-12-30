@@ -1,6 +1,6 @@
 import {parseCatalog,applySeries,selectCards} from './cards.js?v=dev';
 import {nameOf,sortDeck,synergyLinks,deckCode,deckHash} from './deck.js?v=dev';
-import {COLLECTION_KEY,seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,starterDecks,championDecks,rootrecordDecks,searchDecks,latestWeek,nextCards,standIns} from './collection.js?v=dev';
+import {COLLECTION_KEY,seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,starterDecks,championDecks,rootrecordDecks,searchDecks,latestWeek,weekDecks,nextCards,standIns} from './collection.js?v=dev';
 import {setupPaste} from './deck-paste.js?v=dev';
 import {reveal,revealSummaries} from './disclosures.js?v=dev';
 revealSummaries();
@@ -72,8 +72,9 @@ function deckRow({deck,missing,grouped=false},shelf='',level='h4'){
   const li=el('li','my-deck'),head=el('div','my-deck-head');
   head.append(el(level,'my-deck-name',deck.name));if(deck.tier?.week===latestWeek(decks))head.append(el('span','my-tier','티어 '+deck.tier.rank));if(deck.source?.shelf==='champion'&&shelf!=='champion-')head.append(el('span','my-tier','대회 우승'));if(missing.length)head.append(el('span','my-gap',missing.length+'장 모자람'));
   li.append(head);
+  if(deck.warning){const p=el('p','my-deck-warning',deck.warning);p.setAttribute('role','alert');li.append(p);}
   if(deck.summary)li.append(el('p','my-deck-summary',deck.summary));
-  if(deck.source)li.append(el('p','my-help',(deck.archetype&&!grouped?deck.archetype+' · ':'')+(deck.source.shelf==='champion'?deck.source.title+' · ':'')+deck.source.author.replace(/^루트레코드 \((.+)\)$/,'$1')+' · '+deck.source.date.replaceAll('-','.')+(deck.tier?' · '+Number(deck.tier.week.slice(5,7))+'월 '+Number(deck.tier.week.slice(8))+'일 티어표':'')));
+  if(deck.source)li.append(el('p','my-help',deck.source.shelf==='week'?deck.source.title+' · '+deck.source.author:(deck.archetype&&!grouped?deck.archetype+' · ':'')+(deck.source.shelf==='champion'?deck.source.title+' · ':'')+deck.source.author.replace(/^루트레코드 \((.+)\)$/,'$1')+' · '+deck.source.date.replaceAll('-','.')+(deck.tier?' · '+Number(deck.tier.week.slice(5,7))+'월 '+Number(deck.tier.week.slice(8))+'일 티어표':'')));
   if(missing.length&&missing.length<=4){
     const gone=el('ul','my-missing');gone.setAttribute('aria-label','없는 카드');
     gone.append(...sortDeck(missing,cards).map(c=>{const item=el('li');item.append(el('span','my-cost',c.cost??''),el('span','',nameOf(c)));return item;}));
@@ -160,7 +161,7 @@ function renderPasted(){
 }
 function usePasted({ids,warning}){
   const set=new Set(ids),same=!warning&&ids.length===12&&decks.find(d=>d.cards.every(id=>set.has(id)));
-  pasted=same||{id:'pasted',name:'붙여넣은 덱',cards:ids,summary:warning||''};
+  pasted=same||{id:'pasted',name:'붙여넣은 덱',cards:ids,warning};
   shown.add('paste-'+pasted.id);renderPasted();$('my-pasted').scrollIntoView({block:'center'});
 }
 function render(){renderCards();renderPasted();renderDecks();renderShelf();}
@@ -186,7 +187,9 @@ try{
   const [a,b,c]=await Promise.all(['cards','card-series','deck-lists'].map(n=>fetch('./data/'+n+'.json?v=dev')));
   if(!a.ok||!b.ok||!c.ok)throw Error();
   cards=applySeries(parseCatalog(await a.json(),{published:true}),await b.json()).cards;byId=new Map(cards.map(x=>[x.id,x]));
-  const lists=await c.json();decks=parseDeckLists(lists,cards);kinds=deckShelves(decks,lists.archetypes).map(s=>s.key);links=synergyLinks(cards);
+  // The finder still works when only the past weeks fail to load.
+  const past=await fetch('./data/tier-weeks.json?v=dev').then(r=>r.ok?r.json():null).catch(()=>null);
+  const lists=await c.json();decks=parseDeckLists(lists,cards);decks.push(...weekDecks(past,decks,cards));kinds=deckShelves(decks,lists.archetypes).map(s=>s.key);links=synergyLinks(cards);
   let raw=null;try{raw=localStorage.getItem(COLLECTION_KEY);}catch{}
   owned=readCollection(raw,cards);setup();render();$('my-body').hidden=false;showShelf();addEventListener('hashchange',showShelf);
 }catch{$('deck-error').textContent='덱 자료를 열 수 없습니다. 잠시 뒤 새로고침해 주세요.';$('deck-error').hidden=false;}
