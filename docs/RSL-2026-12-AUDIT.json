@@ -1,0 +1,2160 @@
+{
+  "schema_version": 1,
+  "source_blog": "루트레코드",
+  "category_url": "https://m.blog.naver.com/record_kr?categoryNo=42&tab=1",
+  "period": {
+    "from": "2026-12-01",
+    "through": "2026-12-30",
+    "timezone": "Asia/Seoul"
+  },
+  "checked_date": "2026-12-30",
+  "posts_checked": 51,
+  "confirmed_deck_codes": 0,
+  "next_older_post": {
+    "date": "2026-11-30",
+    "url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224498743555"
+  },
+  "scope_note": [
+    "카테고리 목록의 51개 게시물 본문 텍스트를 조회했다.",
+    "제목에서 추정하거나 승률·사용률·티어를 수록하지 않았다.",
+    "카테고리 목록과 본문의 날짜가 다르면 본문 날짜를 사용했다. 본문 날짜 확인이 어려운 4건은 목록 날짜임을 표시했다.",
+    "운영자 추가 승인에 따라 블로그 내 공개 이미지 52장에 표시된 55개 덱 구성을 직접 판독·검증했다. 원문 덱코드는 확인되지 않았으며, 사이트가 카드 ID로부터 코드를 자동 생성한다. 원문 코드로 표시하지 않는다.",
+    "중복 구성 1개는 원문 출처를 여기 보존하고 덱 찾기에 중복 등록하지 않는다. 게임 내 붙여넣기 동작은 확인 못함.",
+    "카드 ID 및 시리즈 분류: 저장소 V.317 카드 도감과 card-series.json(2026-12-30). 승률·사용률·티어·이미지 자체는 수록하지 않았다."
+  ],
+  "posts": [
+    {
+      "post_id": "224533052597",
+      "deck_name": "SafetyBlade의 주말미션 미스터판타스틱&비스트 둠스데이 닥터둠 둠스데이 짱룡 핸드",
+      "author": "루트레코드",
+      "post_date": "2026-12-27",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-27",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224533052597",
+      "source_links_from_post": [
+        "https://x.com/SafetyBlade_HS/status/2136757740198564094"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "SafetyBlade의 주말미션 미스터판타스틱&비스트 둠스데이 닥터둠 둠스데이 짱룡 핸드",
+          "image_index": 1,
+          "cards": [
+            "Snowguard",
+            "MariaHill",
+            "RedWolfFracturedFrontier",
+            "KateBishop",
+            "IronPatriot",
+            "MrFantasticAndBeast",
+            "VictoriaHand",
+            "ScarletWitchQueenOfChaos",
+            "Juggernaut",
+            "RedOnslaught",
+            "DevilDinosaur",
+            "DrDoomDoomsday"
+          ],
+          "series_45_count": 8,
+          "registration_id": "rsl-224533052597-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224529863557",
+      "deck_name": "미스터판타스틱&비스트 둠스데이 빅토리아 핸드",
+      "author": "루트레코드",
+      "post_date": "2026-12-24",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-24",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224529863557",
+      "source_links_from_post": [
+        "https://x.com/Mark5_O/status/2135960199664107647"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "미스터판타스틱&비스트 둠스데이 빅토리아 핸드",
+          "image_index": 1,
+          "cards": [
+            "Wasp",
+            "Sunspot",
+            "Quinjet",
+            "DoctorOctopusFracturedFrontier",
+            "MrFantasticAndBeast",
+            "VictoriaHand",
+            "YelenaBelovaDoomsday",
+            "JackFlag",
+            "JaneFosterFracturedFrontier",
+            "RedHulkFracturedFrontier",
+            "MoonGirl",
+            "SheHulk"
+          ],
+          "series_45_count": 7,
+          "registration_id": "rsl-224529863557-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224529861747",
+      "deck_name": "인커전 웨어울프 이동 컨트롤",
+      "author": "루트레코드",
+      "post_date": "2026-12-24",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-24",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224529861747",
+      "source_links_from_post": [
+        "https://x.com/Kicker0fElves/status/2135787081280733229"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "인커전 웨어울프 이동 컨트롤",
+          "image_index": 1,
+          "cards": [
+            "WebSling",
+            "Arana",
+            "Vulture",
+            "IncursionEvent",
+            "MadameWeb",
+            "Dagger",
+            "Cosmo",
+            "HydraStomper",
+            "ScarletWitchQueenOfChaos",
+            "WerewolfByNight",
+            "FriendlyNeighborhoodCarnage",
+            "Prowler"
+          ],
+          "series_45_count": 9,
+          "registration_id": "rsl-224529861747-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224528409710",
+      "deck_name": "ナカ / Naka의 미스터판타스틱&비스트 헬리케리어 핸드",
+      "author": "루트레코드",
+      "post_date": "2026-12-23",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-23",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224528409710",
+      "source_links_from_post": [
+        "https://x.com/fighting_nagisa/status/2135691908358066496"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "ナカ / Naka의 미스터판타스틱&비스트 헬리케리어 핸드",
+          "image_index": 1,
+          "cards": [
+            "Quinjet",
+            "BlackKnight",
+            "MrFantasticAndBeast",
+            "TheCollector",
+            "VictoriaHand",
+            "Magus",
+            "SwordMaster",
+            "Frigga",
+            "LadySif",
+            "GhostRider",
+            "Helicarrier",
+            "Infinaut"
+          ],
+          "series_45_count": 5,
+          "registration_id": "rsl-224528409710-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224528406678",
+      "deck_name": "dekkster의 미스터판타스틱&비스트 둠스데이 클러 타노스",
+      "author": "루트레코드",
+      "post_date": "2026-12-23",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-23",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224528406678",
+      "source_links_from_post": [
+        "https://x.com/DekksterGaming/status/2135534926569374160"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "dekkster의 미스터판타스틱&비스트 둠스데이 클러 타노스",
+          "image_index": 1,
+          "cards": [
+            "MerlinOfAvalon",
+            "StrangeSupreme",
+            "MrFantasticAndBeast",
+            "MobiusMMobius",
+            "Cosmo",
+            "Rogue",
+            "ScarletWitchQueenOfChaos",
+            "Stardust",
+            "GambitHorseman",
+            "ThanosFracturedFrontier",
+            "Kluh",
+            "Thanos"
+          ],
+          "series_45_count": 9,
+          "registration_id": "rsl-224528406678-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224523309942",
+      "deck_name": "프로페서X 둠스데이 & 닥터둠 둠스데이 주말미션 덱",
+      "author": "루트레코드",
+      "post_date": "2026-12-19",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-19",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224523309942",
+      "source_links_from_post": [
+        "https://x.com/jessehogie/status/2134030791776849966"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "프로페서X 둠스데이 & 닥터둠 둠스데이 주말미션 덱",
+          "image_index": 1,
+          "cards": [
+            "Agony",
+            "NicoMinoru",
+            "SpiderManBrandNewDay",
+            "JeffTheBabyDolphin",
+            "MrSinister",
+            "Brood",
+            "CaptainCarter",
+            "ProfessorXDoomsday",
+            "JubileeSilverSurfer",
+            "IronLad",
+            "IronMan",
+            "DrDoomDoomsday"
+          ],
+          "series_45_count": 9,
+          "registration_id": "rsl-224523309942-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224522105520",
+      "deck_name": "쿠마의 프로페서X둠스데이 세라 서퍼",
+      "author": "루트레코드",
+      "post_date": "2026-12-18",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-18",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224522105520",
+      "source_links_from_post": [
+        "https://x.com/Kumatya_Games/status/2133195043758620791"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "쿠마의 프로페서X둠스데이 세라 서퍼",
+          "image_index": 1,
+          "cards": [
+            "Nova",
+            "Agony",
+            "KnightsVow",
+            "MrSinister",
+            "ScarletWitch",
+            "Brood",
+            "SilverSurfer",
+            "Venus",
+            "Cosmo",
+            "Killmonger",
+            "ProfessorXDoomsday",
+            "Sera"
+          ],
+          "series_45_count": 4,
+          "registration_id": "rsl-224522105520-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224522103201",
+      "deck_name": "ナカ / Naka의 프로페서X둠스데이 스틱 버프",
+      "author": "루트레코드",
+      "post_date": "2026-12-18",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-18",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224522103201",
+      "source_links_from_post": [
+        "https://x.com/fighting_nagisa/status/2133155196255531076"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "ナカ / Naka의 프로페서X둠스데이 스틱 버프",
+          "image_index": 1,
+          "cards": [
+            "Zabu",
+            "Agony",
+            "KnightsVow",
+            "Surge",
+            "MrSinister",
+            "Brood",
+            "Maverick",
+            "ProfessorXDoomsday",
+            "JubileeSilverSurfer",
+            "Stick",
+            "Gwenpool",
+            "IronLad"
+          ],
+          "series_45_count": 9,
+          "registration_id": "rsl-224522103201-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224522101326",
+      "deck_name": "둠위치 안티폴라매그니토 둠2099",
+      "author": "루트레코드",
+      "post_date": "2026-12-18",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-18",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224522101326",
+      "source_links_from_post": [
+        "https://x.com/MSMetaBreaker/status/2133414534920716318"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "둠위치 안티폴라매그니토 둠2099",
+          "image_index": 1,
+          "cards": [
+            "Psylocke",
+            "CaptainBritain",
+            "PsylockeFracturedFrontier",
+            "DoomWitch",
+            "ArthurPendragon",
+            "Doom2099",
+            "Lancelot",
+            "IronLad",
+            "Legion",
+            "DrDoom",
+            "AntiPolarMagneto",
+            "DrDoomDoomsday"
+          ],
+          "series_45_count": 10,
+          "registration_id": "rsl-224522101326-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224522099707",
+      "deck_name": "GreGor의 프로페서X둠스데이 스틱 서퍼",
+      "author": "루트레코드",
+      "post_date": "2026-12-18",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-18",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224522099707",
+      "source_links_from_post": [
+        "https://x.com/GreGor_2424/status/2133657458661052886"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "GreGor의 프로페서X둠스데이 스틱 서퍼",
+          "image_index": 1,
+          "cards": [
+            "Agony",
+            "AmericaChavez",
+            "Forge",
+            "JeffTheBabyDolphin",
+            "MrSinister",
+            "Brood",
+            "CaptainCarter",
+            "Maverick",
+            "SilverSurfer",
+            "ProfessorXDoomsday",
+            "JubileeSilverSurfer",
+            "Stick"
+          ],
+          "series_45_count": 7,
+          "registration_id": "rsl-224522099707-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224516119713",
+      "deck_name": "데스FF 드래곤로드",
+      "author": "루트레코드",
+      "post_date": "2026-12-14",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-14",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224516119713",
+      "source_links_from_post": [
+        "https://x.com/T_I_OAK/status/2132434035200987251"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "데스FF 드래곤로드",
+          "image_index": 1,
+          "cards": [
+            "LadyBullseye",
+            "Firehair",
+            "Tombstone",
+            "Venom",
+            "Jubilee",
+            "Stryfe",
+            "Misery",
+            "BlackPanther",
+            "DragonLord",
+            "DeathFracturedFrontier",
+            "ArnimZola",
+            "Knull"
+          ],
+          "series_45_count": 7,
+          "registration_id": "rsl-224516119713-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224516116479",
+      "deck_name": "SafetyBlade의 옐레나벨로바둠스데이 카렌페이지 키티 테나",
+      "author": "루트레코드",
+      "post_date": "2026-12-14",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-14",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224516116479",
+      "source_links_from_post": [
+        "https://x.com/SafetyBlade_HS/status/2132228450631180721"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "SafetyBlade의 옐레나벨로바둠스데이 카렌페이지 키티 테나",
+          "image_index": 1,
+          "cards": [
+            "KittyPryde",
+            "Echo",
+            "SpiderManBrandNewDay",
+            "MariaHill",
+            "Thena",
+            "Lockheed",
+            "YelenaBelovaDoomsday",
+            "Venus",
+            "Cosmo",
+            "ElsaBloodstone",
+            "Juggernaut",
+            "KarenPage"
+          ],
+          "series_45_count": 7,
+          "registration_id": "rsl-224516116479-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224514779797",
+      "deck_name": "갬빗&샹치 닥터둠 둠스데이 스콜피온BND",
+      "author": "루트레코드",
+      "post_date": "2026-12-13",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-13",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224514779797",
+      "source_links_from_post": [
+        "https://x.com/Aspyre_FGC/status/2131702901575930319"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "갬빗&샹치 닥터둠 둠스데이 스콜피온BND",
+          "image_index": 1,
+          "cards": [
+            "LukeCage",
+            "LadyBullseye",
+            "Mystique",
+            "Magik",
+            "GambitAndShangChi",
+            "Hazmat",
+            "HellcowFracturedFrontier",
+            "Wong",
+            "StarlordMasterOfTheSun",
+            "ScorpionBrandNewDay",
+            "DrDoomDoomsday",
+            "VampireEnchantress"
+          ],
+          "series_45_count": 7,
+          "registration_id": "rsl-224514779797-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224513876205",
+      "deck_name": "AndreVar14의 스노우볼쇼다운 참가덱",
+      "author": "루트레코드",
+      "post_date": "2026-12-12",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-12",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224513876205",
+      "source_links_from_post": [
+        "https://x.com/AndreVar14/status/2131677309929464082"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 5,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "AndreVar14의 스노우볼쇼다운 참가덱 — My Super Girl",
+          "image_index": 1,
+          "cards": [
+            "MariaHill",
+            "HydraBob",
+            "CaptainBritain",
+            "IronPatriot",
+            "Maximus",
+            "ShadowKing",
+            "NegasonicTeenageWarhead",
+            "Supergiant",
+            "Stardust",
+            "Ronan",
+            "WilsonFisk",
+            "SirPercyBlackKnight"
+          ],
+          "series_45_count": 7,
+          "registration_id": "rsl-224513876205-1",
+          "duplicate": false
+        },
+        {
+          "deck_name": "AndreVar14의 스노우볼쇼다운 참가덱 — Press FFF",
+          "image_index": 2,
+          "cards": [
+            "GrandMaster",
+            "PsylockeFracturedFrontier",
+            "LunaSnow",
+            "Jubilee",
+            "AbsorbingMan",
+            "Stryfe",
+            "SymbioteSpiderMan",
+            "BlackPanther",
+            "StarlordMasterOfTheSun",
+            "ArnimZola",
+            "Odin",
+            "FinFangFoom"
+          ],
+          "series_45_count": 7,
+          "registration_id": "rsl-224513876205-2",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224512942032",
+      "deck_name": "데빌다이노소어 빅토리아핸드 컨트롤",
+      "author": "루트레코드",
+      "post_date": "2026-12-11",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-11",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224512942032",
+      "source_links_from_post": [
+        "https://x.com/tonton_jeux2/status/2131236197016174593"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "데빌다이노소어 빅토리아핸드 컨트롤",
+          "image_index": 1,
+          "cards": [
+            "Quinjet",
+            "MerlinOfAvalon",
+            "MariaHill",
+            "VictoriaHand",
+            "KateBishop",
+            "Mirage",
+            "Valentina",
+            "Cosmo",
+            "Rogue",
+            "ShadowKing",
+            "Stardust",
+            "DevilDinosaur"
+          ],
+          "series_45_count": 5,
+          "registration_id": "rsl-224512942032-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224512940061",
+      "deck_name": "Coougarrr의 옐레나벨로바둠스데이 스틱 버프",
+      "author": "루트레코드",
+      "post_date": "2026-12-11",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-11",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224512940061",
+      "source_links_from_post": [
+        "https://x.com/Coougarrr_/status/2131084833518653889"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "Coougarrr의 옐레나벨로바둠스데이 스틱 버프",
+          "image_index": 1,
+          "cards": [
+            "Agony",
+            "AmericaChavez",
+            "SpiderManBrandNewDay",
+            "Surge",
+            "JeffTheBabyDolphin",
+            "MrSinister",
+            "YelenaBelovaDoomsday",
+            "Maverick",
+            "Venus",
+            "Prodigy",
+            "JubileeSilverSurfer",
+            "Stick"
+          ],
+          "series_45_count": 10,
+          "registration_id": "rsl-224512940061-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224511648811",
+      "deck_name": "타노스FF 위니",
+      "author": "루트레코드",
+      "post_date": "2026-12-10",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-10",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224511648811",
+      "source_links_from_post": [
+        "https://x.com/TedTodorov92/status/2130293851608711290"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "타노스FF 위니",
+          "image_index": 1,
+          "cards": [
+            "SpiderHam",
+            "AmericaChavez",
+            "NicoMinoru",
+            "SpiderManBrandNewDay",
+            "Nightcrawler",
+            "ScarletWitch",
+            "MarvelBoy",
+            "Venus",
+            "JaneFosterFracturedFrontier",
+            "ElsaBloodstone",
+            "Stardust",
+            "ThanosFracturedFrontier"
+          ],
+          "series_45_count": 8,
+          "registration_id": "rsl-224511648811-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224511644351",
+      "deck_name": "GreGor의 퍼시경블랙나이트 슈퍼자이언트 로난",
+      "author": "루트레코드",
+      "post_date": "2026-12-10",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-10",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224511644351",
+      "source_links_from_post": [
+        "https://x.com/GreGor_2424/status/2130875925810250106"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": false,
+      "image_verification": [
+        {
+          "deck_name": "GreGor의 퍼시경블랙나이트 슈퍼자이언트 로난",
+          "image_index": 1,
+          "cards": [
+            "MariaHill",
+            "HydraBob",
+            "CaptainBritain",
+            "IronPatriot",
+            "Maximus",
+            "ShadowKing",
+            "NegasonicTeenageWarhead",
+            "Supergiant",
+            "Stardust",
+            "Ronan",
+            "WilsonFisk",
+            "SirPercyBlackKnight"
+          ],
+          "series_45_count": 7,
+          "registration_id": "rsl-224513876205-1",
+          "duplicate": true
+        }
+      ]
+    },
+    {
+      "post_id": "224511642729",
+      "deck_name": "ナカ / Naka의 옐레나벨로바 쇼우라오",
+      "author": "루트레코드",
+      "post_date": "2026-12-10",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-10",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224511642729",
+      "source_links_from_post": [
+        "https://x.com/fighting_nagisa/status/2130618468466610607"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "ナカ / Naka의 옐레나벨로바 쇼우라오",
+          "image_index": 1,
+          "cards": [
+            "KittyPryde",
+            "Agony",
+            "NicoMinoru",
+            "SpiderManBrandNewDay",
+            "Thena",
+            "JeffTheBabyDolphin",
+            "YelenaBelovaDoomsday",
+            "Maverick",
+            "Venus",
+            "Prodigy",
+            "ScarletSpider",
+            "ShouLao"
+          ],
+          "series_45_count": 11,
+          "registration_id": "rsl-224511642729-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224511641250",
+      "deck_name": "SNAP_CL_King의 옐레나벨로바둠스데이 쇼우라오 키티 테나",
+      "author": "루트레코드",
+      "post_date": "2026-12-10",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-10",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224511641250",
+      "source_links_from_post": [
+        "https://x.com/SNAP_CL_KING/status/2130838847743524922"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "SNAP_CL_King의 옐레나벨로바둠스데이 쇼우라오 키티 테나",
+          "image_index": 1,
+          "cards": [
+            "KittyPryde",
+            "SpiderManBrandNewDay",
+            "Nightcrawler",
+            "Thena",
+            "JeffTheBabyDolphin",
+            "Angela",
+            "YelenaBelovaDoomsday",
+            "Venus",
+            "ZombieScarletWitch",
+            "ElsaBloodstone",
+            "CaptainMarvel",
+            "ShouLao"
+          ],
+          "series_45_count": 8,
+          "registration_id": "rsl-224511641250-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224510174436",
+      "deck_name": "쿠마의 옐레나벨로바 둠스데이 갬빗&샹치 둠스데이 테나 쇼우라오",
+      "author": "루트레코드",
+      "post_date": "2026-12-09",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-09",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224510174436",
+      "source_links_from_post": [
+        "https://x.com/Kumatya_Games/status/2130470268309315907"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "쿠마의 옐레나벨로바 둠스데이 갬빗&샹치 둠스데이 테나 쇼우라오",
+          "image_index": 1,
+          "cards": [
+            "KittyPryde",
+            "Nebula",
+            "Thena",
+            "Angela",
+            "YelenaBelovaDoomsday",
+            "Bishop",
+            "Venus",
+            "Cosmo",
+            "GambitAndShangChi",
+            "JaneFosterFracturedFrontier",
+            "ScarletSpider",
+            "ShouLao"
+          ],
+          "series_45_count": 7,
+          "registration_id": "rsl-224510174436-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224510172715",
+      "deck_name": "e___LA의 옐레나벨로바둠스데이 오로라 타노스",
+      "author": "루트레코드",
+      "post_date": "2026-12-09",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-09",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224510172715",
+      "source_links_from_post": [
+        "https://x.com/e_____LA/status/2130467912138072531"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "e___LA의 옐레나벨로바둠스데이 오로라 타노스",
+          "image_index": 1,
+          "cards": [
+            "KingEitri",
+            "ZombieMisterFantastic",
+            "AwesomeAndy",
+            "YelenaBelovaDoomsday",
+            "ZombieBlade",
+            "MarvelBoy",
+            "Venus",
+            "Lancelot",
+            "Stardust",
+            "CosmicGhostRider",
+            "Aurora",
+            "Thanos"
+          ],
+          "series_45_count": 12,
+          "registration_id": "rsl-224510172715-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224509073287",
+      "deck_name": "아발론 안티폴라 매그니토",
+      "author": "루트레코드",
+      "post_date": "2026-12-08",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-08",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224509073287",
+      "source_links_from_post": [
+        "https://x.com/jonnybgoodegame/status/2130193129265402248"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 6,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "아발론 안티폴라 매그니토",
+          "image_index": 1,
+          "cards": [
+            "Zabu",
+            "Surge",
+            "CaptainBritain",
+            "Mordred",
+            "Jubilee",
+            "SuperSkrull",
+            "JubileeSilverSurfer",
+            "ArthurPendragon",
+            "CaptainMarvel",
+            "Lancelot",
+            "IronLad",
+            "AntiPolarMagneto"
+          ],
+          "series_45_count": 8,
+          "registration_id": "rsl-224509073287-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224509070743",
+      "deck_name": "갬빗샹치둠스데이 스타로드 스톰 실버서퍼",
+      "author": "루트레코드",
+      "post_date": "2026-12-08",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-08",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224509070743",
+      "source_links_from_post": [
+        "https://x.com/nogan1022/status/2129957353621721270"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 5,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "갬빗샹치둠스데이 스타로드 스톰 실버서퍼",
+          "image_index": 1,
+          "cards": [
+            "StormHorseman",
+            "Brood",
+            "CaptainCarter",
+            "SilverSurfer",
+            "Venus",
+            "Chameleon",
+            "GambitAndShangChi",
+            "Rogue",
+            "ShadowKing",
+            "Copycat",
+            "SebastianShaw",
+            "StarlordMasterOfTheSun"
+          ],
+          "series_45_count": 8,
+          "registration_id": "rsl-224509070743-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224509067935",
+      "deck_name": "블랙볼트 스태처 밀",
+      "author": "루트레코드",
+      "post_date": "2026-12-08",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-08",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224509067935",
+      "source_links_from_post": [
+        "https://x.com/fbmshr/status/2130137218027241705"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "블랙볼트 스태처 밀",
+          "image_index": 1,
+          "cards": [
+            "SpiderHam",
+            "Yondu",
+            "GrandMaster",
+            "Cable",
+            "ShadowKing",
+            "BaronZemo",
+            "ShangChi",
+            "Leech",
+            "Stardust",
+            "Misery",
+            "Stature",
+            "BlackBolt"
+          ],
+          "series_45_count": 4,
+          "registration_id": "rsl-224509067935-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224509066795",
+      "deck_name": "고보상의 아리솀 테크",
+      "author": "루트레코드",
+      "post_date": "2026-12-08",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-08",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224509066795",
+      "source_links_from_post": [
+        "https://x.com/Gobo_snap/status/2130242052915130492"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "고보상의 아리솀 테크",
+          "image_index": 1,
+          "cards": [
+            "Quinjet",
+            "IronPatriot",
+            "Valentina",
+            "Cable",
+            "Cosmo",
+            "ShadowKing",
+            "Stardust",
+            "RogueScionOfDivision",
+            "Legion",
+            "Alioth",
+            "Mockingbird",
+            "Arishem"
+          ],
+          "series_45_count": 8,
+          "registration_id": "rsl-224509066795-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224509062709",
+      "deck_name": "안티폴라 6공 세레브로",
+      "author": "루트레코드",
+      "post_date": "2026-12-08",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-08",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224509062709",
+      "source_links_from_post": [
+        "https://x.com/RJWood77/status/2130181749548151152"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "안티폴라 6공 세레브로",
+          "image_index": 1,
+          "cards": [
+            "Hood",
+            "LukeCage",
+            "Starlord",
+            "Lizard",
+            "Maximus",
+            "Cerebro",
+            "Mystique",
+            "CaptainMarvel",
+            "Malekith",
+            "Moonstone",
+            "CosmicGhostRider",
+            "AntiPolarMagneto"
+          ],
+          "series_45_count": 4,
+          "registration_id": "rsl-224509062709-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224509061590",
+      "deck_name": "타노스FF 타노스 테크",
+      "author": "루트레코드",
+      "post_date": "2026-12-08",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-08",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224509061590",
+      "source_links_from_post": [
+        "https://x.com/tjikutch/status/2130125854202319114"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 4,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "타노스FF 타노스 테크",
+          "image_index": 1,
+          "cards": [
+            "MerlinOfAvalon",
+            "KingEitri",
+            "KnightsVow",
+            "StrangeSupreme",
+            "MobiusMMobius",
+            "Rogue",
+            "ScarletWitchQueenOfChaos",
+            "ShadowKing",
+            "Stardust",
+            "ThanosFracturedFrontier",
+            "Mockingbird",
+            "Thanos"
+          ],
+          "series_45_count": 9,
+          "registration_id": "rsl-224509061590-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224509060330",
+      "deck_name": "Peej의 클래식 이동",
+      "author": "루트레코드",
+      "post_date": "2026-12-08",
+      "date_basis": "카테고리 목록 날짜 (본문 날짜 확인 못함)",
+      "category_list_date": "2026-12-08",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224509060330",
+      "source_links_from_post": [
+        "https://x.com/Peejeotto/status/2130185184796422395"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "Peej의 클래식 이동",
+          "image_index": 1,
+          "cards": [
+            "Vulture",
+            "MadameWeb",
+            "Dagger",
+            "LukeCage",
+            "Sparky",
+            "Kraven",
+            "HumanTorch",
+            "Cosmo",
+            "SpiderPunk",
+            "FriendlyNeighborhoodCarnage",
+            "FanFei",
+            "Heimdall"
+          ],
+          "series_45_count": 5,
+          "registration_id": "rsl-224509060330-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224507467219",
+      "deck_name": "일본 비공인 둠컵 58인 우승 슈페리얼아이언맨 멀린울프",
+      "author": "루트레코드",
+      "post_date": "2026-12-07",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-07",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224507467219",
+      "source_links_from_post": [
+        "https://x.com/takato_snap/status/2129242074142892346"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "일본 비공인 둠컵 58인 우승 슈페리얼아이언맨 멀린울프",
+          "image_index": 1,
+          "image_panel": 1,
+          "cards": [
+            "DeafeningChord",
+            "MajesticWingbeat",
+            "NicholasScratch",
+            "VampireKillmonger",
+            "JoaquinTorres",
+            "Merlin",
+            "Rogue",
+            "ScarletWitchQueenOfChaos",
+            "WerewolfByNight",
+            "MotherAskani",
+            "SuperiorIronMan",
+            "Sasquatch"
+          ],
+          "series_45_count": 11,
+          "registration_id": "rsl-224507467219-1",
+          "duplicate": false
+        },
+        {
+          "deck_name": "일본 둠컵 — 공동 2위 koutaro",
+          "image_index": 1,
+          "image_panel": 2,
+          "cards": [
+            "MajesticWingbeat",
+            "NicholasScratch",
+            "VampireKillmonger",
+            "JoaquinTorres",
+            "Merlin",
+            "Bishop",
+            "MobiusMMobius",
+            "Venus",
+            "ScarletWitchQueenOfChaos",
+            "WerewolfByNight",
+            "Stardust",
+            "Sasquatch"
+          ],
+          "series_45_count": 10,
+          "registration_id": "rsl-224507467219-2",
+          "duplicate": false
+        },
+        {
+          "deck_name": "일본 둠컵 — 공동 2위 CafeAuLait",
+          "image_index": 1,
+          "image_panel": 3,
+          "cards": [
+            "DeafeningChord",
+            "MajesticWingbeat",
+            "Zabu",
+            "Echo",
+            "AdamWarlock",
+            "Surge",
+            "Magik",
+            "MrFantasticFirstSteps",
+            "Wong",
+            "Shuri",
+            "Stick",
+            "ZombieGalacti"
+          ],
+          "series_45_count": 6,
+          "registration_id": "rsl-224507467219-3",
+          "duplicate": false
+        },
+        {
+          "deck_name": "일본 둠컵 — 공동 2위 もちお",
+          "image_index": 1,
+          "image_panel": 4,
+          "cards": [
+            "MajesticWingbeat",
+            "Agony",
+            "KnightsVow",
+            "Tarantula",
+            "Hulkbuster",
+            "PeniParker",
+            "Maverick",
+            "SymbioteSpiderMan",
+            "ManSpider",
+            "FallenOne",
+            "Taskmaster",
+            "Galactus"
+          ],
+          "series_45_count": 10,
+          "registration_id": "rsl-224507467219-4",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224507455259",
+      "deck_name": "갬빗&샹치 둠스데이 세라컨트롤",
+      "author": "루트레코드",
+      "post_date": "2026-12-07",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-07",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224507455259",
+      "source_links_from_post": [
+        "https://x.com/RovedoLuca/status/2129508291017388281"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "갬빗&샹치 둠스데이 세라컨트롤",
+          "image_index": 1,
+          "cards": [
+            "Surge",
+            "GrandMaster",
+            "ScarletWitch",
+            "MobiusMMobius",
+            "GambitAndShangChi",
+            "Killmonger",
+            "ShadowKing",
+            "Gladiator",
+            "ShangChi",
+            "Stardust",
+            "Sera",
+            "Enchantress"
+          ],
+          "series_45_count": 5,
+          "registration_id": "rsl-224507455259-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224504746761",
+      "deck_name": "맨스파이더 블랙팬서",
+      "author": "루트레코드",
+      "post_date": "2026-12-05",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-04",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224504746761",
+      "source_links_from_post": [
+        "https://x.com/ZodrexSnap/status/2128665161279897854"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "맨스파이더 블랙팬서",
+          "image_index": 1,
+          "cards": [
+            "Agony",
+            "RavonnaRenslayer",
+            "Hulkbuster",
+            "PeniParker",
+            "Magik",
+            "LunaSnow",
+            "AbsorbingMan",
+            "SymbioteSpiderMan",
+            "ManSpider",
+            "BlackPanther",
+            "ArnimZola",
+            "Taskmaster"
+          ],
+          "series_45_count": 6,
+          "registration_id": "rsl-224504746761-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224504742385",
+      "deck_name": "시니스터식스 갤럭투스",
+      "author": "루트레코드",
+      "post_date": "2026-12-05",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-04",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224504742385",
+      "source_links_from_post": [
+        "https://x.com/Mark5_O/status/2128496707122204817"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "시니스터식스 갤럭투스",
+          "image_index": 1,
+          "cards": [
+            "Nightcrawler",
+            "HydraBob",
+            "Martyr",
+            "AdamWarlock",
+            "FastballSpecial",
+            "Lizard",
+            "Crystal",
+            "LunaSnow",
+            "Wave",
+            "AdamantiumInfusion",
+            "Galactus",
+            "SinisterSix"
+          ],
+          "series_45_count": 6,
+          "registration_id": "rsl-224504742385-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224504739612",
+      "deck_name": "아발론 쇼우라오",
+      "author": "루트레코드",
+      "post_date": "2026-12-05",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-04",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224504739612",
+      "source_links_from_post": [
+        "https://x.com/sAnTa_LV35/status/2128685700120035522"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "아발론 쇼우라오",
+          "image_index": 1,
+          "cards": [
+            "MajesticWingbeat",
+            "KittyPryde",
+            "Quinjet",
+            "Surge",
+            "CaptainBritain",
+            "ScarletWitchQueenOfChaos",
+            "ArthurPendragon",
+            "MotherAskani",
+            "MoonGirl",
+            "ShouLao",
+            "SuperiorIronMan",
+            "SirPercyBlackKnight"
+          ],
+          "series_45_count": 9,
+          "registration_id": "rsl-224504739612-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224504736650",
+      "deck_name": "Coougarrr의 둠위치 미스터판타스틱 문스톤",
+      "author": "루트레코드",
+      "post_date": "2026-12-05",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-04",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224504736650",
+      "source_links_from_post": [
+        "https://x.com/Coougarrr_/status/2128957566503809468"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "Coougarrr의 둠위치 미스터판타스틱 문스톤",
+          "image_index": 1,
+          "cards": [
+            "RavonnaRenslayer",
+            "MrFantastic",
+            "Mystique",
+            "Magik",
+            "Prodigy",
+            "PsylockeFracturedFrontier",
+            "LunaSnow",
+            "DoomWitch",
+            "Moonstone",
+            "IronMan",
+            "Sera",
+            "Onslaught"
+          ],
+          "series_45_count": 6,
+          "registration_id": "rsl-224504736650-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224504484331",
+      "deck_name": "닥터둠둠스데이 드래곤로드 빅덱",
+      "author": "루트레코드",
+      "post_date": "2026-12-04",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-04",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224504484331",
+      "source_links_from_post": [
+        "https://x.com/altier_ivaj_/status/2128491543569031653"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "닥터둠둠스데이 드래곤로드 빅덱",
+          "image_index": 1,
+          "cards": [
+            "Jubilee",
+            "ArthurPendragon",
+            "IronLad",
+            "IronMan",
+            "DragonLord",
+            "RogueScionOfDivision",
+            "Gorr",
+            "DrDoomDoomsday",
+            "AntiPolarMagneto",
+            "SirPercyBlackKnight",
+            "FinFangFoom",
+            "MonstroOctopus"
+          ],
+          "series_45_count": 10,
+          "registration_id": "rsl-224504484331-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224504483213",
+      "deck_name": "Bynx의 샹치&갬빗 둠스데이 스타로드 스톰 서퍼",
+      "author": "루트레코드",
+      "post_date": "2026-12-04",
+      "date_basis": "카테고리 목록 날짜 (본문 날짜 확인 못함)",
+      "category_list_date": "2026-12-04",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224504483213",
+      "source_links_from_post": [
+        "https://x.com/Bynx_Plays/status/2128524447128658267"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "Bynx의 샹치&갬빗 둠스데이 스타로드 스톰 서퍼",
+          "image_index": 1,
+          "cards": [
+            "StormHorseman",
+            "Brood",
+            "SilverSurfer",
+            "DraxAvatarOfLife",
+            "GambitAndShangChi",
+            "Killmonger",
+            "Rogue",
+            "ShadowKing",
+            "Copycat",
+            "Nocturne",
+            "LunaSnow",
+            "StarlordMasterOfTheSun"
+          ],
+          "series_45_count": 7,
+          "registration_id": "rsl-224504483213-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224504481985",
+      "deck_name": "_snap_idk의 닥터둠둠스데이 뱀파이어 다크호크",
+      "author": "루트레코드",
+      "post_date": "2026-12-04",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-04",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224504481985",
+      "source_links_from_post": [
+        "https://x.com/_snap_idk/status/2128803755151790168"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "_snap_idk의 닥터둠둠스데이 뱀파이어 다크호크",
+          "image_index": 1,
+          "cards": [
+            "SilverSable",
+            "Korg",
+            "VampireKillmonger",
+            "ZombieBlade",
+            "CassandraNova",
+            "Terrax",
+            "VampireAmericaChavez",
+            "Rockslide",
+            "VampireDeaconFrost",
+            "Darkhawk",
+            "DrDoomDoomsday",
+            "VampireEnchantress"
+          ],
+          "series_45_count": 10,
+          "registration_id": "rsl-224504481985-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224504479879",
+      "deck_name": "타노스FF 바이러스 테크",
+      "author": "루트레코드",
+      "post_date": "2026-12-04",
+      "date_basis": "카테고리 목록 날짜 (본문 날짜 확인 못함)",
+      "category_list_date": "2026-12-04",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224504479879",
+      "source_links_from_post": [
+        "https://x.com/Nattesmyg/status/2128569905641586968"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "타노스FF 바이러스 테크",
+          "image_index": 1,
+          "cards": [
+            "Iceman",
+            "KingEitri",
+            "MariaHill",
+            "HydraBob",
+            "TechnoOrganicVirus",
+            "IronPatriot",
+            "ScarletWitch",
+            "ShadowlandsDaredevil",
+            "Cable",
+            "Rogue",
+            "Stardust",
+            "ThanosFracturedFrontier"
+          ],
+          "series_45_count": 7,
+          "registration_id": "rsl-224504479879-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224504478709",
+      "deck_name": "ナカ / Naka의 닥터둠둠스데이 드래곤로드 빅덱",
+      "author": "루트레코드",
+      "post_date": "2026-12-04",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-04",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224504478709",
+      "source_links_from_post": [
+        "https://x.com/fighting_nagisa/status/2128474344938676648"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "ナカ / Naka의 닥터둠둠스데이 드래곤로드 빅덱",
+          "image_index": 1,
+          "cards": [
+            "Jubilee",
+            "Leech",
+            "IronLad",
+            "IronMan",
+            "DragonLord",
+            "ArnimZola",
+            "Gorr",
+            "DrDoomDoomsday",
+            "SirPercyBlackKnight",
+            "Odin",
+            "FinFangFoom",
+            "MonstroOctopus"
+          ],
+          "series_45_count": 7,
+          "registration_id": "rsl-224504478709-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224503185191",
+      "deck_name": "Lowell의 판토멕스",
+      "author": "루트레코드",
+      "post_date": "2026-12-03",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-03",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224503185191",
+      "source_links_from_post": [
+        "https://x.com/Alliance_Lowell/status/2127919020573630728"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "Lowell의 판토멕스",
+          "image_index": 1,
+          "cards": [
+            "Hood",
+            "Blade",
+            "WildChild",
+            "BuckyBarnes",
+            "Carnage",
+            "Marrow",
+            "MobiusMMobius",
+            "Gambit",
+            "Killmonger",
+            "ShadowKing",
+            "ZombieCaptainMarvel",
+            "Fantomex"
+          ],
+          "series_45_count": 4,
+          "registration_id": "rsl-224503185191-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224503183479",
+      "deck_name": "Peej의 좀비갤럭티",
+      "author": "루트레코드",
+      "post_date": "2026-12-03",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-03",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224503183479",
+      "source_links_from_post": [
+        "https://x.com/Peejeotto/status/2128105600538079320"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "Peej의 좀비갤럭티",
+          "image_index": 1,
+          "cards": [
+            "DeafeningChord",
+            "MajesticWingbeat",
+            "AmericaChavez",
+            "Echo",
+            "AdamWarlock",
+            "JenniferKale",
+            "MrFantasticFirstSteps",
+            "LunaSnow",
+            "Wong",
+            "Shuri",
+            "Stick",
+            "ZombieGalacti"
+          ],
+          "series_45_count": 7,
+          "registration_id": "rsl-224503183479-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224503181681",
+      "deck_name": "타란튤라 윌슨피스크 바이러스 컨트롤",
+      "author": "루트레코드",
+      "post_date": "2026-12-03",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-03",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224503181681",
+      "source_links_from_post": [
+        "https://x.com/Okutama_Beer/status/2128456003998089371"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "타란튤라 윌슨피스크 바이러스 컨트롤",
+          "image_index": 1,
+          "cards": [
+            "KingEitri",
+            "TechnoOrganicVirus",
+            "Tarantula",
+            "ShadowlandsDaredevil",
+            "Lizard",
+            "Cosmo",
+            "ShadowKing",
+            "Starbrand",
+            "Stardust",
+            "WilsonFisk",
+            "Sasquatch",
+            "Skaar"
+          ],
+          "series_45_count": 9,
+          "registration_id": "rsl-224503181681-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224503177779",
+      "deck_name": "모무비푸딩의 닥터둠둠스데이 오지만디아스 돌덱",
+      "author": "루트레코드",
+      "post_date": "2026-12-03",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-03",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224503177779",
+      "source_links_from_post": [
+        "https://x.com/Uenpo_me/status/2128133300124622873"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "모무비푸딩의 닥터둠둠스데이 오지만디아스 돌덱",
+          "image_index": 1,
+          "cards": [
+            "Sandstorm",
+            "ZombieMisterFantastic",
+            "CaptainBritain",
+            "Herbie",
+            "ScarletWitch",
+            "Rhino",
+            "Patriot",
+            "Debrii",
+            "SeleneHorseman",
+            "Stryfe",
+            "Ozymandias",
+            "DrDoomDoomsday"
+          ],
+          "series_45_count": 8,
+          "registration_id": "rsl-224503177779-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224503176730",
+      "deck_name": "갬빗&샹치둠스데이 오로라 테크",
+      "author": "루트레코드",
+      "post_date": "2026-12-03",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-03",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224503176730",
+      "source_links_from_post": [
+        "https://x.com/GWFlashX/status/2128419888867975479"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "갬빗&샹치둠스데이 오로라 테크",
+          "image_index": 1,
+          "cards": [
+            "SpiderHam",
+            "HydraBob",
+            "SamWilson",
+            "Herbie",
+            "MobiusMMobius",
+            "Cosmo",
+            "GambitAndShangChi",
+            "MrFantasticFirstSteps",
+            "Stardust",
+            "CosmicGhostRider",
+            "TheThingFirstSteps",
+            "Aurora"
+          ],
+          "series_45_count": 9,
+          "registration_id": "rsl-224503176730-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224503175118",
+      "deck_name": "INTERROBANG의 닥터둠둠스데이 안티폴라매그니토 빅덱",
+      "author": "루트레코드",
+      "post_date": "2026-12-03",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-03",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224503175118",
+      "source_links_from_post": [
+        "https://x.com/interrobange/status/2128425971325767851"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "INTERROBANG의 닥터둠둠스데이 안티폴라매그니토 빅덱",
+          "image_index": 1,
+          "cards": [
+            "CaptainBritain",
+            "CalibanHorseman",
+            "Jubilee",
+            "SuperSkrull",
+            "EnSabahNur",
+            "CaptainMarvel",
+            "IronLad",
+            "DragonLord",
+            "Gorr",
+            "DrDoomDoomsday",
+            "AntiPolarMagneto",
+            "FinFangFoom"
+          ],
+          "series_45_count": 9,
+          "registration_id": "rsl-224503175118-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224503171119",
+      "deck_name": "Coougarrr의 닥터둠둠스데이 스콜피온BND",
+      "author": "루트레코드",
+      "post_date": "2026-12-03",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-03",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224503171119",
+      "source_links_from_post": [
+        "https://x.com/Coougarrr_/status/2128191960154538058"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "Coougarrr의 닥터둠둠스데이 스콜피온BND",
+          "image_index": 1,
+          "cards": [
+            "LadyBullseye",
+            "Scorpion",
+            "Mystique",
+            "Magik",
+            "Hazmat",
+            "Prodigy",
+            "PsylockeFracturedFrontier",
+            "LunaSnow",
+            "Jubilee",
+            "Sera",
+            "ScorpionBrandNewDay",
+            "DrDoomDoomsday"
+          ],
+          "series_45_count": 6,
+          "registration_id": "rsl-224503171119-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224501771235",
+      "deck_name": "폴른원 님로드 파괴",
+      "author": "루트레코드",
+      "post_date": "2026-12-02",
+      "date_basis": "카테고리 목록 날짜 (본문 날짜 확인 못함)",
+      "category_list_date": "2026-12-02",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224501771235",
+      "source_links_from_post": [
+        "https://x.com/ScaveyTV/status/2127952395510665224"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "폴른원 님로드 파괴",
+          "image_index": 1,
+          "cards": [
+            "FastballSpecial",
+            "KnightsVow",
+            "KidOmega",
+            "Carnage",
+            "Venom",
+            "AdamantiumInfusion",
+            "Shuri",
+            "SymbioteSpiderMan",
+            "BlackPanther",
+            "FallenOne",
+            "Nimrod",
+            "ArnimZola"
+          ],
+          "series_45_count": 6,
+          "registration_id": "rsl-224501771235-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224501768280",
+      "deck_name": "SafetyBlade의 갬빗&샹치, 인비지블우먼&네이머 둠스데이 리뷰",
+      "author": "루트레코드",
+      "post_date": "2026-12-02",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-02",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224501768280",
+      "source_links_from_post": [
+        "https://x.com/SafetyBlade_HS/status/2127885767058088145"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "SafetyBlade의 갬빗&샹치, 인비지블우먼&네이머 둠스데이 리뷰",
+          "image_index": 1,
+          "cards": [
+            "Moondragon",
+            "CaptainBritain",
+            "GambitAndShangChi",
+            "InvisibleWomanAndNamor",
+            "ArthurPendragon",
+            "Doom2099",
+            "IronLad",
+            "DragonLord",
+            "CosmicGhostRider",
+            "DrDoom",
+            "DrDoomDoomsday",
+            "AntiPolarMagneto"
+          ],
+          "series_45_count": 11,
+          "registration_id": "rsl-224501768280-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224501765556",
+      "deck_name": "ika의 데이원 닥터둠둠스데이 클러 픽시",
+      "author": "루트레코드",
+      "post_date": "2026-12-02",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-02",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224501765556",
+      "source_links_from_post": [
+        "https://x.com/ikas_show/status/2127965005295567152"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "ika의 데이원 닥터둠둠스데이 클러 픽시",
+          "image_index": 1,
+          "cards": [
+            "NicoMinoru",
+            "MariaHill",
+            "Pixie",
+            "MobiusMMobius",
+            "Mordred",
+            "LunaSnow",
+            "RedOnslaught",
+            "Stryfe",
+            "RogueScionOfDivision",
+            "Kluh",
+            "DrDoomDoomsday",
+            "FinFangFoom"
+          ],
+          "series_45_count": 10,
+          "registration_id": "rsl-224501765556-1",
+          "duplicate": false
+        }
+      ]
+    },
+    {
+      "post_id": "224501764127",
+      "deck_name": "WinterHan의 데이원 인피 아발론 미드레인지",
+      "author": "루트레코드",
+      "post_date": "2026-12-02",
+      "date_basis": "본문 게시일",
+      "category_list_date": "2026-12-02",
+      "post_url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224501764127",
+      "source_links_from_post": [
+        "https://x.com/WinterHan_98/status/2128013961283190858"
+      ],
+      "deck_code": "확인 못함",
+      "code_status": "본문 텍스트에 확인된 코드 없음",
+      "series_45": "포함",
+      "image_reference_count": 3,
+      "include_in_deck_finder": true,
+      "image_verification": [
+        {
+          "deck_name": "WinterHan의 데이원 인피 아발론 미드레인지",
+          "image_index": 1,
+          "cards": [
+            "Zabu",
+            "Surge",
+            "CaptainBritain",
+            "ScarletWitch",
+            "MrFantasticFirstSteps",
+            "SuperSkrull",
+            "ArthurPendragon",
+            "MotherAskani",
+            "NegasonicTeenageWarhead",
+            "WolverineHorseman",
+            "Lancelot",
+            "SirPercyBlackKnight"
+          ],
+          "series_45_count": 8,
+          "registration_id": "rsl-224501764127-1",
+          "duplicate": false
+        }
+      ]
+    }
+  ],
+  "image_verified_at": "2026-12-30",
+  "source_images_checked": 52,
+  "image_deck_configurations": 55,
+  "unique_new_decks": 54,
+  "duplicate_configurations": 1
+}
