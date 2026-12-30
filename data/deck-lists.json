@@ -975,6 +975,12 @@
    "author": "lilpan",
    "date": "2026-12-31",
    "shelf": "low2"
+  },
+  {
+   "id": "lilpan-2026-12-31",
+   "title": "lilpan 덱",
+   "author": "lilpan",
+   "date": "2026-12-31"
   }
  ],
  "decks": [
@@ -3009,15 +3015,15 @@
    "cards": ["Angel", "Attuma", "Carnage", "Deadpool", "DrDoomDoomsday", "GambitAndShangChi", "GreenGoblin", "Magneto", "SpiderMan", "UncleBen", "Venom", "Wolverine"]
   },
   {
-   "id": "lilpan-low2-6",
+   "id": "lilpan-2026-12-31-1",
    "name": "웡 좀비",
    "archetype": "좀비",
    "summary": "웡과 그랜드 마스터로 좀비 카드의 출현을 반복해 무리를 늘리고 좀비 자이언트맨으로 마무리한다.",
-   "source": "lilpan-low2",
+   "source": "lilpan-2026-12-31",
    "cards": ["AbsorbingMan", "GrandMaster", "KittyPryde", "Magik", "TheHunger", "Venus", "Wong", "ZombieBlade", "ZombieGiantMan", "ZombieMisterFantastic", "ZombieNova", "ZombieSentry"]
   },
   {
-   "id": "lilpan-low2-7",
+   "id": "lilpan-low2-6",
    "name": "웡 화이트 타이거",
    "archetype": "출현 콤보",
    "summary": "웡이 있는 구역에서 화이트 타이거를 반복하고 오딘으로 다시 터뜨린다.",
@@ -3025,7 +3031,7 @@
    "cards": ["AmericaChavez", "Cable", "Hawkeye", "IronMan", "Ironheart", "Medusa", "Morph", "Odin", "Quicksilver", "WhiteTiger", "Wolfsbane", "Wong"]
   },
   {
-   "id": "lilpan-low2-8",
+   "id": "lilpan-low2-7",
    "name": "키티 미라클",
    "archetype": "버프",
    "summary": "키티 프라이드와 세라로 카드를 여러 장 내며 안젤라와 비숍을 키운다.",
