@@ -1,6 +1,6 @@
 import { homeSeason, newsRows, latestWeekly, latestNotice, activeMainEvent, shortDate } from './home-summary.js?v=dev';
 import { categoryTitleIcon, guideTitleIcon, scheduleTitleIcon, serviceTitleIcon, withTitleIcon } from './title-icons.js?v=dev';
-import { pageRoute, seasonDateFromHash } from './navigation.js?v=dev';
+import { pageRoute, seasonDateFromHash, tabRoute, turnDirection } from './navigation.js?v=dev';
 import { filterGuideResults, searchContext, searchRecovery } from './search.js?v=dev';
 import { monthWeeks, calendarDay, calendarRange, weekBands, eventShades, koreaDate, monthShift, knownInstant, eventState, ddayLabel, eventProgress, activeEvents, sortByEventState, dayCount, eventStatus, upcomingEvents } from './calendar.js?v=dev';
 import { guideDisplay } from './presentation.js?v=dev';
@@ -349,6 +349,9 @@ function render() {
 }
 
 
+let shownHash = '';
+let turning = null;
+
 function showPage() {
   const hash = location.hash;
   const page = pageRoute(hash);
@@ -357,7 +360,8 @@ function showPage() {
     if (link.dataset.pageLink === (hash === '#personal' ? 'personal' : page)) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
-  const bottom = hash === '#personal' ? 'personal' : page;
+  shownHash = hash;
+  const bottom = tabRoute(hash);
   for (const link of document.querySelectorAll('[data-bottom-link]')) {
     if (link.dataset.bottomLink === bottom) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -383,6 +387,17 @@ function navigate() {
   const target = hash === '#starter' ? byId('starter-section') : hash.startsWith('#guides=') ? byId('guides') : ['#season','#updates','#personal','#external','#feedback'].includes(hash) ? byId(hash.slice(1)) : null;
   if (target) target.scrollIntoView();
   else window.scrollTo(0, 0);
+}
+
+// Slide to another tab. Browsers without view transitions switch at once.
+function turnPage() {
+  const direction = turnDirection(shownHash, location.hash);
+  if (!direction || !document.startViewTransition) { navigate(); return; }
+  const root = document.documentElement;
+  root.dataset.turn = direction;
+  const turn = turning = document.startViewTransition(navigate);
+  turn.ready.catch(() => {}); // Skipped by a faster tap; the screen still changes.
+  turn.finished.catch(() => {}).then(() => { if (turning === turn) delete root.dataset.turn; });
 }
 
 async function loadData(name) {
@@ -933,7 +948,7 @@ document.querySelector('.header-search').addEventListener('click', event => {
   search.focus({preventScroll:true});
   byId('search-form').scrollIntoView({block:'start'});
 });
-window.addEventListener('hashchange', navigate);
+window.addEventListener('hashchange', turnPage);
 showPage();
 const initialHash = location.hash;
 const supplementaryReady = loadSupplementary();
