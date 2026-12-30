@@ -1,5 +1,6 @@
 import {parseCatalog,applySeries,selectCards,facetOptions,TYPE_LABELS} from './cards.js?v=dev';
-import {DECK_SIZE,DECK_LIMIT,DECK_KEY,nameOf,sortDeck,deckStats,synergyLinks,recommend,deckHash,readDeckHash,deckCode,longDeckCode,parseDeckCode,readDecks,cleanName} from './deck.js?v=dev';
+import {DECK_SIZE,DECK_LIMIT,DECK_KEY,nameOf,sortDeck,deckStats,synergyLinks,recommend,deckHash,readDeckHash,deckCode,longDeckCode,readDecks,cleanName} from './deck.js?v=dev';
+import {setupPaste} from './deck-paste.js?v=dev';
 import {revealSummaries} from './disclosures.js?v=dev';
 revealSummaries();
 const $=id=>document.getElementById(id);
@@ -156,12 +157,8 @@ function setup(){
       status('삭제했습니다: '+d.name,'되돌리기',()=>{decks=old;store();renderSaved();status('');});
     }
   });
-  $('deck-code-load').addEventListener('click',()=>{
-    try{
-      const {ids,missing}=parseDeckCode($('deck-code-input').value,cards);
-      openDeck(ids,ids.length+'장을 불러왔습니다.'+(missing?' '+missing+'장은 카드 도감에 없어 빠졌습니다.':''));
-      $('deck-code-input').value='';$('deck-import').open=false;showDeck();
-    }catch(err){error(err.message);$('deck-error').scrollIntoView({block:'center'});}
+  setupPaste(()=>cards,({ids,missing})=>{
+    openDeck(ids,ids.length+'장을 불러왔습니다.'+(missing?' '+missing+'장은 카드 도감에 없어 빠졌습니다.':''));showDeck();
   });
   // The shortcut is only useful once the deck itself has scrolled away.
   new IntersectionObserver(([entry])=>{panelSeen=entry.isIntersecting;$('deck-bar').hidden=panelSeen||!deck.length;}).observe($('deck-slots'));

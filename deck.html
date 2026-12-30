@@ -39,6 +39,7 @@
 <div id="deck-body" class="deck-body" hidden>
 <section id="deck-panel" class="deck-panel" tabindex="-1" aria-labelledby="deck-title">
 <div class="deck-panel-head"><h2 id="deck-title">내 덱 <span id="deck-count"></span></h2><button type="button" id="deck-clear">비우기</button></div>
+<div class="deck-paste"><button type="button" id="deck-paste" aria-expanded="false" aria-controls="deck-paste-box">덱 코드 붙여넣기</button><div id="deck-paste-box" hidden><label for="deck-code-input">게임, 언탭, 디시 글에서 복사한 내용</label><textarea id="deck-code-input" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="덱 코드나 공유 링크"></textarea><button type="button" id="deck-code-load">불러오기</button></div></div>
 <ul id="deck-slots" class="deck-slots" aria-label="덱에 넣은 카드"></ul>
 <div id="deck-analysis" class="deck-analysis" hidden>
 <div class="deck-numbers"><p>평균 에너지 <strong id="deck-average"></strong></p><p id="deck-skills"></p></div>
@@ -59,7 +60,6 @@
 <button type="button" id="deck-more" hidden>더 보기</button>
 </section>
 <section id="deck-saved" class="deck-box" aria-labelledby="deck-saved-title"><h2 id="deck-saved-title" tabindex="-1">저장한 덱 <span id="deck-saved-count"></span></h2><p id="deck-saved-empty">덱은 30개까지 저장할 수 있고, 이 기기에만 남습니다.</p><ul id="deck-saved-list" class="deck-saved-list"></ul>
-<details id="deck-import"><summary>덱 코드로 불러오기</summary><label for="deck-code-input">게임이나 언탭에서 복사한 덱 코드</label><textarea id="deck-code-input" rows="4" spellcheck="false"></textarea><button type="button" id="deck-code-load">불러오기</button></details>
 </section>
 </div>
 </div>

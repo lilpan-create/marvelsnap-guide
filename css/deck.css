@@ -87,10 +87,6 @@
 .deck-saved-list li { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.5rem; margin-top:.6rem; }
 .deck-page .deck-saved-open { display:flex; align-items:center; justify-content:space-between; gap:.6rem; text-align:start; overflow-wrap:anywhere; }
 .deck-saved-open small { flex:none; font-size:.85rem; }
-#deck-import { margin-top:.9rem; }
-.deck-page #deck-import summary { width:fit-content; display:flex; align-items:center; }
-#deck-import label { margin:.7rem 0 .3rem; }
-.deck-page #deck-code-load { margin-top:.5rem; }
 .deck-credit { margin:1.4rem 0 .6rem; font-size:.88rem; line-height:1.6; color:var(--comic-muted); word-break:keep-all; }
 .deck-page .deck-credit a { color:inherit; font-weight:600; }
 
@@ -112,3 +108,9 @@
 @media(max-width:22.5rem) { .deck-energy { grid-template-columns:repeat(5,minmax(0,1fr)); } }
 
 .deck-page .deck-links { display:flex; justify-content:space-between; gap:1rem; margin:0; }
+
+/* Paste a deck code: one button, a text box when the clipboard cannot be read. */
+.deck-paste { margin:0 0 .8rem; }
+.deck-page #deck-paste { width:100%; }
+#deck-paste-box { display:grid; gap:.5rem; margin-top:.6rem; }
+.deck-page.my-decks #my-pasted { margin-bottom:.8rem; border-bottom:2px solid var(--comic-line); }

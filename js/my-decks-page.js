@@ -1,12 +1,13 @@
 import {parseCatalog,applySeries,selectCards} from './cards.js?v=dev';
 import {nameOf,sortDeck,synergyLinks,deckCode,deckHash} from './deck.js?v=dev';
 import {COLLECTION_KEY,seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,starterDecks,rootrecordDecks,searchDecks,latestWeek,nextCards,standIns} from './collection.js?v=dev';
+import {setupPaste} from './deck-paste.js?v=dev';
 import {reveal,revealSummaries} from './disclosures.js?v=dev';
 revealSummaries();
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node;};
 const button=(cls,txt,run)=>{const b=el('button',cls,txt);b.type='button';b.addEventListener('click',run);return b;};
-let cards=[],byId=new Map(),links=new Map(),decks=[],kinds=[],kind='',asked='',owned=new Set(),bySeries=new Map(),timer=0;
+let cards=[],byId=new Map(),links=new Map(),decks=[],kinds=[],kind='',asked='',owned=new Set(),pasted=null,bySeries=new Map(),timer=0;
 const shown=new Set();
 // A deck this many cards short is still worth finding.
 const NEAR=3;
@@ -72,7 +73,7 @@ function deckRow({deck,missing,grouped=false},shelf='',level='h4'){
   head.append(el(level,'my-deck-name',deck.name));if(deck.tier?.week===latestWeek(decks))head.append(el('span','my-tier','티어 '+deck.tier.rank));if(missing.length)head.append(el('span','my-gap',missing.length+'장 모자람'));
   li.append(head);
   if(deck.summary)li.append(el('p','my-deck-summary',deck.summary));
-  li.append(el('p','my-help',(deck.archetype&&!grouped?deck.archetype+' · ':'')+deck.source.author.replace(/^루트레코드 \((.+)\)$/,'$1')+' · '+deck.source.date.replaceAll('-','.')+(deck.tier?' · '+Number(deck.tier.week.slice(5,7))+'월 '+Number(deck.tier.week.slice(8))+'일 티어표':'')));
+  if(deck.source)li.append(el('p','my-help',(deck.archetype&&!grouped?deck.archetype+' · ':'')+deck.source.author.replace(/^루트레코드 \((.+)\)$/,'$1')+' · '+deck.source.date.replaceAll('-','.')+(deck.tier?' · '+Number(deck.tier.week.slice(5,7))+'월 '+Number(deck.tier.week.slice(8))+'일 티어표':'')));
   if(missing.length&&missing.length<=4){
     const gone=el('ul','my-missing');gone.setAttribute('aria-label','없는 카드');
     gone.append(...sortDeck(missing,cards).map(c=>{const item=el('li');item.append(el('span','my-cost',c.cost??''),el('span','',nameOf(c)));return item;}));
@@ -86,18 +87,20 @@ function deckRow({deck,missing,grouped=false},shelf='',level='h4'){
     const has=!owned.size||owned.has(c.id),item=el('li',has?'':'is-missing'),cost=el('span','my-cost',c.cost??'');
     item.append(cost,el('span','',nameOf(c)));if(!has)item.append(el('small','','없음'));list.append(item);
   }
-  const source=el('p','my-help'),a=el('a','',deck.source.title+' ↗');
-  a.href=deck.source.url;a.target='_blank';a.rel='noopener noreferrer';source.append(a,' '+deck.source.author+', '+deck.source.date.replaceAll('-','.'));
-  box.append(list,source);
+  box.append(list);
+  if(deck.source){
+    const source=el('p','my-help'),a=el('a','',deck.source.title+' ↗');
+    a.href=deck.source.url;a.target='_blank';a.rel='noopener noreferrer';source.append(a,' '+deck.source.author+', '+deck.source.date.replaceAll('-','.'));box.append(source);
+  }
   const view=button('','카드 보기',()=>{
     box.hidden=!box.hidden;view.setAttribute('aria-expanded',String(!box.hidden));
     if(box.hidden)shown.delete(key);else{shown.add(key);reveal(box);}
   });
-  view.setAttribute('aria-expanded',String(!box.hidden));view.setAttribute('aria-controls',box.id);view.setAttribute('aria-label',deck.name+' 카드 12장 보기');
+  view.setAttribute('aria-expanded',String(!box.hidden));view.setAttribute('aria-controls',box.id);view.setAttribute('aria-label',deck.name+' 카드 '+deck.cards.length+'장 보기');
   const actions=el('div','my-actions'),open=el('a','my-open','덱 열기');
   open.href='./deck.html?v=dev'+deckHash(sortDeck(deck.cards,cards).map(c=>c.id));open.setAttribute('aria-label',deck.name+' 덱 만들기에서 열기');
   const code=button('','코드 복사',()=>copyCode(deck));code.setAttribute('aria-label',deck.name+' 덱 코드 복사');
-  actions.append(view,open,code);li.append(actions,box);return li;
+  actions.append(view,open);if(deck.cards.length===12)actions.append(code);li.append(actions,box);return li;
 }
 function renderDecks(){
   $('my-kind-box').hidden=false;
@@ -146,7 +149,20 @@ function renderShelf(){
   $('rsl-list').replaceChildren(...rows.map(deck=>deckRow({deck,missing:owned.size?deck.cards.filter(id=>!owned.has(id)):[]},'rsl-','h3')));
 }
 function showShelf(){if(location.hash==='#rsl'&&!$('rsl').hidden){$('rsl-box').open=true;$('rsl').scrollIntoView({block:'start'});$('rsl').focus({preventScroll:true});}}
-function render(){renderCards();renderDecks();renderShelf();}
+function renderPasted(){
+  $('my-pasted').hidden=!pasted;if(!pasted)return $('my-pasted').replaceChildren();
+  const missing=owned.size?pasted.cards.filter(id=>!owned.has(id)):[],li=deckRow({deck:pasted,missing},'paste-','h3');
+  if(!owned.size)li.querySelector('.my-deck-head').after(el('p','my-help','위에서 가진 카드를 고르면 모자란 카드를 알려 드립니다.'));
+  else if(!missing.length)li.querySelector('.my-deck-head').append(el('span','my-tier','바로 가능'));
+  li.querySelector('.my-actions').append(button('','닫기',()=>{pasted=null;renderPasted();$('deck-paste').focus();}));
+  $('my-pasted').replaceChildren(li);
+}
+function usePasted({ids,missing}){
+  const set=new Set(ids),same=ids.length===12&&decks.find(d=>d.cards.every(id=>set.has(id)));
+  pasted=same||{id:'pasted',name:'붙여넣은 덱',cards:ids,summary:missing?missing+'장은 카드 도감에 없어 빠졌습니다.':''};
+  shown.add('paste-'+pasted.id);renderPasted();$('my-pasted').scrollIntoView({block:'center'});
+}
+function render(){renderCards();renderPasted();renderDecks();renderShelf();}
 function setup(){
   for(const c of cards){const key=seriesOf(c);if(!key)continue;if(!bySeries.has(key))bySeries.set(key,[]);bySeries.get(key).push(c);}
   bySeries=new Map([...bySeries].sort((a,b)=>a[0]-b[0]).map(([k,list])=>[k,sortDeck(list.map(c=>c.id),cards)]));
@@ -154,6 +170,7 @@ function setup(){
   const all=el('option','','전체');all.value='';$('my-kind').append(all,...kinds.map(k=>{const o=el('option','',k);o.value=k;return o;}));
   $('my-deck-query').addEventListener('input',e=>{asked=e.target.value.trim();renderDecks();});
   $('my-kind').addEventListener('change',e=>{kind=e.target.value;renderDecks();});
+  setupPaste(()=>cards,usePasted);
   $('my-clear').addEventListener('click',()=>change(new Set(),'내 카드를 비웠습니다.'));
   $('my-bar-open').addEventListener('click',()=>{$('my-results').focus({preventScroll:true});$('my-results').scrollIntoView({block:'start'});});
   addEventListener('storage',e=>{if(e.key===COLLECTION_KEY||e.key===null){owned=readCollection(e.newValue,cards);render();}});
