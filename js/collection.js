@@ -52,6 +52,11 @@ export function weekDecks(file,decks,cards){
   });
   return found;
 }
+// The weekly decks again, one group per week, newest first.
+export function weekShelves(decks){
+  const weeks=[...new Set(decks.map(d=>d.source.date))].sort().reverse();
+  return weeks.map(week=>({key:'week-'+week,title:Number(week.slice(5,7))+'월 '+Number(week.slice(8))+'일 티어표',decks:decks.filter(d=>d.source.date===week)}));
+}
 export function deckShelves(decks,archetypes=[]){
   const week=latestWeek(decks),rank=d=>d.tier?.week===week?d.tier.rank:9;
   const latest=list=>[...list].sort((a,b)=>rank(a)-rank(b)||b.source.date.localeCompare(a.source.date));
