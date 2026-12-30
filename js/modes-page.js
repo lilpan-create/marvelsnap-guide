@@ -1,4 +1,4 @@
-import {activeEvents,ddayLabel,eventState,seasonAt} from './calendar.js?v=dev';
+import {activeEvents,eventState,koreaDate,knownInstant,seasonAt,timeLeft} from './calendar.js?v=dev';
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node;};
 
@@ -13,7 +13,7 @@ function modeCard(mode,event){
   const head=el('header'),title=el('h2','',mode.name);
   title.id=mode.id+'-title';card.setAttribute('aria-labelledby',title.id);
   head.append(title,el('p','mode-en',mode.nameEn));
-  if(event)head.append(el('p','mode-now','진행 중 · '+ddayLabel(event)));
+  if(event)head.append(el('p','mode-now','진행 중 · '+timeLeft(event).label));
   const facts=el('dl','mode-facts');
   for(const f of mode.facts){const row=el('div');row.append(el('dt','',f.label),el('dd','',f.value));facts.append(row);}
   const tips=el('ul','mode-tips');for(const t of mode.tips)tips.append(el('li','',t));
@@ -23,6 +23,18 @@ function modeCard(mode,event){
   foot.append(links);
   card.append(head,el('p','mode-summary',mode.summary),facts,el('h3','','알아 두기'),tips,foot);
   return card;
+}
+// Everything on now, modes and mini events alike, before the full list.
+function showOn(events){
+  const on=activeEvents(events);if(!on.length)return;
+  $('mode-on-list').replaceChildren(...on.map(e=>{
+    const li=el('li'),a=el('a'),left=timeLeft(e);
+    a.href=e.mode?'#'+e.mode:'./?v=dev#season='+koreaDate(new Date(knownInstant(e.endsAt)));
+    const name=el('span','',e.title);name.append(el('small','',e.mode?'아래 요약 보기':e.kind+' · 캘린더에서 보기'));
+    const tag=el('strong','',left.label);if(left.soon)tag.dataset.soon='true';
+    a.append(name,tag);li.append(a);return li;
+  }));
+  $('mode-on').hidden=false;
 }
 function openHash(){
   const card=document.querySelector('.mode-card[id="'+CSS.escape(location.hash.slice(1))+'"]');
@@ -34,6 +46,7 @@ async function start(){
     const {modes}=await res.json();
     // Without the season file only the "on now" label is missing.
     let events=[];try{const s=await fetch('./data/season.json?v=dev');if(s.ok)events=seasonAt(await s.json()).events??[];}catch{}
+    showOn(events);
     const live=id=>events.find(e=>e.mode===id&&eventState(e)==='active');
     const ordered=orderModes(modes,events);
     $('mode-jumps').replaceChildren(...ordered.map(m=>{const a=el('a','',m.name);a.href='#'+m.id;if(live(m.id))a.dataset.live='true';return a;}));

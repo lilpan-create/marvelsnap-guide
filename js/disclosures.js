@@ -1,10 +1,10 @@
 // Folding state is scoped to the current page. Rendering a category again
 // must not lose the user's choices for the other categories.
-export function createFoldState() {
-  const closed = new Set();
+export function createFoldState(startsClosed = () => false) {
+  const chosen = new Map();
   return {
-    isClosed: key => closed.has(key),
-    setClosed(key, value) { if (value) closed.add(key); else closed.delete(key); }
+    isClosed: key => chosen.get(key) ?? startsClosed(key),
+    setClosed(key, value) { chosen.set(key, value); }
   };
 }
 

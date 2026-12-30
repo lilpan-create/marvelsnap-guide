@@ -86,3 +86,9 @@
 #page-guides .guide-rsl small { grid-row:2; font-size:13px; line-height:1.35; color:inherit; }
 #page-guides .guide-rsl > span { grid-column:2; grid-row:1 / span 2; font-size:22px; line-height:1; }
 :root[data-theme="light"] #page-guides .guide-jumps > a.guide-rsl { color:#14304F; background:#DCEBFB; border-color:#14304F; }
+
+/* Categories open on a tap anywhere in the heading; their guides sit one step in. */
+#page-guides .guide-group .group-heading { cursor:pointer; }
+#page-guides .guide-group .group-body { margin-inline-start:16px; }
+#page-guides[data-summary="hidden"] #results.grouped-results { gap:10px; }
+#page-guides .guide-group:has(.group-body:not([hidden])) { margin-bottom:10px; }

@@ -98,3 +98,10 @@ test('main controls have six distinct existing section targets and preserve all 
   assert.deepEqual(categories.map(c=>catalog.placements.filter(i=>i.category===c.id).length),[6,6,3,7,23,4,8,2]);
   assert.equal(catalog.guides.length,58); assert.equal(catalog.placements.length,59);
 });
+
+test('guide categories start closed and remember what was opened',()=>{
+  const state=createFoldState(key=>key.startsWith('category:'));
+  assert.equal(state.isClosed('category:beginner'),true); assert.equal(state.isClosed('guides'),false);
+  state.setClosed('category:beginner',false);
+  assert.equal(state.isClosed('category:beginner'),false); assert.equal(state.isClosed('category:economy'),true);
+});

@@ -34,3 +34,12 @@
 .mode-jumps a { touch-action:manipulation; }
 .mode-jumps a:active { transform:translate(2px,2px); }
 @media(hover:hover) and (pointer:fine) { .mode-jumps a:hover { border-color:var(--comic-blue); } }
+/* What is on now, soonest end first. */
+.mode-on { margin:0 0 1rem; padding:.7rem .9rem .2rem; background:var(--comic-surface); border:var(--comic-panel-border); border-radius:var(--comic-panel-radius); box-shadow:var(--comic-panel-shadow); }
+.mode-on h2 { margin:0 0 .2rem; color:var(--comic-ink); font:700 20px/1.25 var(--comic-title); }
+.mode-on ul { list-style:none; margin:0; padding:0; }
+.mode-on li + li { border-top:1px solid var(--comic-line); }
+:root .modes-page .mode-on a { min-height:52px; display:flex; align-items:center; justify-content:space-between; gap:.7rem; color:var(--comic-ink); text-decoration:none; font-weight:600; touch-action:manipulation; }
+.mode-on small { display:block; font-size:13px; font-weight:500; color:var(--comic-muted); }
+.mode-on strong { flex:none; padding:.2rem .5rem; font-size:.9rem; color:var(--comic-black); background:var(--comic-yellow); border-radius:4px; }
+.mode-on strong[data-soon] { color:var(--comic-white); background:var(--comic-red); }

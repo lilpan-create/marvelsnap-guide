@@ -147,9 +147,15 @@ export function ddayLabel(item, now=Date.now()) {
   const d=eventDDay(item,now);
   return d===null?'':d===0?'오늘 종료':'D-'+d;
 }
-export function eventProgress(item, now=Date.now()) {
-  const start=knownInstant(item.startsAt),end=knownInstant(item.endsAt);
-  return start===null || end===null || end<=start ? null : Math.max(0,Math.min(100,(now-start)/(end-start)*100));
+// One scale for every event: a full gauge is seven days or more left, so the
+// shortest gauge is always the one that ends first.
+const FULL=7*86400000;
+export function timeLeft(item, now=Date.now()) {
+  const end=knownInstant(item.endsAt);
+  if (end===null || now>=end) return null;
+  const left=end-now, soon=left<86400000, hours=Math.floor(left/3600000);
+  return {value:Math.min(100,left/FULL*100), soon,
+    label:!soon?ddayLabel(item,now):hours?hours+'시간 남음':Math.max(1,Math.floor(left/60000))+'분 남음'};
 }
 export function activeEvents(events, now=Date.now()) {
   return events.filter(item=>eventState(item,now)==='active')
