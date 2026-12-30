@@ -166,9 +166,9 @@ test('main events of one type never share a shade in any week, and labels stay r
  const css=readFileSync(new URL('../css/site.css',import.meta.url),'utf8');
  const lum=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);
  let count=0,ink='';
- for(const [,tone,shade,band,own] of css.matchAll(/#page-season \[data-tone="(\w+)"\](?:\[data-shade="(\d)"\])? \{ --band:(#\w{6});(?:--band-ink:([^;]+);)? \}/g)){
-  if(!shade)ink=own;const l=lum(band),text=(own??ink)==='white'?1:lum('#111111');
-  assert.ok((Math.max(l,text)+.05)/(Math.min(l,text)+.05)>=4.5,tone+(shade??0));count++;
+ for(const [,tone,shade,band,own] of css.matchAll(/#page-season \[data-tone="(\w+)"\](?:\[data-shade="(\d)"\])? \{ --band:(#\w{6});?(?:--band-ink:([^;]+);)? \}/g)){
+  if(!shade)ink=own;const l=lum(band),text=ink==='white'?1:lum(ink);
+  assert.ok((Math.max(l,text)+.05)/(Math.min(l,text)+.05)>=4.5,tone+(shade??0)+' '+band);count++;
  }
- assert.equal(count,9);
+ assert.equal(count,18);
 });
