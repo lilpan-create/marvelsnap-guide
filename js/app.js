@@ -2,7 +2,7 @@ import { homeSeason, newsRows, latestWeekly, latestNotice, activeMainEvent, shor
 import { categoryTitleIcon, guideTitleIcon, scheduleTitleIcon, serviceTitleIcon, withTitleIcon } from './title-icons.js?v=dev';
 import { pageRoute, seasonDateFromHash, tabRoute, turnDirection } from './navigation.js?v=dev';
 import { filterGuideResults, searchContext, searchRecovery } from './search.js?v=dev';
-import { monthWeeks, calendarDay, calendarRange, weekBands, eventShades, koreaDate, monthShift, knownInstant, eventState, ddayLabel, eventProgress, activeEvents, sortByEventState, dayCount, eventStatus, upcomingEvents, seasonAt } from './calendar.js?v=dev';
+import { monthWeeks, calendarDay, calendarRange, weekBands, eventShades, koreaDate, monthShift, knownInstant, eventState, ddayLabel, timeLeft, activeEvents, sortByEventState, dayCount, eventStatus, upcomingEvents, seasonAt } from './calendar.js?v=dev';
 import { guideDisplay } from './presentation.js?v=dev';
 import { scheduleTone } from './tones.js?v=dev';
 import { createFoldState, bindFold, bindDescription } from './disclosures.js?v=dev';
@@ -683,9 +683,10 @@ function renderUrgent(now=Date.now()) {
   burst.hidden=!active;
   if(active) {
     byId('home-event-name').textContent=active.title;
-    byId('home-event-date').textContent=ddayLabel(active,now);
+    const left=timeLeft(active,now).label;
+    byId('home-event-date').textContent=left.replace(' 남음','');
     burst.href='#season='+koreaDate(new Date(knownInstant(active.endsAt)));
-    burst.setAttribute('aria-label',active.title+' '+ddayLabel(active,now)+' · 종료일 캘린더 보기');
+    burst.setAttribute('aria-label',active.title+' '+left+' · 종료일 캘린더 보기');
     burst.title='등록된 일정 기준 · 실제 서버 운영 여부와 구분';
   }
   const list=make('ul','','home-urgent-list');
@@ -694,10 +695,11 @@ function renderUrgent(now=Date.now()) {
     const a=make('a',item.title);
     a.href='#season='+koreaDate(new Date(knownInstant(item.endsAt)));
     a.append(make('small',koreaTime(item.endsAt)+' KST 종료'));
-    const label=make('span',ddayLabel(item,now),'comic-dday');
+    const left=timeLeft(item,now),label=make('span',left.label,'comic-dday');
+    row.dataset.soon=String(left.soon);
     const progress=make('progress','','urgent-track');
-    progress.max=100; progress.value=eventProgress(item,now);
-    progress.setAttribute('aria-label',item.title+' 기간 진행률');
+    progress.max=100; progress.value=left.value;
+    progress.setAttribute('aria-label',item.title+' 남은 시간, 7일 기준');
     row.append(a,label,progress); list.append(row);
   }
   byId('home-urgent-content').replaceChildren(list.children.length?list:make('p','확인된 진행 중 일정이 없습니다.'));
@@ -725,7 +727,7 @@ function renderSeasonToday(now=Date.now()) {
       const at=item.startsAt??item.endsAt;
       const when=active?koreaTime(item.endsAt).slice(5)+'까지':at?koreaTime(at).slice(5)+(item.startsAt?' 시작':' 종료'):sourceDate(item.startDate).slice(5);
       button.append(make('strong',item.title),make('small',when+(item.forecast?' · 예상':'')));
-      if(active)button.append(make('span',ddayLabel(item,now),'today-dday'));
+      if(active)button.append(make('span',timeLeft(item,now).label,'today-dday'));
       button.addEventListener('click',()=>calendarController?.showEvent(item));
       li.append(button);
       if(item.mode){const link=make('a','모드 요약 ›');link.href='./modes.html?v=dev#'+item.mode;link.setAttribute('aria-label',item.title+' 모드 요약');li.append(link);}

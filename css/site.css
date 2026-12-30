@@ -1836,6 +1836,9 @@ body { line-height: 1.6; }
 #page-home .urgent-track::-webkit-progress-bar { background:var(--comic-surface); }
 #page-home .urgent-track::-webkit-progress-value { background:var(--comic-yellow); }
 #page-home .urgent-track::-moz-progress-bar { background:var(--comic-yellow); }
+#page-home .urgent-item[data-soon="true"] .urgent-track::-webkit-progress-value { background:var(--comic-red); }
+#page-home .urgent-item[data-soon="true"] .urgent-track::-moz-progress-bar { background:var(--comic-red); }
+#page-home .urgent-item[data-soon="false"] .comic-dday { color:var(--comic-black); background:var(--comic-yellow); }
 #page-home .home-week-days { display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-bottom:12px; }
 #page-home .home-week-day { border:2px solid var(--comic-line);border-radius:4px;min-height:58px;min-width:0;padding:5px 0;background:var(--comic-surface);color:var(--comic-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1; }
 #page-home .home-week-day small { font-size:13px;color:inherit; }
