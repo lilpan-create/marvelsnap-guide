@@ -69,3 +69,19 @@
 @media(min-width:900px) { .my-decks .my-quick { display:none; } }
 
 .my-deck > .my-deck-warning { margin-top:.4rem; padding:.45rem .6rem; border-inline-start:4px solid var(--comic-red); background:var(--comic-surface); font-weight:600; line-height:1.45; word-break:keep-all; }
+
+/* Archetypes: four to a row, with the chosen one's decks under its row. */
+.kind-grid { overflow-anchor:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin-top:.5rem; }
+.my-decks .kind-tile { display:flex; flex-direction:column; min-width:0; padding:0 0 5px; overflow:hidden; text-align:center; touch-action:manipulation; }
+.my-decks .kind-tile[aria-expanded="true"] { color:#111; background:var(--comic-yellow); }
+.kind-tile[aria-expanded="true"] .kind-count { color:#111; }
+.my-decks .kind-tile.is-wide { grid-column:span 2; justify-content:center; padding:5px; }
+.is-wide .kind-name { flex:none; font-size:1rem; }
+.kind-art { display:grid; place-items:center; padding:3px 0; background:#FFF9EC; border-bottom:2px solid var(--comic-line); }
+.kind-art::before { content:""; width:min(84%,56px); aspect-ratio:1; background:url("../assets/archetypes.webp?v=dev") calc(var(--at) * 100% / 17) 0 / 1800% 100% no-repeat; }
+:root:not([data-theme="light"]) .kind-art { filter:brightness(.82); }
+.kind-name { display:grid; align-content:center; flex:1; padding:4px 1px 1px; font-size:clamp(.72rem,3.4vw,.95rem); font-weight:700; line-height:1.15; letter-spacing:-.03em; }
+.kind-count { color:var(--comic-muted); font-size:.8rem; font-weight:600; }
+.kind-panel { grid-column:1 / -1; min-width:0; padding:.2rem .7rem .7rem; border:2px solid var(--comic-line); border-radius:6px; background:var(--comic-paper); }
+.my-decks .kind-panel h3 { margin:.5rem 0; }
+.my-decks .kind-close { width:100%; }

@@ -2,12 +2,13 @@ import {parseCatalog,applySeries,selectCards} from './cards.js?v=dev';
 import {nameOf,sortDeck,synergyLinks,deckCode,deckHash} from './deck.js?v=dev';
 import {COLLECTION_KEY,seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,starterDecks,championDecks,rootrecordDecks,searchDecks,latestWeek,weekDecks,nextCards,standIns} from './collection.js?v=dev';
 import {setupPaste} from './deck-paste.js?v=dev';
+import {archetypeGrid} from './archetype-grid.js?v=dev';
 import {reveal,revealSummaries} from './disclosures.js?v=dev';
 revealSummaries();
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node;};
 const button=(cls,txt,run)=>{const b=el('button',cls,txt);b.type='button';b.addEventListener('click',run);return b;};
-let cards=[],byId=new Map(),links=new Map(),decks=[],kinds=[],kind='',asked='',owned=new Set(),pasted=null,bySeries=new Map(),timer=0;
+let cards=[],byId=new Map(),links=new Map(),decks=[],kinds=[],kind='',openKind='',asked='',owned=new Set(),pasted=null,bySeries=new Map(),timer=0;
 const shown=new Set();
 // A deck this many cards short is still worth finding.
 const NEAR=3;
@@ -126,13 +127,14 @@ function renderDecks(){
     const shelf=({key,title,decks:rows})=>{
       const box=el('details','my-far my-shelf'),list=el('ul','my-decks-list');box.dataset.key=key;box.open=opened.has(key);if(key==='starter')box.id='starter-decks';
       // Two hundred decks are too many to draw at once; each group fills when opened.
-      const flat=key==='starter'||key==='champion',fill=()=>{if(!list.children.length)list.append(...rows.map(deck=>deckRow({deck,missing:[],grouped:!flat},flat?key+'-':'','h3')));};
+      const fill=()=>{if(!list.children.length)list.append(...rows.map(deck=>deckRow({deck,missing:[]},key+'-','h3')));};
       const sum=el('summary','',title+' ');sum.append(el('span','my-kind-count',rows.length+'개'));
       // Filled before it opens, so the unfold has its full height.
       sum.addEventListener('click',fill);box.append(sum,list);if(box.open)fill();return box;
     };
     $('my-kind-box').hidden=true;
-    $('my-list').replaceChildren(shelf({key:'starter',title:'4·5풀 카드 없는 덱',decks:starterDecks(decks)}),shelf({key:'champion',title:'대회 우승 덱',decks:championDecks(decks)}),el('h3','','아키타입별'),...deckShelves(decks,kinds).map(shelf));
+    $('my-list').replaceChildren(shelf({key:'starter',title:'4·5풀 카드 없는 덱',decks:starterDecks(decks)}),shelf({key:'champion',title:'대회 우승 덱',decks:championDecks(decks)}),el('h3','','아키타입별'),
+      archetypeGrid(deckShelves(decks,kinds),deck=>deckRow({deck,missing:[],grouped:true},'','h4'),openKind,key=>{openKind=key;}));
     return;
   }
   $('my-results-title').textContent='만들 수 있는 덱';
