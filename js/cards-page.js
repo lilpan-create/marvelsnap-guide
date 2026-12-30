@@ -12,6 +12,7 @@ const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.clas
 const maxSize=8*1024*1024;
 let published={cards:[]},active=published,local=false,page=1;
 let requestId=0,saved=false,focusId='',starting=true;
+$('book-filter-panel').open = !matchMedia('(max-width: 600px)').matches;
 function error(message){$('book-error').textContent=message;$('book-error').hidden=!message;}
 function status(message){$('book-status').textContent=message;$('book-status').hidden=!message;}
 function fillOptions(){
@@ -82,6 +83,7 @@ function renderCard(c){
   if(c.nameKo&&c.nameEn)names.append(el('p','book-en',c.nameEn));
   heading.append(stat('에너지',c.cost,'book-cost'),names,c.type==='skill'?el('strong','book-skill-mark',TYPE_LABELS.skill):stat('파워',c.power,'book-power'));
   card.append(heading);if(c.effectSummary)card.append(el('p','book-effect',c.effectSummary));
+  else if(!local)card.append(el('p','book-effect book-unverified','효과 요약 미등록'));
   const origin=[...(c.acquisition.length?c.acquisition:[c.series]),c.releasedDate&&c.releasedDate.replaceAll('-','.')+' 출시'].filter(Boolean);
   if(origin.length)card.append(el('div','book-series',origin.join(' · ')));
   const own=[...c.keywords,...c.abilities];
@@ -108,6 +110,8 @@ function render(){
   for(const button of $('book-types').children)button.setAttribute('aria-pressed',String((chosen.type?.[0]??'')===button.dataset.type));
   const picked=keys.filter(k=>k!=='type').flatMap(k=>(chosen[k]??[]).map(v=>[k,v])),extra=picked.filter(([k])=>k!=='energy'&&k!=='acquisition').length;
   $('book-more-count').textContent=extra?' '+extra+'개 적용':'';
+  const filterCount=picked.length+(chosen.type?.length??0);
+  $('book-filter-count').textContent=filterCount?' '+filterCount+'개 적용':'';
   $('book-chosen').hidden=!picked.length;
   $('book-chosen').replaceChildren(...picked.map(([k,v])=>{
     const li=el('li'),off=el('button','',(numbered(k,v)?FACETS[k]+' ':'')+facetLabel(k,v)+' ×');

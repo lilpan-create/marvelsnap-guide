@@ -228,6 +228,8 @@ class Validator:
             self.date(row.get("verifiedAt", MISSING), p + ".verifiedAt", nullable=status != "link-verified")
             self.string(row.get("freshness"), p + ".freshness")
             self.string(row.get("freshnessNote"), p + ".freshnessNote")
+            if "freshnessWarning" in row:
+                self.string(row["freshnessWarning"], p + ".freshnessWarning")
         pairs = set()
         for i, row in enumerate(placements):
             p = f"{path}.placements[{i}]"

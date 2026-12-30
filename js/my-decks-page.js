@@ -110,8 +110,8 @@ function renderDecks(){
   $('my-bar-count').textContent=deckGaps(decks,owned).filter(g=>!g.missing.length).length+'개';$('my-bar').hidden=!owned.size;
   const next=nextCards(deckGaps(decks,owned));$('my-next').hidden=!owned.size||!next.length;
   $('my-next-list').replaceChildren(...next.map(({id,decks:list})=>{
-    const c=byId.get(id),li=el('li'),body=el('div','deck-row-body'),cost=el('span','deck-cost',c.cost??''),add=button('deck-toggle','있음',()=>toggle(id));
-    cost.setAttribute('aria-hidden','true');add.setAttribute('aria-label',nameOf(c)+' 있음으로 표시');
+    const c=byId.get(id),li=el('li'),body=el('div','deck-row-body'),cost=el('span','deck-cost',c.cost??''),add=button('deck-toggle','보유 추가',()=>toggle(id));
+    cost.setAttribute('aria-hidden','true');add.setAttribute('aria-label',nameOf(c)+' 보유 카드로 추가');
     body.append(el('strong','',nameOf(c)),el('small','','시리즈 '+seriesOf(c)),el('p','',list.map(d=>d.name).join(', ')+' 완성'));li.append(cost,body,add);return li;
   }));
   if(!owned.size&&asked){
@@ -172,6 +172,12 @@ function setup(){
   $('my-deck-query').addEventListener('input',e=>{asked=e.target.value.trim();renderDecks();});
   $('my-kind').addEventListener('change',e=>{kind=e.target.value;renderDecks();});
   setupPaste(()=>cards,usePasted);
+  const fold=$('my-card-fold'),options=$('my-card-options');
+  const setCardFold=closed=>{options.hidden=closed;fold.setAttribute('aria-expanded',String(!closed));fold.textContent=closed?'펼치기':'접기';};
+  setCardFold(matchMedia('(max-width: 899px)').matches && owned.size>0);
+  fold.addEventListener('click',()=>setCardFold(!options.hidden));
+  $('my-quick-search').addEventListener('click',()=>{$('my-deck-query').focus({preventScroll:true});$('my-results').scrollIntoView({block:'start'});});
+  $('my-quick-paste').addEventListener('click',()=>{$('my-results').scrollIntoView({block:'start'});$('deck-paste').focus({preventScroll:true});if($('deck-paste-box').hidden)$('deck-paste').click();else $('deck-code-input').focus();});
   $('my-clear').addEventListener('click',()=>change(new Set(),'내 카드를 비웠습니다.'));
   $('my-bar-open').addEventListener('click',()=>{$('my-results').focus({preventScroll:true});$('my-results').scrollIntoView({block:'start'});});
   addEventListener('storage',e=>{if(e.key===COLLECTION_KEY||e.key===null){owned=readCollection(e.newValue,cards);render();}});

@@ -114,3 +114,6 @@
 .deck-page #deck-paste { width:100%; }
 #deck-paste-box { display:grid; gap:.5rem; margin-top:.6rem; }
 .deck-page.my-decks #my-pasted { margin-bottom:.8rem; border-bottom:2px solid var(--comic-line); }
+
+.deck-page #deck-full-note { color:var(--comic-ink); border-inline-start:4px solid var(--comic-red); padding-inline-start:.5rem; }
+@media(max-width:600px) { .deck-page .deck-energy { grid-template-columns:repeat(5,minmax(0,1fr)); } }
