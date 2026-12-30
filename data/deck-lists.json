@@ -961,7 +961,21 @@
    "date": "2026-11-25",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=661956"
   },
-  {"id": "lilpan-2026-12-30", "title": "lilpan 덱", "author": "lilpan", "date": "2026-12-30"}
+  {"id": "lilpan-2026-12-30", "title": "lilpan 덱", "author": "lilpan", "date": "2026-12-30"},
+  {
+   "id": "lilpan-low1",
+   "title": "1풀 위주 저컬렙 덱",
+   "author": "lilpan",
+   "date": "2026-12-31",
+   "shelf": "low1"
+  },
+  {
+   "id": "lilpan-low2",
+   "title": "2풀 위주 저컬렙 덱",
+   "author": "lilpan",
+   "date": "2026-12-31",
+   "shelf": "low2"
+  }
  ],
  "decks": [
   {
@@ -2913,6 +2927,110 @@
    "summary": "바스트와 발키리로 파워를 3에 맞추고 세레브로와 미스틱으로 강화한다.",
    "source": "lilpan-2026-12-30",
    "cards": ["Nightcrawler", "Bast", "SpiderHam", "GrandMaster", "Sentinel", "ScarletWitch", "MobiusMMobius", "Mystique", "Cerebro", "Cosmo", "Frigga", "Valkyrie"]
+  },
+  {
+   "id": "lilpan-low1-1",
+   "name": "1풀 출현",
+   "archetype": "출현 콤보",
+   "summary": "아이언하트와 울프스베인으로 구역을 채우고 화이트 타이거의 출현을 오딘으로 다시 터뜨린다.",
+   "source": "lilpan-low1",
+   "cards": ["AntMan", "Gamora", "Groot", "Hawkeye", "Ironheart", "JessicaJones", "Medusa", "Nightcrawler", "Odin", "Starlord", "WhiteTiger", "Wolfsbane"]
+  },
+  {
+   "id": "lilpan-low1-2",
+   "name": "카자르 울트론",
+   "archetype": "버프",
+   "summary": "저비용 카드를 깔고 울트론의 드론까지 카자르로 한꺼번에 강화한다.",
+   "source": "lilpan-low1",
+   "cards": ["Angela", "AntMan", "Bishop", "Hawkeye", "IronMan", "JessicaJones", "KaZar", "Nightcrawler", "Sentinel", "SquirrelGirl", "Ultron", "Wolfsbane"]
+  },
+  {
+   "id": "lilpan-low1-3",
+   "name": "1풀 지속",
+   "archetype": "지속",
+   "summary": "아이언맨과 미스터 판타스틱으로 구역을 키우고 스펙트럼으로 지속 카드를 한 번에 강화한다.",
+   "source": "lilpan-low1",
+   "cards": ["AntMan", "CaptainAmerica", "Colossus", "Hawkeye", "IronMan", "KaZar", "Medusa", "MrFantastic", "Nightcrawler", "Punisher", "Spectrum", "SquirrelGirl"]
+  },
+  {
+   "id": "lilpan-low1-4",
+   "name": "블랙팬서 출현",
+   "archetype": "출현 콤보",
+   "summary": "나키아로 손패를 키우고 블랙팬서와 화이트 타이거를 낸 뒤 오딘으로 다시 발동한다.",
+   "source": "lilpan-low1",
+   "cards": ["AmericaChavez", "BlackPanther", "Drax", "Elektra", "Ironheart", "Medusa", "Nakia", "Odin", "ScarletWitch", "Starlord", "WhiteTiger", "Wolfsbane"]
+  },
+  {
+   "id": "lilpan-low1-5",
+   "name": "저컬렙 파괴",
+   "archetype": "파괴",
+   "summary": "데드풀과 울버린을 반복해서 파괴하고 데스와 널로 마무리한다.",
+   "source": "lilpan-low1",
+   "cards": ["Carnage", "Deadpool", "Death", "Deathlok", "Hulkbuster", "Killmonger", "Knull", "NicoMinoru", "Nova", "Venom", "Wolverine", "X23"]
+  },
+  {
+   "id": "lilpan-low2-1",
+   "name": "카자르 위니",
+   "archetype": "버프",
+   "summary": "1비용 카드를 여러 장 깔고 카자르와 블루 마블로 한꺼번에 강화한다.",
+   "source": "lilpan-low2",
+   "cards": ["AmericaChavez", "Angela", "AntMan", "Bishop", "Blade", "BlueMarvel", "Elektra", "KaZar", "Nightcrawler", "RocketRaccoon", "SquirrelGirl", "StrongGuy"]
+  },
+  {
+   "id": "lilpan-low2-2",
+   "name": "클로 지속",
+   "archetype": "지속",
+   "summary": "클로와 미스터 판타스틱, 오메가 레드로 옆 구역을 키우고 스펙트럼으로 강화한다.",
+   "source": "lilpan-low2",
+   "cards": ["AmericaChavez", "AntMan", "Armor", "CaptainAmerica", "Colossus", "IronMan", "Klaw", "Lizard", "MrFantastic", "Mystique", "OmegaRed", "Spectrum"]
+  },
+  {
+   "id": "lilpan-low2-3",
+   "name": "벌처 이동",
+   "archetype": "이동",
+   "summary": "벌처와 멀티플맨을 옮겨 키우고 헤임달로 한꺼번에 이동시킨다.",
+   "source": "lilpan-low2",
+   "cards": ["AmericaChavez", "Cloak", "DoctorStrange", "Forge", "Heimdall", "Hulkbuster", "IronFist", "Kraven", "MultipleMan", "Nightcrawler", "Vision", "Vulture"]
+  },
+  {
+   "id": "lilpan-low2-4",
+   "name": "타노스 블루 마블",
+   "archetype": "탕노스·타노스",
+   "summary": "스톤과 브루드로 구역을 채우고 블루 마블로 한꺼번에 강화한다.",
+   "source": "lilpan-low2",
+   "cards": ["Armor", "Bishop", "BlueMarvel", "Brood", "Dazzler", "Enchantress", "MoleMan", "Nakia", "OmegaRed", "StrangeSupreme", "Thanos", "Wolfsbane"]
+  },
+  {
+   "id": "lilpan-low2-5",
+   "name": "갬빗 & 샹치 파괴",
+   "archetype": "파괴",
+   "summary": "데드풀과 울버린, 벤 삼촌을 카니지와 베놈으로 파괴하고 매그니토나 닥터 둠 둠스데이로 마무리한다.",
+   "source": "lilpan-low2",
+   "cards": ["Angel", "Attuma", "Carnage", "Deadpool", "DrDoomDoomsday", "GambitAndShangChi", "GreenGoblin", "Magneto", "SpiderMan", "UncleBen", "Venom", "Wolverine"]
+  },
+  {
+   "id": "lilpan-low2-6",
+   "name": "웡 좀비",
+   "archetype": "좀비",
+   "summary": "웡과 그랜드 마스터로 좀비 카드의 출현을 반복해 무리를 늘리고 좀비 자이언트맨으로 마무리한다.",
+   "source": "lilpan-low2",
+   "cards": ["AbsorbingMan", "GrandMaster", "KittyPryde", "Magik", "TheHunger", "Venus", "Wong", "ZombieBlade", "ZombieGiantMan", "ZombieMisterFantastic", "ZombieNova", "ZombieSentry"]
+  },
+  {
+   "id": "lilpan-low2-7",
+   "name": "웡 화이트 타이거",
+   "archetype": "출현 콤보",
+   "summary": "웡이 있는 구역에서 화이트 타이거를 반복하고 오딘으로 다시 터뜨린다.",
+   "source": "lilpan-low2",
+   "cards": ["AmericaChavez", "Cable", "Hawkeye", "IronMan", "Ironheart", "Medusa", "Morph", "Odin", "Quicksilver", "WhiteTiger", "Wolfsbane", "Wong"]
+  },
+  {
+   "id": "lilpan-low2-8",
+   "name": "키티 미라클",
+   "archetype": "버프",
+   "summary": "키티 프라이드와 세라로 카드를 여러 장 내며 안젤라와 비숍을 키운다.",
+   "source": "lilpan-low2",
+   "cards": ["Angela", "Bishop", "Enchantress", "JeffTheBabyDolphin", "Killmonger", "KittyPryde", "Lizard", "Nova", "ScarletWitch", "Sera", "ShangChi", "Wolfsbane"]
   }
  ]
 }

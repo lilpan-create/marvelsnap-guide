@@ -1,6 +1,6 @@
 import {parseCatalog,applySeries,selectCards} from './cards.js?v=dev';
 import {nameOf,sortDeck,synergyLinks,deckCode,deckHash} from './deck.js?v=dev';
-import {COLLECTION_KEY,seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,starterDecks,championDecks,rootrecordDecks,searchDecks,latestWeek,weekDecks,weekShelves,WEEK_KIND,nextCards,standIns} from './collection.js?v=dev';
+import {COLLECTION_KEY,seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,starterDecks,lowDecks,championDecks,rootrecordDecks,searchDecks,latestWeek,weekDecks,weekShelves,WEEK_KIND,nextCards,standIns} from './collection.js?v=dev';
 import {setupPaste} from './deck-paste.js?v=dev';
 import {archetypeGrid} from './archetype-grid.js?v=dev';
 import {reveal,revealSummaries} from './disclosures.js?v=dev';
@@ -76,6 +76,8 @@ function deckRow({deck,missing,grouped=false},shelf='',level='h4'){
   if(deck.warning){const p=el('p','my-deck-warning',deck.warning);p.setAttribute('role','alert');li.append(p);}
   if(deck.summary)li.append(el('p','my-deck-summary',deck.summary));
   if(deck.source)li.append(el('p','my-help',deck.source.shelf==='week'?deck.source.title+' · '+deck.source.author:(deck.archetype&&!grouped?deck.archetype+' · ':'')+(deck.source.shelf==='champion'?deck.source.title+' · ':'')+deck.source.author.replace(/^루트레코드 \((.+)\)$/,'$1')+' · '+deck.source.date.replaceAll('-','.')+(deck.tier?' · '+Number(deck.tier.week.slice(5,7))+'월 '+Number(deck.tier.week.slice(8))+'일 티어표':'')));
+  // A low-collection deck may still hold cards from codes or attendance, so name the rare ones.
+  if(deck.source?.shelf?.startsWith('low')){const rare=sortDeck(deck.cards,cards).filter(c=>seriesOf(c)>3);if(rare.length)li.append(el('p','my-help','4·5풀 카드 '+rare.length+'장: '+rare.map(nameOf).join(', ')));}
   if(missing.length&&missing.length<=4){
     const gone=el('ul','my-missing');gone.setAttribute('aria-label','없는 카드');
     gone.append(...sortDeck(missing,cards).map(c=>{const item=el('li');item.append(el('span','my-cost',c.cost??''),el('span','',nameOf(c)));return item;}));
@@ -136,7 +138,7 @@ function renderDecks(){
       if(key===WEEK_KIND)return weekShelves(rows).map(week=>shelf(week,'h4'));
       const list=el('ul','my-decks-list');list.append(...rows.map(deck=>deckRow({deck,missing:[],grouped:true})));return [list];
     };
-    $('my-list').replaceChildren(shelf({key:'starter',title:'4·5풀 카드 없는 덱',decks:starterDecks(decks)}),shelf({key:'champion',title:'대회 우승 덱',decks:championDecks(decks)}),el('h3','','아키타입별'),
+    $('my-list').replaceChildren(...[1,2].map(n=>shelf({key:'low'+n,title:n+'풀 위주 저컬렙 덱',decks:lowDecks(decks,n)})),shelf({key:'starter',title:'4·5풀 카드 없는 덱',decks:starterDecks(decks)}),shelf({key:'champion',title:'대회 우승 덱',decks:championDecks(decks)}),el('h3','','아키타입별'),
       archetypeGrid(tiles,fill,openKind,key=>{openKind=key;}));
     return;
   }
