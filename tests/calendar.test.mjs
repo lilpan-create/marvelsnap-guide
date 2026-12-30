@@ -1,7 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {calendarRange,calendarMonths,monthDays,eventsOnDay,calendarDay,monthWeeks,weekBands,koreaDate} from '../js/calendar.js';
+import {scheduleTone} from '../js/tones.js';
+import {calendarRange,calendarMonths,monthDays,eventsOnDay,calendarDay,monthWeeks,weekBands,eventShades,koreaDate} from '../js/calendar.js';
 const season=JSON.parse(readFileSync(new URL('../data/season.json',import.meta.url)));
 const events=season.events;
 const item=id=>events.find(e=>e.id===id);
@@ -153,4 +154,21 @@ test('V.225 season calendar uses scoped A concept surfaces without overriding se
  assert.match(css,/#season \.schedule-row\[data-tone\] \{ border-inline-start:3px solid var\(--tone-accent\)/);
  assert.match(css,/#season \.calendar-day \{ min-height:44px/);
  assert.doesNotMatch(css,/\.calendar-event-band\s*\{|\.calendar-week\s*\{|overflow:\s*hidden|text-overflow|line-clamp/);
+});
+
+test('main events of one type never share a shade in any week, and labels stay readable',()=>{
+ const shades=eventShades(season.events,season.mainEventIds);
+ for(const month of calendarMonths(season.events))for(const week of monthWeeks(month)){
+  const seen=weekBands(season.events,week,season.mainEventIds).map(b=>scheduleTone(b.item.kind)+shades.get(b.item.id));
+  assert.equal(new Set(seen).size,seen.length);
+ }
+ assert.deepEqual([...eventShades([{id:'a',kind:'대회'},{id:'b',kind:'상점'},{id:'c',kind:'대회'}],['a','b','c','gone'])],[['a','0'],['b','0'],['c','1']]);
+ const css=readFileSync(new URL('../css/site.css',import.meta.url),'utf8');
+ const lum=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);
+ let count=0,ink='';
+ for(const [,tone,shade,band,own] of css.matchAll(/#page-season \[data-tone="(\w+)"\](?:\[data-shade="(\d)"\])? \{ --band:(#\w{6});?(?:--band-ink:([^;]+);)? \}/g)){
+  if(!shade)ink=own;const l=lum(band),text=ink==='white'?1:lum(ink);
+  assert.ok((Math.max(l,text)+.05)/(Math.min(l,text)+.05)>=4.5,tone+(shade??0)+' '+band);count++;
+ }
+ assert.equal(count,18);
 });

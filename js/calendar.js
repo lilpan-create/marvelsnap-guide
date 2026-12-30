@@ -87,6 +87,19 @@ export function weekBands(events, week, mainIds, tone = '') {
   });
 }
 
+// Main events of one type get their own shade, in registered order, so that
+// neighbouring stripes never share a color. The hue family still tells the type.
+export function eventShades(events, mainIds) {
+  const kinds=new Map(events.map(e=>[e.id,scheduleTone(e.kind)])), used={}, shades=new Map();
+  for (const id of mainIds) {
+    const tone=kinds.get(id);
+    if (!tone) continue;
+    used[tone]=(used[tone]??-1)+1;
+    shades.set(id,String(used[tone]%3));
+  }
+  return shades;
+}
+
 // KST civil-day arithmetic uses UTC only to number civil dates, never to
 // infer missing event instants or use the device's local timezone.
 export function dateNumber(day) {
