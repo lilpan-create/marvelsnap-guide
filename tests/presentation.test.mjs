@@ -323,7 +323,7 @@ test('B comic guide library preserves scoped panels, semantic category colors an
 });
 
 test('every page has an icon, a description and a share preview that exists',()=>{
- const site='https://snapguide-kr.netlify.app/';
+ const site='https://snapguide-kr.pages.dev/';
  for(const file of ['index.html','cards.html','deck.html','currency.html','meta.html','ota.html','patch-notes.html','modes.html','my-decks.html','move.html']){
   const page=readFileSync(new URL('../'+file,import.meta.url),'utf8');
   assert.match(page,/<meta name="description" content="[^"]{10,}">/,file);

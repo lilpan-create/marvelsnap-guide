@@ -1,4 +1,4 @@
-# Main address: https://snapguide-kr.netlify.app
+# Old address: https://snapguide-kr.netlify.app (main is https://snapguide-kr.pages.dev)
 # The same checks and version stamp as the GitHub Pages workflow.
 [build]
   command = "python3 scripts/validate_data.py && node --test tests/*.mjs && python3 scripts/stamp_version.py"
@@ -7,7 +7,6 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# The old address compares versions before it sends anyone here.
 [[headers]]
   for = "/VERSION"
   [headers.values]
