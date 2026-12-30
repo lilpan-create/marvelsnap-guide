@@ -157,3 +157,12 @@ test('every public counter names another catalog card and says how it works',()=
  // A card that only blocks reveal effects cannot counter a card without one.
  for(const [name,word] of [['고스트','턴 종료'],['슈퍼 어댑토이드','활성화']])for(const c of cards)if(c.counter.includes(name+': '))assert.ok(c.effectSummary.includes(word),c.id);
 });
+
+test('art links follow the card page addresses of SnapComplete',async()=>{
+ const {artUrl}=await import('../js/cards.js'),{cards}=JSON.parse(read('data/cards.json')),url=id=>artUrl(cards.find(c=>c.id===id)).split('/cards/')[1];
+ // Checked against the site's own list on 2026-12-30.
+ for(const [id,slug] of Object.entries({Modok:'m-o-d-o-k',MBaku:'mbaku',Arana:'arana',Herbie:'h-e-r-b-i-e',USAgent:'u-s-agent',KnightsVow:'knights-vow',JJonahJameson:'j-jonah-jameson',MobiusMMobius:'mobius-m-mobius',DraxAvatarOfLife:'drax-avatar-of-life',JeffTheBabyDolphin:'jeff-the-baby-dolphin',GambitAndShangChi:'gambit-shang-chi-doomsday',DrDoom:'doctor-doom',X23:'x-23',ThePhoenixForce:'phoenix-force',AntiPolarMagneto:'anti-polar-magneto'}))assert.equal(url(id),slug);
+ const all=cards.map(artUrl);assert.equal(new Set(all).size,cards.length);assert.ok(all.every(u=>/\/cards\/[a-z0-9]+(-[a-z0-9]+)*$/.test(u)));
+ assert.equal(artUrl({nameEn:''}),'');
+ assert.doesNotMatch(read('js/cards-page.js'),/createElement\('img'\)|el\('img'/);
+});

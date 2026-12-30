@@ -157,3 +157,11 @@ export function synergyRows(text,cards){
     return {reason:line.slice(0,at),names:line.slice(at+2).split(', ').map(name=>({name,id:ids.get(name)??''}))};
   });
 }
+
+// Card art stays on SnapComplete; the catalog only links to the card's page.
+// Its addresses are the English name in lower case with dashes, and a stop
+// between letters counts as a dash (M.O.D.O.K. is m-o-d-o-k).
+export function artUrl(card){
+  const slug=(card.nameEn??'').normalize('NFD').replace(/[\u0300-\u036f'\u2019]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  return slug?'https://snapcomplete.com/cards/'+slug:'';
+}

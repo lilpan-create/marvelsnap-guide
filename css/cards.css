@@ -189,10 +189,10 @@
 .book-sort-row label { flex:0 1 11rem; }
 .book-page .book-list { gap:1rem; margin-block:.8rem 1.4rem; grid-template-columns:repeat(auto-fill,minmax(min(100%,18.5rem),1fr)); }
 .book-page .book-card-title { align-items:center; }
-.book-page .book-name h2 { font-size:1.3rem; font-weight:400; line-height:1.2; }
+.book-page .book-name h2 { font-size:1.3rem; font-weight:600; line-height:1.2; }
 .book-page .book-stat { border:2px solid var(--book-line); padding:.15rem; }
 .book-page .book-stat small { font-size:.75rem; color:inherit; }
-.book-page .book-stat strong { font-size:1.55rem; line-height:1.2; font-weight:400; }
+.book-page .book-stat strong { font-size:1.55rem; line-height:1.2; font-weight:600; }
 .book-page .book-cost { background:#1f4fd8; color:#fff; }
 .book-page .book-power { background:#f5a300; color:#111; }
 :root .book-page .book-stat strong { color:inherit; }
@@ -248,3 +248,8 @@
 .book-page .book-counter a { flex:none; max-width:45%; }
 .book-page .tool-context-link { color:var(--book-line); font-weight:600; }
 @media(max-width:22.5rem) { .book-page #facet-energy .book-chips { grid-template-columns:repeat(5,minmax(0,1fr)); } }
+
+.book-about { display:flex; align-items:center; justify-content:space-between; gap:.6rem; }
+.book-about .book-series { min-width:0; }
+.book-page .book-about .book-art { flex:none; min-height:44px; display:inline-flex; align-items:center; margin-inline-start:auto; font-size:.86rem; font-weight:600; color:var(--book-line); }
+.book-page .book-art:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }

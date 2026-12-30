@@ -1,4 +1,4 @@
-import {parseCatalog,applySeries,viewHash,readView,synergyRows,parseLocal,selectCards,facetOptions,TYPE_LABELS,displayValue,roleTitle,paginateCards} from './cards.js?v=dev';
+import {artUrl,parseCatalog,applySeries,viewHash,readView,synergyRows,parseLocal,selectCards,facetOptions,TYPE_LABELS,displayValue,roleTitle,paginateCards} from './cards.js?v=dev';
 const $=id=>document.getElementById(id);
 const FACETS={energy:'에너지',powerGroup:'파워',type:'카드 유형',keywords:'키워드',abilities:'능력',acquisition:'시리즈'};
 const keys=Object.keys(FACETS);
@@ -81,7 +81,9 @@ function renderCard(c){
   heading.append(stat('에너지',c.cost,'book-cost'),names,c.type==='skill'?el('strong','book-skill-mark',TYPE_LABELS.skill):stat('파워',c.power,'book-power'));
   card.append(heading);if(c.effectSummary)card.append(el('p','book-effect',c.effectSummary));
   const origin=[...(c.acquisition.length?c.acquisition:[c.series]),c.releasedDate&&c.releasedDate.replaceAll('-','.')+' 출시'].filter(Boolean);
-  if(origin.length)card.append(el('div','book-series',origin.join(' · ')));
+  const about=el('div','book-about'),art=artUrl(c);about.append(el('div','book-series',origin.join(' · ')));
+  if(art){const a=el('a','book-art','그림 보기 ↗');a.href=art;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',(c.nameKo||c.nameEn)+' 그림 보기 (SnapComplete, 새 탭)');about.append(a);}
+  card.append(about);
   const own=[...c.keywords,...c.abilities];
   const tags=[...new Set([...(own.length?own:c.tags),...c.roles.map(roleTitle),...c.archetypes])];
   if(tags.length){const ul=el('ul','book-tags');for(const v of tags)ul.append(el('li','',v));card.append(ul);}
