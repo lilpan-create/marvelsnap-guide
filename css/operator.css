@@ -1,0 +1,22 @@
+/* Operator page. Shares the deck page shell; nothing here reaches other pages. */
+.operator-page > .deck-box { margin-top:1rem; }
+.operator-page .op-help { margin:.4rem 0; font-size:.95rem; line-height:1.55; color:var(--comic-muted); word-break:keep-all; }
+.op-head { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.op-login-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.5rem; margin-top:.3rem; }
+.operator-page :is(input,select,textarea) { width:100%; min-height:44px; box-sizing:border-box; font-size:16px; }
+.op-facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(7rem,1fr)); gap:.5rem; margin:.6rem 0; }
+.op-facts div { padding:.6rem .7rem; border:2px solid var(--comic-line); border-radius:5px; }
+.op-facts dt { font-size:.9rem; color:var(--comic-muted); } .op-facts dd { margin:.15rem 0 0; font:800 1.6rem/1 var(--comic-num); }
+.operator-page h3 { margin:1.1rem 0 .3rem; font-size:1.05rem; color:var(--comic-ink); }
+.operator-page :is(.op-days,.op-rank,.op-links,#op-found) { list-style:none; margin:0; padding:0; }
+.op-days li { display:grid; grid-template-columns:3.2rem minmax(0,1fr) auto; align-items:center; gap:.6rem; min-height:28px; font-variant-numeric:tabular-nums; }
+.op-day { font-size:.92rem; color:var(--comic-muted); } .op-bar { height:14px; } .op-bar i { display:block; height:100%; background:var(--comic-blue); border-radius:0 3px 3px 0; }
+.op-rank li { display:flex; justify-content:space-between; gap:1rem; padding:.5rem 0; border-bottom:1px solid var(--comic-line); word-break:keep-all; overflow-wrap:anywhere; }
+.op-count { font-size:.92rem; font-weight:600; color:var(--comic-muted); }
+.operator-page .op-check { margin-top:.5rem; } .operator-page .op-check > summary { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.op-check ul { margin:.3rem 0 .6rem; padding-inline-start:1.2rem; font-size:.95rem; line-height:1.6; word-break:keep-all; }
+.op-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(12rem,1fr)); gap:.6rem; margin:.6rem 0; } .op-fields label { display:grid; gap:.25rem; font-size:.95rem; font-weight:600; }
+.op-deck { padding:.8rem 0; border-top:2px solid var(--comic-line); } .op-deck-head { display:flex; align-items:center; justify-content:space-between; gap:.6rem; }
+.op-state { flex:none; padding:.15rem .5rem; font-size:.88rem; font-weight:700; color:#FFF; background:#1E6B45; border-radius:4px; } .op-deck[data-state="known"] .op-state { background:#5B6070; } .op-deck[data-state="short"] .op-state { background:#B3261E; }
+.op-cards { margin:.3rem 0; font-size:.95rem; line-height:1.55; word-break:keep-all; }
+.op-links a { display:flex; align-items:center; min-height:44px; color:var(--comic-ink); font-weight:600; }
