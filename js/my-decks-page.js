@@ -70,6 +70,7 @@ function deckRow({deck,missing},shelf='',level='h4'){
   const li=el('li','my-deck'),head=el('div','my-deck-head');
   head.append(el(level,'my-deck-name',deck.name));if(missing.length)head.append(el('span','my-gap',missing.length+'장 모자람'));
   li.append(head);
+  if(deck.summary)li.append(el('p','my-deck-summary',deck.summary));
   li.append(el('p','my-help',deck.source.author.replace(/^루트레코드 \((.+)\)$/,'$1')+' · '+deck.source.date.replaceAll('-','.')));
   if(missing.length&&missing.length<=4){
     li.append(el('p','','없는 카드: '+names(missing)));

@@ -16,6 +16,10 @@ test('registered decks hold twelve known cards, a source and no duplicate list',
  assert.throws(()=>parseDeckLists({sources:data.sources,decks:[{...data.decks[0],cards:data.decks[0].cards.slice(1)}]},cards));
  assert.throws(()=>parseDeckLists({sources:data.sources,decks:[{...data.decks[0],cards:[...data.decks[0].cards.slice(1),'Nobody']}]},cards));
 });
+test('a summary is one short line, never a copied post',()=>{
+ const said=decks.filter(d=>d.summary);assert.ok(said.length>=66);
+ for(const d of said)assert.ok(d.summary.length<=80&&!d.summary.includes('\n'),d.name);
+});
 test('decks written for series 1 to 3 need nothing beyond them',()=>{
  const gaps=deckGaps(decks,upTo(3));
  assert.ok(gaps.filter(g=>g.deck.source.author==='냥꾼유저').every(g=>!g.missing.length));
