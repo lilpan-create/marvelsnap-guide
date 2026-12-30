@@ -21,14 +21,14 @@ test('semantic CSS tokens match all eight authoritative category base colors',()
 });
 test('primary and secondary function shortcuts, external tools and calendar share semantic tone mapping',()=>{
   const mappings=[
-    ['href="#guides=beginner"','beginner'],['href="https://snap-deck-maker.longberyl1.chatgpt.site/"','strategy'],
+    ['href="#guides=beginner"','beginner'],
     ['href="./ota.html?v=dev"','updates'],['href="./patch-notes.html?v=dev"','updates'],['href="#season"','updates'],
     ['href="https://shop.marvelsnap.com/ko-KR"','economy'],['href="./currency.html?v=dev"','economy'],['href="./meta.html?v=dev"','strategy'],['href="./cards.html?v=dev"','tools'],['href="./deck.html?v=dev"','strategy'],['href="./modes.html?v=dev"','modes'],['href="./my-decks.html?v=dev"','strategy'],
     ['class="tool-links"','tools'],
     ['id="season"','updates'],['id="external"','tools']
   ];
   for(const [part,tone] of mappings) assert.ok(home.includes(part+' data-tone="'+tone+'"'),part);
-  assert.equal([...home.matchAll(/<a [^>]+data-tone="/g)].length,22);
+  assert.equal([...home.matchAll(/<a [^>]+data-tone="/g)].length,21);
   assert.match(home,/href="#season" data-page-link="season" data-tone="updates"/);
   assert.match(home,/href="#personal" data-page-link="personal" data-tone="beginner"/);
   assert.ok(currency.includes('class="wrap calculator" data-tone="economy"'));
