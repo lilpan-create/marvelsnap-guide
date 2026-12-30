@@ -59,3 +59,11 @@ test('champion decks name the event and the winner, newest first',()=>{
  assert.ok(list.every(d=>/우승$/.test(d.source.title)&&d.source.author&&d.source.url.startsWith('https://')));
  assert.deepEqual(list.map(d=>d.source.date),list.map(d=>d.source.date).sort().reverse());
 });
+
+test('the newest tier list has every deck with its cards, best tier first',async()=>{
+  const {tierDecks}=await import('../js/collection.js'),lists=JSON.parse(readFileSync(new URL('../data/deck-lists.json',import.meta.url),'utf8'));
+  const {week,tiers}=tierDecks(lists.decks);
+  assert.ok(week);assert.deepEqual(tiers.map(t=>t.rank),[...tiers.map(t=>t.rank)].sort());
+  assert.ok(tiers.every(t=>t.decks.length&&t.decks.every(d=>d.tier.week===week&&d.cards.length===12)));
+  assert.deepEqual(tierDecks([]),{week:'',tiers:[]});
+});
