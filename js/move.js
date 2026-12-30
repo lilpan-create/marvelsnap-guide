@@ -1,16 +1,20 @@
-// Moving from the old address to the new one. A browser keeps saved data per
+// Moving from an old address to the new one. A browser keeps saved data per
 // address, so it travels in the link fragment, which no server ever receives.
 import {STORAGE_KEY,normalizePreferences,MAX_RECENT} from './preferences.js?v=dev';
 import {GUIDE_VIEW_PREFIX} from './guide-views.js?v=dev';
 import {DECK_KEY,DECK_LIMIT,readDecks} from './deck.js?v=dev';
 import {COLLECTION_KEY,readCollection,writeCollection} from './collection.js?v=dev';
-export const NEW_SITE='https://snapguide-kr.netlify.app/';
+export const NEW_SITE='https://snapguide-kr.pages.dev/';
 export const OLD_HOST='lilpan-create.github.io';
 export const OLD_PATH='/marvelsnap-guide/';
+// snapguide-kr.netlify.app was the main address for part of 2026-12-30.
+export const isOldHost=host=>host===OLD_HOST||host==='snapguide-kr.netlify.app';
 
 export function newAddress({pathname,search='',hash=''}){
-  return NEW_SITE+(pathname.startsWith(OLD_PATH)?pathname.slice(OLD_PATH.length):'')+search+hash;
+  return NEW_SITE+(pathname.startsWith(OLD_PATH)?pathname.slice(OLD_PATH.length):pathname.replace(/^\/+/,''))+search+hash;
 }
+// An old address that stopped updating must still point here, so newer is fine.
+export const servesVersion=(here,there)=>/^\d+$/.test(here.trim())&&/^\d+$/.test(there.trim())&&Number(there)>=Number(here);
 const parse=raw=>{try{return JSON.parse(raw);}catch{return null;}};
 export function collectSaved(storage){
   const opens={};

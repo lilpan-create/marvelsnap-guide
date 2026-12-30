@@ -1,5 +1,5 @@
 import {parseCatalog} from './cards.js?v=dev';
-import {NEW_SITE,OLD_HOST,OLD_PATH,collectSaved,decodeSaved,readSaved,savedCounts,hasSaved,mergeSaved,writeSaved} from './move.js?v=dev';
+import {NEW_SITE,OLD_HOST,OLD_PATH,isOldHost,collectSaved,decodeSaved,readSaved,savedCounts,hasSaved,mergeSaved,writeSaved} from './move.js?v=dev';
 const $=id=>document.getElementById(id);
 const say=text=>{$('move-text').textContent=text;};
 async function start(){
@@ -23,4 +23,4 @@ async function start(){
   }catch{say('카드 자료를 열 수 없습니다. 옛 주소에서 다시 눌러 주세요.');$('move-old').hidden=false;}
 }
 $('move-old').href='https://'+OLD_HOST+OLD_PATH;
-if(location.hostname===OLD_HOST)location.replace(NEW_SITE+'move.html'+location.hash);else start();
+if(isOldHost(location.hostname))location.replace(NEW_SITE+'move.html'+location.hash);else start();
