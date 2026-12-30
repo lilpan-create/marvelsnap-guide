@@ -1,5 +1,6 @@
 import { siteMatches } from './site-search.js?v=dev';
 import { sortDeck, deckHash, deckCode, readDecks, nameOf, deckStats, DECK_KEY, DECK_LIMIT, DECK_SIZE } from './deck.js?v=dev';
+import { tierDecks } from './collection.js?v=dev';
 import { countGuide, readCounts, visited } from './views.js?v=dev';
 import { homeSeason, newsRows, latestWeekly, latestNotice, activeMainEvent, shortDate } from './home-summary.js?v=dev';
 import { categoryTitleIcon, guideTitleIcon, scheduleTitleIcon, serviceTitleIcon, withTitleIcon } from './title-icons.js?v=dev';
@@ -639,6 +640,8 @@ function briefList(items) {
     if (active) side.dataset.state = left.soon ? 'soon' : 'active';
     head.append(name, side);
     const full = scheduleList([item], eventDate);
+    // The line above already says how long is left.
+    full.querySelector('.schedule-status')?.remove();
     full.querySelector('.schedule-title').textContent = '원문 보기 ↗';
     full.querySelector('.schedule-title').setAttribute('aria-label', item.title + ' 원문 보기');
     box.append(head, full);
@@ -1005,13 +1008,16 @@ function showUpdates(data) {
   renderNews();
 }
 
+// The home line names the same decks the tier page opens with.
+function showTierNews(lists) {
+  const {week,tiers}=tierDecks(lists.decks);
+  if(!week)return;
+  news.weekly=[{tag:'덱',tone:'strategy',url:'./meta.html?v=dev',date:week,title:'이번 주 1티어: '+tiers[0].decks.map(deck=>deck.name).join(', ')}];
+  renderNews();
+}
 function showWeeklySummary(data) {
   const summary=latestWeekly(data);
   if(!summary)return;
-  if(summary.tierOne.length){
-    news.weekly=[{tag:'덱',tone:'strategy',url:'./meta.html?v=dev',date:summary.date,title:'이번 주 1티어: '+summary.tierOne.map(deck=>deck.name).join(', ')}];
-    renderNews();
-  }
   // Do not display an unmatched older report as a new season's week.
   if(byId('hero-season').textContent.startsWith(summary.date.slice(0,4)+'년 '+Number(summary.date.slice(5,7))+'월')) {
     byId('hero-week').textContent=summary.season;
@@ -1038,7 +1044,10 @@ function loadSupplementary() {
     if(id)byId(id).replaceChildren(make('li','링크를 불러오지 못했습니다.'));
     supplementaryFailure(file);
   })).concat(loadData('weekly-decks').catch(()=>null)))
-    .then(results=>showWeeklySummary(results.at(-1)));
+    .then(results=>{
+      showWeeklySummary(results.at(-1));
+      return loadData('deck-lists').then(showTierNews).catch(()=>null);
+    });
 }
 window.setInterval(refreshSeasonClock,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshSeasonClock();});

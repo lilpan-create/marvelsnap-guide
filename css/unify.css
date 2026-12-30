@@ -7,7 +7,7 @@
 /* Page titles share a size, a color and a left edge. */
 .guide-shell #main :is(#tools-title,.book-heading,.calculator-heading,.meta-heading,.update-heading) h1,
 .guide-shell #main.deck-page h1, .guide-shell #main.modes-page h1,
-.guide-shell #main #page-season #season h1, .guide-shell #main #page-guides .page-title { font-size:25px; line-height:1.2; letter-spacing:-.02em; color:var(--comic-ink); }
+.guide-shell #main #page-season #season h1, .guide-shell #main #page-guides .page-title, .guide-shell #main #personal #personal-title { font-size:25px; line-height:1.2; letter-spacing:-.02em; color:var(--comic-ink); }
 .guide-shell .book-page .book-heading, .guide-shell .book-page .book-heading > div { border:0; padding-inline:0; }
 
 /* Section titles. */
