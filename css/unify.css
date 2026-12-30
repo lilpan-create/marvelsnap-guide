@@ -36,3 +36,28 @@
 /* Links inside pages use the text color, not the browser-like blue. */
 .guide-shell #main :is(.mode-jumps a:not([data-live]),.tool-context-link), .guide-shell footer a { color:var(--comic-ink); }
 @media (max-width:26rem) { .guide-shell #main.book-page { width:calc(100% - 2rem); } }
+
+/* Turning to another screen: a 24px slide over 200ms. The header and tabs stay put.
+   Tab changes set data-turn (js/app.js). Between files, tool pages come from the right and the main page from the left;
+   each file opts in with @view-transition in its own head, because this file can arrive after the first paint. */
+:root { --turn:1; }
+:root:has(#page-home) { --turn:-1; }
+:root[data-turn="next"] { --turn:1; }
+:root[data-turn="prev"] { --turn:-1; }
+.guide-shell > .bar { view-transition-name:site-bar; }
+.guide-shell > .mobile-tabs { view-transition-name:site-tabs; }
+::view-transition { background:#111; pointer-events:none; }
+:root[data-theme="light"]::view-transition { background:#FFF; }
+::view-transition-group(*) { animation-duration:200ms; animation-timing-function:cubic-bezier(.23,1,.32,1); }
+::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode:normal; }
+::view-transition-old(root) { animation-name:turn-out; }
+::view-transition-new(root) { animation-name:turn-in; }
+::view-transition-group(site-bar), ::view-transition-group(site-tabs), ::view-transition-new(site-bar), ::view-transition-new(site-tabs) { animation:none; }
+::view-transition-old(site-bar), ::view-transition-old(site-tabs) { display:none; }
+@keyframes turn-out { to { transform:translateX(calc(-16px * var(--turn))); } }
+@keyframes turn-in { from { opacity:0; transform:translateX(calc(24px * var(--turn))); } }
+@keyframes turn-fade { from { opacity:0; } }
+@media (prefers-reduced-motion:reduce) {
+  ::view-transition-old(root) { animation-name:none; }
+  ::view-transition-new(root) { animation-name:turn-fade; }
+}
