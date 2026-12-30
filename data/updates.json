@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-26",
+  "verifiedAt": "2026-12-30",
   "entries": [
     {
       "id": "ota-2026-12-17",
@@ -7,7 +7,25 @@
       "kind": "밸런스 조정 (OTA)",
       "title": "12월 18일 밸런스 조정",
       "note": "스타더스트 4/6→4/5, 아이언 래드 4/7→4/6, 좀비 갤럭티 7/5→7/4 등 카드 밸런스 조정.",
-      "url": "https://marvelsnap.com/balance-update-december-17-2026/"
+      "url": "https://marvelsnap.com/balance-update-december-17-2026/",
+      "changes": [
+        { "card": "Stardust", "name": "스타더스트", "from": "4/6", "to": "4/5", "type": "nerf" },
+        { "card": "IronLad", "name": "아이언 래드", "from": "4/7", "to": "4/6", "type": "nerf" },
+        { "card": "ZombieGalacti", "name": "좀비 갤럭티", "from": "7/5", "to": "7/4", "type": "nerf" },
+        { "card": "KingEitri", "name": "에이트리 왕", "from": "1/3", "to": "1/2", "type": "nerf" },
+        { "card": "VictoriaHand", "name": "빅토리아 핸드", "from": "2/2", "to": "2/3", "type": "buff" },
+        { "card": "InvisibleWomanAndNamor", "name": "인비저블 우먼 & 네이머 둠스데이", "from": "3/3", "to": "3/4", "type": "buff" },
+        { "card": "GhostRider", "name": "고스트 라이더", "from": "4/5", "to": "4/6", "type": "buff" },
+        { "card": "Infinaut", "name": "인피너트", "from": "6/20", "to": "6/22", "type": "buff" },
+        { "card": "Helicarrier", "name": "헬리캐리어", "text": "버려질 때 채운 카드의 비용도 1 줄임", "type": "buff" },
+        { "card": "Destroyer", "name": "디스트로이어", "from": "6/18", "to": "6/20", "type": "buff" },
+        { "card": "DevilDinosaur", "name": "데빌 다이노소어", "from": "5/4", "to": "5/5", "type": "buff" },
+        { "card": "Yondu", "name": "욘두", "from": "1/2", "to": "1/3", "type": "buff" },
+        { "card": "Namor", "name": "네이머", "text": "구역에 혼자 있을 때 얻는 파워 5 → 6", "type": "buff" },
+        { "card": "Punisher", "name": "퍼니셔", "from": "3/3", "to": "3/4", "type": "buff" },
+        { "name": "소울 스톤 (타노스)", "from": "1/1", "to": "1/2", "type": "buff" },
+        { "card": "SwordMaster", "name": "소드마스터", "from": "3/7", "to": "2/5", "text": "홀수 비용 카드 대신 파워가 가장 높은 카드를 버림", "type": "adjust" }
+      ]
     },
     {
       "id": "patch-2026-12-15",
@@ -23,7 +41,20 @@
       "kind": "밸런스 조정 (OTA)",
       "title": "12월 4일 밸런스 조정",
       "note": "Anti-Polar Magneto 6/8→6/6, Vampire Killmonger 2/2→2/1 등 카드 밸런스 조정.",
-      "url": "https://marvelsnap.com/balance-update-december-03-2026/"
+      "url": "https://marvelsnap.com/balance-update-december-03-2026/",
+      "changes": [
+        { "card": "AntiPolarMagneto", "name": "안티 폴라 매그니토", "from": "6/8", "to": "6/6", "type": "nerf" },
+        { "card": "VampireKillmonger", "name": "뱀파이어 킬몽거", "from": "2/2", "to": "2/1", "type": "nerf" },
+        { "card": "JoaquinTorres", "name": "호아킨 토레스 팔콘 II", "from": "2/3", "to": "2/2", "type": "nerf" },
+        { "card": "NicholasScratch", "name": "니콜라스 스크래치", "from": "1/3", "to": "1/2", "type": "nerf" },
+        { "card": "Sasquatch", "name": "사스콰치", "from": "6/11", "to": "6/10", "type": "nerf" },
+        { "card": "MajesticWingbeat", "name": "장엄한 날갯짓", "text": "출현으로 주는 파워 3 → 2", "type": "nerf" },
+        { "card": "BlueMarvel", "name": "블루 마블", "from": "5/3", "to": "5/4", "type": "buff" },
+        { "card": "Lockheed", "name": "록히드", "from": "2/2", "to": "2/3", "type": "buff" },
+        { "card": "Zero", "name": "제로", "from": "1/3", "to": "1/4", "type": "buff" },
+        { "card": "StarlordMasterOfTheSun", "name": "태양의 주인 스타로드", "from": "5/7", "to": "5/8", "type": "buff" },
+        { "card": "RedOnslaught", "name": "붉은 온슬로트", "from": "4/4", "to": "4/5", "type": "buff" }
+      ]
     }
   ],
   "links": [
