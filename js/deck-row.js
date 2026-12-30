@@ -10,7 +10,7 @@ async function copy(deck,code,note){
 }
 export function deckRow(deck,cards,open=false){
   const li=el('li'),box=el('details','tier-deck'),sum=el('summary'),list=el('ul','tier-cards'),sorted=sortDeck(deck.cards,cards);
-  box.open=open;sum.append(el('strong','',deck.name));if(deck.archetype)sum.append(el('small','',deck.archetype));
+  box.open=open;sum.append(el('strong','',deck.name));const side=deck.tier?.alternateOf?'대체 덱':deck.archetype;if(side)sum.append(el('small','',side));
   list.setAttribute('aria-label',deck.name+' 카드 '+sorted.length+'장');
   list.append(...sorted.map(c=>{const item=el('li');item.append(el('span','tier-cost',c.cost??''),el('span','',nameOf(c)));return item;}));
   const actions=el('div','tier-actions'),code=deckCode(sorted.map(c=>c.id)),note=el('p','meta-muted tier-note'),b=el('button','','코드 복사'),a=el('a','','덱 열기');

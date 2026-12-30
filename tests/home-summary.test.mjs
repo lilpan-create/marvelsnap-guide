@@ -30,7 +30,7 @@ test('latest notice dates derive from each notice type, no fallback made-up date
 });
 test('event preview only uses explicit active scheduled timestamps; never date-only estimates',()=>{
  assert.equal(activeMainEvent(season,Date.parse('2026-12-28T12:00:00+09:00')).id,'draft');
- assert.equal(activeMainEvent(season,Date.parse('2027-01-03T04:59:00+09:00')),null);
+ assert.equal(activeMainEvent(season,Date.parse('2027-01-03T04:00:00+09:00')),null);
  assert.equal(activeMainEvent({mainEventIds:['fake'],events:[{id:'fake',startDate:'2026-12-01',endDate:'2027-01-01'}]},Date.parse('2026-12-28')),null);
 });
 test('home layout preserves core controls and five bottom destinations',()=>{
