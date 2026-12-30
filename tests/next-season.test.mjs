@@ -19,7 +19,10 @@ test('the next season is listed early and takes over at its own start',()=>{
  assert.equal(seasonAt({title:'x',events:[]}).title,'x');
 });
 test('dates from before the official notice never read as confirmed',()=>{
- const rows=season.next.events.filter(e=>e.kind!=='시즌');
+ // Patch and OTA dates were announced; everything else is still a forecast.
+ const fixed=season.next.events.filter(e=>e.timeBasis==='ota-schedule');
+ assert.deepEqual(fixed.map(e=>e.startsAt.slice(0,10)).sort(),['2027-01-13','2027-01-15','2027-01-29']);assert.ok(fixed.every(e=>!e.forecast));
+ const rows=season.next.events.filter(e=>e.kind!=='시즌'&&!fixed.includes(e));
  assert.ok(rows.every(e=>e.forecast===true));
  const sanctum=rows.find(e=>e.id==='sanctum'),mid=at('2027-01-16T12:00:00');
  assert.equal(eventStatus(sanctum,at('2027-01-10T12:00:00')).label,'예상');

@@ -20,7 +20,7 @@ export function siteMatches(query, { cards = [], decks = [], modes = [], events 
   const named = new Set(card.filter(c => rank([c.nameKo, c.nameEn, ...(c.aliases ?? [])], q) < 2).slice(0, 3).map(c => c.id));
   const deck = best(decks, d => rank([d.name], q) ?? (d.cards.some(id => named.has(id)) ? 3 : null));
   const seen = new Set();
-  const event = best(events, e => rank([e.title], q)).filter(e => !seen.has(e.title) && seen.add(e.title));
+  const event = best(events, e => rank([e.title, e.titleEn], q)).filter(e => !seen.has(e.title) && seen.add(e.title));
   return [['카드', card], ['덱', deck], ['모드', best(modes, m => rank([m.name, m.nameEn], q))], ['일정', event]]
     .filter(([, items]) => items.length).map(([title, items]) => ({ title, total: items.length, items: items.slice(0, LIMIT) }));
 }

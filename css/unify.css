@@ -99,4 +99,4 @@
 .brief-side[data-state="soon"] { color:#FFF; background:var(--comic-red); }
 #page-season #season .brief-list .schedule-row { border:0; background:none; box-shadow:none; padding:0 4px 8px 10px; }
 #page-season #season .brief-list .schedule-title { font-size:14px; }
-#page-season .brief-list :is(.schedule-status,.schedule-kind,.schedule-body > p:not(.schedule-time-note,.schedule-more)) { display:none; }
+#page-season .brief-list :is(.schedule-status,.schedule-kind,.schedule-body > p:not(.schedule-time-note,.schedule-more,.schedule-title-en)) { display:none; }

@@ -12,7 +12,9 @@ test('a card name brings the card first, then the decks that hold it',()=>{
 });
 test('modes and events are found, repeats of one event once',()=>{
   const r=find('드래프트');assert.equal(r.모드.items[0].id,'draft');assert.ok(r.일정.items.some(e=>e.id==='draft'));
-  assert.equal(find('hyper cube').일정.items.filter(e=>e.title==='Hyper Cube Rush').length,1);
+  assert.equal(find('hyper cube').일정.items.filter(e=>e.title==='하이퍼큐브 러시').length,1);
+  // Both names find the event.
+  assert.ok(find('하이퍼큐브').일정&&find('드랍스').일정&&find('twitch').일정);
 });
 test('short or unknown queries stay empty and lists are capped',()=>{
   assert.deepEqual(siteMatches('헬',data),[]);assert.deepEqual(siteMatches('  ',data),[]);assert.deepEqual(siteMatches('없는이름입니다',data),[]);
