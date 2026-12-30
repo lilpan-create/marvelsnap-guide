@@ -65,3 +65,6 @@
   ::view-transition-old(root) { animation-name:none; }
   ::view-transition-new(root) { animation-name:turn-fade; }
 }
+
+/* Visits, above the footer links. */
+.guide-shell .site-visits { flex:1 0 100%; margin:0; font-size:14px; color:var(--comic-muted); font-variant-numeric:tabular-nums; }
