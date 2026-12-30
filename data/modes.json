@@ -46,7 +46,7 @@
       "id": "team-clash",
       "name": "팀 클래시",
       "nameEn": "Team Clash",
-      "summary": "팀을 하나 고르고 그 팀의 전용 카드와 능력으로 싸웁니다.",
+      "summary": "여섯 팀 가운데 하나를 고르고 그 팀의 전용 카드와 능력으로 싸웁니다.",
       "facts": [
         {
           "label": "승리 조건",
@@ -54,7 +54,11 @@
         },
         {
           "label": "덱",
-          "value": "팀 전용 카드 6장 고정 + 내 카드 6장. 완성 덱도 선택 가능"
+          "value": "팀 전용 카드 6장 고정 + 내 카드 6장"
+        },
+        {
+          "label": "팀",
+          "value": "어벤져스, 엑스맨, 가디언즈, 웹슬링어, 브라더후드, 썬더볼츠"
         },
         {
           "label": "입장",
@@ -63,21 +67,22 @@
         {
           "label": "경기 보상",
           "value": "승리 10, 패배·무승부 5 (엠블럼과 경험치 각각)"
-        },
-        {
-          "label": "임무",
-          "value": "8시간마다 보충"
         }
       ],
       "tips": [
+        "경기 사이에 팀을 바꿀 수 있습니다.",
         "임무 하나에 10, 20, 40씩 받습니다. 임무에 맞는 팀으로 플레이하세요.",
-        "전용 카드는 평소와 능력이 다릅니다. 카드 설명을 먼저 읽으세요."
+        "9월에는 갤럭투스, 아리솀, 알리오스 등 12장이 금지였습니다. 덱을 짜기 전에 공식 목록을 확인하세요."
       ],
-      "basis": "2025년 12월 첫 공식 안내. 이후 팀과 보상이 바뀌었을 수 있음",
+      "basis": "2026년 9월 공식 안내. 티켓 반환과 경기 보상, 임무는 그 이전 회차 안내",
       "sources": [
         {
-          "label": "공식 안내",
-          "url": "https://marvelsnap.com/new-limited-time-game-mode-team-clash/"
+          "label": "9월 공식 안내",
+          "url": "https://marvelsnap.helpshift.com/hc/en/3-marvel-snap/faq/671-limited-time-game-mode---team-clash-1789768660/"
+        },
+        {
+          "label": "이전 회차 안내",
+          "url": "https://marvelsnap.helpshift.com/hc/en/3-marvel-snap/faq/549-limited-time-game-mode-team-clash/"
         },
         {
           "label": "이용자 글",
@@ -211,34 +216,39 @@
       "id": "diner",
       "name": "데드풀 식당",
       "nameEn": "Deadpool’s Diner",
-      "summary": "큐브 대신 이벤트 재화 ‘법스’를 판돈으로 거는 일반 대전입니다.",
+      "summary": "큐브 대신 이벤트 재화 ‘버브’를 판돈으로 거는 일반 대전입니다.",
       "facts": [
         {
           "label": "경기 방식",
           "value": "일반 대전과 같음"
         },
         {
+          "label": "스냅",
+          "value": "한 경기 최대 3번, 턴마다 1번"
+        },
+        {
           "label": "판돈",
-          "value": "경기 중 저절로 세 번 오름. 두 사람의 스냅까지 최대 다섯 번"
+          "value": "내 스냅은 내 판돈만 2배. 상대 스냅은 상대 판돈만 올림"
         },
         {
-          "label": "테이블",
-          "value": "높은 테이블일수록 판돈이 큼"
+          "label": "승패",
+          "value": "이기면 판돈 획득, 지면 내가 건 만큼 잃음. 무승부는 변동 없음"
         },
         {
-          "label": "재화 회복",
-          "value": "한도 아래면 시간이 지나며 회복"
+          "label": "버브 회복",
+          "value": "보충 한도까지 매시간 회복"
         }
       ],
       "tips": [
-        "판돈이 저절로 오르니 질 것 같으면 일찍 나가는 편이 낫습니다.",
-        "보상은 모은 재화의 누적량 기준이라 잃어도 진행도는 줄지 않습니다."
+        "상대가 스냅해도 내가 잃는 양은 늘지 않습니다. 이길 것 같을 때만 스냅하세요.",
+        "보상 진행도는 이겨서 모은 버브의 누적이라 져도 줄지 않습니다.",
+        "이긴 경기의 스냅이 합쳐서 3번이 되면 상점 재화인 나초를 받습니다."
       ],
-      "basis": "2024년 첫 공식 안내. 이후 규칙이 바뀌었을 수 있음",
+      "basis": "2026년 10월 공식 안내",
       "sources": [
         {
           "label": "공식 안내",
-          "url": "https://marvelsnap.com/deadpools-diner/"
+          "url": "https://marvelsnap.helpshift.com/hc/en/3-marvel-snap/faq/690-limited-time-game-mode-deadpool-s-diner/"
         },
         {
           "label": "이용자 글",

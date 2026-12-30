@@ -1,6 +1,6 @@
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css');
 :root{font-family:Pretendard,"Noto Sans KR",system-ui,sans-serif;color:#edf2ff;background:var(--canvas);line-height:1.55;color-scheme:dark;--canvas:#080d16;--panel:#24334b;--surface-raised:#3a4a63;--surface-inset:#111b2b;--guide-surface:#2f3e58;--muted:#c6d1e7;--line:#71839e;--divider:#53647e;--control-line:#94a8c4;--accent:#e4ce66}
-*{box-sizing:border-box}body{margin:0}a{color:#d6e2ff;text-underline-offset:.2em}button,input{font:inherit}button{cursor:pointer}input,button{min-height:44px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.wrap{width:min(100% - 2rem,72rem);margin-inline:auto}.bar{border-bottom:1px solid var(--line)}.bar .wrap,footer{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;padding-block:1rem}.bar a{font-weight:750;text-decoration:none}.bar nav{display:flex}.skip{position:absolute;top:-6rem}.skip:focus{top:1rem;left:1rem;background:#101425;padding:.75rem;z-index:1}.hero{margin-top:1.5rem;padding:clamp(1.25rem,6vw,4rem);border:1px solid #485a90;border-radius:1.25rem}.hero p{margin:.3rem 0}h1,h2,h3{line-height:1.22}h1{font-size:clamp(2rem,6vw,4rem);margin:.5rem 0}h2{margin:0 0 .85rem;font-size:clamp(1.35rem,4vw,1.8rem)}section,form{margin-block:2rem}form label{display:block;font-weight:750;margin-bottom:.4rem}input{width:100%;padding:.65rem .95rem;color:inherit;background:var(--surface-inset);border:1px solid var(--control-line);border-radius:.65rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.75rem}.card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-inline-start:5px solid var(--category);background:var(--panel);overflow-wrap:anywhere}.card p{color:var(--muted)}.category{font-size:.83rem;color:var(--muted)}.shortcuts,#filters{display:flex;flex-wrap:wrap;gap:.55rem}.shortcuts{list-style:none;padding:0}.shortcuts a,#filters button{display:inline-flex;align-items:center;background:var(--panel);border:1px solid var(--line);padding:.45rem .75rem;border-radius:.5rem;color:inherit;min-height:44px}.shortcuts a{text-decoration:none}#filters button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}#count{color:var(--muted)}footer{border-top:1px solid var(--line);color:var(--muted)}footer span{margin-inline-start:auto}[hidden]{display:none!important}
+*{box-sizing:border-box}body{margin:0}a{color:#d6e2ff;text-underline-offset:.2em}button,input{font:inherit}button{cursor:pointer}input,button{min-height:44px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.wrap{width:min(100% - 2rem,72rem);margin-inline:auto}.bar{border-bottom:1px solid var(--line)}.bar .wrap,footer{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;padding-block:1rem}.bar a{font-weight:600;text-decoration:none}.bar nav{display:flex}.skip{position:absolute;top:-6rem}.skip:focus{top:1rem;left:1rem;background:#101425;padding:.75rem;z-index:1}.hero{margin-top:1.5rem;padding:clamp(1.25rem,6vw,4rem);border:1px solid #485a90;border-radius:1.25rem}.hero p{margin:.3rem 0}h1,h2,h3{line-height:1.22}h1{font-size:clamp(2rem,6vw,4rem);margin:.5rem 0}h2{margin:0 0 .85rem;font-size:clamp(1.35rem,4vw,1.8rem)}section,form{margin-block:2rem}form label{display:block;font-weight:600;margin-bottom:.4rem}input{width:100%;padding:.65rem .95rem;color:inherit;background:var(--surface-inset);border:1px solid var(--control-line);border-radius:.65rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.75rem}.card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-inline-start:5px solid var(--category);background:var(--panel);overflow-wrap:anywhere}.card p{color:var(--muted)}.category{font-size:.83rem;color:var(--muted)}.shortcuts,#filters{display:flex;flex-wrap:wrap;gap:.55rem}.shortcuts{list-style:none;padding:0}.shortcuts a,#filters button{display:inline-flex;align-items:center;background:var(--panel);border:1px solid var(--line);padding:.45rem .75rem;border-radius:.5rem;color:inherit;min-height:44px}.shortcuts a{text-decoration:none}#filters button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}#count{color:var(--muted)}footer{border-top:1px solid var(--line);color:var(--muted)}footer span{margin-inline-start:auto}[hidden]{display:none!important}
 
 /* Keep search and frequent destinations near the top on narrow screens. */
 .hero {
@@ -36,7 +36,7 @@
   border-radius: .65rem;
   background: #233150;
   color: #f0f4ff;
-  font-weight: 750;
+  font-weight: 600;
   text-decoration: none;
 }
 
@@ -127,7 +127,7 @@
 #filters .category-filter {
   gap: .45rem;
   border-radius: .65rem;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 #filters .category-filter::before {
@@ -210,7 +210,7 @@
 .schedule-date { color: var(--muted); font-variant-numeric: tabular-nums; }
 .schedule-body { min-width: 0; }
 .schedule-kind { display: inline-block; color: var(--accent); font-size: .78rem; margin-inline-end: .65rem; }
-.schedule-title { font-weight: 700; }
+.schedule-title { font-weight: 600; }
 .schedule-body p { margin: .15rem 0 0; color: var(--muted); font-size: .875rem; }
 .schedule-history { margin-top: .8rem; }
 .schedule-history summary { cursor: pointer; padding: .65rem .8rem; border: 1px solid var(--line); border-radius: .55rem; }
@@ -527,7 +527,7 @@ section[data-tone] > .section-heading:not(.group-heading) {
 .calendar-weekdays, .calendar-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .2rem; }
 .calendar-weekdays { margin-bottom: .25rem; color: var(--muted); text-align: center; font-size: .8rem; }
 .calendar-day { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: .15rem 0; background: var(--surface-raised); color: inherit; border: 1px solid var(--line); border-radius: .4rem; font-size: .85rem; font-variant-numeric: tabular-nums; }
-.calendar-day[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 750; }
+.calendar-day[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600; }
 .calendar-day:hover, .calendar-nav:not(:disabled):hover { border-color: var(--accent); }
 .calendar-count { color: var(--muted); font-size: .72rem; }
 .calendar-detail-heading { margin: .85rem 0 .5rem; }
@@ -539,7 +539,7 @@ section[data-tone] > .section-heading:not(.group-heading) {
 .calendar-filter { display: flex; align-items: center; justify-content: center; gap: .3rem; min-height: 44px; padding: .35rem .65rem; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: .45rem; font-size: .8rem; word-break: keep-all; }
 .calendar-filter[data-tone] { background: var(--tone-card); }
 .calendar-filter[data-tone]::before { content: ''; width: .5rem; height: .5rem; flex: none; border-radius: 50%; background: var(--tone-accent); }
-.calendar-filter[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 700; }
+.calendar-filter[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600; }
 .calendar-filter[data-tone][aria-pressed="true"] { border-color: var(--tone-accent); box-shadow: inset 0 0 0 1px var(--tone-accent); background: var(--tone-surface); }
 .calendar-filter:hover { border-color: var(--accent); }
 .calendar-markers { display: flex; align-items: center; justify-content: center; gap: 2px; min-height: 6px; }
@@ -572,7 +572,7 @@ section[data-tone] > .section-heading:not(.group-heading) {
 }
 
 .tool-destinations { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); }
-.tool-destinations a { width:100%; justify-content:center; font-weight:700; text-align:center; }
+.tool-destinations a { width:100%; justify-content:center; font-weight:600; text-align:center; }
 
 /* Mobile guide filters: four rows instead of variable-width wrapped pills. */
 @media (max-width: 38rem) {
@@ -619,7 +619,7 @@ section[data-tone] > .section-heading:not(.group-heading) {
   border: 1px solid var(--tone-accent);
   border-radius: .35rem;
   font-size: .76rem;
-  font-weight: 750;
+  font-weight: 600;
   text-align: center;
   overflow-wrap: anywhere;
   word-break: keep-all;
@@ -664,11 +664,11 @@ section[data-tone] > .section-heading:not(.group-heading) {
 body { line-height: 1.6; }
 .page-title, #tools-title h1, .meta-page .meta-heading h1,
 .book-page .book-heading h1, .calculator .calculator-heading h1 {
-  font-size: var(--type-page); font-weight: 800; line-height: 1.25;
+  font-size: var(--type-page); font-weight: 700; line-height: 1.25;
   letter-spacing: -.025em; word-break: keep-all; overflow-wrap: anywhere;
 }
 .section-heading h2, .meta-page .meta-panel h2, .calculator .calc-panel h2 {
-  font-size: var(--type-section); font-weight: 750; line-height: 1.35;
+  font-size: var(--type-section); font-weight: 600; line-height: 1.35;
   letter-spacing: -.015em; word-break: keep-all; overflow-wrap: anywhere;
 }
 #page-home > section:not(.hero), #page-tools > section, #page-guides > section,
@@ -676,8 +676,8 @@ body { line-height: 1.6; }
 .section-heading { margin-bottom: .7rem; }
 .bar .wrap { padding-block: .65rem; }
 .bar .wrap > a { letter-spacing: .045em; font-size: .875rem; }
-.page-nav a { font-weight: 650; }
-.page-nav a[aria-current="page"] { font-weight: 800; }
+.page-nav a { font-weight: 500; }
+.page-nav a[aria-current="page"] { font-weight: 700; }
 .card, .personal-panel, .season-calendar, .tool-links,
 .meta-page .meta-panel, .book-page .book-controls, .calculator .calc-panel {
   border-radius: var(--radius-panel);
@@ -686,7 +686,7 @@ body { line-height: 1.6; }
   padding: var(--space-panel);
 }
 .card h3, .meta-page .meta-record h3, .book-page .book-name h2 {
-  font-size: var(--type-card); font-weight: 750; line-height: 1.4;
+  font-size: var(--type-card); font-weight: 600; line-height: 1.4;
 }
 .card-link-indicator, .meta-page .eval-attribution-icon { font-size: var(--icon-size); flex: none; }
 .section-toggle, .description-toggle, #reset-search, #theme-toggle,
@@ -736,10 +736,10 @@ body { line-height: 1.6; }
 .bar { border-top: 3px solid var(--brand-ink); }
 .bar .wrap > .site-brand {
   display: inline-flex; align-items: center; gap: .6rem;
-  font-size: 1.15rem; font-weight: 850; letter-spacing: -.035em;
+  font-size: 1.15rem; font-weight: 700; letter-spacing: -.035em;
   white-space: nowrap; line-height: 1.15; min-height: 44px;
 }
-.site-brand strong { color: var(--brand-ink); font-weight: 850; }
+.site-brand strong { color: var(--brand-ink); font-weight: 700; }
 .bar .page-nav { gap: .45rem; }
 .page-nav a { padding-inline: .75rem; border-radius: .35rem; }
 .page-nav a[data-tone][aria-current="page"] {
@@ -749,12 +749,12 @@ body { line-height: 1.6; }
 #season > .section-heading { margin-bottom: .45rem; }
 #season-content > .schedule-heading {
   font-size: clamp(1.2rem, 2.7vw, 1.85rem);
-  font-weight: 820; letter-spacing: -.025em; line-height: 1.3;
+  font-weight: 700; letter-spacing: -.025em; line-height: 1.3;
   word-break: keep-all; overflow-wrap: anywhere;
 }
 #season-content > .schedule-meta { margin-bottom: .6rem; }
 .season-calendar { border-radius: .6rem; }
-.calendar-day[aria-current="date"] { font-weight: 800; }
+.calendar-day[aria-current="date"] { font-weight: 700; }
 .calendar-day[aria-pressed="true"] > span:first-child { color: var(--accent); }
 .calendar-detail-heading {
   font-size: 1.12rem; font-variant-numeric: tabular-nums;
@@ -791,7 +791,7 @@ body { line-height: 1.6; }
 }
 .guide-jumps > a {
   border: 1px solid var(--line); border-radius: .55rem;
-  padding: .55rem .75rem; text-decoration: none; font-weight: 650;
+  padding: .55rem .75rem; text-decoration: none; font-weight: 500;
   justify-content: center; min-width: 0; word-break: keep-all;
 }
 .guide-jumps > a:hover { border-color: var(--accent); text-decoration: underline; }
@@ -920,7 +920,7 @@ body { line-height: 1.6; }
   padding-block: .65rem;
   color: var(--muted);
   font-size: .875rem;
-  font-weight: 650;
+  font-weight: 500;
 }
 .calendar-help > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .calendar-help .schedule-meta { margin: 0 0 .5rem; line-height: 1.55; }
@@ -997,7 +997,7 @@ body { line-height: 1.6; }
 #page-tools .tool-destinations strong {
   font-size: 1.1rem;
   line-height: 1.4;
-  font-weight: 750;
+  font-weight: 600;
 }
 #page-tools .tool-destinations small {
   font-size: .875rem;
@@ -1016,7 +1016,7 @@ body { line-height: 1.6; }
   width: 100%;
   min-height: 48px;
   height: 100%;
-  font-weight: 650;
+  font-weight: 500;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
@@ -1058,7 +1058,7 @@ body { line-height: 1.6; }
   border: 1px solid var(--accent);
   border-radius: var(--radius-control);
   font-size: var(--type-note);
-  font-weight: 650;
+  font-weight: 500;
   white-space: normal;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -1189,15 +1189,15 @@ body { line-height: 1.6; }
 #page-home .season-hero[data-poster="false"] .hero-art img { object-position:right center; }
 #page-home .season-hero[data-poster="false"]::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#090e19 0%,#090e19c9 50%,transparent 85%); }
 #page-home .season-hero .hero-copy { position:relative; z-index:1; }
-#page-home .season-hero h1 { font-size:clamp(1.65rem,4.5vw,3.45rem); line-height:1.13; font-weight:900; }
-.hero-calendar { display:inline-flex; align-items:center; gap:.5rem; margin-top:1rem; padding:.42rem .65rem; min-height:44px; border:1px solid #8598c1; border-radius:.45rem; text-decoration:none; font-weight:750; font-size:.85rem; background:#142038; color:#f1f5ff !important; }
+#page-home .season-hero h1 { font-size:clamp(1.65rem,4.5vw,3.45rem); line-height:1.13; font-weight:700; }
+.hero-calendar { display:inline-flex; align-items:center; gap:.5rem; margin-top:1rem; padding:.42rem .65rem; min-height:44px; border:1px solid #8598c1; border-radius:.45rem; text-decoration:none; font-weight:600; font-size:.85rem; background:#142038; color:#f1f5ff !important; }
 .hero-calendar > :last-child { color:#ffd16f; font-size:1.2rem; }
 .home-starter { position:relative; z-index:2; display:flex; align-items:center; gap:.85rem; color:var(--ui-primary-ink)!important; background:var(--ui-primary); border:1px solid #ffdfa0; border-radius:.65rem; padding:.8rem 1rem; min-height:65px; margin-top:-.65rem; text-decoration:none; }
-.home-starter strong { display:block; font-size:clamp(1.05rem,2vw,1.3rem); font-weight:850; line-height:1.28; }
+.home-starter strong { display:block; font-size:clamp(1.05rem,2vw,1.3rem); font-weight:700; line-height:1.28; }
 .home-starter small { display:block; margin-top:.15rem; font-size:.78rem; color:#33415a; word-break:keep-all; }
 .home-starter:hover { background:#ffe3a5; }
 #page-home .home-tools, #page-home > #updates, #page-home .home-meta { border:0; }
-#page-home .home-section-title { color:inherit; font-weight:850; font-size:clamp(1.1rem,2vw,1.35rem); }
+#page-home .home-section-title { color:inherit; font-weight:700; font-size:clamp(1.1rem,2vw,1.35rem); }
 #page-home #updates > .section-heading { border:0; border-radius:0; padding:0; background:none; }
 #page-home .home-tools .section-heading, #page-home #updates .section-heading { margin-bottom:.45rem; }
 #page-home .primary-shortcuts { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -1218,7 +1218,7 @@ body { line-height: 1.6; }
 #page-home .notice-title strong { line-height:1.2; font-size:.92rem; }
 #page-home .notice-title time { font-variant-numeric:tabular-nums; font-size:.7rem; }
 .home-event { margin-top:.6rem; background:var(--surface-inset); border:1px solid var(--ui-border); border-radius:.5rem; min-height:44px; padding:.45rem .6rem; display:flex; align-items:center; gap:.45rem; color:inherit!important; text-decoration:none; }
-#home-event-name { font-size:.86rem; font-weight:750; min-width:0; }
+#home-event-name { font-size:.86rem; font-weight:600; min-width:0; }
 #home-event-date { color:var(--muted); margin-inline-start:auto; font-size:.72rem; white-space:nowrap; }
 .mobile-tabs { display:none; }
 .guide-shell #season,.guide-shell #updates,.guide-shell #guides,.guide-shell #personal,.guide-shell #starter-section,.guide-shell #external,.guide-shell #feedback,.guide-shell #search-form,.guide-shell .calendar-detail-heading { scroll-margin-top:4.4rem; scroll-margin-bottom:5rem; }
@@ -1235,8 +1235,8 @@ body { line-height: 1.6; }
   .guide-shell .bar .wrap { justify-content:space-between; padding-top:max(.35rem,env(safe-area-inset-top)); }
   .guide-shell { padding-bottom:calc(var(--ui-bottom-space) + env(safe-area-inset-bottom)); }
   .mobile-tabs { position:fixed; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); bottom:0; left:0; right:0; z-index:20; gap:0; background:var(--ui-chrome); border-top:1px solid var(--ui-border); padding:.25rem .3rem calc(.25rem + env(safe-area-inset-bottom)); box-shadow:0 -4px 16px #0003; }
-  .mobile-tabs a { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.28rem; min-height:58px; color:var(--muted); font-size:.72rem; font-weight:650; text-decoration:none; border-radius:.6rem; text-align:center; }
-  .mobile-tabs a[aria-current="page"] { background:var(--ui-card); color:var(--ui-accent); font-weight:850; box-shadow:inset 0 -2px var(--ui-accent); }
+  .mobile-tabs a { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.28rem; min-height:58px; color:var(--muted); font-size:.72rem; font-weight:500; text-decoration:none; border-radius:.6rem; text-align:center; }
+  .mobile-tabs a[aria-current="page"] { background:var(--ui-card); color:var(--ui-accent); font-weight:700; box-shadow:inset 0 -2px var(--ui-accent); }
 }
 @media(max-width:38rem) {
   #page-home > .season-hero { margin-inline:-1rem; }
@@ -1272,10 +1272,10 @@ body { line-height: 1.6; }
    Tool content retains its original selectors until T02–T06. */
 .tool-shell .page-nav a[aria-current="location"] {
   background:var(--tone-surface, var(--ui-card)); color:var(--tone-ink, var(--ui-accent));
-  box-shadow:inset 0 -3px var(--tone-accent, var(--ui-accent)); font-weight:800;
+  box-shadow:inset 0 -3px var(--tone-accent, var(--ui-accent)); font-weight:700;
 }
 .tool-context-link { display:inline-flex; align-items:center; min-height:var(--ui-control-size);
-  margin-top:.35rem; font-size:var(--type-note); font-weight:650; color:var(--muted);
+  margin-top:.35rem; font-size:var(--type-note); font-weight:500; color:var(--muted);
   text-decoration:none; }
 .tool-context-link:hover { color:var(--ui-accent); text-decoration:underline; }
 .tool-shell :is(select,textarea,summary):focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
@@ -1286,7 +1286,7 @@ body { line-height: 1.6; }
 .ui-card { background:var(--ui-card); }
 @media(max-width:50rem) {
   .mobile-tabs a[aria-current="location"] { background:var(--ui-card); color:var(--ui-accent);
-    font-weight:850; box-shadow:inset 0 -2px var(--ui-accent); }
+    font-weight:700; box-shadow:inset 0 -2px var(--ui-accent); }
   .tool-shell footer { scroll-margin-bottom:calc(var(--ui-bottom-space) + env(safe-area-inset-bottom)); }
   .tool-shell .calculator .calc-mobile-summary {
     inset-block-start:calc(var(--ui-header-height) + .7rem + env(safe-area-inset-top));
@@ -1301,13 +1301,13 @@ body { line-height: 1.6; }
 #page-tools { min-width:0; }
 #page-tools #tools-title { margin-block:0; padding-top:8px; }
 #page-tools #tools-title h1 {
-  margin:0 0 14px; font:400 25px/1.2 var(--comic-title);
+  margin:0 0 14px; font:700 25px/1.2 var(--comic-title);
   color:var(--comic-ink); letter-spacing:-.02em;
 }
 #page-tools .tools-group { margin-block:0 22px; }
 #page-tools .directory-heading {
   display:flex; align-items:center; gap:7px; min-width:0;
-  color:var(--comic-ink); font:400 23px/1.2 var(--comic-title);
+  color:var(--comic-ink); font:700 23px/1.2 var(--comic-title);
   margin:0 0 12px; word-break:keep-all; overflow-wrap:anywhere;
 }
 #page-tools .directory-heading .a-icon { color:inherit; width:22px; height:22px; }
@@ -1330,7 +1330,7 @@ body { line-height: 1.6; }
 #page-tools .service-destinations a.directory-card { min-height:62px; }
 #page-tools .directory-copy { display:grid; gap:4px; min-width:0; }
 #page-tools .directory-copy strong {
-  color:inherit; font-size:18px; font-weight:800; line-height:1.35;
+  color:inherit; font-size:18px; font-weight:700; line-height:1.35;
   word-break:keep-all; overflow-wrap:anywhere;
 }
 #page-tools .directory-copy small {
@@ -1343,7 +1343,7 @@ body { line-height: 1.6; }
   border:2px solid var(--comic-line); border-radius:4px;
 }
 #page-tools .directory-icon .a-icon { width:24px; height:24px; }
-#page-tools .directory-arrow { color:var(--comic-ink); font-size:22px; font-weight:650; flex:none; line-height:1; }
+#page-tools .directory-arrow { color:var(--comic-ink); font-size:22px; font-weight:500; flex:none; line-height:1; }
 #page-tools .service-destinations .directory-arrow { font-size:16px; }
 #page-tools :is(.tool-destinations,.service-destinations) a.directory-card:hover .directory-copy strong { text-decoration:underline; }
 #page-tools :is(.tool-destinations,.service-destinations) a.directory-card:active {
@@ -1363,7 +1363,7 @@ body { line-height: 1.6; }
   display:flex; align-items:center; min-height:44px; height:100%; width:100%;
   padding:8px 10px; border:2px solid var(--comic-line); border-radius:4px;
   background:var(--comic-paper); color:var(--comic-ink);
-  font-size:14px; font-weight:650; text-decoration:none;
+  font-size:14px; font-weight:500; text-decoration:none;
   word-break:keep-all; overflow-wrap:anywhere;
 }
 #page-tools #tool-shortcuts a:hover, #page-tools #external-links a:hover { text-decoration:underline; }
@@ -1371,7 +1371,7 @@ body { line-height: 1.6; }
   display:inline-flex; align-items:center; gap:6px; min-height:44px;
   color:var(--comic-black); background:var(--comic-yellow);
   border:2px solid var(--comic-black); border-radius:4px; padding:6px 10px;
-  text-decoration:none; font-size:14px; margin-top:10px; font-weight:750;
+  text-decoration:none; font-size:14px; margin-top:10px; font-weight:600;
   max-width:100%; word-break:keep-all; overflow-wrap:anywhere;
 }
 #page-tools .directory-more:hover { text-decoration:underline; }
@@ -1415,7 +1415,7 @@ body { line-height: 1.6; }
 /* V.225 — A concept calendar. Only the season section is affected.
    Event bands and markers retain their semantic tones and uncertain borders. */
 #season > .section-heading h2 {
-  font-size:var(--type-section); font-weight:850; letter-spacing:-.02em;
+  font-size:var(--type-section); font-weight:700; letter-spacing:-.02em;
 }
 #season .schedule-heading { color:var(--ui-accent); }
 #season .season-calendar {
@@ -1428,7 +1428,7 @@ body { line-height: 1.6; }
   border-radius:var(--radius-control); padding:.25rem;
 }
 #season .calendar-month {
-  font-size:clamp(1.02rem,2vw,1.25rem); font-weight:850;
+  font-size:clamp(1.02rem,2vw,1.25rem); font-weight:700;
   color:var(--ui-accent); font-variant-numeric:tabular-nums;
 }
 #season .calendar-nav, #season .calendar-detail-back {
@@ -1442,19 +1442,19 @@ body { line-height: 1.6; }
 #season .calendar-filter {
   min-height:var(--ui-control-size); background:var(--ui-card);
   border-color:var(--ui-border); border-radius:var(--radius-control);
-  padding-inline:.25rem; font-weight:650;
+  padding-inline:.25rem; font-weight:500;
 }
 #season .calendar-filter[data-tone] { color:var(--tone-ink); }
 #season .calendar-filter:not([data-tone])[aria-pressed="true"] {
   color:var(--ui-primary-ink); background:var(--ui-primary);
-  border-color:var(--ui-primary); box-shadow:none; font-weight:800;
+  border-color:var(--ui-primary); box-shadow:none; font-weight:700;
 }
 #season .calendar-filter[data-tone][aria-pressed="true"] {
   background:var(--tone-surface); border-color:var(--tone-accent);
-  box-shadow:inset 0 0 0 1px var(--tone-accent); font-weight:800;
+  box-shadow:inset 0 0 0 1px var(--tone-accent); font-weight:700;
 }
 #season .calendar-weekdays {
-  color:var(--muted); font-weight:750; padding-block:.2rem;
+  color:var(--muted); font-weight:600; padding-block:.2rem;
   border-bottom:1px solid var(--divider);
 }
 #season .calendar-weekdays > :first-child,
@@ -1462,15 +1462,15 @@ body { line-height: 1.6; }
 #season .calendar-day {
   min-height:48px; background:var(--ui-card);
   border-color:var(--ui-border); border-radius:var(--radius-control);
-  font-weight:650;
+  font-weight:500;
 }
 #season .calendar-day > span:first-child { font-size:.95rem; }
 #season .calendar-day[aria-current="date"] > span:first-child {
-  color:var(--ui-accent); font-weight:850;
+  color:var(--ui-accent); font-weight:700;
 }
 #season .calendar-day[aria-pressed="true"] {
   background:var(--surface-raised); border-color:var(--ui-accent);
-  box-shadow:inset 0 0 0 1px var(--ui-accent); font-weight:850;
+  box-shadow:inset 0 0 0 1px var(--ui-accent); font-weight:700;
 }
 #season .calendar-day[aria-pressed="true"] > span:first-child { color:var(--ui-accent); }
 #season .calendar-day:hover { border-color:var(--ui-accent); }
@@ -1480,7 +1480,7 @@ body { line-height: 1.6; }
   border:1px solid var(--ui-border); border-radius:var(--radius-panel);
 }
 #season .calendar-detail-heading {
-  margin:0 0 .55rem; color:var(--ui-accent); font-weight:850;
+  margin:0 0 .55rem; color:var(--ui-accent); font-weight:700;
   border-bottom-color:var(--divider); word-break:keep-all; overflow-wrap:anywhere;
 }
 #season .schedule-row {
@@ -1488,12 +1488,12 @@ body { line-height: 1.6; }
   border-radius:var(--radius-control);
 }
 #season .schedule-row[data-tone] { border-inline-start:3px solid var(--tone-accent); }
-#season .schedule-kind { font-weight:750; }
-#season .schedule-subheading { color:var(--ui-accent); font-weight:800; }
+#season .schedule-kind { font-weight:600; }
+#season .schedule-subheading { color:var(--ui-accent); font-weight:700; }
 #season .season-cards { background:var(--ui-card); border-color:var(--ui-border); }
 #season .schedule-history > summary {
   min-height:var(--ui-control-size); background:var(--ui-card);
-  border-color:var(--ui-border); font-weight:700;
+  border-color:var(--ui-border); font-weight:600;
 }
 #season .calendar-help { border-top-color:var(--divider); }
 #season :is(.calendar-day,.calendar-event-band,.calendar-nav,.calendar-filter,.calendar-detail-back):focus-visible {
@@ -1508,20 +1508,20 @@ body { line-height: 1.6; }
 
 /* V.dev B — guide library: scoped comic panels, unchanged data and controls. */
 #page-guides .page-title {
-  font:400 25px/1.2 var(--comic-title); color:var(--comic-ink);
+  font:700 25px/1.2 var(--comic-title); color:var(--comic-ink);
   margin:8px 0 14px; letter-spacing:-.02em;
 }
 #page-guides .guide-jumps { gap:10px; }
 #page-guides .guide-jumps > a {
   min-height:52px; background:var(--comic-surface); color:var(--comic-ink);
   border:var(--comic-panel-border); border-radius:var(--comic-panel-radius);
-  box-shadow:var(--comic-panel-shadow); font-weight:750;
+  box-shadow:var(--comic-panel-shadow); font-weight:600;
 }
 #page-guides .guide-jumps .guide-start {
   background:var(--comic-red); color:var(--comic-white);
   padding:12px; border-color:var(--comic-line);
 }
-#page-guides .guide-jumps .guide-start strong { font:400 21px/1.15 var(--comic-title); }
+#page-guides .guide-jumps .guide-start strong { font:700 21px/1.15 var(--comic-title); }
 #page-guides .guide-jumps .guide-start small { color:var(--comic-white); font-size:13px; }
 #page-guides .guide-jumps > a:hover { text-decoration:underline; }
 #page-guides #search-form {
@@ -1530,7 +1530,7 @@ body { line-height: 1.6; }
   box-shadow:var(--comic-panel-shadow); padding:12px; margin-block:18px 16px;
 }
 #page-guides #search-form label {
-  font:400 20px/1.2 var(--comic-title); margin-bottom:9px;
+  font:700 20px/1.2 var(--comic-title); margin-bottom:9px;
 }
 #page-guides #query {
   background:var(--comic-paper); color:var(--comic-ink); min-height:48px;
@@ -1539,7 +1539,7 @@ body { line-height: 1.6; }
 #page-guides #query::placeholder { color:var(--comic-muted); }
 #page-guides #guides > .section-heading h2,
 #page-guides #discovery > section > .section-heading h2 {
-  color:var(--comic-ink); font:400 23px/1.2 var(--comic-title); overflow-wrap:anywhere;
+  color:var(--comic-ink); font:700 23px/1.2 var(--comic-title); overflow-wrap:anywhere;
 }
 #page-guides #filters {
   display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px;
@@ -1558,13 +1558,13 @@ body { line-height: 1.6; }
 }
 #page-guides #filters .category-filter::before { border:1px solid currentColor; border-radius:2px; }
 #page-guides #filters .category-filter[data-tone]::before { background:var(--tone-accent); }
-#page-guides #filters .category-filter .filter-count { color:var(--comic-muted); font-weight:650; }
+#page-guides #filters .category-filter .filter-count { color:var(--comic-muted); font-weight:500; }
 #page-guides #filters .category-filter[data-tone][aria-pressed="true"] {
-  background:var(--category); color:var(--comic-white); font-weight:800;
+  background:var(--category); color:var(--comic-white); font-weight:700;
   border-color:var(--comic-line); box-shadow:inset 0 -3px 0 var(--comic-white);
 }
 #page-guides #filters .category-filter:not([data-tone])[aria-pressed="true"] {
-  background:var(--comic-yellow); color:var(--comic-black); font-weight:800;
+  background:var(--comic-yellow); color:var(--comic-black); font-weight:700;
   border-color:var(--comic-black); box-shadow:inset 0 -3px 0 var(--comic-blue);
 }
 #page-guides #filters .category-filter[aria-pressed="true"] .filter-count { color:inherit; }
@@ -1575,7 +1575,7 @@ body { line-height: 1.6; }
 #page-guides :is(#count,#search-context,#load-status,.personal-note,.personal-empty,.personal-count,.guide-view-count) {
   color:var(--comic-muted);
 }
-#page-guides #count { font-weight:750; }
+#page-guides #count { font-weight:600; }
 #page-guides :is(.summary-switch,#reset-search,.section-toggle,.description-toggle,#clear-recent,#search-recovery,.bookmark-toggle) {
   min-height:44px; background:var(--comic-surface); color:var(--comic-ink);
   border:2px solid var(--comic-line); border-radius:4px;
@@ -1595,9 +1595,9 @@ body { line-height: 1.6; }
   padding:6px 10px; margin-bottom:12px;
 }
 #page-guides .guide-group .group-title {
-  font:400 20px/1.25 var(--comic-title); color:var(--comic-white);
+  font:700 20px/1.25 var(--comic-title); color:var(--comic-white);
 }
-#page-guides .group-count { color:inherit; font:650 14px/1.4 Pretendard,"Noto Sans KR",sans-serif; }
+#page-guides .group-count { color:inherit; font:500 14px/1.4 Pretendard,"Noto Sans KR",sans-serif; }
 #page-guides #results .grid, #page-guides #starter.grid, #page-guides #results.grid:not(.grouped-results) { gap:12px; }
 #page-guides .card {
   display:flex; flex-direction:column; align-items:stretch; gap:7px;
@@ -1606,7 +1606,7 @@ body { line-height: 1.6; }
   border-radius:var(--comic-panel-radius); box-shadow:3px 3px 0 var(--comic-shadow);
 }
 #page-guides .card > h3 { margin:0; }
-#page-guides .card h3 a { color:inherit; font-weight:800; min-height:44px; align-items:center; }
+#page-guides .card h3 a { color:inherit; font-weight:700; min-height:44px; align-items:center; }
 #page-guides .card h3 a:hover { text-decoration:underline; }
 #page-guides .card .card-link-indicator { color:var(--comic-ink); }
 #page-guides .card .guide-preview {
@@ -1622,7 +1622,7 @@ body { line-height: 1.6; }
 }
 #page-guides .card .card-stats { align-items:flex-start; text-align:start; flex:1 1 auto; min-width:0; }
 #page-guides .card .card-meta .category {
-  max-width:100%; text-align:start; font-weight:650; font-size:13px;
+  max-width:100%; text-align:start; font-weight:500; font-size:13px;
   color:var(--comic-white); background:var(--category); border-radius:3px;
   overflow-wrap:anywhere; word-break:keep-all;
 }
@@ -1643,7 +1643,7 @@ body { line-height: 1.6; }
   background:var(--comic-surface); color:var(--comic-ink); border:var(--comic-panel-border);
   border-radius:var(--comic-panel-radius); box-shadow:var(--comic-panel-shadow); padding:12px;
 }
-#page-guides .personal-panel h3 { color:var(--comic-ink); font:400 20px/1.2 var(--comic-title); }
+#page-guides .personal-panel h3 { color:var(--comic-ink); font:700 20px/1.2 var(--comic-title); }
 #page-guides .personal-item { border-top-color:var(--comic-line); }
 #page-guides .personal-item a { color:var(--comic-ink); }
 #page-guides :is(a,button,input):focus-visible {
@@ -1684,7 +1684,8 @@ body { line-height: 1.6; }
   --comic-line:#F2F2F2; --comic-shadow:#F2F2F2; --comic-muted:#D0D0D0;
   --comic-panel-radius:6px; --comic-panel-border:3px solid var(--comic-line);
   --comic-panel-shadow:4px 4px 0 var(--comic-shadow);
-  --comic-title:"Black Han Sans",Pretendard,"Noto Sans KR",sans-serif;
+  --comic-title:Pretendard,"Noto Sans KR",sans-serif;
+  --comic-logo:"Black Han Sans",Pretendard,"Noto Sans KR",sans-serif;
   --comic-headline:Bangers,"Black Han Sans",Pretendard,"Noto Sans KR",sans-serif;
   --comic-num:"Barlow Condensed",Pretendard,"Noto Sans KR",sans-serif;
 }
@@ -1701,7 +1702,7 @@ body { line-height: 1.6; }
 :root[data-theme="light"] .guide-shell .bar { background:var(--comic-surface); }
 .guide-shell .bar .wrap { gap:10px; min-height:var(--ui-header-height); padding-block:.35rem; }
 .guide-shell .bar .wrap > .site-brand {
-  flex:none; min-width:0; display:inline-flex; align-items:center; font:400 21px/1.05 var(--comic-title);
+  flex:none; min-width:0; display:inline-flex; align-items:center; font:400 21px/1.05 var(--comic-logo);
   color:var(--comic-ink)!important; letter-spacing:-.03em; white-space:nowrap;
 }
 .guide-shell .bar .site-brand strong {
@@ -1745,7 +1746,7 @@ body { line-height: 1.6; }
   }
   .guide-shell .mobile-tabs a {
     display:flex; flex-direction:column; justify-content:center; align-items:center; gap:2px; min-width:0;
-    min-height:52px; line-height:1.2; color:var(--comic-ink); font-size:12px; font-weight:700;
+    min-height:52px; line-height:1.2; color:var(--comic-ink); font-size:12px; font-weight:600;
     border:2px solid transparent; border-radius:4px; text-decoration:none; text-align:center;
   }
   .guide-shell .mobile-tabs a:is([aria-current="page"],[aria-current="location"]) {
@@ -1764,7 +1765,7 @@ body { line-height: 1.6; }
 #page-home { display:grid; grid-template-columns:minmax(0,1fr); gap:21px; font-size:15px; line-height:1.45; align-items:start; padding:14px 0 20px; }
 #page-home > * { grid-column:1; grid-row:auto; min-width:0; }
 #page-home :is(h1,h2,h3,p,ul),#page-season :is(h1,h2,h3,p) { overflow-wrap:anywhere; }
-#page-home :is(h2,.home-section-title),#page-season h1 { font:400 23px/1.2 var(--comic-title); margin:0; color:inherit; letter-spacing:-.02em; }
+#page-home :is(h2,.home-section-title),#page-season h1 { font:700 23px/1.2 var(--comic-title); margin:0; color:inherit; letter-spacing:-.02em; }
 #page-home small,#page-season small { font-size:13px; }
 #page-home .comic-panel {
   border:var(--comic-panel-border); border-radius:var(--comic-panel-radius); box-shadow:var(--comic-panel-shadow);
@@ -1773,7 +1774,7 @@ body { line-height: 1.6; }
 #page-home .comic-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; }
 #page-home .comic-heading h2,#page-home .home-section-title { display:flex; align-items:center; gap:7px; min-width:0; }
 #page-home .comic-kst { font:800 17px/1 var(--comic-num); letter-spacing:.04em; }
-#page-home .comic-text-link,#page-home .home-more-link { display:inline-flex; color:inherit; align-items:center; justify-content:flex-end; gap:4px; font-size:13px; font-weight:750; min-height:44px; text-decoration:none; flex:none; }
+#page-home .comic-text-link,#page-home .home-more-link { display:inline-flex; color:inherit; align-items:center; justify-content:flex-end; gap:4px; font-size:13px; font-weight:600; min-height:44px; text-decoration:none; flex:none; }
 #page-home .comic-text-link .comic-icon,#page-home .home-more-link .comic-icon { width:16px; height:16px; }
 #page-home > .season-hero {
   display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr); grid-template-rows:auto auto;
@@ -1791,16 +1792,16 @@ body { line-height: 1.6; }
 }
 #page-home .season-hero .hero-week {
   margin:0; display:inline-block; color:var(--comic-white); background:var(--comic-black);
-  border-radius:3px; font-weight:750; font-size:13px; line-height:1.25; padding:4px 7px;
+  border-radius:3px; font-weight:600; font-size:13px; line-height:1.25; padding:4px 7px;
 }
 #page-home .season-hero .hero-week[hidden] { display:none; }
-#page-home .season-hero .season-kicker { color:var(--comic-black); margin:0; font-size:13px; font-weight:750; }
+#page-home .season-hero .season-kicker { color:var(--comic-black); margin:0; font-size:13px; font-weight:600; }
 #page-home .season-hero h1 {
   font:400 clamp(34px,5vw,40px)/.98 var(--comic-headline); color:var(--comic-black);
   text-transform:uppercase; letter-spacing:.01em; margin:0; overflow-wrap:anywhere; word-break:normal;
 }
 #page-home .season-hero .hero-calendar {
-  font-size:14px; font-weight:800; color:var(--comic-black)!important; background:var(--comic-white);
+  font-size:14px; font-weight:700; color:var(--comic-black)!important; background:var(--comic-white);
   min-height:44px; display:inline-flex; align-items:center; gap:6px; border:2px solid var(--comic-black);
   border-radius:5px; padding:5px 8px; margin-top:5px; box-shadow:3px 3px 0 var(--comic-black);
 }
@@ -1819,14 +1820,14 @@ body { line-height: 1.6; }
 }
 #page-home .comic-burst::before { content:"";position:absolute;inset:3px;clip-path:var(--burst);background:var(--comic-red);z-index:-1; }
 #page-home .comic-burst[hidden] { display:none; }
-#page-home #home-event-name { font-size:13px; line-height:1.1; font-weight:750; word-break:keep-all; overflow-wrap:anywhere; }
+#page-home #home-event-name { font-size:13px; line-height:1.1; font-weight:600; word-break:keep-all; overflow-wrap:anywhere; }
 #page-home #home-event-date { margin:0; color:var(--comic-white); font:800 28px/.96 var(--comic-num); white-space:normal; letter-spacing:.01em; }
 #page-home .comic-burst:focus-visible { outline:0; filter:drop-shadow(0 0 3px var(--comic-blue)); background:var(--comic-blue); }
 #page-home > section:not(.hero) { margin-block:0; }
 #page-home .home-urgent { height:auto; align-self:stretch; }
 #page-home .home-urgent-list { list-style:none;margin:0;padding:0;display:grid;gap:12px; }
 #page-home .urgent-item { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center; }
-#page-home .urgent-item a { color:inherit;text-decoration:none; font-weight:750; min-height:44px; display:flex;flex-direction:column;justify-content:center; }
+#page-home .urgent-item a { color:inherit;text-decoration:none; font-weight:600; min-height:44px; display:flex;flex-direction:column;justify-content:center; }
 #page-home .urgent-item small { font-size:13px;color:var(--comic-muted);font-weight:500;display:block; }
 #page-home .comic-dday { background:var(--comic-red);color:var(--comic-white);padding:5px 7px;border:2px solid var(--comic-black);border-radius:3px;font:800 20px/1.1 var(--comic-num);text-align:center; }
 #page-home .urgent-track { grid-column:1/-1; width:100%;height:12px; border:2px solid var(--comic-line);border-radius:2px;appearance:none;background:var(--comic-surface);overflow:hidden; }
@@ -1840,18 +1841,18 @@ body { line-height: 1.6; }
 #page-home .home-week-day[aria-current="date"] { background:var(--comic-yellow);color:var(--comic-black);border-color:var(--comic-black); }
 #page-home .home-week-day[aria-pressed="true"] { box-shadow:inset 0 -4px 0 var(--comic-blue); }
 #page-home .home-week-detail { border-top:2px solid var(--comic-line);padding-top:9px; }
-#page-home .home-week-detail h3 { margin:0 0 4px;font-size:15px;font-weight:800; }
+#page-home .home-week-detail h3 { margin:0 0 4px;font-size:15px;font-weight:700; }
 #page-home .home-week-detail ul { list-style:none;padding:0;margin:0;display:grid; }
 #page-home .home-week-detail li { border-top:1px solid var(--comic-line); }
 #page-home .home-week-detail li:first-child { border-top:0; }
-#page-home .home-week-detail a { display:flex;min-height:44px;align-items:center;justify-content:space-between;gap:8px;color:inherit;text-decoration:none;font-weight:650; }
-#page-home .home-week-detail .week-kind { font-size:13px;font-weight:600;color:var(--comic-muted);white-space:nowrap; }
+#page-home .home-week-detail a { display:flex;min-height:44px;align-items:center;justify-content:space-between;gap:8px;color:inherit;text-decoration:none;font-weight:500; }
+#page-home .home-week-detail .week-kind { font-size:13px;font-weight:500;color:var(--comic-muted);white-space:nowrap; }
 #page-home .home-week-detail li[data-status="ended"] a { color:var(--comic-muted);font-weight:500; }
 #page-home .home-starter { padding:14px; background:var(--comic-red); color:var(--comic-white)!important; gap:9px; align-items:center; }
 #page-home .home-starter .comic-icon:first-child { width:28px;height:28px; }
 #page-home .home-starter > .comic-icon:last-child { margin-inline-start:auto; }
-#page-home .home-starter small { margin:0 0 3px;color:inherit;font-size:13px;font-weight:750; }
-#page-home .home-starter strong { font:400 21px/1.15 var(--comic-title);letter-spacing:-.02em; }
+#page-home .home-starter small { margin:0 0 3px;color:inherit;font-size:13px;font-weight:600; }
+#page-home .home-starter strong { font:700 21px/1.15 var(--comic-title);letter-spacing:-.02em; }
 #page-home .home-tools,#page-home > #updates,#page-home .home-meta { padding:0;margin:0; }
 #page-home .home-tools .section-heading,#page-home #updates .section-heading { margin:0 0 9px; }
 #page-home .home-tools .section-toggle,#page-home #updates .section-toggle {
@@ -1868,29 +1869,29 @@ body { line-height: 1.6; }
 :root #page-home .primary-shortcuts li:nth-child(1) a { background:var(--comic-blue);color:var(--comic-white); }
 :root #page-home .primary-shortcuts li:nth-child(4) a { background:var(--comic-sky);color:var(--comic-black); }
 #page-home .shortcut-copy { display:block; min-width:0; }
-#page-home .shortcut-copy strong { display:block; font:400 21px/1.1 var(--comic-title); color:inherit; }
+#page-home .shortcut-copy strong { display:block; font:700 21px/1.1 var(--comic-title); color:inherit; }
 #page-home .shortcut-copy small { display:block;font-size:13px;line-height:1.32;margin-top:4px;color:inherit; }
 #page-home .primary-shortcuts .comic-icon { width:27px;height:27px; }
 #page-home .primary-shortcuts a > .comic-icon:last-child:not(:nth-child(2)) { position:absolute;right:11px;bottom:11px;width:22px;height:22px; }
 #page-home .home-meta { padding:14px;background:var(--comic-black);color:var(--comic-white); }
 #page-home .home-meta h2 { color:var(--comic-yellow); }
 #page-home .home-meta .comic-heading { margin-bottom:4px; }
-#page-home .home-meta-name { margin:0;font-size:15px;font-weight:700; }
+#page-home .home-meta-name { margin:0;font-size:15px;font-weight:600; }
 #page-home #home-meta-source { color:#E2E2E2;display:block;font-size:13px;margin:3px 0 10px; }
 #page-home .home-meta-chips { display:grid;gap:8px; }
-#page-home .home-meta-chips a { display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:8px 10px;color:var(--comic-black);background:var(--comic-white);border:2px solid var(--comic-line);border-radius:4px;text-decoration:none;font-weight:800;overflow-wrap:anywhere; }
+#page-home .home-meta-chips a { display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:8px 10px;color:var(--comic-black);background:var(--comic-white);border:2px solid var(--comic-line);border-radius:4px;text-decoration:none;font-weight:700;overflow-wrap:anywhere; }
 #page-home .update-destinations { gap:14px; }
 :root #page-home .update-destinations a {
   border:var(--comic-panel-border);border-radius:6px;box-shadow:var(--comic-panel-shadow);min-height:104px;background:var(--comic-surface);color:var(--comic-ink);
   padding:14px;display:flex;align-items:flex-start;gap:6px;justify-content:space-between;text-decoration:none;
 }
 #page-home .notice-title { flex-wrap:wrap;width:100%;gap:5px; }
-#page-home .notice-title strong { font:400 20px/1.1 var(--comic-title);color:inherit; }
+#page-home .notice-title strong { font:700 20px/1.1 var(--comic-title);color:inherit; }
 #page-home .notice-title time { font:800 18px/1 var(--comic-num);color:inherit; }
 #page-home .update-destinations small { font-size:13px;line-height:1.4;color:inherit; }
 #page-home .update-destinations .comic-icon { width:18px;height:18px;align-self:flex-end; }
 #page-home .home-more { margin:0;padding:0 14px; }
-#page-home .home-more > summary { font-size:15px;font-weight:750;color:var(--comic-ink);min-height:44px;list-style:none; }
+#page-home .home-more > summary { font-size:15px;font-weight:600;color:var(--comic-ink);min-height:44px;list-style:none; }
 #page-home .home-more .home-more { padding:0;border:0;box-shadow:none;background:transparent; }
 #page-home .home-more :is(.shortcuts a,.schedule-row) { color:var(--comic-ink);background:var(--comic-surface);border-color:var(--comic-line);font-size:15px; }
 #page-home .home-more .shortcuts a { min-height:44px; }
@@ -1941,7 +1942,7 @@ body { line-height: 1.6; }
 #page-season #season > .section-heading { margin:0 0 12px;padding:0;border:0;background:none; }
 #page-season #season h1 { font-size:30px; }
 #page-season .section-toggle { display:none; }
-#page-season #season-content > .schedule-heading { color:var(--comic-ink);font:400 22px/1.25 var(--comic-title);margin:0 0 6px; }
+#page-season #season-content > .schedule-heading { color:var(--comic-ink);font:700 22px/1.25 var(--comic-title);margin:0 0 6px; }
 #page-season .schedule-meta { color:var(--comic-muted);font-size:13px; }
 #page-season #season .season-calendar { border:0;box-shadow:none;background:transparent;border-radius:0;margin:14px 0 21px; }
 #page-season #season .calendar-panel { display:grid;grid-template-columns:minmax(0,1fr);gap:14px;border:0;padding:0;background:transparent; }
@@ -1953,14 +1954,14 @@ body { line-height: 1.6; }
   background:var(--comic-yellow);color:var(--comic-black);border:2px solid var(--comic-black);border-radius:4px;
   display:grid;grid-template-columns:44px minmax(0,1fr) 44px 52px;gap:4px;align-items:center;padding:4px;
 }
-#page-season #season .calendar-month { color:var(--comic-black);font:400 24px/1.1 var(--comic-title);margin:0; }
+#page-season #season .calendar-month { color:var(--comic-black);font:700 24px/1.1 var(--comic-title);margin:0; }
 #page-season #season .calendar-nav,#page-season #season .calendar-detail-back {
-  color:var(--comic-ink);background:var(--comic-surface);font-size:15px;font-weight:750;min-height:44px;border:2px solid var(--comic-line);border-radius:4px;padding:4px;
+  color:var(--comic-ink);background:var(--comic-surface);font-size:15px;font-weight:600;min-height:44px;border:2px solid var(--comic-line);border-radius:4px;padding:4px;
 }
 #page-season #season .calendar-header .calendar-nav { color:var(--comic-black);background:white;border-color:var(--comic-black);width:44px;font-size:25px;line-height:1; }
 #page-season #season .calendar-header .calendar-today { width:52px;font-size:15px; }
 #page-season #season .calendar-filters { display:grid;grid-template-columns:minmax(44px,.6fr) repeat(3,minmax(0,1fr));gap:4px;margin:8px 0; }
-#page-season #season .calendar-filter { color:var(--comic-ink);background:var(--comic-surface);border:2px solid var(--comic-line);border-radius:4px;min-height:44px;font-size:13px;font-weight:700; }
+#page-season #season .calendar-filter { color:var(--comic-ink);background:var(--comic-surface);border:2px solid var(--comic-line);border-radius:4px;min-height:44px;font-size:13px;font-weight:600; }
 #page-season #season .calendar-filter[aria-pressed="true"] { background:var(--comic-yellow);color:var(--comic-black);border-color:var(--comic-black);box-shadow:inset 0 -3px 0 var(--comic-blue); }
 #page-season #season .calendar-filter[data-tone="updates"]::before,#page-season .calendar-marker[data-tone="updates"] { background:var(--comic-blue); }
 #page-season #season .calendar-filter[data-tone="modes"]::before,#page-season .calendar-marker[data-tone="modes"] { background:var(--comic-red); }
@@ -1982,7 +1983,7 @@ body { line-height: 1.6; }
 #page-season .calendar-event-band[data-tone="economy"] { color:var(--comic-black);background:var(--comic-yellow); }
 #page-season .calendar-event-band[data-uncertain="true"] { border-style:dashed; }
 #page-season .calendar-event-band .band-full,#page-season .calendar-event-band .band-short { overflow:visible;white-space:normal;overflow-wrap:anywhere; }
-#page-season #season .calendar-detail-heading { font:400 22px/1.15 var(--comic-title);color:var(--comic-ink);border-bottom:2px solid var(--comic-line);margin:0 0 10px;padding-bottom:8px; }
+#page-season #season .calendar-detail-heading { font:700 22px/1.15 var(--comic-title);color:var(--comic-ink);border-bottom:2px solid var(--comic-line);margin:0 0 10px;padding-bottom:8px; }
 #page-season #season .schedule-row,#page-home .schedule-row {
   border:2px solid var(--comic-line);border-radius:4px;box-shadow:none;background:var(--comic-surface);color:var(--comic-ink);padding:10px;
 }
@@ -1990,16 +1991,16 @@ body { line-height: 1.6; }
 #page-season #season .schedule-row[data-tone="modes"] { border-inline-start-color:var(--comic-red); }
 #page-season #season .schedule-row[data-tone="economy"] { border-inline-start-color:var(--comic-dot); }
 #page-season #season .schedule-row[data-status="ended"] { opacity:.72; }
-#page-season #season .schedule-row .schedule-title,#page-home .schedule-row .schedule-title { color:var(--comic-ink);font-size:15px;font-weight:750;min-height:44px;display:flex;align-items:center; }
+#page-season #season .schedule-row .schedule-title,#page-home .schedule-row .schedule-title { color:var(--comic-ink);font-size:15px;font-weight:600;min-height:44px;display:flex;align-items:center; }
 #page-season #season .schedule-date,#page-season #season .schedule-kind,#page-season #season .schedule-body p,
 #page-season #season .schedule-time-source,#page-home .schedule-date,#page-home .schedule-kind,#page-home .schedule-body p { color:var(--comic-ink);font-size:13px; }
-#page-season #season .schedule-status { display:inline-block;background:var(--comic-surface);color:var(--comic-ink);border:2px solid var(--comic-line);border-radius:3px;padding:1px 5px;font-size:13px;font-weight:700;margin:0 8px 3px 0; }
+#page-season #season .schedule-status { display:inline-block;background:var(--comic-surface);color:var(--comic-ink);border:2px solid var(--comic-line);border-radius:3px;padding:1px 5px;font-size:13px;font-weight:600;margin:0 8px 3px 0; }
 #page-season #season [data-status="active"] .schedule-status { background:var(--comic-yellow);color:var(--comic-black);border-color:var(--comic-black); }
 #page-season #season .calendar-detail > p { color:var(--comic-muted);font-size:15px; }
 #page-season #season .calendar-help,#page-season #season .schedule-history > summary,#page-season #season .season-cards,#page-season #season .shortcuts a {
   color:var(--comic-ink);background:var(--comic-surface);border-color:var(--comic-line);font-size:15px;
 }
-#page-season #season .schedule-subheading { font:400 22px/1.2 var(--comic-title);color:var(--comic-ink); }
+#page-season #season .schedule-subheading { font:700 22px/1.2 var(--comic-title);color:var(--comic-ink); }
 #page-season #season .calendar-help summary,#page-season #season .shortcuts a { min-height:44px; }
 #page-season #season :is(.calendar-day,.calendar-nav,.calendar-filter,.calendar-event-band):active { transform:translate(2px,2px); }
 @media(min-width:768px) {
@@ -2030,7 +2031,7 @@ body { line-height: 1.6; }
   .guide-shell .mobile-tabs a {
     display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;min-height:48px;
     border:2px solid transparent;border-radius:4px;line-height:1.2;color:var(--comic-ink);
-    font-size:12px;font-weight:750;text-decoration:none;
+    font-size:12px;font-weight:600;text-decoration:none;
   }
   .guide-shell .mobile-tabs a:is([aria-current="page"],[aria-current="location"]) {
     color:var(--comic-black);background:var(--comic-yellow);border-color:var(--comic-black);
@@ -2047,9 +2048,9 @@ body { line-height: 1.6; }
 /* Season page: what is on now, before the month grid */
 .season-today { margin:0 0 16px;padding:12px;background:var(--comic-surface);color:var(--comic-ink);border:var(--comic-panel-border);border-radius:var(--comic-panel-radius);box-shadow:var(--comic-panel-shadow); }
 .season-today .today-head { display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-bottom:10px; }
-.season-today h3 { margin:0;font:400 24px/1.1 var(--comic-title); }
-.season-today .today-season { margin:0;padding:4px 8px;font-size:14px;font-weight:800;color:var(--comic-black);background:var(--comic-yellow);border:2px solid var(--comic-black);border-radius:4px; }
-.season-today h4 { margin:0 0 4px;font-size:14px;font-weight:800;color:var(--comic-muted); }
+.season-today h3 { margin:0;font:700 24px/1.1 var(--comic-title); }
+.season-today .today-season { margin:0;padding:4px 8px;font-size:14px;font-weight:700;color:var(--comic-black);background:var(--comic-yellow);border:2px solid var(--comic-black);border-radius:4px; }
+.season-today h4 { margin:0 0 4px;font-size:14px;font-weight:700;color:var(--comic-muted); }
 .season-today .today-group + .today-group { margin-top:12px; }
 .season-today .today-group > p { margin:0;font-size:14px;color:var(--comic-muted); }
 .season-today ul { list-style:none;margin:0;padding:0;border-top:2px solid var(--comic-line); }
@@ -2060,7 +2061,7 @@ body { line-height: 1.6; }
 .season-today .today-event strong { font-size:15px;line-height:1.3;overflow-wrap:anywhere; }
 .season-today .today-event small { grid-column:1;font-size:13px;color:var(--comic-muted); }
 .season-today .today-dday { grid-column:2;grid-row:1 / span 2;font:800 18px/1 var(--comic-num);padding:4px 7px;color:var(--comic-white);background:var(--comic-red);border-radius:3px;white-space:nowrap; }
-.season-today li > a, .season-today .today-modes, .schedule-more a { min-height:44px;display:inline-flex;align-items:center;font-size:14px;font-weight:750;color:var(--comic-ink); }
+.season-today li > a, .season-today .today-modes, .schedule-more a { min-height:44px;display:inline-flex;align-items:center;font-size:14px;font-weight:600;color:var(--comic-ink); }
 .season-today li > a { flex:none; }
 .season-today .today-modes { margin-top:6px; }
 @media(hover:hover) and (pointer:fine) { .season-today .today-event:hover strong { text-decoration:underline; } }

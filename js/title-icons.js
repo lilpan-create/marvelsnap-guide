@@ -15,7 +15,7 @@ const groups={
  tools:['dc-665878','dc-630865'],
  calendar:['dc-662855','dc-643885','dc-644950'],
  modes:['helpshift-705','helpshift-697','dc-639770','dc-637055','helpshift-578','dc-635591','dc-644842','dc-643101'],
- library:['dc-643754','dc-644254','dc-665234','dc-640883','dc-649736','dc-667230']
+ library:['dc-643754','dc-644254','dc-665234','dc-640883','dc-649736','dc-667230','naver-224533052597']
 };
 export const GUIDE_TITLE_ICONS=Object.freeze(Object.fromEntries(
  Object.entries(groups).flatMap(([key,ids])=>ids.map(id=>[id,key]))

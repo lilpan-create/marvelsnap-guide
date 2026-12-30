@@ -3,6 +3,104 @@
  "verifiedAt": "2026-12-30",
  "sources": [
   {
+   "id": "dc-664948",
+   "title": "디시 덱 글",
+   "author": "평범한닉네임",
+   "date": "2026-12-17",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=664948"
+  },
+  {
+   "id": "dc-664906",
+   "title": "디시 덱 글",
+   "author": "헌터킬러",
+   "date": "2026-12-17",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=664906"
+  },
+  {
+   "id": "dc-664886",
+   "title": "디시 덱 글",
+   "author": "이한겨울",
+   "date": "2026-12-16",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=664886"
+  },
+  {
+   "id": "dc-664880",
+   "title": "디시 덱 글",
+   "author": "헌터킬러",
+   "date": "2026-12-16",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=664880"
+  },
+  {
+   "id": "dc-663961",
+   "title": "디시 덱 글",
+   "author": "익명 이용자",
+   "date": "2026-12-07",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=663961"
+  },
+  {
+   "id": "dc-663911",
+   "title": "디시 덱 글",
+   "author": "이한겨울",
+   "date": "2026-12-07",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=663911"
+  },
+  {
+   "id": "dc-663651",
+   "title": "디시 덱 글",
+   "author": "코드입력안해도됨",
+   "date": "2026-12-05",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=663651"
+  },
+  {
+   "id": "dc-663530",
+   "title": "디시 덱 글",
+   "author": "시모",
+   "date": "2026-12-04",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=663530"
+  },
+  {
+   "id": "dc-663168",
+   "title": "디시 덱 글",
+   "author": "쿠드",
+   "date": "2026-12-02",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=663168"
+  },
+  {
+   "id": "dc-661125",
+   "title": "디시 덱 글",
+   "author": "익명 이용자",
+   "date": "2026-11-19",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=661125"
+  },
+  {
+   "id": "dc-660646",
+   "title": "디시 덱 글",
+   "author": "익명 이용자",
+   "date": "2026-11-13",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=660646"
+  },
+  {
+   "id": "dc-660369",
+   "title": "디시 덱 글",
+   "author": "재쓰",
+   "date": "2026-11-12",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=660369"
+  },
+  {
+   "id": "dc-660126",
+   "title": "디시 덱 글",
+   "author": "익명 이용자",
+   "date": "2026-11-10",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=660126"
+  },
+  {
+   "id": "dc-660119",
+   "title": "디시 덱 글",
+   "author": "익명 이용자",
+   "date": "2026-11-10",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=660119"
+  },
+  {
    "id": "dc-644217",
    "title": "4, 5풀 없는 복귀/뉴비 추천 덱 - 1",
    "author": "냥꾼유저",
@@ -32,6 +130,367 @@
   }
  ],
  "decks": [
+  {
+   "id": "dc-664948-1",
+   "name": "안티아서",
+   "source": "dc-664948",
+   "cards": [
+    "AntiPolarMagneto",
+    "DrDoom",
+    "DrDoomDoomsday",
+    "SirPercyBlackKnight",
+    "CosmicGhostRider",
+    "RogueScionOfDivision",
+    "ArthurPendragon",
+    "Doom2099",
+    "IronLad",
+    "SuperSkrull",
+    "Mordred",
+    "CaptainBritain"
+   ]
+  },
+  {
+   "id": "dc-664906-1",
+   "name": "메리 제인과 두 개의 방패",
+   "source": "dc-664906",
+   "cards": [
+    "HydraStomper",
+    "Mystique",
+    "Batroc",
+    "SamWilson",
+    "Kraven",
+    "GrandMaster",
+    "Silk",
+    "MaryJane",
+    "Venus",
+    "SilverSurferFirstSteps",
+    "SpiderManBrandNewDay",
+    "ScarletWitchQueenOfChaos"
+   ]
+  },
+  {
+   "id": "dc-664886-1",
+   "name": "빅덱",
+   "source": "dc-664886",
+   "cards": [
+    "PsylockeFracturedFrontier",
+    "AbsorbingMan",
+    "StarlordMasterOfTheSun",
+    "ArnimZola",
+    "Odin",
+    "SirPercyBlackKnight",
+    "BlackPanther",
+    "LunaSnow",
+    "SymbioteSpiderMan",
+    "ManSpider",
+    "JimHammond",
+    "Alioth"
+   ]
+  },
+  {
+   "id": "dc-664880-1",
+   "name": "인피니티 울트론 아가모토",
+   "source": "dc-664880",
+   "cards": [
+    "Agamotto",
+    "KingEitri",
+    "Quinjet",
+    "Namorita",
+    "AdamWarlock",
+    "InfinityUltron",
+    "Wong",
+    "SpiderManBrandNewDay",
+    "ThanosFracturedFrontier",
+    "ScarletWitchQueenOfChaos",
+    "PsylockeFracturedFrontier",
+    "MerlinOfAvalon"
+   ]
+  },
+  {
+   "id": "dc-663961-1",
+   "name": "문스톤 닥터 둠 지속",
+   "source": "dc-663961",
+   "cards": [
+    "Zabu",
+    "Surge",
+    "Jubilee",
+    "ArthurPendragon",
+    "IronLad",
+    "Moonstone",
+    "IronMan",
+    "RavonnaRenslayer",
+    "Gorr",
+    "Sage",
+    "Mystique",
+    "DrDoomDoomsday"
+   ]
+  },
+  {
+   "id": "dc-663911-1",
+   "name": "데스 부서진 프론티어 (미저리)",
+   "source": "dc-663911",
+   "cards": [
+    "NicoMinoru",
+    "Firehair",
+    "DeathFracturedFrontier",
+    "ZombieNova",
+    "Venom",
+    "ZombieVenom",
+    "GambitAndShangChi",
+    "JaneFoster",
+    "SilverSable",
+    "RocketRaccoon",
+    "Carnage",
+    "Misery"
+   ]
+  },
+  {
+   "id": "dc-663911-2",
+   "name": "데스 부서진 프론티어 (인챈트리스)",
+   "source": "dc-663911",
+   "cards": [
+    "NicoMinoru",
+    "Firehair",
+    "DeathFracturedFrontier",
+    "ZombieNova",
+    "Venom",
+    "ZombieVenom",
+    "GambitAndShangChi",
+    "JaneFoster",
+    "SilverSable",
+    "RocketRaccoon",
+    "Carnage",
+    "Enchantress"
+   ]
+  },
+  {
+   "id": "dc-663651-1",
+   "name": "로난 다크호크",
+   "source": "dc-663651",
+   "cards": [
+    "MasterMold",
+    "Korg",
+    "Zabu",
+    "Surge",
+    "Rockslide",
+    "IronLad",
+    "DrDoomDoomsday",
+    "Ronan",
+    "Darkhawk",
+    "Misery",
+    "Jubilee",
+    "GrandMaster"
+   ]
+  },
+  {
+   "id": "dc-663530-1",
+   "name": "디컨 프로스트 이동",
+   "source": "dc-663530",
+   "cards": [
+    "SilverSable",
+    "VampireKillmonger",
+    "RocketAndGroot",
+    "CassandraNova",
+    "VampireDeaconFrost",
+    "VampireEnchantress",
+    "AntiPolarMagneto",
+    "IronLad",
+    "SpiderManBrandNewDay",
+    "JeffTheBabyDolphin",
+    "ZombieBlade",
+    "Lancelot"
+   ]
+  },
+  {
+   "id": "dc-663168-1",
+   "name": "짱돌 (닥터 둠 둠스데이)",
+   "source": "dc-663168",
+   "cards": [
+    "Sandstorm",
+    "Herbie",
+    "Rhino",
+    "Debrii",
+    "SeleneHorseman",
+    "Ozymandias",
+    "Patriot",
+    "BlackSwan",
+    "Iceman",
+    "ScarletWitchQueenOfChaos",
+    "DrDoomDoomsday",
+    "ZombieMisterFantastic"
+   ]
+  },
+  {
+   "id": "dc-661125-1",
+   "name": "하스스톤 아리솀",
+   "source": "dc-661125",
+   "cards": [
+    "Arishem",
+    "Legion",
+    "Valentina",
+    "Blob",
+    "Mockingbird",
+    "Cable",
+    "Galactus",
+    "Thanos",
+    "Agamotto",
+    "CosmicGhostRider",
+    "ArnimZola",
+    "Kang"
+   ]
+  },
+  {
+   "id": "dc-660646-1",
+   "name": "하이 에볼루셔너리 서지",
+   "source": "dc-660646",
+   "cards": [
+    "MistyKnight",
+    "Sunspot",
+    "HighEvolutionary",
+    "Scorpion",
+    "Hulk",
+    "Nebula",
+    "ThanosFracturedFrontier",
+    "Cyclops",
+    "Abomination",
+    "Shocker",
+    "Surge",
+    "PsylockeFracturedFrontier"
+   ]
+  },
+  {
+   "id": "dc-660369-1",
+   "name": "아리솀",
+   "source": "dc-660369",
+   "cards": [
+    "Quinjet",
+    "Loki",
+    "TechnoOrganicVirus",
+    "Cable",
+    "MobiusMMobius",
+    "ShadowKing",
+    "GambitHorseman",
+    "Stardust",
+    "Legion",
+    "Galactus",
+    "Mockingbird",
+    "Arishem"
+   ]
+  },
+  {
+   "id": "dc-660126-1",
+   "name": "디컨 안티 폴라 매그니토",
+   "source": "dc-660126",
+   "cards": [
+    "SilverSable",
+    "VampireEnchantress",
+    "VampireDeaconFrost",
+    "Laufey",
+    "VampireAmericaChavez",
+    "CassandraNova",
+    "AntiPolarMagneto",
+    "DragonLord",
+    "ZombieBlade",
+    "IronLad",
+    "Jubilee",
+    "EnSabahNur"
+   ]
+  },
+  {
+   "id": "dc-660119-1",
+   "name": "좀비 갤럭티",
+   "source": "dc-660119",
+   "cards": [
+    "ZombieGalacti",
+    "Gwenpool",
+    "Stick",
+    "Magik",
+    "Maverick",
+    "MrFantasticFirstSteps",
+    "SuperiorSpiderMan",
+    "AdamWarlock",
+    "Forge",
+    "Surge",
+    "AmericaChavez",
+    "MajesticWingbeat"
+   ]
+  },
+  {
+   "id": "dc-660724-1",
+   "name": "위칸 시니스터 쌍노스",
+   "source": "dc-660724",
+   "cards": [
+    "SinisterSix",
+    "Thanos",
+    "ThanosFracturedFrontier",
+    "Wiccan",
+    "Cosmo",
+    "JoaquinTorres",
+    "StrangeSupreme",
+    "AdamWarlock",
+    "KingEitri",
+    "MerlinOfAvalon",
+    "JaneFosterFracturedFrontier",
+    "SpiderManBrandNewDay"
+   ]
+  },
+  {
+   "id": "dc-660724-2",
+   "name": "위칸 시니스터 쌍노스 (코스믹 고스트 라이더, 제인 포스터)",
+   "source": "dc-660724",
+   "cards": [
+    "CosmicGhostRider",
+    "Cosmo",
+    "GrandMaster",
+    "JaneFosterFracturedFrontier",
+    "JoaquinTorres",
+    "KingEitri",
+    "MerlinOfAvalon",
+    "SinisterSix",
+    "StrangeSupreme",
+    "Thanos",
+    "ThanosFracturedFrontier",
+    "Wiccan"
+   ]
+  },
+  {
+   "id": "dc-660724-3",
+   "name": "위칸 시니스터 쌍노스 (레드 울프)",
+   "source": "dc-660724",
+   "cards": [
+    "AdamWarlock",
+    "Cosmo",
+    "GrandMaster",
+    "JoaquinTorres",
+    "KingEitri",
+    "MerlinOfAvalon",
+    "RedWolfFracturedFrontier",
+    "SinisterSix",
+    "SpiderManBrandNewDay",
+    "StrangeSupreme",
+    "Thanos",
+    "ThanosFracturedFrontier"
+   ]
+  },
+  {
+   "id": "dc-660724-4",
+   "name": "위칸 시니스터 쌍노스 (사일록)",
+   "source": "dc-660724",
+   "cards": [
+    "CosmicGhostRider",
+    "Cosmo",
+    "GrandMaster",
+    "JoaquinTorres",
+    "KingEitri",
+    "MerlinOfAvalon",
+    "PsylockeFracturedFrontier",
+    "SinisterSix",
+    "StrangeSupreme",
+    "Thanos",
+    "ThanosFracturedFrontier",
+    "Wiccan"
+   ]
+  },
   {
    "id": "dc-644217-1",
    "name": "짱룡",
@@ -391,82 +850,6 @@
     "DoctorOctopus",
     "Stature",
     "BlackBolt"
-   ]
-  },
-  {
-   "id": "dc-660724-1",
-   "name": "위칸 시니스터 쌍노스",
-   "source": "dc-660724",
-   "cards": [
-    "SinisterSix",
-    "Thanos",
-    "ThanosFracturedFrontier",
-    "Wiccan",
-    "Cosmo",
-    "JoaquinTorres",
-    "StrangeSupreme",
-    "AdamWarlock",
-    "KingEitri",
-    "MerlinOfAvalon",
-    "JaneFosterFracturedFrontier",
-    "SpiderManBrandNewDay"
-   ]
-  },
-  {
-   "id": "dc-660724-2",
-   "name": "위칸 시니스터 쌍노스 (코스믹 고스트 라이더, 제인 포스터)",
-   "source": "dc-660724",
-   "cards": [
-    "CosmicGhostRider",
-    "Cosmo",
-    "GrandMaster",
-    "JaneFosterFracturedFrontier",
-    "JoaquinTorres",
-    "KingEitri",
-    "MerlinOfAvalon",
-    "SinisterSix",
-    "StrangeSupreme",
-    "Thanos",
-    "ThanosFracturedFrontier",
-    "Wiccan"
-   ]
-  },
-  {
-   "id": "dc-660724-3",
-   "name": "위칸 시니스터 쌍노스 (레드 울프)",
-   "source": "dc-660724",
-   "cards": [
-    "AdamWarlock",
-    "Cosmo",
-    "GrandMaster",
-    "JoaquinTorres",
-    "KingEitri",
-    "MerlinOfAvalon",
-    "RedWolfFracturedFrontier",
-    "SinisterSix",
-    "SpiderManBrandNewDay",
-    "StrangeSupreme",
-    "Thanos",
-    "ThanosFracturedFrontier"
-   ]
-  },
-  {
-   "id": "dc-660724-4",
-   "name": "위칸 시니스터 쌍노스 (사일록)",
-   "source": "dc-660724",
-   "cards": [
-    "CosmicGhostRider",
-    "Cosmo",
-    "GrandMaster",
-    "JoaquinTorres",
-    "KingEitri",
-    "MerlinOfAvalon",
-    "PsylockeFracturedFrontier",
-    "SinisterSix",
-    "StrangeSupreme",
-    "Thanos",
-    "ThanosFracturedFrontier",
-    "Wiccan"
    ]
   }
  ]

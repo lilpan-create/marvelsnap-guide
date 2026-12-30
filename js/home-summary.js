@@ -34,3 +34,9 @@ export function shortDate(date) {
   const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(date ?? '');
   return match ? Number(match[2])+'.'+Number(match[3]) : '';
 }
+// Notices stay on the list; guides fill what is left, newest first.
+export function newsRows({updates=[],weekly=[],guides=[]},limit=7) {
+  const newest=rows=>[...rows].sort((a,b)=>b.date.localeCompare(a.date));
+  const fixed=[...updates,...weekly];
+  return newest([...fixed,...newest(guides).slice(0,Math.max(0,limit-fixed.length))]);
+}

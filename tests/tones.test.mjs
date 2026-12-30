@@ -19,23 +19,16 @@ test('semantic CSS tokens match all seven authoritative category base colors',()
     assert.ok(css.includes('[data-tone="'+id+'"] { --category: var(--tone-'+id+'); }'));
   }
 });
-test('home direct guide shortcuts follow the existing placement category',()=>{
-  const direct=[...home.matchAll(/data-guide="([^"]+)" data-tone="([^"]+)"/g)];
-  assert.equal(direct.length,3);
-  for(const [,id,tone] of direct) {
-    assert.equal(tone,catalogue.placements.find(p=>p.id===id)?.category,id);
-  }
-});
 test('primary and secondary function shortcuts, external tools and calendar share semantic tone mapping',()=>{
   const mappings=[
     ['href="#guides=beginner"','beginner'],['href="https://snap-deck-maker.longberyl1.chatgpt.site/"','strategy'],
-    ['href="./ota.html?v=dev"','updates'],['href="./patch-notes.html?v=dev"','updates'],['href="#season"','updates'],['href="#guides=modes"','modes'],
+    ['href="./ota.html?v=dev"','updates'],['href="./patch-notes.html?v=dev"','updates'],['href="#season"','updates'],
     ['href="https://shop.marvelsnap.com/ko-KR"','economy'],['href="./currency.html?v=dev"','economy'],['href="./meta.html?v=dev"','strategy'],['href="./cards.html?v=dev"','tools'],['href="./deck.html?v=dev"','strategy'],['href="./modes.html?v=dev"','modes'],['href="./my-decks.html?v=dev"','strategy'],
     ['class="tool-links"','tools'],['aria-labelledby="starter-title"','beginner'],
-    ['id="season"','updates'],['id="updates"','updates'],['id="external"','tools']
+    ['id="season"','updates'],['id="external"','tools']
   ];
   for(const [part,tone] of mappings) assert.ok(home.includes(part+' data-tone="'+tone+'"'),part);
-  assert.equal([...home.matchAll(/<a [^>]+data-tone="/g)].length,26);
+  assert.equal([...home.matchAll(/<a [^>]+data-tone="/g)].length,20);
   assert.match(home,/href="#season" data-page-link="season" data-tone="updates"/);
   assert.match(home,/href="#personal" data-page-link="personal" data-tone="beginner"/);
   assert.ok(currency.includes('class="wrap calculator" data-tone="economy"'));

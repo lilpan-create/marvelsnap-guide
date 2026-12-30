@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 AUTOMATED_HOSTS = frozenset({"gall.dcinside.com"})
-MANUAL_ONLY_HOSTS = frozenset({"marvelsnap.helpshift.com", "marvelsnap.com"})
+MANUAL_ONLY_HOSTS = frozenset({"marvelsnap.helpshift.com", "marvelsnap.com", "m.blog.naver.com"})
 HOSTS = AUTOMATED_HOSTS | MANUAL_ONLY_HOSTS
 BOT = "MarvelSnapGuideLinkCheck"
 UA = BOT + "/1.0 (+https://lilpan-create.github.io/marvelsnap-guide/)"
