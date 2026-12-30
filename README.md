@@ -79,7 +79,6 @@ Actions 실행 요약 및 30일 보존되는 `guide-link-check` 아티팩트(JSO
 ## 출처
 
 - [마블스냅 가이드 모음](https://m.dcinside.com/board/marvelsnap/666675)
-- [주간 덱 메이커](https://snap-deck-maker.longberyl1.chatgpt.site/)
 - [Pretendard](https://github.com/orioncactus/pretendard). CDN이 불가하면 로컬에서 사용 가능한 글꼴을 사용합니다.
 
 

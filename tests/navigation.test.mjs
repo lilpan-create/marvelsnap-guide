@@ -24,7 +24,9 @@ test('guide and data sections reside in separate page containers', () => {
   const guide = html.slice(html.indexOf('id="page-guides"'),html.indexOf('id="page-tools"'));
   const tool = html.slice(html.indexOf('id="page-tools"'),html.indexOf('id="feedback"'));
   for (const id of ['search-form','search-more','guides','personal']) assert.ok(guide.includes('id="'+id+'"'));
-  for (const url of ['cards.html','meta.html','currency.html','snap-deck-maker.longberyl1.chatgpt.site']) assert.ok(tool.includes(url));
+  for (const url of ['cards.html','meta.html','currency.html']) assert.ok(tool.includes(url));
+  // The operator's own deck maker is private, so visitors get no link to it.
+  assert.doesNotMatch(html,/snap-deck-maker/);
   assert.ok(tool.includes('id="external"'));
   assert.ok(!guide.includes('id="season"'));
 });
