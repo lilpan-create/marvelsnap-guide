@@ -25,6 +25,10 @@
 .guide-shell #main :is(.book-tags li,.book-stat small,.book-stat span,.book-name p,.book-name small,.book-meta,.book-detail dt,.personal-count,.board-tag,.my-list-cards small) { font-size:13px; }
 .guide-shell #main.meta-page :is(small,.meta-tag,.tag,li,dt,span) { font-size:max(13px,1em); }
 
+/* The cost box is 44px wide: keep its label on one line. */
+.guide-shell #main .book-card .book-stat { padding-inline:0; }
+.guide-shell #main .book-card .book-stat small { white-space:nowrap; letter-spacing:-.04em; }
+
 /* Selected is yellow everywhere; blue stays with energy cost. */
 .guide-shell #main :is(.book-chip,.deck-energy button)[aria-pressed="true"] { color:#111; background:var(--comic-yellow); border-color:#111; }
 

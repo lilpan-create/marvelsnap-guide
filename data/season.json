@@ -338,7 +338,8 @@
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
       "startsAt": "2026-12-30T04:00:00+09:00",
       "timeBasis": "weekly-reset",
-      "timeSource": "https://marvelsnapzone.com/packs/"
+      "timeSource": "https://marvelsnapzone.com/packs/",
+      "card": "CyclopsDoomsday"
     },
     {
       "id": "draft-xp-1230",
