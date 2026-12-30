@@ -88,7 +88,8 @@ function deckRow({deck,missing,grouped=false},shelf='',level='h4'){
     item.append(cost,el('span','',nameOf(c)));if(!has)item.append(el('small','','없음'));list.append(item);
   }
   box.append(list);
-  if(deck.source){
+  // The operator's own decks have no post to open.
+  if(deck.source?.url){
     const source=el('p','my-help'),a=el('a','',deck.source.title+' ↗');
     a.href=deck.source.url;a.target='_blank';a.rel='noopener noreferrer';source.append(a,' '+deck.source.author+', '+deck.source.date.replaceAll('-','.'));box.append(source);
   }

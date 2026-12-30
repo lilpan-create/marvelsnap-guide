@@ -76,7 +76,7 @@ export function longDeckCode(ids,name=''){
 }
 // People paste a bare code, the game's export, a share link or a whole post.
 export function parseDeckCode(value,cards){
-  const text=String(value??'').slice(0,20000),link=/#deck=[\w.-]+/.exec(text),shared=link&&readDeckHash(link[0],cards);
+  const text=String(value??'').slice(0,20000).replaceAll('\\n','\n'),link=/#deck=[\w.-]+/.exec(text),shared=link&&readDeckHash(link[0],cards);
   if(shared?.length)return {ids:shared,missing:Math.max(0,link[0].slice(6).split('.').length-shared.length)};
   const lines=text.split('\n').map(v=>v.trim()).filter(v=>v&&!v.startsWith('#')).join('');
   let first;
