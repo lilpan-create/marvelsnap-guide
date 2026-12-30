@@ -1138,6 +1138,33 @@
         "퀵실버",
         "에너지 활용"
       ]
+    },
+    {
+      "id": "naver-224533052597",
+      "title": "RSL 소개",
+      "description": "루트레코드의 RSL 안내",
+      "url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224533052597",
+      "categories": [
+        "tools"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": null,
+      "updatedAt": null,
+      "verifiedAt": null,
+      "status": "user-provided",
+      "freshness": "reference-index",
+      "freshnessNote": "운영자가 2026-12-30에 전달한 링크. 본문은 자동으로 확인하지 못했으므로 일정과 참여 방법은 원문에서 확인.",
+      "display": {
+        "title": "RSL 소개 (루트레코드)",
+        "description": "루트레코드님이 블로그에 쓴 RSL 안내 글입니다. 일정과 참여 방법은 원문에서 확인하세요.",
+        "context": "네이버 블로그 · 루트레코드",
+        "preview": "RSL 안내 글로 이동"
+      },
+      "aliases": [
+        "RSL",
+        "루트레코드"
+      ]
     }
   ],
   "placements": [
@@ -1245,6 +1272,13 @@
       "title": "팁 글 정리용",
       "description": "일반 팁과 카드 메커니즘",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644254"
+    },
+    {
+      "id": "naver-224533052597",
+      "category": "tools",
+      "title": "RSL 소개",
+      "description": "루트레코드의 RSL 안내",
+      "url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224533052597"
     },
     {
       "id": "dc-659445",
