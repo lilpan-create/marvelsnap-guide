@@ -1,6 +1,6 @@
-import { siteMatches } from './site-search.js?v=dev';
+import { siteMatches, SITE_SEARCH_LIMIT } from './site-search.js?v=dev';
 import { sortDeck, deckHash, deckCode, readDecks, nameOf, deckStats, DECK_KEY, DECK_LIMIT, DECK_SIZE } from './deck.js?v=dev';
-import { tierDecks } from './collection.js?v=dev';
+import { tierDecks, weekDecks } from './collection.js?v=dev';
 import { countGuide, readCounts, visited } from './views.js?v=dev';
 import { homeSeason, newsRows, latestWeekly, latestNotice, activeMainEvent, shortDate } from './home-summary.js?v=dev';
 import { categoryTitleIcon, guideTitleIcon, scheduleTitleIcon, serviceTitleIcon, withTitleIcon } from './title-icons.js?v=dev';
@@ -239,6 +239,7 @@ function initializePreferences() {
 }
 
 function card(item) {
+  const guide = guides.get(item.id);
   const view = guideDisplay(guides.get(item.id), item);
   const id = item.category ?? item.categories[0];
   const category = catalog.categories.find(value => value.id === id);
@@ -285,6 +286,7 @@ function card(item) {
     button.setAttribute('aria-expanded', 'false');
     detail = make('div', '', 'guide-description');
     detail.append(make('p', view.description, 'guide-summary'));
+    if (guide?.freshnessNote) detail.append(make('p', '최신성·검증: ' + guide.freshnessNote, 'guide-freshness-note'));
     if (view.title !== view.originalTitle) {
       detail.append(make('p', '원문 제목: ' + view.originalTitle, 'guide-original-title'));
     }
@@ -302,6 +304,7 @@ function card(item) {
   if (preview) node.append(preview);
   if (context) node.append(context);
   node.append(meta);
+  if (guide?.freshnessWarning) node.append(make('p', guide.freshnessWarning, 'guide-freshness-warning'));
   if (detail) node.append(detail);
   if (descriptionIds.length) link.setAttribute('aria-describedby', descriptionIds.join(' '));
   return node;
@@ -320,14 +323,15 @@ async function showPublicCounts() {
   if (!publicCounts) return;
   document.querySelectorAll('[data-seen]').forEach(showSeen);
   byId('site-visits').textContent = '방문 오늘 ' + seenText(publicCounts.today) + ' · 전체 ' + seenText(publicCounts.total);
+  byId('site-visits').append(make('small', ' (브라우저별 하루 1회 · KST)', 'visit-basis'));
   byId('site-visits').hidden = false;
 }
 
 // Card and deck data load with the first query, not with the page.
 let siteData = null;
 async function loadSiteData() {
-  const [cards, decks, modes] = await Promise.all(['cards', 'deck-lists', 'modes'].map(loadData));
-  return { cards: cards.cards, decks: decks.decks, modes: modes.modes };
+  const [cards, decks, modes, past] = await Promise.all([...['cards', 'deck-lists', 'modes'].map(loadData), loadData('tier-weeks').catch(() => null)]);
+  return { cards: cards.cards, decks: [...decks.decks, ...weekDecks(past, decks.decks, cards.cards)], modes: modes.modes };
 }
 const getSiteData = () => siteData ??= loadSiteData().catch(() => { siteData = null; return {}; });
 
@@ -401,29 +405,64 @@ function savedDeckRow(deck, index, cards, isLatest) {
 
 async function renderSiteSearch() {
   const box = byId('search-more'), query = search.value;
-  if (!query.trim()) { box.hidden = true; box.replaceChildren(); return; }
+  if (!query.trim()) { box.hidden = true; box.replaceChildren(); delete box.dataset.query; delete box.dataset.signature; return; }
   const data = await getSiteData();
   if (search.value !== query) return;
   const href = {
     카드: c => ['./cards.html?v=dev#card=' + c.id, c.nameKo || c.nameEn, c.type === 'skill' ? c.cost + '비용 스킬' : c.cost + '비용 ' + c.power + '파워', c.effectSummary],
-    덱: d => ['./deck.html?v=dev' + deckHash(sortDeck(d.cards, data.cards).map(c => c.id)), d.name, '카드 12장', ''],
+    덱: d => ['./deck.html?v=dev' + deckHash(sortDeck(d.cards, data.cards).map(c => c.id)), d.name, d.source?.shelf === 'week' ? d.source.title : '카드 12장', ''],
     모드: m => ['./modes.html?v=dev#' + m.id, m.name, '모드 요약', ''],
-    일정: e => ['#season=' + calendarRange(e)[0], e.title, eventStatus(e).label, ''],
+    일정: e => ['#season=' + (eventState(e) === 'active' ? koreaDate() : calendarRange(e)[0]), e.title, eventStatus(e).label, eventDate(e).split(' · ')[0]],
   };
-  const groups = siteMatches(query, { ...data, events: seasonData?.events ?? [] });
-  box.replaceChildren(...groups.map(({ title, total, items }) => {
+  const groups = siteMatches(query, { ...data, events: seasonData?.events ?? [] }, { limit: Infinity });
+  const signature = JSON.stringify(groups.map(({title,items})=>[title,items.map(item=>title==='일정' ? [item.id, ...href[title](item)] : item.id)]));
+  if (box.dataset.query === query && box.dataset.signature === signature) return;
+  const preserve = box.dataset.query === query;
+  const opened = new Set(preserve ? [...box.querySelectorAll('.search-expand[aria-expanded="true"]')].map(b=>b.closest('.search-group').dataset.kind) : []);
+  const focused = preserve && box.contains(document.activeElement) ? document.activeElement : null;
+  const focusGroup = focused?.closest('.search-group')?.dataset.kind;
+  const focusHref = focused?.getAttribute('href');
+  box.replaceChildren(...groups.map(({ title, total, items }, index) => {
     const part = make('div', '', 'search-group'), list = make('ul', '');
-    part.append(make('h2', title + ' ' + (total > items.length ? total + '건 중 ' + items.length + '건' : total + '건')), list);
-    for (const item of items) {
+    part.dataset.kind = title;
+    const head = make('h2', title + ' ' + total + '건');
+    part.append(head, list);
+    const rowFor = item => {
       const [url, name, side, text] = href[title](item), row = make('li', ''), link = make('a', '');
       link.href = url;
       link.append(make('strong', name), make('span', side));
       if (text) link.append(make('small', text));
-      row.append(link); list.append(row);
+      row.append(link); return row;
+    };
+    list.append(...items.slice(0, SITE_SEARCH_LIMIT).map(rowFor));
+    if (total > SITE_SEARCH_LIMIT) {
+      const extra = make('ul', '', 'search-extra'), toggle = make('button', '', 'search-expand');
+      extra.id = 'site-search-extra-' + index;
+      extra.hidden = true;
+      toggle.type = 'button';
+      toggle.setAttribute('aria-controls', extra.id);
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.textContent = title + ' 전체 ' + total + '건 보기';
+      toggle.addEventListener('click', () => {
+        if (extra.hidden && !extra.children.length) extra.append(...items.slice(SITE_SEARCH_LIMIT).map(rowFor));
+        extra.hidden = !extra.hidden;
+        toggle.setAttribute('aria-expanded', String(!extra.hidden));
+        toggle.textContent = extra.hidden ? title + ' 전체 ' + total + '건 보기' : title + ' 접기';
+        // Keep the disclosure control in view; the remaining rows follow it.
+      });
+      part.append(toggle, extra);
+      if (opened.has(title)) toggle.click();
     }
     return part;
   }));
+  box.dataset.query = query;
+  box.dataset.signature = signature;
   box.hidden = !groups.length;
+  if (focusGroup) {
+    const part = [...box.children].find(node=>node.dataset.kind===focusGroup);
+    const replacement = focusHref ? [...(part?.querySelectorAll('a')??[])].find(a=>a.getAttribute('href')===focusHref) : part?.querySelector('button');
+    (replacement ?? search).focus({preventScroll:true});
+  }
 }
 
 function categoryGroup(category, items) {
@@ -912,9 +951,11 @@ function refreshSeasonClock() {
   if(seasonAt(seasonSource).title!==seasonData.title) {
     byId('hero-week').hidden=true;
     showSeason(seasonSource);
+    if(search.value.trim())renderSiteSearch();
     return;
   }
   renderUrgent(); renderSeasonToday();
+  if(search.value.trim() && pageRoute(location.hash)==='guides')renderSiteSearch();
   if(calendarController)calendarController.refresh();
   // Refresh the older disclosure lists in place, preserving their open state
   // and keyboard focus while moving newly ended events to the end.
@@ -968,7 +1009,9 @@ function showSeason(source) {
   const today=make('section','','season-today');
   today.id='season-today';
   today.setAttribute('aria-label','다음 일정');
-  target.append(seasonCalendar(sorted, data.verifiedAt, data.mainEventIds??[]),today);
+  const calendar=seasonCalendar(sorted, data.verifiedAt, data.mainEventIds??[]);
+  calendar.querySelector('.calendar-day-panel').after(today);
+  target.append(calendar);
   renderSeasonToday();
   if (cards.children.length) target.append(withTitleIcon(make('h3', '시즌 패스 및 신규 카드', 'schedule-subheading'),'cards'), cards);
   const lastDate = item => calendarRange(item)[1];
@@ -1041,7 +1084,7 @@ function loadSupplementary() {
       showLinks('tool-shortcuts',data.shortcuts??[]);
       showLinks('external-sites',data.externalSites??[]);
     }
-    if(file==='season')showSeason(data);
+    if(file==='season'){showSeason(data); if(search.value.trim())renderSiteSearch();}
     if(file==='updates')showUpdates(data);
   }).catch(()=>{
     if(id)byId(id).replaceChildren(make('li','링크를 불러오지 못했습니다.'));

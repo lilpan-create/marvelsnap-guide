@@ -22,7 +22,8 @@ export function setupPaste(getCards,use){
   const show=open=>{box.hidden=!open;button.setAttribute('aria-expanded',String(open));};
   const say=text=>{error.textContent=text;error.hidden=!text;};
   const load=text=>{
-    try{const found=resolvePaste(text,getCards());field.value='';show(false);say('');use(found);say(found.warning||'');if(found.warning&&$('deck-panel'))error.scrollIntoView({block:'center'});return true;}
+    try{const found=resolvePaste(text,getCards());field.value='';show(false);say('');use(found);// The finder prints the warning on the pasted deck itself.
+      if(found.warning&&$('deck-panel')){say(found.warning);error.scrollIntoView({block:'center'});}return true;}
     catch(err){say(err.message);return false;}
   };
   button.addEventListener('click',async()=>{

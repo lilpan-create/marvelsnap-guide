@@ -43,6 +43,7 @@
       "verifiedAt": "2026-12-26",
       "status": "link-verified",
       "freshness": "time-sensitive",
+      "freshnessWarning": "주의: 인피니트 이후 순위는 큐브가 아니라 스냅 포인트 기준입니다. (2026-12-30 확인)",
       "freshnessNote": "12/20 뉴비 가이드. 기본 규칙·재화·카드 수집 정보를 포함하며 패치와 보상 변경 시 재확인 필요. 1-4의 인피니트 이후 순위 설명은 공식 랭크 FAQ와 다름(2026-12-30 확인).",
       "display": {
         "title": "2027 뉴비 가이드: 규칙·수집·재화",

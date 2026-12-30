@@ -79,3 +79,14 @@ test('every past tier week holds named decks of twelve known cards',async()=>{
  // A trending deck has no rank and comes last.
  assert.deepEqual(weekTiers({decks:[{name:'가',rank:0,cards:[]},{name:'나',rank:2,cards:[]}]}).map(t=>t.rank),[2,0]);
 });
+
+test('unregistered tier decks join the finder once, under their newest week',async()=>{
+ const {weekDecks}=await import('../js/collection.js'),file=read('tier-weeks.json'),extra=weekDecks(file,decks,cards),all=[...decks,...extra];
+ assert.ok(extra.length);assert.equal(new Set(all.map(d=>d.id)).size,all.length);
+ assert.equal(new Set(all.map(d=>[...d.cards].sort().join())).size,all.length);
+ const every=new Set(all.map(d=>[...d.cards].sort().join()));for(const w of file.weeks)for(const d of w.decks)assert.ok(every.has([...d.cards].sort().join()),d.name);
+ for(const d of extra){assert.match(d.source.title,/^\d+월 \d+일 티어표 ([123]티어|주목할 덱)$/);assert.equal(d.tier,null);}
+ const at=key=>[...key].sort().join();for(const d of extra)assert.equal(d.source.date,file.weeks.filter(w=>w.decks.some(x=>at(x.cards)===at(d.cards))).map(w=>w.week).sort().at(-1));
+ const shelves=deckShelves(all,data.archetypes);assert.equal(shelves.at(-1).title,'주차별 티어 덱');assert.equal(shelves.at(-1).decks.length,extra.length);
+ assert.deepEqual(weekDecks(null,decks,cards),[]);
+});

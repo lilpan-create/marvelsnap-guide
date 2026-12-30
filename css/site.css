@@ -1412,7 +1412,7 @@ body { line-height: 1.6; }
   #page-tools .service-destinations { grid-template-columns:minmax(0,1fr); }
   #page-tools .service-destinations a.directory-card { min-height:62px; }
   #page-tools .tool-links, #page-tools #external { padding:12px; }
-  #page-tools #tool-shortcuts { grid-template-columns:minmax(0,1fr); }
+  #page-tools #tool-shortcuts { grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); }
   #page-tools #external-links { grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); }
   #page-tools #external-sites { grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); }
 }
@@ -2142,3 +2142,27 @@ body { line-height: 1.6; }
 .move-box > :is(button,a) { margin-top:.9rem; }
 :root .guide-shell .move-box > a:not([hidden]) { display:flex; width:fit-content; min-height:44px; align-items:center; color:var(--comic-ink); font-weight:750; }
 .deck-page .move-box > #move-run { background:var(--comic-red); color:#fff; }
+
+/* Audit: use the calendar's right-hand space for the next events on desktop. */
+#page-season #season .calendar-panel > .season-today { margin:0; min-width:0; }
+@media(min-width:768px) {
+  #page-season #season .calendar-panel { grid-template-rows:auto 1fr; }
+  #page-season #season .calendar-grid-panel { grid-row:1 / span 2; }
+  #page-season #season .calendar-day-panel { grid-column:2; }
+  #page-season #season .calendar-panel > .season-today { grid-column:2; display:block; }
+}
+@media(max-width:360px) {
+  #page-season #season .calendar-header { grid-template-columns:44px minmax(0,1fr) 44px 44px; gap:2px; padding-inline:0; }
+  #page-season #season .calendar-header .calendar-today { width:44px; font-size:13px; }
+  #page-season #season .calendar-month { font-size:17px; white-space:nowrap; }
+  #page-season .calendar-event-band.band-compact { padding-inline:0; letter-spacing:-.1em; }
+  #page-season .calendar-event-band.band-compact .band-short { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; min-width:0; }
+  #page-home .urgent-item a { word-break:keep-all; overflow-wrap:anywhere; }
+  #page-home .urgent-item { column-gap:5px; }
+}
+
+/* Phone link lists: no arrow on a line of its own, no hole after an odd link. */
+@media(max-width:480px) {
+  #page-tools #tool-shortcuts a, #page-tools #external-links a, #page-tools #external-sites a { padding-inline:7px; letter-spacing:-.02em; }
+  #page-tools #external-links li:last-child:nth-child(odd) { grid-column:1 / -1; }
+}

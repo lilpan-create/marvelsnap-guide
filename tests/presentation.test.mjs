@@ -189,7 +189,8 @@ test('data tools separate local tool destinations from external service links wi
   assert.match(html, /id="tool-shortcuts"/);
   assert.match(html, /id="external-links"/);
   assert.match(html, /aria-controls="external-body"/);
-  assert.match(html, /href="#external"/);
+  // The statistics section follows directly, so no jump link sits between them.
+  assert.match(html, /id="external-sites"><\/ul>\s*<\/div><\/section>\s*<section id="external"/);
 });
 
 test('detailed public descriptions explain the guide without internal audit notes',()=>{
@@ -258,11 +259,11 @@ test('V.210 icon decoration stays separate from title data, compact calendar str
 
 test('search recovery preserves the query and distinguishes category misses from global misses',()=>{
   const mode=filter('T.F.F','modes');
-  assert.deepEqual(searchRecovery('T.F.F','modes',mode.shown.length,mode.counts.get('')),{action:'all',count:'선택한 분류에 검색 결과가 없습니다.',label:'전체 분류에서 1건 보기'});
+  assert.deepEqual(searchRecovery('T.F.F','modes',mode.shown.length,mode.counts.get('')),{action:'all',count:'선택한 분류에 맞는 공략이 없습니다.',label:'전체 분류에서 1건 보기'});
   const duplicate=filter('3풀 이하 추천 덱','modes');
   assert.equal(searchRecovery('3풀 이하 추천 덱','modes',duplicate.shown.length,duplicate.counts.get('')).label,'전체 분류에서 1건 보기');
   const miss=filter('실재하지않는카드명XYZ','strategy');
-  assert.deepEqual(searchRecovery('실재하지않는카드명XYZ','strategy',0,miss.counts.get('')),{action:'edit',count:'전체 분류에 검색 결과가 없습니다.',label:'검색어 수정'});
+  assert.deepEqual(searchRecovery('실재하지않는카드명XYZ','strategy',0,miss.counts.get('')),{action:'edit',count:'검색어에 맞는 공략이 없습니다.',label:'검색어 수정'});
   assert.equal(searchRecovery('XYZ','',0,0).action,'edit');
   assert.equal(searchRecovery('T.F.F','archetype',1,1),null);
   assert.equal(searchRecovery('  ','',35,35),null);
@@ -287,7 +288,6 @@ test('V.223 directory uses nine unified cards with icons and explicit destinatio
   assert.equal([...directory.matchAll(/class="directory-arrow" aria-hidden="true">›/g)].length,6);
   assert.equal([...directory.matchAll(/class="directory-arrow" aria-hidden="true">↗/g)].length,3);
   assert.match(directory,/data-fold-key="external"[^>]*aria-controls="external-body"/);
-  assert.match(directory,/href="#external" class="directory-more"/);
   assert.match(directory,/id="tool-shortcuts"/);
   assert.match(directory,/id="external-links"/);
 });

@@ -248,3 +248,18 @@
 .book-page .book-counter a { flex:none; max-width:45%; }
 .book-page .tool-context-link { color:var(--book-line); font-weight:600; }
 @media(max-width:22.5rem) { .book-page #facet-energy .book-chips { grid-template-columns:repeat(5,minmax(0,1fr)); } }
+
+/* Keep the search field available when the filter panel is collapsed. */
+.book-page .book-filter-panel { margin-top:.5rem; border-top:1px solid var(--book-line); }
+.book-page .book-filter-panel > summary { display:flex; align-items:center; gap:.4rem; min-height:44px; cursor:pointer; font-weight:700; }
+.book-filter-panel > summary::before { content:"+"; width:1.1rem; }
+.book-filter-panel[open] > summary::before { content:"−"; }
+#book-filter-count { color:var(--muted); font-weight:500; }
+.book-filter-panel + .book-chosen { margin:.35rem 0; }
+@media(max-width:600px) {
+  .book-page #facet-energy .book-chips { grid-template-columns:repeat(5,minmax(0,1fr)); }
+  .book-page #facet-energy .book-chip { min-height:44px; }
+  .book-page .book-sort-row { flex-wrap:wrap; }
+  .book-page .book-sort-row label { flex:1 1 9rem; }
+}
+.book-page .book-unverified { color:var(--muted); }

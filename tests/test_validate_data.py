@@ -79,6 +79,12 @@ class ValidationTests(unittest.TestCase):
             "title": "표시", "description": "요약", "context": "2026년 기록"}))
         self.assertFalse(self.result().errors)
 
+    def test_optional_freshness_warning(self):
+        self.modify("guides", lambda d: d["guides"][0].update(freshnessWarning="확인된 최신 규칙"))
+        self.assertFalse(self.result().errors)
+        self.modify("guides", lambda d: d["guides"][0].update(freshnessWarning=" "))
+        self.assert_error(".freshnessWarning")
+
     def test_display_requires_context(self):
         self.modify("guides", lambda d: d["guides"][0].update(display={
             "title": "표시", "description": "요약"}))
