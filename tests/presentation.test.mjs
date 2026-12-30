@@ -164,7 +164,8 @@ test('all 41 original guides have bounded topic previews, including the shared p
 test('preview display is optional and independent of detail disclosure',()=>{
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  const app=readFileSync(new URL('../js/app.js',import.meta.url),'utf8');
- assert.match(html,/id="guide-preview-toggle" type="checkbox" checked/);
+ assert.match(html,/id="guide-preview-toggle" type="checkbox">/);
+ assert.match(html,/id="page-guides"[^>]*data-summary="hidden"/);
  assert.match(app,/preview\.hidden = !previewToggle\.checked/);
  assert.match(app,/detail\.hidden = true/);
  assert.match(app,/bindDescription\(node, link, button, detail, view\.title\)/);
@@ -176,7 +177,7 @@ test('data tools separate local tool destinations from external service links wi
   const external = html.match(/<ul class="shortcuts service-destinations">([\s\S]*?)<\/ul>/)?.[1];
   assert.ok(local && external);
   assert.deepEqual([...local.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
-    ['./currency.html?v=dev', './meta.html?v=dev', './cards.html?v=dev', './deck.html?v=dev', './my-decks.html?v=dev', './modes.html?v=dev']);
+    ['./my-decks.html?v=dev', './deck.html?v=dev', './cards.html?v=dev', './modes.html?v=dev', './meta.html?v=dev', './currency.html?v=dev']);
   assert.equal([...local.matchAll(/<small>[^<]+<\/small>/g)].length, 6);
   assert.deepEqual([...external.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
     ['https://shop.marvelsnap.com/ko-KR', 'https://snap-deck-maker.longberyl1.chatgpt.site/']);

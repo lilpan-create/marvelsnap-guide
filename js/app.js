@@ -1,8 +1,8 @@
-import { homeSeason, latestWeekly, latestNotice, activeMainEvent, shortDate } from './home-summary.js?v=dev';
+import { homeSeason, newsRows, latestWeekly, latestNotice, activeMainEvent, shortDate } from './home-summary.js?v=dev';
 import { categoryTitleIcon, guideTitleIcon, scheduleTitleIcon, serviceTitleIcon, withTitleIcon } from './title-icons.js?v=dev';
 import { pageRoute, seasonDateFromHash } from './navigation.js?v=dev';
 import { filterGuideResults, searchContext, searchRecovery } from './search.js?v=dev';
-import { monthWeeks, calendarDay, calendarRange, weekBands, koreaDate, weekDates, monthShift, knownInstant, eventState, ddayLabel, eventProgress, activeEvents, sortByEventState, dayCount, eventStatus, upcomingEvents } from './calendar.js?v=dev';
+import { monthWeeks, calendarDay, calendarRange, weekBands, koreaDate, monthShift, knownInstant, eventState, ddayLabel, eventProgress, activeEvents, sortByEventState, dayCount, eventStatus, upcomingEvents } from './calendar.js?v=dev';
 import { guideDisplay } from './presentation.js?v=dev';
 import { scheduleTone } from './tones.js?v=dev';
 import { createFoldState, bindFold, bindDescription } from './disclosures.js?v=dev';
@@ -23,8 +23,7 @@ syncPreviewVisibility();
 let catalog;
 let seasonData = null;
 let calendarController = null;
-let homeWeekSelected = null;
-let homeWeekAnchor = null;
+const news = {updates: [], weekly: [], guides: []};
 let boundaryTimer = null;
 let categoryNames;
 let guides;
@@ -684,44 +683,6 @@ function renderUrgent(now=Date.now()) {
   }
   byId('home-urgent-content').replaceChildren(list.children.length?list:make('p','확인된 진행 중 일정이 없습니다.'));
 }
-function renderHomeWeek(now=Date.now(), force=false) {
-  if(!seasonData)return;
-  const today=koreaDate(new Date(now)),days=weekDates(today),events=seasonData.events??[];
-  const grid=byId('home-week-dates');
-  if(!days.includes(homeWeekSelected))homeWeekSelected=today;
-  if(force||homeWeekAnchor!==today||!grid.children.length) {
-    homeWeekAnchor=today;
-    grid.replaceChildren(...days.map((date,i)=>{
-      const btn=make('button','','home-week-day');
-      btn.type='button';btn.dataset.date=date;
-      btn.append(make('small',['일','월','화','수','목','금','토'][i]),make('strong',String(Number(date.slice(8)))),make('small','','home-week-count'));
-      btn.setAttribute('aria-controls','home-week-detail');
-      if(date===today)btn.setAttribute('aria-current','date');
-      btn.addEventListener('click',()=>{homeWeekSelected=date;renderHomeWeek(Date.now());});
-      return btn;
-    }));
-  }
-  for(const button of grid.children) {
-    const day=button.dataset.date,total=dayCount(calendarDay(events,day).items,day,now);
-    button.querySelector('.home-week-count').textContent=total.count+'건';
-    button.setAttribute('aria-label',sourceDate(day)+' 일정 '+total.label);
-    button.setAttribute('aria-pressed',String(day===homeWeekSelected));
-  }
-  const date=homeWeekSelected;
-  const detail=byId('home-week-detail');
-  const items=sortByEventState(calendarDay(events,date).items,now);
-  const title=make('h3',sourceDate(date)+' · '+dayCount(items,date,now).label);
-  const list=make('ul','');
-  for(const item of items) {
-    const li=make('li',''),link=make('a','');
-    const ended=date===homeWeekAnchor&&eventState(item,now)==='ended';
-    if(ended)li.dataset.status='ended';
-    link.href=item.url;link.append(make('span',item.title),make('span',(ended?'종료 · ':'')+item.kind,'week-kind'));
-    li.append(link);list.append(li);
-  }
-  detail.replaceChildren(title,items.length?list:make('p','등록된 일정이 없습니다.'));
-  byId('home-week-link').href='#season='+date;
-}
 // The answer to "what is on now" comes before the month grid.
 function renderSeasonToday(now=Date.now()) {
   const box=byId('season-today');
@@ -761,7 +722,7 @@ function renderSeasonToday(now=Date.now()) {
 }
 function refreshSeasonClock() {
   if(!seasonData)return;
-  renderUrgent(); renderHomeWeek(); renderSeasonToday();
+  renderUrgent(); renderSeasonToday();
   if(calendarController)calendarController.refresh();
   // Refresh the older disclosure lists in place, preserving their open state
   // and keyboard focus while moving newly ended events to the end.
@@ -801,7 +762,7 @@ function showSeason(data) {
   if(parts.length===2) { title.append(document.createTextNode(parts[0]+':'),document.createElement('br'),document.createTextNode(parts[1])); }
   else title.textContent=summary.title;
   title.closest('.season-hero').dataset.season=summary.theme;
-  renderUrgent(); renderHomeWeek(Date.now(),true);
+  renderUrgent();
   const target = byId('season-content');
   target.replaceChildren(make('h2', data.title || '시즌 자료 없음', 'schedule-heading'),
     make('p', '일정 확인일 ' + (data.verifiedAt?sourceDate(data.verifiedAt):'미확인') + (data.timingVerifiedAt ? ' · 시각 근거 확인일 '+sourceDate(data.timingVerifiedAt) : '') + ' · KST', 'schedule-meta'));
@@ -831,43 +792,34 @@ function showSeason(data) {
   scheduleNextBoundary();
 }
 
+// One dated list, newest first, instead of a separate box for every source.
+function renderNews() {
+  const rows=newsRows(news);
+  byId('home-news-list').replaceChildren(...rows.map(row=>{
+    const li=make('li',''),link=make('a',''),tag=make('span',row.tag,'board-tag'),date=make('time',shortDate(row.date));
+    if(row.tone)tag.dataset.tone=row.tone;date.dateTime=row.date;link.href=row.url;
+    link.append(tag,make('span',row.title,'board-title'),date);
+    if(/^https:/.test(row.url)){link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label',row.tag+' '+row.title+' '+shortDate(row.date)+' (새 탭)');}
+    if(row.guide)wireGuideLink(link,row.guide);
+    li.append(link);return li;
+  }));
+  byId('home-news-status').hidden=rows.length>0;
+}
 function showUpdates(data) {
-  for (const [id, kind] of [['home-ota-date','밸런스 조정 (OTA)'],['home-patch-date','클라이언트 패치']]) {
-    const date = latestNotice(data,kind);
-    const time = byId(id);
-    time.textContent = date?shortDate(date):'자료 없음';
-    if (date) time.dateTime=date;
-    const record=(data.entries??[]).find(e=>e.kind===kind&&e.date===date);
-    const note=record?.note?.split(/[,，]/)[0]?.trim();
-    byId(id.replace('-date','-summary')).textContent=note||record?.title||'등록된 공지가 없습니다.';
-  }
-  const target = byId('update-content');
-  if (!data.entries?.length) {
-    target.replaceChildren(make('p', '등록된 업데이트가 없습니다.'));
-    return;
-  }
-  target.replaceChildren(make('p', '확인일 ' + sourceDate(data.verifiedAt) + ' · 공식 패치 공지 날짜 기준', 'schedule-meta'),
-    scheduleList([...data.entries].sort((a, b) => b.date.localeCompare(a.date)), item => sourceDate(item.date)));
+  news.updates=[['밸런스 조정 (OTA)','OTA','./ota.html?v=dev'],['클라이언트 패치','패치','./patch-notes.html?v=dev']].flatMap(([kind,tag,url])=>{
+    const date=latestNotice(data,kind),record=(data.entries??[]).find(e=>e.kind===kind&&e.date===date);
+    return record?[{tag,tone:'updates',url,date,title:record.note?.split(/[,，]/)[0]?.trim()||record.title}]:[];
+  });
+  renderNews();
 }
 
-function showWeeklySummary(data, failed=false) {
+function showWeeklySummary(data) {
   const summary=latestWeekly(data);
-  const chips=byId('home-meta-chips');
-  if(!summary) {
-    byId('home-meta-name').textContent=failed?'주간 덱 불러오기 실패':'등록된 주간 덱 자료 없음';
-    chips.replaceChildren(make('p',failed?'잠시 후 다시 시도해 주세요.':'등록된 1티어 자료가 없습니다.'));
-    return;
+  if(!summary)return;
+  if(summary.tierOne.length){
+    news.weekly=[{tag:'덱',tone:'strategy',url:'./meta.html?v=dev',date:summary.date,title:'이번 주 1티어: '+summary.tierOne.map(deck=>deck.name).join(', ')}];
+    renderNews();
   }
-  byId('home-meta-source').textContent=sourceDate(summary.date)+' · '+summary.source;
-  byId('home-meta-name').textContent=summary.season;
-  if(summary.tierOne.length) {
-    chips.replaceChildren(...summary.tierOne.map(deck=>{
-      const a=make('a',deck.name);
-      a.href=deck.url;
-      const arrow=make('span','↗');arrow.setAttribute('aria-hidden','true');a.append(arrow);
-      return a;
-    }));
-  }else chips.replaceChildren(make('p','등록된 1티어 덱이 없습니다.'));
   // Do not display an unmatched older report as a new season's week.
   if(byId('hero-season').textContent.startsWith(summary.date.slice(0,4)+'년 '+Number(summary.date.slice(5,7))+'월')) {
     byId('hero-week').textContent=summary.season;
@@ -878,28 +830,23 @@ function supplementaryFailure(file) {
   if(file==='season') {
     byId('hero-season').textContent='시즌 정보 불러오기 실패';
     byId('home-urgent-content').replaceChildren(make('p','진행 일정을 불러오지 못했습니다.'));
-    byId('home-week-detail').replaceChildren(make('p','주간 일정을 불러오지 못했습니다.'));
     byId('season-content').replaceChildren(make('p','시즌 일정을 불러오지 못했습니다.'));
   }
-  if(file==='updates') {
-    byId('update-content').replaceChildren(make('p','패치 정보를 불러오지 못했습니다.'));
-    for(const key of ['ota','patch'])byId('home-'+key+'-summary').textContent='불러오기 실패';
-  }
+  if(file==='updates'&&!byId('home-news-list').children.length)byId('home-news-status').textContent='소식을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.';
 }
 function loadSupplementary() {
-  let weeklyFailed=false;
   return Promise.all([
-    ['season-links','season'],['update-links','updates'],['external-links','external-links']
+    ['season-links','season'],[null,'updates'],['external-links','external-links']
   ].map(([id,file])=>loadData(file).then(data=>{
-    showLinks(id,data.links??[]);
+    if(id)showLinks(id,data.links??[]);
     if(data.shortcuts)showLinks('tool-shortcuts',data.shortcuts);
     if(file==='season')showSeason(data);
     if(file==='updates')showUpdates(data);
   }).catch(()=>{
-    byId(id).replaceChildren(make('li','링크를 불러오지 못했습니다.'));
+    if(id)byId(id).replaceChildren(make('li','링크를 불러오지 못했습니다.'));
     supplementaryFailure(file);
-  })).concat(loadData('weekly-decks').catch(()=>{weeklyFailed=true;return null;})))
-    .then(results=>showWeeklySummary(results.at(-1),weeklyFailed));
+  })).concat(loadData('weekly-decks').catch(()=>null)))
+    .then(results=>showWeeklySummary(results.at(-1)));
 }
 window.setInterval(refreshSeasonClock,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshSeasonClock();});
@@ -928,6 +875,10 @@ async function initialize() {
   }
   byId('starter').replaceChildren(...catalog.placements
     .filter(item => item.category === 'beginner').map(card));
+  news.guides = catalog.guides.filter(guide => guide.publishedAt).map(guide => {
+    return {tag: '공략', url: guide.url, date: guide.publishedAt.slice(0, 10), title: guideDisplay(guide).title, guide: guide.id};
+  });
+  renderNews();
   for (const link of document.querySelectorAll('[data-guide]')) {
     link.href = guides.get(link.dataset.guide).url;
     wireGuideLink(link, link.dataset.guide);

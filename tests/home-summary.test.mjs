@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
-import {homeSeason,latestWeekly,latestNotice,activeMainEvent,shortDate} from '../js/home-summary.js';
+import {homeSeason,newsRows,latestWeekly,latestNotice,activeMainEvent,shortDate} from '../js/home-summary.js';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const season=JSON.parse(read('data/season.json')), weekly=JSON.parse(read('data/weekly-decks.json')), notices=JSON.parse(read('data/updates.json'));
 test('hero reads the registered season title; switches art for any other season',()=>{
@@ -36,10 +36,19 @@ test('event preview only uses explicit active scheduled timestamps; never date-o
 test('home layout preserves core controls and five bottom destinations',()=>{
  const html=read('index.html'); const app=read('js/app.js'); const css=read('css/site.css');
  assert.match(html,/id="page-home"[^>]*>\s*<section class="hero season-hero"/);
- for(const id of ['hero-image','hero-season','home-title','home-meta-name','home-meta-chips','home-event','home-ota-date','home-patch-date','season-content','update-content','shortcuts-body','season-links','update-links','query','personal']) assert.equal([...html.matchAll(new RegExp('id="'+id+'"','g'))].length,1,id);
- assert.match(html,/href="#guides=beginner" data-tone="beginner" class="home-starter comic-panel"/);
+ for(const id of ['hero-image','hero-season','home-title','home-event','home-news-list','updates','season-content','season-links','query','personal']) assert.equal([...html.matchAll(new RegExp('id="'+id+'"','g'))].length,1,id);
+ // Four blocks, each topic once: season, main tools, what ends soon, dated news.
+ const home=html.slice(html.indexOf('id="page-home"'),html.indexOf('id="page-season"'));
+ assert.deepEqual([...home.matchAll(/^<(?:section|nav|details)[^>]*class="([^" ]+)/gm)].map(m=>m[1]),['hero','home-menu','comic-panel','comic-panel']);
+ assert.deepEqual([...home.matchAll(/<li><a href="([^"]+)"/g)].map(m=>m[1]),['./my-decks.html?v=dev','./deck.html?v=dev','./cards.html?v=dev','#guides=beginner']);
  assert.match(html,/class="header-search" href="#guides" aria-label="공략 검색"/);
  assert.match(app,/data-bottom-link/);assert.match(app,/loadData\('weekly-decks'\)/);
  assert.match(css,/\.mobile-tabs \{[\s\S]*?grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
  assert.match(css,/env\(safe-area-inset-bottom\)/);
+});
+
+test('news keeps every notice and fills the rest with the newest guides',()=>{
+ const updates=[{tag:'OTA',date:'2026-12-17'},{tag:'패치',date:'2026-12-15'}],weekly=[{tag:'덱',date:'2026-12-28'}],guides=['2026-12-01','2026-12-29','2026-12-20','2026-12-25'].map(date=>({tag:'공략',date}));
+ assert.deepEqual(newsRows({updates,weekly,guides},5).map(r=>r.date),['2026-12-29','2026-12-28','2026-12-25','2026-12-17','2026-12-15']);
+ assert.deepEqual(newsRows({}),[]);
 });
