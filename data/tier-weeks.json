@@ -20,8 +20,8 @@
   {"name":"불스아이 콤보","rank":3,"cards":["Miek","Scorn","Swarm","Morbius","TheCollector","ColleenWing","Bullseye","Magik","Jocasta","Prodigy","Crystal","Modok"]},
   {"name":"스틱 좀갤","rank":3,"cards":["MajesticWingbeat","AmericaChavez","AdamWarlock","Surge","Forge","Magik","Maverick","SuperiorSpiderMan","MrFantasticFirstSteps","Stick","Gwenpool","ZombieGalacti"]},
   {"name":"헬라 버리기","rank":3,"cards":["BlackKnight","RedShift","SwordMaster","GhostTheFirstRider","Morph","LadySif","Jubilee","GhostRider","IronMan","Hela","Infinaut","FinFangFoom"]},
-  {"name":"쌍노스 테크","rank":3,"cards":["MerlinOfAvalon","StrangeSupreme","MrFantasticAndBeast","MobiusMMobius","Cosmo","Gambit","Rogue","ScarletWitchQueenOfChaos","Stardust","ThanosFracturedFrontier","Kluh","Thanos"]},
-  {"name":"스틱 서퍼","rank":3,"cards":["Agony","AmericaChavez","Forge","JeffTheBabyDolphin","MrSinister","Brood","CaptainCarter","Maverick","SilverSurfer","ProfessorXDoomsday","Jubilee","Stick"]}
+  {"name":"쌍노스 테크","rank":3,"cards":["MerlinOfAvalon","StrangeSupreme","MrFantasticAndBeast","MobiusMMobius","Cosmo","GambitHorseman","Rogue","ScarletWitchQueenOfChaos","Stardust","ThanosFracturedFrontier","Kluh","Thanos"]},
+  {"name":"스틱 서퍼","rank":3,"cards":["Agony","AmericaChavez","Forge","JeffTheBabyDolphin","MrSinister","Brood","CaptainCarter","Maverick","SilverSurfer","ProfessorXDoomsday","JubileeSilverSurfer","Stick"]}
  ]},
  {"week":"2026-12-20","url":"https://marvelsnapzone.com/marvel-snap-ranked-meta-tier-list-december-21-2026/","decks":[
   {"name":"둠둠 램프","rank":1,"cards":["CaptainBritain","PsylockeFracturedFrontier","Jubilee","ArthurPendragon","IronMan","DragonLord","CosmicGhostRider","DrDoomDoomsday","SirPercyBlackKnight","GalactusFirstSteps","FinFangFoom","MonstroOctopus"]},

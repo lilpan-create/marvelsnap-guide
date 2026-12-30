@@ -1,0 +1,19 @@
+{
+ "schemaVersion": 1,
+ "lists": [
+  {
+   "id": "dc-667566",
+   "title": "2026 신규 카드 티어리스트",
+   "author": "익명 이용자",
+   "date": "2026-12-30",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667566",
+   "tiers": [
+    {"tier": "S", "cards": ["AntiPolarMagneto", "ScorpionBrandNewDay", "DrDoomDoomsday", "Venus", "VampireDeaconFrost"]},
+    {"tier": "A", "cards": ["ScarletWitchQueenOfChaos", "ArthurPendragon", "VampireKillmonger", "RogueScionOfDivision", "DragonLord", "SpiderManBrandNewDay", "Ozymandias", "HellcowFracturedFrontier", "YelenaBelovaDoomsday", "Tombstone", "ThanosFracturedFrontier"]},
+    {"tier": "B", "cards": ["PsylockeFracturedFrontier", "EnSabahNur", "FinFangFoom", "JaneFosterFracturedFrontier", "ZombieNova", "VampireEnchantress", "SinisterSix", "Stick", "Sandstorm", "Boomerang", "CalibanHorseman", "JeffTheBabyDolphin", "DoomWitch", "GambitAndShangChi", "SpiderSense", "JackFlag", "Isca", "TechnoOrganicVirus", "MotherAskani", "GambitHorseman", "ElderDragonOfTheMoon", "SuperiorIronMan", "InvisibleWomanAndNamor", "MonstroOctopus", "SirPercyBlackKnight", "WilsonFisk", "ProfessorXDoomsday", "JubileeSilverSurfer", "KarenPage", "StormHorseman", "StarlordMasterOfTheSun", "ShouLao", "SeleneHorseman", "VampireAmericaChavez", "Stryfe", "MajesticWingbeat", "ZombieVenom", "LadyBullseye", "MaryJane", "Lancelot", "FriendlyNeighborhoodCarnage", "Tarantula", "Muse", "DraxAvatarOfLife", "DeathFracturedFrontier", "CaptainBritain", "ShadowlandsDaredevil", "PolarisHorseman", "ZombieBlackCat", "ShangChiMasterOfTheRings", "ZombieBlade", "Moondragon", "PunisherWarMachine", "DragonOfTheMoon", "Mordred", "Lockheed", "LinLie", "RedWolfFracturedFrontier"]},
+    {"tier": "C", "cards": ["SubMariner", "Starhawk", "RedOnslaught", "Kluh", "Ikari", "KnightsVow", "Quicksand", "RedHulkFracturedFrontier", "Askanison", "AuntMay", "JuggernautHorseman", "MerlinOfAvalon", "DoomGuard", "Kraglin", "TheInversion", "RamaTut", "Namorita", "JJonahJameson", "WolverineHorseman", "DoctorOctopusFracturedFrontier", "IncursionEvent", "MajorVictory", "MrFantasticAndBeast"]},
+    {"tier": "D", "cards": ["CyclopsDoomsday", "Magus", "ArchangelHorseman", "EntropicHavok", "Triton"]}
+   ]
+  }
+ ]
+}

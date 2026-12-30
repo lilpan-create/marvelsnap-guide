@@ -26,6 +26,7 @@
 <script type="module" src="./js/meta-page.js?v=dev"></script>
 <script type="module" src="./js/meta-evaluations-page.js?v=dev"></script>
 <script type="module" src="./js/tier-decks-page.js?v=dev"></script>
+<script type="module" src="./js/card-tiers-page.js?v=dev"></script>
 <script type="module" src="./js/weekly-decks-page.js?v=dev"></script>
 <script type="module" src="./js/tool-theme.js?v=dev"></script>
 <script type="module" src="./js/views.js?v=dev"></script>
@@ -54,6 +55,12 @@
 </div>
 <div id="weekly-content" aria-busy="true"><p role="status">주간 덱 기록을 불러오는 중입니다.</p></div>
 </details>
+</section>
+<section id="card-tiers" class="meta-panel card-tiers" aria-labelledby="card-tiers-title" tabindex="-1">
+<div class="meta-panel-head"><h2 id="card-tiers-title" data-title-icon="cards">2026 신규 카드 티어리스트</h2><span class="meta-tag">개인 평가</span></div>
+<p class="meta-muted" id="card-tiers-note" role="status">카드 티어를 불러오는 중입니다.</p>
+<div id="card-tiers-list"></div>
+<p class="meta-muted" id="card-tiers-source" hidden></p>
 </section>
 <section class="meta-panel evaluation-panel" aria-labelledby="eval-title">
 <div class="meta-panel-head"><h2 id="eval-title" data-title-icon="stats">주간 메타 평가</h2><span class="meta-tag">작성자 평가</span></div>

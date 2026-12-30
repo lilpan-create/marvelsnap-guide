@@ -90,3 +90,9 @@ test('unregistered tier decks join the finder once, under their newest week',asy
  const shelves=deckShelves(all,data.archetypes);assert.equal(shelves.at(-1).title,'주차별 티어 덱');assert.equal(shelves.at(-1).decks.length,extra.length);
  assert.deepEqual(weekDecks(null,decks,cards),[]);
 });
+
+test('a tier label only sits on the exact twelve cards of that week',()=>{
+ const key=list=>[...list].sort().join(),weeks=new Map(read('tier-weeks.json').weeks.map(w=>[w.week,w.decks]));
+ for(const d of decks)if(d.tier)assert.equal(weeks.get(d.tier.week)?.find(x=>key(x.cards)===key(d.cards))?.rank,d.tier.rank,d.name);
+ const newest=[...weeks.keys()].sort().at(-1);assert.equal(decks.filter(d=>d.tier?.week===newest).length,weeks.get(newest).length);
+});
