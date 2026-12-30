@@ -27,10 +27,10 @@ test('explicit KST timestamps and only known single boundary days take precedenc
  assert.ok(ids('2027-01-03').includes('draft'));
  assert.ok(!ids('2027-01-04').includes('draft'));
 });
-test('date-only periods stay inclusive on published dates; one-day entries do not extend',()=>{
- assert.deepEqual(calendarRange(item('winterverse')),['2026-12-15','2027-01-10']);
- assert.ok(ids('2027-01-10').includes('winterverse'));
- assert.ok(!ids('2027-01-11').includes('winterverse'));
+test('date-only periods stay inclusive on Korean dates; one-day entries do not extend',()=>{
+ assert.deepEqual(calendarRange(item('winterverse')),['2026-12-16','2027-01-11']);
+ assert.ok(ids('2027-01-11').includes('winterverse'));
+ assert.ok(!ids('2027-01-12').includes('winterverse'));
  assert.ok(!ids('2026-12-29').includes('release-cyclops'));
  assert.ok(ids('2026-12-30').includes('release-cyclops'));
  assert.deepEqual(calendarRange(item('release-cyclops')),['2026-12-30','2026-12-30']);
@@ -128,15 +128,16 @@ test('OTA schedule uses approximate PST conversion on the following KST day only
  assert.equal(events.filter(e=>e.timeBasis==='ota-schedule').length,2);
  for(const official of ota){
   const event=item(official.id);
-  const day=koreaDate(new Date(official.date+'T14:00:00-08:00'));
-  assert.equal(event.startDate,official.date);
+  // The source date is the US day; the record already carries the Korean one.
+  const day=koreaDate(new Date(event.startDate+'T14:00:00-08:00'));
+  assert.equal(official.date,day);
   assert.equal(event.startsAt,day+'T07:00:00+09:00');
   assert.equal(event.url,official.url);
   assert.equal(event.timeBasis,'ota-schedule');
   assert.equal(event.timeSource,'https://marvelsnapzone.com/update-schedule/');
-  assert.match(event.timeNote,/예정 시각.*실제 서버 반영 시각/);
+  assert.match(event.timeNote,/예정 시각.*실제 반영 시각/);
   assert.deepEqual(calendarRange(event),[day,day]);
-  assert.ok(!ids(official.date).includes(event.id));
+  assert.ok(!ids(event.startDate).includes(event.id));
   assert.ok(calendarDay(events,day,'updates').items.some(e=>e.id===event.id));
   assert.ok(!calendarDay(events,day,'modes').items.some(e=>e.id===event.id));
  }

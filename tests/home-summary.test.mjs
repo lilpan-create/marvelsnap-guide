@@ -24,8 +24,8 @@ test('weekly preview is derived from the ranked archive, newest report and first
  assert.equal(latestWeekly(null),null);
 });
 test('latest notice dates derive from each notice type, no fallback made-up date',()=>{
- assert.equal(latestNotice(notices,'밸런스 조정 (OTA)'),'2026-12-17');
- assert.equal(latestNotice(notices,'클라이언트 패치'),'2026-12-15');
+ assert.equal(latestNotice(notices,'밸런스 조정 (OTA)'),'2026-12-18');
+ assert.equal(latestNotice(notices,'클라이언트 패치'),'2026-12-16');
  assert.equal(latestNotice(notices,'other'),null); assert.equal(shortDate('2026-12-17'),'12.17');
 });
 test('event preview only uses explicit active scheduled timestamps; never date-only estimates',()=>{

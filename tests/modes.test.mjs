@@ -38,7 +38,8 @@ test('releases are not called unconfirmed or ended',()=>{
  assert.equal(label('draft','2026-12-30T07:00:00'),'진행 중 · D-4');
  assert.equal(label('draft','2027-01-04T07:00:00'),'종료');
  assert.equal(label('winterverse','2026-12-30T07:00:00'),'기간 중 · 시각 미확인');
- assert.equal(label('winterverse','2026-12-15T07:00:00'),'시각 미확인');
+ assert.equal(label('winterverse','2026-12-15T07:00:00'),'예정');
+ assert.equal(label('winterverse','2026-12-16T07:00:00'),'시각 미확인');
  assert.equal(label('season-end','2026-12-30T07:00:00'),'D-7');
  assert.equal(label('season-end','2027-01-06T02:00:00'),'오늘 종료');
  assert.equal(label('season-end','2027-01-06T05:00:00'),'종료');

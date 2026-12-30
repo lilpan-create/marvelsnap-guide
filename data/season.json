@@ -20,7 +20,9 @@
       "title": "둠의 왕좌",
       "titleEn": "Throne of Doom",
       "startDate": "2026-12-02",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "kstStartDate": "2026-12-03",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "timeNote": "공지에 시각이 없어, 미국 날짜를 한국 날짜로 바꿔 적었습니다."
     },
     {
       "id": "ota-2026-12-03",
@@ -32,7 +34,7 @@
       "startsAt": "2026-12-04T07:00:00+09:00",
       "timeBasis": "ota-schedule",
       "timeSource": "https://marvelsnapzone.com/update-schedule/",
-      "timeNote": "일정표의 14:00 PST경을 한국 시간으로 환산한 예정 시각입니다. 실제 서버 반영 시각은 확인되지 않았습니다."
+      "timeNote": "적용 시각은 평소 배포 시각으로 계산한 예정 시각입니다. 실제 반영 시각은 확인되지 않았습니다."
     },
     {
       "id": "arena",
@@ -104,7 +106,9 @@
       "title": "눈싸움 대회: 더블 트러블",
       "titleEn": "Snowball Showdown: Double Trouble",
       "startDate": "2026-12-12",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "kstStartDate": "2026-12-13",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "timeNote": "공지에 시각이 없어, 미국 날짜를 한국 날짜로 바꿔 적었습니다."
     },
     {
       "id": "arena-shop",
@@ -148,8 +152,11 @@
       "titleEn": "Winterverse 로그인 캘린더",
       "startDate": "2026-12-15",
       "endDate": "2027-01-10",
+      "kstStartDate": "2026-12-16",
+      "kstEndDate": "2027-01-11",
       "note": "총 21개 보상",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "timeNote": "공지에 시각이 없어, 미국 날짜를 한국 날짜로 바꿔 적었습니다."
     },
     {
       "id": "rush-1216",
@@ -174,7 +181,7 @@
       "url": "https://marvelsnap.helpshift.com/hc/en/3-marvel-snap/faq/723-limited-time-game-mode-draft/",
       "startsAt": "2026-12-18T05:00:00+09:00",
       "endsAt": "2027-01-03T04:59:00+09:00",
-      "timeNote": "상세 FAQ의 12:00 PT 기준. 공식 영상의 11:00 PT 표기와 불일치하여 FAQ 시각을 우선함.",
+      "timeNote": "공식 안내의 시작 시각은 05:00입니다. 공식 영상에는 04:00로 나와 있어 안내 쪽을 따랐습니다.",
       "mode": "draft",
       "card": "IncursionEvent"
     },
@@ -214,7 +221,7 @@
       "startsAt": "2026-12-18T07:00:00+09:00",
       "timeBasis": "ota-schedule",
       "timeSource": "https://marvelsnapzone.com/update-schedule/",
-      "timeNote": "일정표의 14:00 PST경을 한국 시간으로 환산한 예정 시각입니다. 실제 서버 반영 시각은 확인되지 않았습니다."
+      "timeNote": "적용 시각은 평소 배포 시각으로 계산한 예정 시각입니다. 실제 반영 시각은 확인되지 않았습니다."
     },
     {
       "id": "sprint-1218",
@@ -285,7 +292,9 @@
       "title": "엑스 맨션 폐허",
       "titleEn": "X-Mansion Ruins",
       "startDate": "2026-12-23",
-      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+      "kstStartDate": "2026-12-24",
+      "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
+      "timeNote": "공지에 시각이 없어, 미국 날짜를 한국 날짜로 바꿔 적었습니다."
     },
     {
       "id": "rush-1224",
@@ -421,7 +430,7 @@
       "endsAt": "2027-01-06T04:00:00+09:00",
       "timeBasis": "server-reset",
       "timeSource": "https://marvelsnapzone.com/season-passes/",
-      "timeNote": "공식 시즌 공지에는 종료일이 없어 마블스냅존 시즌 일정표의 날짜(1월 5일)를 한국 시간으로 환산했습니다."
+      "timeNote": "시즌은 항상 수요일 04:00에 바뀝니다. 공식 공지에는 종료일이 없어 마블스냅존 시즌 일정표를 따랐습니다."
     }
   ],
   "links": [
@@ -564,7 +573,7 @@
         "endsAt": "2027-01-19T04:00:00+09:00",
         "timeBasis": "server-reset",
         "timeSource": "https://snap.untapped.gg/en/schedule",
-        "timeNote": "공식 발표 전 자료입니다. 날짜와 내용이 바뀔 수 있습니다. 시작일을 1월 13일로 적은 자료도 있습니다.",
+        "timeNote": "공식 발표 전 자료입니다. 날짜와 내용이 바뀔 수 있습니다. 시작일을 1월 14일로 적은 자료도 있습니다.",
         "mode": "sanctum",
         "forecast": true
       },
@@ -665,7 +674,7 @@
         "endsAt": "2027-02-03T04:00:00+09:00",
         "timeBasis": "server-reset",
         "timeSource": "https://snap.untapped.gg/en/schedule",
-        "timeNote": "공식 시즌 공지 전이라 언탭과 마블스냅존 시즌 일정표의 날짜(2월 2일)를 한국 시간으로 환산했습니다."
+        "timeNote": "시즌은 항상 수요일 04:00에 바뀝니다. 공식 시즌 공지 전이라 언탭과 마블스냅존 시즌 일정표를 따랐습니다."
       }
     ]
   }
