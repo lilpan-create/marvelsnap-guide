@@ -42,3 +42,12 @@
 #my-results, #rsl { scroll-margin-top:calc(var(--ui-header-height) + .75rem + env(safe-area-inset-top)); }
 
 .my-deck > .my-deck-summary { margin-top:.3rem; font-size:.95rem; line-height:1.5; }
+
+.my-tier { flex:none; padding:.15rem .5rem; font-size:.85rem; font-weight:700; color:#111; background:var(--comic-yellow); border-radius:4px; }
+.my-deck-head .my-deck-name { margin-inline-end:auto; }
+.my-kind { display:grid; gap:.3rem; margin:.6rem 0; font-weight:600; }
+.my-kind select { min-height:44px; width:100%; }
+
+.my-decks .my-shelf { margin-top:.5rem; }
+.my-decks .my-shelf > summary { width:auto; justify-content:space-between; margin-top:0; }
+.my-kind-count { color:var(--comic-muted); font-weight:600; }

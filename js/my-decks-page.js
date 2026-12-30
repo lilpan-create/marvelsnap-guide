@@ -1,12 +1,12 @@
 import {parseCatalog,applySeries,selectCards} from './cards.js?v=dev';
 import {nameOf,sortDeck,synergyLinks,deckCode,deckHash} from './deck.js?v=dev';
-import {COLLECTION_KEY,seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,nextCards,standIns} from './collection.js?v=dev';
+import {COLLECTION_KEY,seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,starterDecks,rootrecordDecks,latestWeek,nextCards,standIns} from './collection.js?v=dev';
 import {reveal,revealSummaries} from './disclosures.js?v=dev';
 revealSummaries();
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node;};
 const button=(cls,txt,run)=>{const b=el('button',cls,txt);b.type='button';b.addEventListener('click',run);return b;};
-let cards=[],byId=new Map(),links=new Map(),decks=[],owned=new Set(),bySeries=new Map(),timer=0;
+let cards=[],byId=new Map(),links=new Map(),decks=[],kinds=[],kind='',owned=new Set(),bySeries=new Map(),timer=0;
 const shown=new Set();
 
 function status(message,action,run){
@@ -66,12 +66,12 @@ async function copyCode(deck){
   }
 }
 const names=ids=>sortDeck(ids,cards).map(nameOf).join(', ');
-function deckRow({deck,missing},shelf='',level='h4'){
+function deckRow({deck,missing,grouped=false},shelf='',level='h4'){
   const li=el('li','my-deck'),head=el('div','my-deck-head');
-  head.append(el(level,'my-deck-name',deck.name));if(missing.length)head.append(el('span','my-gap',missing.length+'장 모자람'));
+  head.append(el(level,'my-deck-name',deck.name));if(deck.tier?.week===latestWeek(decks))head.append(el('span','my-tier','티어 '+deck.tier.rank));if(missing.length)head.append(el('span','my-gap',missing.length+'장 모자람'));
   li.append(head);
   if(deck.summary)li.append(el('p','my-deck-summary',deck.summary));
-  li.append(el('p','my-help',deck.source.author.replace(/^루트레코드 \((.+)\)$/,'$1')+' · '+deck.source.date.replaceAll('-','.')));
+  li.append(el('p','my-help',(deck.archetype&&!grouped?deck.archetype+' · ':'')+deck.source.author.replace(/^루트레코드 \((.+)\)$/,'$1')+' · '+deck.source.date.replaceAll('-','.')+(deck.tier?' · '+Number(deck.tier.week.slice(5,7))+'월 '+Number(deck.tier.week.slice(8))+'일 티어표':'')));
   if(missing.length&&missing.length<=4){
     li.append(el('p','','없는 카드: '+names(missing)));
     const other=standIns(deck,owned,cards,links,Math.max(3,missing.length));
@@ -97,10 +97,11 @@ function deckRow({deck,missing},shelf='',level='h4'){
   actions.append(view,open,code);li.append(actions,box);return li;
 }
 function renderDecks(){
-  const gaps=deckGaps(decks,owned),ready=gaps.filter(g=>!g.missing.length),near=gaps.filter(g=>g.missing.length&&g.missing.length<=2),far=gaps.filter(g=>g.missing.length>2);
+  $('my-kind-box').hidden=false;
+  const gaps=deckGaps(owned.size&&kind?decks.filter(d=>d.archetype===kind):decks,owned),ready=gaps.filter(g=>!g.missing.length),near=gaps.filter(g=>g.missing.length&&g.missing.length<=2),far=gaps.filter(g=>g.missing.length>2);
   const opened=new Set([...$('my-list').querySelectorAll('details[data-key][open]')].map(d=>d.dataset.key));
-  $('my-bar-count').textContent=ready.length+'개';$('my-bar').hidden=!owned.size;
-  const next=nextCards(gaps);$('my-next').hidden=!owned.size||!next.length;
+  $('my-bar-count').textContent=deckGaps(decks,owned).filter(g=>!g.missing.length).length+'개';$('my-bar').hidden=!owned.size;
+  const next=nextCards(deckGaps(decks,owned));$('my-next').hidden=!owned.size||!next.length;
   $('my-next-list').replaceChildren(...next.map(({id,decks:list})=>{
     const c=byId.get(id),li=el('li'),body=el('div','deck-row-body'),cost=el('span','deck-cost',c.cost??''),add=button('deck-toggle','있음',()=>toggle(id));
     cost.setAttribute('aria-hidden','true');add.setAttribute('aria-label',nameOf(c)+' 있음으로 표시');
@@ -109,14 +110,20 @@ function renderDecks(){
   if(!owned.size){
     $('my-results-title').textContent='등록된 덱';
     $('my-summary').textContent='모두 '+decks.length+'개입니다. 가진 카드를 고르면 만들 수 있는 덱부터 보여줍니다.';
-    $('my-list').replaceChildren(...deckShelves(decks).filter(s=>s.key!=='rsl').map(({key,title,decks:rows})=>{
-      const box=el('details','my-far'),list=el('ul','my-decks-list');box.dataset.key=key;box.open=opened.has(key);if(key==='starter')box.id='starter-decks';
-      list.append(...rows.map(deck=>deckRow({deck,missing:[]},'','h3')));box.append(el('summary','',title+' '+rows.length+'개'),list);return box;
-    }));
+    const shelf=({key,title,decks:rows})=>{
+      const box=el('details','my-far my-shelf'),list=el('ul','my-decks-list');box.dataset.key=key;box.open=opened.has(key);if(key==='starter')box.id='starter-decks';
+      // Two hundred decks are too many to draw at once; each group fills when opened.
+      const fill=()=>{if(!list.children.length)list.append(...rows.map(deck=>deckRow({deck,missing:[],grouped:key!=='starter'},key==='starter'?'starter-':'','h3')));};
+      const sum=el('summary','',title+' ');sum.append(el('span','my-kind-count',rows.length+'개'));
+      // Filled before it opens, so the unfold has its full height.
+      sum.addEventListener('click',fill);box.append(sum,list);if(box.open)fill();return box;
+    };
+    $('my-kind-box').hidden=true;
+    $('my-list').replaceChildren(shelf({key:'starter',title:'4·5풀 카드 없는 덱',decks:starterDecks(decks)}),el('h3','','아키타입별'),...deckShelves(decks,kinds).map(shelf));
     return;
   }
   $('my-results-title').textContent='만들 수 있는 덱';
-  $('my-summary').textContent='등록된 덱 '+decks.length+'개 중 바로 가능 '+ready.length+'개, 1~2장 모자람 '+near.length+'개';
+  $('my-summary').textContent=(kind?kind+' 덱 ':'등록된 덱 ')+gaps.length+'개 중 바로 가능 '+ready.length+'개, 1~2장 모자람 '+near.length+'개';
   const group=(key,title,rows)=>{
     if(!rows.length)return [];
     const list=el('ul','my-decks-list');list.append(...rows.map(row=>deckRow(row)));
@@ -126,7 +133,7 @@ function renderDecks(){
   $('my-list').replaceChildren(...group('ready','바로 가능',ready),...group('near','1~2장 모자람',near),...group('far','3장 이상 모자란 덱',far));
 }
 function renderShelf(){
-  const rows=deckShelves(decks).find(s=>s.key==='rsl')?.decks??[];
+  const rows=rootrecordDecks(decks);
   $('rsl').hidden=!rows.length;$('rsl-count').textContent=rows.length+'개';
   $('rsl-list').replaceChildren(...rows.map(deck=>deckRow({deck,missing:owned.size?deck.cards.filter(id=>!owned.has(id)):[]},'rsl-','h3')));
 }
@@ -136,6 +143,8 @@ function setup(){
   for(const c of cards){const key=seriesOf(c);if(!key)continue;if(!bySeries.has(key))bySeries.set(key,[]);bySeries.get(key).push(c);}
   bySeries=new Map([...bySeries].sort((a,b)=>a[0]-b[0]).map(([k,list])=>[k,sortDeck(list.map(c=>c.id),cards)]));
   setupSeries();$('my-query').addEventListener('input',search);
+  const all=el('option','','전체');all.value='';$('my-kind').append(all,...kinds.map(k=>{const o=el('option','',k);o.value=k;return o;}));
+  $('my-kind').addEventListener('change',e=>{kind=e.target.value;renderDecks();});
   $('my-clear').addEventListener('click',()=>change(new Set(),'내 카드를 비웠습니다.'));
   $('my-bar-open').addEventListener('click',()=>{$('my-results').focus({preventScroll:true});$('my-results').scrollIntoView({block:'start'});});
   addEventListener('storage',e=>{if(e.key===COLLECTION_KEY||e.key===null){owned=readCollection(e.newValue,cards);render();}});
@@ -144,7 +153,7 @@ try{
   const [a,b,c]=await Promise.all(['cards','card-series','deck-lists'].map(n=>fetch('./data/'+n+'.json?v=dev')));
   if(!a.ok||!b.ok||!c.ok)throw Error();
   cards=applySeries(parseCatalog(await a.json(),{published:true}),await b.json()).cards;byId=new Map(cards.map(x=>[x.id,x]));
-  decks=parseDeckLists(await c.json(),cards);links=synergyLinks(cards);
+  const lists=await c.json();decks=parseDeckLists(lists,cards);kinds=deckShelves(decks,lists.archetypes).map(s=>s.key);links=synergyLinks(cards);
   let raw=null;try{raw=localStorage.getItem(COLLECTION_KEY);}catch{}
   owned=readCollection(raw,cards);setup();render();$('my-body').hidden=false;showShelf();addEventListener('hashchange',showShelf);
 }catch{$('deck-error').textContent='덱 자료를 열 수 없습니다. 잠시 뒤 새로고침해 주세요.';$('deck-error').hidden=false;}

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {parseCatalog,applySeries} from '../js/cards.js';
 import {synergyLinks,deckCode,parseDeckCode} from '../js/deck.js';
-import {seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,nextCards,standIns} from '../js/collection.js';
+import {seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,starterDecks,rootrecordDecks,nextCards,standIns} from '../js/collection.js';
 const read=p=>JSON.parse(readFileSync(new URL('../data/'+p,import.meta.url),'utf8'));
 const cards=applySeries(parseCatalog(read('cards.json'),{published:true}),read('card-series.json')).cards,data=read('deck-lists.json'),decks=parseDeckLists(data,cards);
 const upTo=n=>new Set(cards.filter(c=>seriesOf(c)&&seriesOf(c)<=n).map(c=>c.id));
@@ -37,12 +37,12 @@ test('the saved collection survives bad data and drops unknown cards',()=>{
  assert.deepEqual(readCollection('{"cards":["Cosmo","Nobody","Cosmo",3]}',cards),new Set(['Cosmo']));
  assert.deepEqual(readCollection(writeCollection(upTo(2)),cards),upTo(2));
 });
-test('every deck can be browsed before a card is picked, newest first',()=>{
- const shelves=deckShelves(decks);
- assert.equal(shelves.flatMap(s=>s.decks).length,decks.length);
- assert.deepEqual(shelves.map(s=>s.key),['starter','rsl','dc']);assert.equal(shelves[1].title,'루트레코드 소개 덱');assert.equal(shelves[1].decks.length,54);
- // Beginners see these first, so a card of series 4 or 5 must never slip in.
- const low=upTo(3);assert.equal(shelves[0].decks.length,20);for(const d of shelves[0].decks)assert.ok(d.cards.every(id=>low.has(id)),d.id);
- for(const s of shelves)assert.deepEqual(s.decks.map(d=>d.source.date),s.decks.map(d=>d.source.date).sort().reverse());
- assert.deepEqual(deckShelves([]),[]);
+test('every deck sits in exactly one archetype, current tiers first',()=>{
+ const shelves=deckShelves(decks,data.archetypes);
+ assert.deepEqual(shelves.map(s=>s.key),data.archetypes);assert.equal(shelves.flatMap(s=>s.decks).length,decks.length);
+ for(const s of shelves){const ranks=s.decks.map(d=>d.tier?.week==='2026-12-27'?d.tier.rank:9);assert.deepEqual(ranks,[...ranks].sort());}
+ for(const d of decks)assert.ok(d.summary&&(!d.tier||[1,2,3].includes(d.tier.rank)),d.name);
+ assert.deepEqual(deckShelves([]),[]);assert.equal(rootrecordDecks(decks).length,54);
+ // Beginners rely on this list, so a card of series 4 or 5 must never slip in.
+ const low=upTo(3),starter=starterDecks(decks);assert.equal(starter.length,20);for(const d of starter)assert.ok(d.cards.every(id=>low.has(id)),d.id);
 });

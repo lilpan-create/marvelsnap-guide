@@ -1,6 +1,26 @@
 {
  "schemaVersion": 1,
  "verifiedAt": "2026-12-30",
+ "archetypes": [
+  "파괴",
+  "버리기",
+  "이동",
+  "지속",
+  "출현 콤보",
+  "버프",
+  "서퍼",
+  "좀비",
+  "탕노스·타노스",
+  "손패·생성",
+  "빅덱·4코",
+  "컨트롤·방해",
+  "오로라",
+  "망치",
+  "갤럭투스",
+  "세레브로",
+  "하이 에볼루셔너리",
+  "아리솀"
+ ],
  "sources": [
   {
    "id": "dc-664948",
@@ -669,2981 +689,1460 @@
    "author": "이한겨울",
    "date": "2026-10-18",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=657797"
+  },
+  {
+   "id": "weekly-2026-12-27",
+   "title": "주간 덱 메이커",
+   "author": "lilpan",
+   "date": "2026-12-27",
+   "url": "https://snap-deck-maker.longberyl1.chatgpt.site/"
+  },
+  {
+   "id": "weekly-2026-12-20",
+   "title": "주간 덱 메이커",
+   "author": "lilpan",
+   "date": "2026-12-20",
+   "url": "https://snap-deck-maker.longberyl1.chatgpt.site/"
   }
  ],
  "decks": [
   {
    "id": "dc-664948-1",
    "name": "안티아서",
+   "archetype": "빅덱·4코",
+   "summary": "아서 펜드래곤으로 힘을 만들고 닥터 둠 둠스데이와 안티 폴라 매그니토로 여러 구역을 채운다.",
    "source": "dc-664948",
-   "cards": [
-    "AntiPolarMagneto",
-    "DrDoom",
-    "DrDoomDoomsday",
-    "SirPercyBlackKnight",
-    "CosmicGhostRider",
-    "RogueScionOfDivision",
-    "ArthurPendragon",
-    "Doom2099",
-    "IronLad",
-    "SuperSkrull",
-    "Mordred",
-    "CaptainBritain"
-   ]
+   "cards": ["AntiPolarMagneto", "DrDoom", "DrDoomDoomsday", "SirPercyBlackKnight", "CosmicGhostRider", "RogueScionOfDivision", "ArthurPendragon", "Doom2099", "IronLad", "SuperSkrull", "Mordred", "CaptainBritain"]
   },
   {
    "id": "dc-664906-1",
    "name": "메리 제인과 두 개의 방패",
+   "archetype": "이동",
+   "summary": "크레이븐과 메리 제인을 중심으로 카드를 옮기며 여러 구역에 힘을 나눈다.",
    "source": "dc-664906",
-   "cards": [
-    "HydraStomper",
-    "Mystique",
-    "Batroc",
-    "SamWilson",
-    "Kraven",
-    "GrandMaster",
-    "Silk",
-    "MaryJane",
-    "Venus",
-    "SilverSurferFirstSteps",
-    "SpiderManBrandNewDay",
-    "ScarletWitchQueenOfChaos"
-   ]
+   "cards": ["HydraStomper", "Mystique", "Batroc", "SamWilson", "Kraven", "GrandMaster", "Silk", "MaryJane", "Venus", "SilverSurferFirstSteps", "SpiderManBrandNewDay", "ScarletWitchQueenOfChaos"]
   },
   {
    "id": "dc-664886-1",
    "name": "빅덱",
+   "archetype": "출현 콤보",
+   "summary": "심비오트스파이더맨과 블랙팬서, 아르님졸라로 큰 파워를 복사한다.",
    "source": "dc-664886",
-   "cards": [
-    "PsylockeFracturedFrontier",
-    "AbsorbingMan",
-    "StarlordMasterOfTheSun",
-    "ArnimZola",
-    "Odin",
-    "SirPercyBlackKnight",
-    "BlackPanther",
-    "LunaSnow",
-    "SymbioteSpiderMan",
-    "ManSpider",
-    "JimHammond",
-    "Alioth"
-   ]
+   "cards": ["PsylockeFracturedFrontier", "AbsorbingMan", "StarlordMasterOfTheSun", "ArnimZola", "Odin", "SirPercyBlackKnight", "BlackPanther", "LunaSnow", "SymbioteSpiderMan", "ManSpider", "JimHammond", "Alioth"]
   },
   {
    "id": "dc-664880-1",
    "name": "인피니티 울트론 아가모토",
+   "archetype": "출현 콤보",
+   "summary": "웡과 아가모토로 준비하고 인피니티 울트론과 타노스 부서진 프론티어로 마무리한다.",
    "source": "dc-664880",
-   "cards": [
-    "Agamotto",
-    "KingEitri",
-    "Quinjet",
-    "Namorita",
-    "AdamWarlock",
-    "InfinityUltron",
-    "Wong",
-    "SpiderManBrandNewDay",
-    "ThanosFracturedFrontier",
-    "ScarletWitchQueenOfChaos",
-    "PsylockeFracturedFrontier",
-    "MerlinOfAvalon"
-   ]
+   "cards": ["Agamotto", "KingEitri", "Quinjet", "Namorita", "AdamWarlock", "InfinityUltron", "Wong", "SpiderManBrandNewDay", "ThanosFracturedFrontier", "ScarletWitchQueenOfChaos", "PsylockeFracturedFrontier", "MerlinOfAvalon"]
   },
   {
    "id": "dc-663961-1",
    "name": "문스톤 닥터 둠 지속",
+   "archetype": "지속",
+   "summary": "문스톤과 미스틱으로 지속 효과를 늘리고 아이언맨으로 구역을 잡는다.",
    "source": "dc-663961",
-   "cards": [
-    "Zabu",
-    "Surge",
-    "Jubilee",
-    "ArthurPendragon",
-    "IronLad",
-    "Moonstone",
-    "IronMan",
-    "RavonnaRenslayer",
-    "Gorr",
-    "Sage",
-    "Mystique",
-    "DrDoomDoomsday"
-   ]
+   "cards": ["Zabu", "Surge", "Jubilee", "ArthurPendragon", "IronLad", "Moonstone", "IronMan", "RavonnaRenslayer", "Gorr", "Sage", "Mystique", "DrDoomDoomsday"]
   },
   {
    "id": "dc-663911-1",
    "name": "데스 부서진 프론티어 (미저리)",
+   "archetype": "파괴",
+   "summary": "카니지·베놈으로 파괴하며 데스 부서진 프론티어를 준비하고 미저리를 섞는다.",
    "source": "dc-663911",
-   "cards": [
-    "NicoMinoru",
-    "Firehair",
-    "DeathFracturedFrontier",
-    "ZombieNova",
-    "Venom",
-    "ZombieVenom",
-    "GambitAndShangChi",
-    "JaneFoster",
-    "SilverSable",
-    "RocketRaccoon",
-    "Carnage",
-    "Misery"
-   ]
+   "cards": ["NicoMinoru", "Firehair", "DeathFracturedFrontier", "ZombieNova", "Venom", "ZombieVenom", "GambitAndShangChi", "JaneFoster", "SilverSable", "RocketRaccoon", "Carnage", "Misery"]
   },
   {
    "id": "dc-663911-2",
    "name": "데스 부서진 프론티어 (인챈트리스)",
+   "archetype": "파괴",
+   "summary": "카니지·베놈으로 파괴하며 데스 부서진 프론티어를 준비하고 인챈트리스로 지속 카드를 견제한다.",
    "source": "dc-663911",
-   "cards": [
-    "NicoMinoru",
-    "Firehair",
-    "DeathFracturedFrontier",
-    "ZombieNova",
-    "Venom",
-    "ZombieVenom",
-    "GambitAndShangChi",
-    "JaneFoster",
-    "SilverSable",
-    "RocketRaccoon",
-    "Carnage",
-    "Enchantress"
-   ]
+   "cards": ["NicoMinoru", "Firehair", "DeathFracturedFrontier", "ZombieNova", "Venom", "ZombieVenom", "GambitAndShangChi", "JaneFoster", "SilverSable", "RocketRaccoon", "Carnage", "Enchantress"]
   },
   {
    "id": "dc-663651-1",
    "name": "로난 다크호크",
+   "archetype": "컨트롤·방해",
+   "summary": "마스터 몰드와 코르그로 상대 손패와 덱을 불려 집행관 로난과 다크호크를 키운다.",
    "source": "dc-663651",
-   "cards": [
-    "MasterMold",
-    "Korg",
-    "Zabu",
-    "Surge",
-    "Rockslide",
-    "IronLad",
-    "DrDoomDoomsday",
-    "Ronan",
-    "Darkhawk",
-    "Misery",
-    "Jubilee",
-    "GrandMaster"
-   ]
+   "cards": ["MasterMold", "Korg", "Zabu", "Surge", "Rockslide", "IronLad", "DrDoomDoomsday", "Ronan", "Darkhawk", "Misery", "Jubilee", "GrandMaster"]
   },
   {
    "id": "dc-663530-1",
    "name": "디컨 프로스트 이동",
+   "archetype": "이동",
+   "summary": "뱀파이어 디컨 프로스트를 중심으로 뱀파이어 카드와 안티 폴라 매그니토를 묶는다.",
    "source": "dc-663530",
-   "cards": [
-    "SilverSable",
-    "VampireKillmonger",
-    "RocketAndGroot",
-    "CassandraNova",
-    "VampireDeaconFrost",
-    "VampireEnchantress",
-    "AntiPolarMagneto",
-    "IronLad",
-    "SpiderManBrandNewDay",
-    "JeffTheBabyDolphin",
-    "ZombieBlade",
-    "Lancelot"
-   ]
+   "cards": ["SilverSable", "VampireKillmonger", "RocketAndGroot", "CassandraNova", "VampireDeaconFrost", "VampireEnchantress", "AntiPolarMagneto", "IronLad", "SpiderManBrandNewDay", "JeffTheBabyDolphin", "ZombieBlade", "Lancelot"]
   },
   {
    "id": "dc-663168-1",
    "name": "짱돌 (닥터 둠 둠스데이)",
+   "archetype": "컨트롤·방해",
+   "summary": "데브리와 라이노로 돌을 깔고 오지만디아스와 닥터 둠 둠스데이로 자리를 막는다.",
    "source": "dc-663168",
-   "cards": [
-    "Sandstorm",
-    "Herbie",
-    "Rhino",
-    "Debrii",
-    "SeleneHorseman",
-    "Ozymandias",
-    "Patriot",
-    "BlackSwan",
-    "Iceman",
-    "ScarletWitchQueenOfChaos",
-    "DrDoomDoomsday",
-    "ZombieMisterFantastic"
-   ]
+   "cards": ["Sandstorm", "Herbie", "Rhino", "Debrii", "SeleneHorseman", "Ozymandias", "Patriot", "BlackSwan", "Iceman", "ScarletWitchQueenOfChaos", "DrDoomDoomsday", "ZombieMisterFantastic"]
   },
   {
    "id": "dc-661125-1",
    "name": "하스스톤 아리솀",
+   "archetype": "아리솀",
+   "summary": "아리솀에 타노스와 캉, 아가모토까지 넣어 매 판 다른 카드로 싸운다.",
    "source": "dc-661125",
-   "cards": [
-    "Arishem",
-    "Legion",
-    "Valentina",
-    "Blob",
-    "Mockingbird",
-    "Cable",
-    "Galactus",
-    "Thanos",
-    "Agamotto",
-    "CosmicGhostRider",
-    "ArnimZola",
-    "Kang"
-   ]
+   "cards": ["Arishem", "Legion", "Valentina", "Blob", "Mockingbird", "Cable", "Galactus", "Thanos", "Agamotto", "CosmicGhostRider", "ArnimZola", "Kang"]
   },
   {
    "id": "dc-660646-1",
    "name": "하이 에볼루셔너리 서지",
+   "archetype": "하이 에볼루셔너리",
+   "summary": "하이 에볼루셔너리로 무능력 카드를 강화하고 서지와 타노스 부서진 프론티어를 더한다.",
    "source": "dc-660646",
-   "cards": [
-    "MistyKnight",
-    "Sunspot",
-    "HighEvolutionary",
-    "Scorpion",
-    "Hulk",
-    "Nebula",
-    "ThanosFracturedFrontier",
-    "Cyclops",
-    "Abomination",
-    "Shocker",
-    "Surge",
-    "PsylockeFracturedFrontier"
-   ]
+   "cards": ["MistyKnight", "Sunspot", "HighEvolutionary", "Scorpion", "Hulk", "Nebula", "ThanosFracturedFrontier", "Cyclops", "Abomination", "Shocker", "Surge", "PsylockeFracturedFrontier"]
   },
   {
    "id": "dc-660369-1",
    "name": "아리솀",
+   "archetype": "아리솀",
+   "summary": "아리솀으로 에너지를 앞당기고 퀸젯·로키·죽음의 기사 갬빗으로 생성 카드를 쓴다.",
    "source": "dc-660369",
-   "cards": [
-    "Quinjet",
-    "Loki",
-    "TechnoOrganicVirus",
-    "Cable",
-    "MobiusMMobius",
-    "ShadowKing",
-    "GambitHorseman",
-    "Stardust",
-    "Legion",
-    "Galactus",
-    "Mockingbird",
-    "Arishem"
-   ]
+   "cards": ["Quinjet", "Loki", "TechnoOrganicVirus", "Cable", "MobiusMMobius", "ShadowKing", "GambitHorseman", "Stardust", "Legion", "Galactus", "Mockingbird", "Arishem"]
   },
   {
    "id": "dc-660126-1",
    "name": "디컨 안티 폴라 매그니토",
+   "archetype": "빅덱·4코",
+   "summary": "뱀파이어 디컨 프로스트로 초반을 풀고 안티 폴라 매그니토로 마무리한다.",
    "source": "dc-660126",
-   "cards": [
-    "SilverSable",
-    "VampireEnchantress",
-    "VampireDeaconFrost",
-    "Laufey",
-    "VampireAmericaChavez",
-    "CassandraNova",
-    "AntiPolarMagneto",
-    "DragonLord",
-    "ZombieBlade",
-    "IronLad",
-    "Jubilee",
-    "EnSabahNur"
-   ]
+   "cards": ["SilverSable", "VampireEnchantress", "VampireDeaconFrost", "Laufey", "VampireAmericaChavez", "CassandraNova", "AntiPolarMagneto", "DragonLord", "ZombieBlade", "IronLad", "Jubilee", "EnSabahNur"]
   },
   {
    "id": "dc-660119-1",
    "name": "좀비 갤럭티",
+   "archetype": "버프",
+   "tier": {"rank": 3, "week": "2026-12-27"},
+   "summary": "매버릭과 스틱으로 강화하고 좀비 갤럭티로 마지막에 힘을 터뜨린다.",
    "source": "dc-660119",
-   "cards": [
-    "ZombieGalacti",
-    "Gwenpool",
-    "Stick",
-    "Magik",
-    "Maverick",
-    "MrFantasticFirstSteps",
-    "SuperiorSpiderMan",
-    "AdamWarlock",
-    "Forge",
-    "Surge",
-    "AmericaChavez",
-    "MajesticWingbeat"
-   ]
+   "cards": ["ZombieGalacti", "Gwenpool", "Stick", "Magik", "Maverick", "MrFantasticFirstSteps", "SuperiorSpiderMan", "AdamWarlock", "Forge", "Surge", "AmericaChavez", "MajesticWingbeat"]
   },
   {
    "id": "dc-660724-1",
    "name": "위칸 시니스터 쌍노스",
+   "archetype": "탕노스·타노스",
+   "summary": "위칸으로 에너지를 늘리고 시니스터 식스와 두 타노스를 낸다.",
    "source": "dc-660724",
-   "cards": [
-    "SinisterSix",
-    "Thanos",
-    "ThanosFracturedFrontier",
-    "Wiccan",
-    "Cosmo",
-    "JoaquinTorres",
-    "StrangeSupreme",
-    "AdamWarlock",
-    "KingEitri",
-    "MerlinOfAvalon",
-    "JaneFosterFracturedFrontier",
-    "SpiderManBrandNewDay"
-   ]
+   "cards": ["SinisterSix", "Thanos", "ThanosFracturedFrontier", "Wiccan", "Cosmo", "JoaquinTorres", "StrangeSupreme", "AdamWarlock", "KingEitri", "MerlinOfAvalon", "JaneFosterFracturedFrontier", "SpiderManBrandNewDay"]
   },
   {
    "id": "dc-660724-2",
    "name": "위칸 시니스터 쌍노스 (코스믹 고스트 라이더, 제인 포스터)",
+   "archetype": "탕노스·타노스",
+   "summary": "위칸과 시니스터 식스에 코스믹 고스트 라이더, 제인 포스터 부서진 프론티어를 더한다.",
    "source": "dc-660724",
-   "cards": [
-    "CosmicGhostRider",
-    "Cosmo",
-    "GrandMaster",
-    "JaneFosterFracturedFrontier",
-    "JoaquinTorres",
-    "KingEitri",
-    "MerlinOfAvalon",
-    "SinisterSix",
-    "StrangeSupreme",
-    "Thanos",
-    "ThanosFracturedFrontier",
-    "Wiccan"
-   ]
+   "cards": ["CosmicGhostRider", "Cosmo", "GrandMaster", "JaneFosterFracturedFrontier", "JoaquinTorres", "KingEitri", "MerlinOfAvalon", "SinisterSix", "StrangeSupreme", "Thanos", "ThanosFracturedFrontier", "Wiccan"]
   },
   {
    "id": "dc-660724-3",
    "name": "위칸 시니스터 쌍노스 (레드 울프)",
+   "archetype": "탕노스·타노스",
+   "summary": "위칸 대신 레드 울프 부서진 프론티어를 넣은 시니스터 식스와 두 타노스 덱이다.",
    "source": "dc-660724",
-   "cards": [
-    "AdamWarlock",
-    "Cosmo",
-    "GrandMaster",
-    "JoaquinTorres",
-    "KingEitri",
-    "MerlinOfAvalon",
-    "RedWolfFracturedFrontier",
-    "SinisterSix",
-    "SpiderManBrandNewDay",
-    "StrangeSupreme",
-    "Thanos",
-    "ThanosFracturedFrontier"
-   ]
+   "cards": ["AdamWarlock", "Cosmo", "GrandMaster", "JoaquinTorres", "KingEitri", "MerlinOfAvalon", "RedWolfFracturedFrontier", "SinisterSix", "SpiderManBrandNewDay", "StrangeSupreme", "Thanos", "ThanosFracturedFrontier"]
   },
   {
    "id": "dc-660724-4",
    "name": "위칸 시니스터 쌍노스 (사일록)",
+   "archetype": "탕노스·타노스",
+   "summary": "위칸과 시니스터 식스에 코스믹 고스트 라이더, 사일록 부서진 프론티어를 더한다.",
    "source": "dc-660724",
-   "cards": [
-    "CosmicGhostRider",
-    "Cosmo",
-    "GrandMaster",
-    "JoaquinTorres",
-    "KingEitri",
-    "MerlinOfAvalon",
-    "PsylockeFracturedFrontier",
-    "SinisterSix",
-    "StrangeSupreme",
-    "Thanos",
-    "ThanosFracturedFrontier",
-    "Wiccan"
-   ]
+   "cards": ["CosmicGhostRider", "Cosmo", "GrandMaster", "JoaquinTorres", "KingEitri", "MerlinOfAvalon", "PsylockeFracturedFrontier", "SinisterSix", "StrangeSupreme", "Thanos", "ThanosFracturedFrontier", "Wiccan"]
   },
   {
    "id": "dc-644217-1",
    "name": "짱룡",
+   "archetype": "손패·생성",
+   "summary": "손패를 불려 데빌 다이노소어를 키우고 미스틱으로 한 번 더 복사한다.",
    "source": "dc-644217",
-   "cards": [
-    "Quinjet",
-    "Agent13",
-    "MariaHill",
-    "Snowguard",
-    "Cable",
-    "Mirage",
-    "TheCollector",
-    "Cosmo",
-    "MobiusMMobius",
-    "Mystique",
-    "AgentCoulson",
-    "DevilDinosaur"
-   ]
+   "cards": ["Quinjet", "Agent13", "MariaHill", "Snowguard", "Cable", "Mirage", "TheCollector", "Cosmo", "MobiusMMobius", "Mystique", "AgentCoulson", "DevilDinosaur"]
   },
   {
    "id": "dc-644217-2",
    "name": "출현",
+   "archetype": "출현 콤보",
+   "summary": "웡으로 화이트 타이거와 블랙팬서의 출현을 반복하고 오딘으로 다시 터뜨린다.",
    "source": "dc-644217",
-   "cards": [
-    "RocketRaccoon",
-    "Iceman",
-    "Medusa",
-    "ScarletWitch",
-    "Ironheart",
-    "Crystal",
-    "Wong",
-    "WhiteTiger",
-    "BlackPanther",
-    "ArnimZola",
-    "DrDoom",
-    "Odin"
-   ]
+   "cards": ["RocketRaccoon", "Iceman", "Medusa", "ScarletWitch", "Ironheart", "Crystal", "Wong", "WhiteTiger", "BlackPanther", "ArnimZola", "DrDoom", "Odin"]
   },
   {
    "id": "dc-644217-3",
    "name": "이동",
+   "archetype": "이동",
+   "summary": "휴먼 토치와 벌처를 옮겨 키우고 헤임달로 한꺼번에 이동시킨다.",
    "source": "dc-644217",
-   "cards": [
-    "Heimdall",
-    "MilesMorales",
-    "HumanTorch",
-    "Hercules",
-    "MultipleMan",
-    "Kraven",
-    "Cloak",
-    "DoctorStrange",
-    "GhostSpider",
-    "Vulture",
-    "IronFist",
-    "Hulkbuster"
-   ]
+   "cards": ["Heimdall", "MilesMorales", "HumanTorch", "Hercules", "MultipleMan", "Kraven", "Cloak", "DoctorStrange", "GhostSpider", "Vulture", "IronFist", "Hulkbuster"]
   },
   {
    "id": "dc-644217-4",
    "name": "버리기",
+   "archetype": "버리기",
+   "summary": "모독과 블레이드로 버리며 아포칼립스와 모비우스를 키우고 드라큘라로 마무리한다.",
    "source": "dc-644217",
-   "cards": [
-    "Swarm",
-    "Blade",
-    "BlackCat",
-    "Morbius",
-    "ColleenWing",
-    "MoonKnight",
-    "Gambit",
-    "LadySif",
-    "Dracula",
-    "Apocalypse",
-    "Modok",
-    "Wong"
-   ]
+   "cards": ["Swarm", "Blade", "BlackCat", "Morbius", "ColleenWing", "MoonKnight", "Gambit", "LadySif", "Dracula", "Apocalypse", "Modok", "Wong"]
   },
   {
    "id": "dc-644217-5",
    "name": "지속",
+   "archetype": "지속",
+   "summary": "아이언맨과 클로로 구역을 키우고 스펙트럼으로 지속 카드를 한 번에 강화한다.",
    "source": "dc-644217",
-   "cards": [
-    "Warpath",
-    "OmegaRed",
-    "Spectrum",
-    "IronMan",
-    "Klaw",
-    "Lizard",
-    "Armor",
-    "CaptainAmerica",
-    "Cosmo",
-    "AntMan",
-    "HowardTheDuck",
-    "Destroyer"
-   ]
+   "cards": ["Warpath", "OmegaRed", "Spectrum", "IronMan", "Klaw", "Lizard", "Armor", "CaptainAmerica", "Cosmo", "AntMan", "HowardTheDuck", "Destroyer"]
   },
   {
    "id": "dc-644217-6",
    "name": "파괴",
+   "archetype": "파괴",
+   "summary": "데드풀과 울버린을 반복해서 파괴하고 널과 데스로 마무리한다.",
    "source": "dc-644217",
-   "cards": [
-    "Death",
-    "ArnimZola",
-    "Knull",
-    "Deadpool",
-    "Nova",
-    "Wolverine",
-    "Carnage",
-    "Venom",
-    "BuckyBarnes",
-    "Deathlok",
-    "Killmonger",
-    "Hulkbuster"
-   ]
+   "cards": ["Death", "ArnimZola", "Knull", "Deadpool", "Nova", "Wolverine", "Carnage", "Venom", "BuckyBarnes", "Deathlok", "Killmonger", "Hulkbuster"]
   },
   {
    "id": "dc-644217-7",
    "name": "서퍼",
+   "archetype": "서퍼",
+   "summary": "3비용 카드를 모아 실버 서퍼로 한 번에 강화하고 세라로 여러 장을 낸다.",
    "source": "dc-644217",
-   "cards": [
-    "SilverSurfer",
-    "Wolfsbane",
-    "Killmonger",
-    "Brood",
-    "Storm",
-    "Groot",
-    "Polaris",
-    "Crystal",
-    "Nova",
-    "Goose",
-    "Debrii",
-    "Sera"
-   ]
+   "cards": ["SilverSurfer", "Wolfsbane", "Killmonger", "Brood", "Storm", "Groot", "Polaris", "Crystal", "Nova", "Goose", "Debrii", "Sera"]
   },
   {
    "id": "dc-644217-8",
    "name": "패트리어트",
+   "archetype": "지속",
+   "summary": "무능력 카드를 패트리어트와 블루 마블로 강화하고 울트론으로 빈 구역을 채운다.",
    "source": "dc-644217",
-   "cards": [
-    "Onslaught",
-    "Ultron",
-    "BlueMarvel",
-    "KaZar",
-    "Mystique",
-    "Patriot",
-    "Cosmo",
-    "Armor",
-    "Shocker",
-    "Dazzler",
-    "MistyKnight",
-    "SquirrelGirl"
-   ]
+   "cards": ["Onslaught", "Ultron", "BlueMarvel", "KaZar", "Mystique", "Patriot", "Cosmo", "Armor", "Shocker", "Dazzler", "MistyKnight", "SquirrelGirl"]
   },
   {
    "id": "dc-644217-9",
    "name": "네거티브",
+   "archetype": "출현 콤보",
+   "summary": "미스터 네거티브로 비용과 파워를 뒤집고 제인포스터로 싼 카드를 모은다.",
    "source": "dc-644217",
-   "cards": [
-    "Zabu",
-    "Psylocke",
-    "Magik",
-    "Ironheart",
-    "Mystique",
-    "MrNegative",
-    "Wong",
-    "JaneFoster",
-    "IronMan",
-    "Knull",
-    "ArnimZola",
-    "BlackPanther"
-   ]
+   "cards": ["Zabu", "Psylocke", "Magik", "Ironheart", "Mystique", "MrNegative", "Wong", "JaneFoster", "IronMan", "Knull", "ArnimZola", "BlackPanther"]
   },
   {
    "id": "dc-644217-10",
    "name": "3파워 세레브로",
+   "archetype": "세레브로",
+   "summary": "파워 3 카드만 모아 세레브로와 미스틱으로 전부 강화한다.",
    "source": "dc-644217",
-   "cards": [
-    "Valkyrie",
-    "ShangChi",
-    "Cosmo",
-    "Mystique",
-    "Cerebro",
-    "LukeCage",
-    "Quake",
-    "ScarletWitch",
-    "Armor",
-    "Nightcrawler",
-    "Bast",
-    "MBaku"
-   ]
+   "cards": ["Valkyrie", "ShangChi", "Cosmo", "Mystique", "Cerebro", "LukeCage", "Quake", "ScarletWitch", "Armor", "Nightcrawler", "Bast", "MBaku"]
   },
   {
    "id": "dc-644219-1",
    "name": "또또롱가이",
+   "archetype": "빅덱·4코",
    "summary": "사우론·제로로 패널티를 제거하고 드라큘라와 인피너트로 마무리한다.",
    "source": "dc-644219",
-   "cards": [
-    "Sauron",
-    "Zero",
-    "Angela",
-    "Bishop",
-    "Lizard",
-    "StrongGuy",
-    "Dracula",
-    "TyphoidMary",
-    "RedSkull",
-    "Infinaut",
-    "Blade",
-    "BlackCat"
-   ]
+   "cards": ["Sauron", "Zero", "Angela", "Bishop", "Lizard", "StrongGuy", "Dracula", "TyphoidMary", "RedSkull", "Infinaut", "Blade", "BlackCat"]
   },
   {
    "id": "dc-644219-2",
    "name": "헬라",
+   "archetype": "버리기",
    "summary": "헬리캐리어와 모독을 이용한 버리기·부활 구성이다.",
    "source": "dc-644219",
-   "cards": [
-    "Blade",
-    "Morbius",
-    "InvisibleWoman",
-    "TheCollector",
-    "LadySif",
-    "Crystal",
-    "Jubilee",
-    "DevilDinosaur",
-    "Modok",
-    "Helicarrier",
-    "Death",
-    "Hela"
-   ]
+   "cards": ["Blade", "Morbius", "InvisibleWoman", "TheCollector", "LadySif", "Crystal", "Jubilee", "DevilDinosaur", "Modok", "Helicarrier", "Death", "Hela"]
   },
   {
    "id": "dc-644219-3",
    "name": "미라클",
+   "archetype": "버프",
    "summary": "팔콘·비스트로 저비용 카드를 회수해 반복 전개한다.",
    "source": "dc-644219",
-   "cards": [
-    "Bishop",
-    "Beast",
-    "Cable",
-    "Angela",
-    "Mirage",
-    "Falcon",
-    "Snowguard",
-    "Iceman",
-    "Hood",
-    "KittyPryde",
-    "Quinjet",
-    "TheCollector"
-   ]
+   "cards": ["Bishop", "Beast", "Cable", "Angela", "Mirage", "Falcon", "Snowguard", "Iceman", "Hood", "KittyPryde", "Quinjet", "TheCollector"]
   },
   {
    "id": "dc-644219-4",
    "name": "미라클 2",
+   "archetype": "버프",
    "summary": "비숍·세라와 저비용 카드, 킬몽거·샹치 등 테크를 섞는다.",
    "source": "dc-644219",
-   "cards": [
-    "Nova",
-    "Lizard",
-    "ScarletWitch",
-    "Goose",
-    "Cable",
-    "Angela",
-    "Maximus",
-    "Cosmo",
-    "Bishop",
-    "Killmonger",
-    "ShangChi",
-    "Sera"
-   ]
+   "cards": ["Nova", "Lizard", "ScarletWitch", "Goose", "Cable", "Angela", "Maximus", "Cosmo", "Bishop", "Killmonger", "ShangChi", "Sera"]
   },
   {
    "id": "dc-644219-5",
    "name": "3파워 세레브로 네거티브 서퍼",
+   "archetype": "서퍼",
    "summary": "바스트·미스터 네거티브와 실버 서퍼·세레브로를 결합한다.",
    "source": "dc-644219",
-   "cards": [
-    "IronMan",
-    "Sera",
-    "MrNegative",
-    "Cerebro",
-    "Mystique",
-    "Storm",
-    "SilverSurfer",
-    "Brood",
-    "Magik",
-    "LukeCage",
-    "Bast",
-    "MrFantastic"
-   ]
+   "cards": ["IronMan", "Sera", "MrNegative", "Cerebro", "Mystique", "Storm", "SilverSurfer", "Brood", "Magik", "LukeCage", "Bast", "MrFantastic"]
   },
   {
    "id": "dc-644250-1",
    "name": "로난",
+   "archetype": "컨트롤·방해",
+   "summary": "마스터 몰드와 막시무스로 상대 손패를 채워 집행관 로난을 키운다.",
    "source": "dc-644250",
-   "cards": [
-    "SpiderHam",
-    "Iceman",
-    "Korg",
-    "MasterMold",
-    "Scorpion",
-    "Maximus",
-    "Mystique",
-    "BlackWidow",
-    "Cosmo",
-    "MobiusMMobius",
-    "Ronan",
-    "Sandman"
-   ]
+   "cards": ["SpiderHam", "Iceman", "Korg", "MasterMold", "Scorpion", "Maximus", "Mystique", "BlackWidow", "Cosmo", "MobiusMMobius", "Ronan", "Sandman"]
   },
   {
    "id": "dc-644250-2",
    "name": "슈리 님로드",
+   "archetype": "파괴",
+   "summary": "슈리로 님로드를 키운 뒤 베놈과 디스트로이어, 아르님졸라로 파괴해 퍼뜨린다.",
    "source": "dc-644250",
-   "cards": [
-    "Shuri",
-    "Nimrod",
-    "ArnimZola",
-    "Destroyer",
-    "Deathlok",
-    "Venom",
-    "Wolverine",
-    "Carnage",
-    "BuckyBarnes",
-    "Nova",
-    "AmericaChavez",
-    "Elektra"
-   ]
+   "cards": ["Shuri", "Nimrod", "ArnimZola", "Destroyer", "Deathlok", "Venom", "Wolverine", "Carnage", "BuckyBarnes", "Nova", "AmericaChavez", "Elektra"]
   },
   {
    "id": "dc-644250-3",
    "name": "방해",
+   "archetype": "컨트롤·방해",
+   "summary": "그린 고블린과 홉고블린을 상대에게 넘기고 해즈맷으로 상대 파워를 깎는다.",
    "source": "dc-644250",
-   "cards": [
-    "Hood",
-    "Nebula",
-    "Iceman",
-    "Selene",
-    "Titania",
-    "GreenGoblin",
-    "Storm",
-    "LukeCage",
-    "Hazmat",
-    "Viper",
-    "Wong",
-    "Hobgoblin"
-   ]
+   "cards": ["Hood", "Nebula", "Iceman", "Selene", "Titania", "GreenGoblin", "Storm", "LukeCage", "Hazmat", "Viper", "Wong", "Hobgoblin"]
   },
   {
    "id": "dc-644250-4",
    "name": "블랙 볼트 스태처",
+   "archetype": "컨트롤·방해",
+   "summary": "블랙 볼트로 상대 손패를 버리게 해 스태처를 싸게 낸다.",
    "source": "dc-644250",
-   "cards": [
-    "Zabu",
-    "Iceman",
-    "Swarm",
-    "Cable",
-    "Wong",
-    "ShangChi",
-    "MoonGirl",
-    "SilverSamurai",
-    "OmegaRed",
-    "DoctorOctopus",
-    "Stature",
-    "BlackBolt"
-   ]
+   "cards": ["Zabu", "Iceman", "Swarm", "Cable", "Wong", "ShangChi", "MoonGirl", "SilverSamurai", "OmegaRed", "DoctorOctopus", "Stature", "BlackBolt"]
   },
   {
    "id": "dc-644250-5",
    "name": "5파워 세레브로",
+   "archetype": "세레브로",
+   "summary": "파워 5 카드만 모아 세레브로와 미스틱으로 전부 강화한다.",
    "source": "dc-644250",
-   "cards": [
-    "Juggernaut",
-    "Sera",
-    "DrDoom",
-    "Polaris",
-    "Mystique",
-    "Cerebro",
-    "Silk",
-    "Rhino",
-    "Mysterio",
-    "Titania",
-    "Martyr",
-    "RocketRaccoon"
-   ]
+   "cards": ["Juggernaut", "Sera", "DrDoom", "Polaris", "Mystique", "Cerebro", "Silk", "Rhino", "Mysterio", "Titania", "Martyr", "RocketRaccoon"]
   },
   {
    "id": "rsl-224533052597-1",
    "name": "짱룡 스노우가드 핸드",
+   "archetype": "손패·생성",
+   "summary": "빅토리아 핸드와 생성 카드로 손패를 불려 데빌 다이노소어를 키운다.",
    "source": "rsl-224533052597",
-   "cards": [
-    "Snowguard",
-    "MariaHill",
-    "RedWolfFracturedFrontier",
-    "KateBishop",
-    "IronPatriot",
-    "MrFantasticAndBeast",
-    "VictoriaHand",
-    "ScarletWitchQueenOfChaos",
-    "Juggernaut",
-    "RedOnslaught",
-    "DevilDinosaur",
-    "DrDoomDoomsday"
-   ]
+   "cards": ["Snowguard", "MariaHill", "RedWolfFracturedFrontier", "KateBishop", "IronPatriot", "MrFantasticAndBeast", "VictoriaHand", "ScarletWitchQueenOfChaos", "Juggernaut", "RedOnslaught", "DevilDinosaur", "DrDoomDoomsday"]
   },
   {
    "id": "rsl-224529863557-1",
    "name": "빅토리아 핸드 쉬헐크",
+   "archetype": "손패·생성",
+   "summary": "빅토리아 핸드로 생성 카드를 강화하고 문 걸로 큰 카드를 복사한다.",
    "source": "rsl-224529863557",
-   "cards": [
-    "Wasp",
-    "Sunspot",
-    "Quinjet",
-    "DoctorOctopusFracturedFrontier",
-    "MrFantasticAndBeast",
-    "VictoriaHand",
-    "YelenaBelovaDoomsday",
-    "JackFlag",
-    "JaneFosterFracturedFrontier",
-    "RedHulkFracturedFrontier",
-    "MoonGirl",
-    "SheHulk"
-   ]
+   "cards": ["Wasp", "Sunspot", "Quinjet", "DoctorOctopusFracturedFrontier", "MrFantasticAndBeast", "VictoriaHand", "YelenaBelovaDoomsday", "JackFlag", "JaneFosterFracturedFrontier", "RedHulkFracturedFrontier", "MoonGirl", "SheHulk"]
   },
   {
    "id": "rsl-224529861747-1",
    "name": "웨어울프 이동 컨트롤",
+   "archetype": "이동",
+   "summary": "웨어울프 바이 나이트와 벌처를 옮겨 키우면서 코스모로 구역을 지킨다.",
    "source": "rsl-224529861747",
-   "cards": [
-    "WebSling",
-    "Arana",
-    "Vulture",
-    "IncursionEvent",
-    "MadameWeb",
-    "Dagger",
-    "Cosmo",
-    "HydraStomper",
-    "ScarletWitchQueenOfChaos",
-    "WerewolfByNight",
-    "FriendlyNeighborhoodCarnage",
-    "Prowler"
-   ]
+   "cards": ["WebSling", "Arana", "Vulture", "IncursionEvent", "MadameWeb", "Dagger", "Cosmo", "HydraStomper", "ScarletWitchQueenOfChaos", "WerewolfByNight", "FriendlyNeighborhoodCarnage", "Prowler"]
   },
   {
    "id": "rsl-224528409710-1",
    "name": "헬리캐리어 핸드",
+   "archetype": "손패·생성",
+   "summary": "헬리캐리어를 버려 손패를 채우고 빅토리아 핸드로 생성 카드를 강화한다.",
    "source": "rsl-224528409710",
-   "cards": [
-    "Quinjet",
-    "BlackKnight",
-    "MrFantasticAndBeast",
-    "TheCollector",
-    "VictoriaHand",
-    "Magus",
-    "SwordMaster",
-    "Frigga",
-    "LadySif",
-    "GhostRider",
-    "Helicarrier",
-    "Infinaut"
-   ]
+   "cards": ["Quinjet", "BlackKnight", "MrFantasticAndBeast", "TheCollector", "VictoriaHand", "Magus", "SwordMaster", "Frigga", "LadySif", "GhostRider", "Helicarrier", "Infinaut"]
   },
   {
    "id": "rsl-224528406678-1",
    "name": "클루 타노스",
+   "archetype": "탕노스·타노스",
+   "tier": {"rank": 3, "week": "2026-12-27"},
+   "summary": "스타더스트와 섞은 방해 카드로 버티고 클루와 두 타노스로 마무리한다.",
    "source": "rsl-224528406678",
-   "cards": [
-    "MerlinOfAvalon",
-    "StrangeSupreme",
-    "MrFantasticAndBeast",
-    "MobiusMMobius",
-    "Cosmo",
-    "Rogue",
-    "ScarletWitchQueenOfChaos",
-    "Stardust",
-    "GambitHorseman",
-    "ThanosFracturedFrontier",
-    "Kluh",
-    "Thanos"
-   ]
+   "cards": ["MerlinOfAvalon", "StrangeSupreme", "MrFantasticAndBeast", "MobiusMMobius", "Cosmo", "Rogue", "ScarletWitchQueenOfChaos", "Stardust", "GambitHorseman", "ThanosFracturedFrontier", "Kluh", "Thanos"]
   },
   {
    "id": "rsl-224523309942-1",
    "name": "프로페서 X 닥터 둠 둠스데이",
+   "archetype": "버프",
+   "summary": "프로페서 X 둠스데이와 캡틴 카터로 저비용 카드를 키우고 닥터 둠 둠스데이로 넓힌다.",
    "source": "rsl-224523309942",
-   "cards": [
-    "Agony",
-    "NicoMinoru",
-    "SpiderManBrandNewDay",
-    "JeffTheBabyDolphin",
-    "MrSinister",
-    "Brood",
-    "CaptainCarter",
-    "ProfessorXDoomsday",
-    "JubileeSilverSurfer",
-    "IronLad",
-    "IronMan",
-    "DrDoomDoomsday"
-   ]
+   "cards": ["Agony", "NicoMinoru", "SpiderManBrandNewDay", "JeffTheBabyDolphin", "MrSinister", "Brood", "CaptainCarter", "ProfessorXDoomsday", "JubileeSilverSurfer", "IronLad", "IronMan", "DrDoomDoomsday"]
   },
   {
    "id": "rsl-224522105520-1",
    "name": "세라 서퍼 프로페서 X",
+   "archetype": "서퍼",
+   "summary": "브루드와 실버 서퍼에 프로페서 X 둠스데이를 더하고 세라로 비용을 줄인다.",
    "source": "rsl-224522105520",
-   "cards": [
-    "Nova",
-    "Agony",
-    "KnightsVow",
-    "MrSinister",
-    "ScarletWitch",
-    "Brood",
-    "SilverSurfer",
-    "Venus",
-    "Cosmo",
-    "Killmonger",
-    "ProfessorXDoomsday",
-    "Sera"
-   ]
+   "cards": ["Nova", "Agony", "KnightsVow", "MrSinister", "ScarletWitch", "Brood", "SilverSurfer", "Venus", "Cosmo", "Killmonger", "ProfessorXDoomsday", "Sera"]
   },
   {
    "id": "rsl-224522103201-1",
    "name": "스틱 자부 버프",
+   "archetype": "버프",
+   "summary": "미스터 시니스터와 브루드를 매버릭·스틱으로 강화하고 자부로 4비용 카드를 앞당긴다.",
    "source": "rsl-224522103201",
-   "cards": [
-    "Zabu",
-    "Agony",
-    "KnightsVow",
-    "Surge",
-    "MrSinister",
-    "Brood",
-    "Maverick",
-    "ProfessorXDoomsday",
-    "JubileeSilverSurfer",
-    "Stick",
-    "Gwenpool",
-    "IronLad"
-   ]
+   "cards": ["Zabu", "Agony", "KnightsVow", "Surge", "MrSinister", "Brood", "Maverick", "ProfessorXDoomsday", "JubileeSilverSurfer", "Stick", "Gwenpool", "IronLad"]
   },
   {
    "id": "rsl-224522101326-1",
    "name": "둠 위치 닥터 둠 2099",
+   "archetype": "빅덱·4코",
+   "summary": "둠 위치로 상대 파워를 깎고 닥터 둠 2099와 닥터 둠 둠스데이로 여러 구역을 채운다.",
    "source": "rsl-224522101326",
-   "cards": [
-    "Psylocke",
-    "CaptainBritain",
-    "PsylockeFracturedFrontier",
-    "DoomWitch",
-    "ArthurPendragon",
-    "Doom2099",
-    "Lancelot",
-    "IronLad",
-    "Legion",
-    "DrDoom",
-    "AntiPolarMagneto",
-    "DrDoomDoomsday"
-   ]
+   "cards": ["Psylocke", "CaptainBritain", "PsylockeFracturedFrontier", "DoomWitch", "ArthurPendragon", "Doom2099", "Lancelot", "IronLad", "Legion", "DrDoom", "AntiPolarMagneto", "DrDoomDoomsday"]
   },
   {
    "id": "rsl-224522099707-1",
    "name": "스틱 서퍼 프로페서 X",
+   "archetype": "서퍼",
+   "tier": {"rank": 3, "week": "2026-12-27"},
+   "summary": "브루드와 미스터 시니스터를 실버 서퍼, 캡틴 카터, 스틱으로 겹쳐 강화한다.",
    "source": "rsl-224522099707",
-   "cards": [
-    "Agony",
-    "AmericaChavez",
-    "Forge",
-    "JeffTheBabyDolphin",
-    "MrSinister",
-    "Brood",
-    "CaptainCarter",
-    "Maverick",
-    "SilverSurfer",
-    "ProfessorXDoomsday",
-    "JubileeSilverSurfer",
-    "Stick"
-   ]
+   "cards": ["Agony", "AmericaChavez", "Forge", "JeffTheBabyDolphin", "MrSinister", "Brood", "CaptainCarter", "Maverick", "SilverSurfer", "ProfessorXDoomsday", "JubileeSilverSurfer", "Stick"]
   },
   {
    "id": "rsl-224516119713-1",
    "name": "데스 드래곤 로드",
+   "archetype": "파괴",
+   "summary": "베놈으로 파괴하며 힘을 모으고 널과 데스 부서진 프론티어, 드래곤 로드로 끝낸다.",
    "source": "rsl-224516119713",
-   "cards": [
-    "LadyBullseye",
-    "Firehair",
-    "Tombstone",
-    "Venom",
-    "Jubilee",
-    "Stryfe",
-    "Misery",
-    "BlackPanther",
-    "DragonLord",
-    "DeathFracturedFrontier",
-    "ArnimZola",
-    "Knull"
-   ]
+   "cards": ["LadyBullseye", "Firehair", "Tombstone", "Venom", "Jubilee", "Stryfe", "Misery", "BlackPanther", "DragonLord", "DeathFracturedFrontier", "ArnimZola", "Knull"]
   },
   {
    "id": "rsl-224516116479-1",
    "name": "카렌 페이지 키티 테나",
+   "archetype": "버프",
+   "summary": "키티 프라이드와 테나로 카드를 두 장씩 내고 카렌 페이지로 강화한다.",
    "source": "rsl-224516116479",
-   "cards": [
-    "KittyPryde",
-    "Echo",
-    "SpiderManBrandNewDay",
-    "MariaHill",
-    "Thena",
-    "Lockheed",
-    "YelenaBelovaDoomsday",
-    "Venus",
-    "Cosmo",
-    "ElsaBloodstone",
-    "Juggernaut",
-    "KarenPage"
-   ]
+   "cards": ["KittyPryde", "Echo", "SpiderManBrandNewDay", "MariaHill", "Thena", "Lockheed", "YelenaBelovaDoomsday", "Venus", "Cosmo", "ElsaBloodstone", "Juggernaut", "KarenPage"]
   },
   {
    "id": "rsl-224514779797-1",
    "name": "갬빗 샹치 스콜피온 웡",
+   "archetype": "출현 콤보",
+   "summary": "웡과 미스틱으로 해즈맷과 스콜피온 브랜드 뉴 데이의 출현을 반복한다.",
    "source": "rsl-224514779797",
-   "cards": [
-    "LukeCage",
-    "LadyBullseye",
-    "Mystique",
-    "Magik",
-    "GambitAndShangChi",
-    "Hazmat",
-    "HellcowFracturedFrontier",
-    "Wong",
-    "StarlordMasterOfTheSun",
-    "ScorpionBrandNewDay",
-    "DrDoomDoomsday",
-    "VampireEnchantress"
-   ]
+   "cards": ["LukeCage", "LadyBullseye", "Mystique", "Magik", "GambitAndShangChi", "Hazmat", "HellcowFracturedFrontier", "Wong", "StarlordMasterOfTheSun", "ScorpionBrandNewDay", "DrDoomDoomsday", "VampireEnchantress"]
   },
   {
    "id": "rsl-224513876205-1",
    "name": "로난 윌슨 피스크",
+   "archetype": "컨트롤·방해",
+   "summary": "막시무스와 슈퍼자이언트로 상대를 늦추고 집행관 로난과 윌슨 피스크로 구역을 잡는다.",
    "source": "rsl-224513876205",
-   "cards": [
-    "MariaHill",
-    "HydraBob",
-    "CaptainBritain",
-    "IronPatriot",
-    "Maximus",
-    "ShadowKing",
-    "NegasonicTeenageWarhead",
-    "Supergiant",
-    "Stardust",
-    "Ronan",
-    "WilsonFisk",
-    "SirPercyBlackKnight"
-   ]
+   "cards": ["MariaHill", "HydraBob", "CaptainBritain", "IronPatriot", "Maximus", "ShadowKing", "NegasonicTeenageWarhead", "Supergiant", "Stardust", "Ronan", "WilsonFisk", "SirPercyBlackKnight"]
   },
   {
    "id": "rsl-224513876205-2",
    "name": "심비오트 졸라 핀 팡 품",
+   "archetype": "출현 콤보",
+   "summary": "심비오트스파이더맨과 블랙팬서를 아르님졸라로 복사하고 오딘과 핀 팡 품을 더한다.",
    "source": "rsl-224513876205",
-   "cards": [
-    "GrandMaster",
-    "PsylockeFracturedFrontier",
-    "LunaSnow",
-    "Jubilee",
-    "AbsorbingMan",
-    "Stryfe",
-    "SymbioteSpiderMan",
-    "BlackPanther",
-    "StarlordMasterOfTheSun",
-    "ArnimZola",
-    "Odin",
-    "FinFangFoom"
-   ]
+   "cards": ["GrandMaster", "PsylockeFracturedFrontier", "LunaSnow", "Jubilee", "AbsorbingMan", "Stryfe", "SymbioteSpiderMan", "BlackPanther", "StarlordMasterOfTheSun", "ArnimZola", "Odin", "FinFangFoom"]
   },
   {
    "id": "rsl-224512942032-1",
    "name": "짱룡 빅토리아 핸드 컨트롤",
+   "archetype": "손패·생성",
+   "summary": "데빌 다이노소어를 키우면서 섀도우 킹과 스타더스트로 상대를 견제한다.",
    "source": "rsl-224512942032",
-   "cards": [
-    "Quinjet",
-    "MerlinOfAvalon",
-    "MariaHill",
-    "VictoriaHand",
-    "KateBishop",
-    "Mirage",
-    "Valentina",
-    "Cosmo",
-    "Rogue",
-    "ShadowKing",
-    "Stardust",
-    "DevilDinosaur"
-   ]
+   "cards": ["Quinjet", "MerlinOfAvalon", "MariaHill", "VictoriaHand", "KateBishop", "Mirage", "Valentina", "Cosmo", "Rogue", "ShadowKing", "Stardust", "DevilDinosaur"]
   },
   {
    "id": "rsl-224512940061-1",
    "name": "스틱 옐레나 버프",
+   "archetype": "버프",
+   "summary": "미스터 시니스터와 비너스로 늘린 카드를 매버릭과 스틱으로 강화한다.",
    "source": "rsl-224512940061",
-   "cards": [
-    "Agony",
-    "AmericaChavez",
-    "SpiderManBrandNewDay",
-    "Surge",
-    "JeffTheBabyDolphin",
-    "MrSinister",
-    "YelenaBelovaDoomsday",
-    "Maverick",
-    "Venus",
-    "Prodigy",
-    "JubileeSilverSurfer",
-    "Stick"
-   ]
+   "cards": ["Agony", "AmericaChavez", "SpiderManBrandNewDay", "Surge", "JeffTheBabyDolphin", "MrSinister", "YelenaBelovaDoomsday", "Maverick", "Venus", "Prodigy", "JubileeSilverSurfer", "Stick"]
   },
   {
    "id": "rsl-224511648811-1",
    "name": "타노스 부서진 프론티어 위니",
+   "archetype": "탕노스·타노스",
+   "summary": "비너스와 마블 보이로 저비용 카드를 강화하고 타노스 부서진 프론티어로 마무리한다.",
    "source": "rsl-224511648811",
-   "cards": [
-    "SpiderHam",
-    "AmericaChavez",
-    "NicoMinoru",
-    "SpiderManBrandNewDay",
-    "Nightcrawler",
-    "ScarletWitch",
-    "MarvelBoy",
-    "Venus",
-    "JaneFosterFracturedFrontier",
-    "ElsaBloodstone",
-    "Stardust",
-    "ThanosFracturedFrontier"
-   ]
+   "cards": ["SpiderHam", "AmericaChavez", "NicoMinoru", "SpiderManBrandNewDay", "Nightcrawler", "ScarletWitch", "MarvelBoy", "Venus", "JaneFosterFracturedFrontier", "ElsaBloodstone", "Stardust", "ThanosFracturedFrontier"]
   },
   {
    "id": "rsl-224511642729-1",
    "name": "쇼우 라오 스칼렛 스파이더",
+   "archetype": "버프",
+   "summary": "키티 프라이드와 스칼렛 스파이더에 강화를 모아 죽지 않는 자 쇼우 라오를 키운다.",
    "source": "rsl-224511642729",
-   "cards": [
-    "KittyPryde",
-    "Agony",
-    "NicoMinoru",
-    "SpiderManBrandNewDay",
-    "Thena",
-    "JeffTheBabyDolphin",
-    "YelenaBelovaDoomsday",
-    "Maverick",
-    "Venus",
-    "Prodigy",
-    "ScarletSpider",
-    "ShouLao"
-   ]
+   "cards": ["KittyPryde", "Agony", "NicoMinoru", "SpiderManBrandNewDay", "Thena", "JeffTheBabyDolphin", "YelenaBelovaDoomsday", "Maverick", "Venus", "Prodigy", "ScarletSpider", "ShouLao"]
   },
   {
    "id": "rsl-224511641250-1",
    "name": "쇼우 라오 키티 테나",
+   "archetype": "버프",
+   "summary": "키티 프라이드와 테나로 카드를 두 장씩 내며 죽지 않는 자 쇼우 라오를 키운다.",
    "source": "rsl-224511641250",
-   "cards": [
-    "KittyPryde",
-    "SpiderManBrandNewDay",
-    "Nightcrawler",
-    "Thena",
-    "JeffTheBabyDolphin",
-    "Angela",
-    "YelenaBelovaDoomsday",
-    "Venus",
-    "ZombieScarletWitch",
-    "ElsaBloodstone",
-    "CaptainMarvel",
-    "ShouLao"
-   ]
+   "cards": ["KittyPryde", "SpiderManBrandNewDay", "Nightcrawler", "Thena", "JeffTheBabyDolphin", "Angela", "YelenaBelovaDoomsday", "Venus", "ZombieScarletWitch", "ElsaBloodstone", "CaptainMarvel", "ShouLao"]
   },
   {
    "id": "rsl-224510174436-1",
    "name": "쇼우 라오 갬빗 샹치",
+   "archetype": "버프",
+   "summary": "키티 프라이드와 비숍, 테나에 갬빗샹치둠스데이를 섞고 죽지 않는 자 쇼우 라오로 마무리한다.",
    "source": "rsl-224510174436",
-   "cards": [
-    "KittyPryde",
-    "Nebula",
-    "Thena",
-    "Angela",
-    "YelenaBelovaDoomsday",
-    "Bishop",
-    "Venus",
-    "Cosmo",
-    "GambitAndShangChi",
-    "JaneFosterFracturedFrontier",
-    "ScarletSpider",
-    "ShouLao"
-   ]
+   "cards": ["KittyPryde", "Nebula", "Thena", "Angela", "YelenaBelovaDoomsday", "Bishop", "Venus", "Cosmo", "GambitAndShangChi", "JaneFosterFracturedFrontier", "ScarletSpider", "ShouLao"]
   },
   {
    "id": "rsl-224510172715-1",
    "name": "오로라 타노스",
+   "archetype": "오로라",
+   "summary": "마블 보이와 비너스로 저비용 카드를 강화하고 오로라와 타노스로 마무리한다.",
    "source": "rsl-224510172715",
-   "cards": [
-    "KingEitri",
-    "ZombieMisterFantastic",
-    "AwesomeAndy",
-    "YelenaBelovaDoomsday",
-    "ZombieBlade",
-    "MarvelBoy",
-    "Venus",
-    "Lancelot",
-    "Stardust",
-    "CosmicGhostRider",
-    "Aurora",
-    "Thanos"
-   ]
+   "cards": ["KingEitri", "ZombieMisterFantastic", "AwesomeAndy", "YelenaBelovaDoomsday", "ZombieBlade", "MarvelBoy", "Venus", "Lancelot", "Stardust", "CosmicGhostRider", "Aurora", "Thanos"]
   },
   {
    "id": "rsl-224509073287-1",
    "name": "아발론 안티 폴라 매그니토",
+   "archetype": "빅덱·4코",
+   "summary": "랜슬롯과 아서 펜드래곤으로 판을 잡고 안티 폴라 매그니토로 한꺼번에 낸다.",
    "source": "rsl-224509073287",
-   "cards": [
-    "Zabu",
-    "Surge",
-    "CaptainBritain",
-    "Mordred",
-    "Jubilee",
-    "SuperSkrull",
-    "JubileeSilverSurfer",
-    "ArthurPendragon",
-    "CaptainMarvel",
-    "Lancelot",
-    "IronLad",
-    "AntiPolarMagneto"
-   ]
+   "cards": ["Zabu", "Surge", "CaptainBritain", "Mordred", "Jubilee", "SuperSkrull", "JubileeSilverSurfer", "ArthurPendragon", "CaptainMarvel", "Lancelot", "IronLad", "AntiPolarMagneto"]
   },
   {
    "id": "rsl-224509070743-1",
    "name": "스타로드 스톰 서퍼 카멜레온",
+   "archetype": "서퍼",
+   "summary": "브루드와 세바스찬 쇼를 실버 서퍼로 강화하고 카멜레온으로 한 번 더 쓴다.",
    "source": "rsl-224509070743",
-   "cards": [
-    "StormHorseman",
-    "Brood",
-    "CaptainCarter",
-    "SilverSurfer",
-    "Venus",
-    "Chameleon",
-    "GambitAndShangChi",
-    "Rogue",
-    "ShadowKing",
-    "Copycat",
-    "SebastianShaw",
-    "StarlordMasterOfTheSun"
-   ]
+   "cards": ["StormHorseman", "Brood", "CaptainCarter", "SilverSurfer", "Venus", "Chameleon", "GambitAndShangChi", "Rogue", "ShadowKing", "Copycat", "SebastianShaw", "StarlordMasterOfTheSun"]
   },
   {
    "id": "rsl-224509067935-1",
    "name": "블랙 볼트 스태처 밀",
+   "archetype": "컨트롤·방해",
+   "summary": "욘두와 케이블로 상대 덱을 줄이고 블랙 볼트로 스태처를 싸게 낸다.",
    "source": "rsl-224509067935",
-   "cards": [
-    "SpiderHam",
-    "Yondu",
-    "GrandMaster",
-    "Cable",
-    "ShadowKing",
-    "BaronZemo",
-    "ShangChi",
-    "Leech",
-    "Stardust",
-    "Misery",
-    "Stature",
-    "BlackBolt"
-   ]
+   "cards": ["SpiderHam", "Yondu", "GrandMaster", "Cable", "ShadowKing", "BaronZemo", "ShangChi", "Leech", "Stardust", "Misery", "Stature", "BlackBolt"]
   },
   {
    "id": "rsl-224509066795-1",
    "name": "아리솀 테크",
+   "archetype": "아리솀",
+   "summary": "아리솀에 섀도우 킹과 스타더스트 같은 견제 카드를 넣어 상대를 늦춘다.",
    "source": "rsl-224509066795",
-   "cards": [
-    "Quinjet",
-    "IronPatriot",
-    "Valentina",
-    "Cable",
-    "Cosmo",
-    "ShadowKing",
-    "Stardust",
-    "RogueScionOfDivision",
-    "Legion",
-    "Alioth",
-    "Mockingbird",
-    "Arishem"
-   ]
+   "cards": ["Quinjet", "IronPatriot", "Valentina", "Cable", "Cosmo", "ShadowKing", "Stardust", "RogueScionOfDivision", "Legion", "Alioth", "Mockingbird", "Arishem"]
   },
   {
    "id": "rsl-224509062709-1",
    "name": "6파워 세레브로",
+   "archetype": "세레브로",
+   "summary": "파워 6 카드를 모아 세레브로와 미스틱으로 전부 강화한다.",
    "source": "rsl-224509062709",
-   "cards": [
-    "Hood",
-    "LukeCage",
-    "Starlord",
-    "Lizard",
-    "Maximus",
-    "Cerebro",
-    "Mystique",
-    "CaptainMarvel",
-    "Malekith",
-    "Moonstone",
-    "CosmicGhostRider",
-    "AntiPolarMagneto"
-   ]
+   "cards": ["Hood", "LukeCage", "Starlord", "Lizard", "Maximus", "Cerebro", "Mystique", "CaptainMarvel", "Malekith", "Moonstone", "CosmicGhostRider", "AntiPolarMagneto"]
   },
   {
    "id": "rsl-224509061590-1",
    "name": "타노스 테크 모킹버드",
+   "archetype": "탕노스·타노스",
+   "summary": "두 타노스로 모킹버드 비용을 낮추고 섀도우 킹과 스타더스트로 견제한다.",
    "source": "rsl-224509061590",
-   "cards": [
-    "MerlinOfAvalon",
-    "KingEitri",
-    "KnightsVow",
-    "StrangeSupreme",
-    "MobiusMMobius",
-    "Rogue",
-    "ScarletWitchQueenOfChaos",
-    "ShadowKing",
-    "Stardust",
-    "ThanosFracturedFrontier",
-    "Mockingbird",
-    "Thanos"
-   ]
+   "cards": ["MerlinOfAvalon", "KingEitri", "KnightsVow", "StrangeSupreme", "MobiusMMobius", "Rogue", "ScarletWitchQueenOfChaos", "ShadowKing", "Stardust", "ThanosFracturedFrontier", "Mockingbird", "Thanos"]
   },
   {
    "id": "rsl-224509060330-1",
    "name": "클래식 이동",
+   "archetype": "이동",
+   "summary": "휴먼 토치와 벌처를 옮겨 키우고 헤임달과 판 페이로 마무리한다.",
    "source": "rsl-224509060330",
-   "cards": [
-    "Vulture",
-    "MadameWeb",
-    "Dagger",
-    "LukeCage",
-    "Sparky",
-    "Kraven",
-    "HumanTorch",
-    "Cosmo",
-    "SpiderPunk",
-    "FriendlyNeighborhoodCarnage",
-    "FanFei",
-    "Heimdall"
-   ]
+   "cards": ["Vulture", "MadameWeb", "Dagger", "LukeCage", "Sparky", "Kraven", "HumanTorch", "Cosmo", "SpiderPunk", "FriendlyNeighborhoodCarnage", "FanFei", "Heimdall"]
   },
   {
    "id": "rsl-224507467219-1",
    "name": "멀린 울프 슈페리어 아이언맨",
+   "archetype": "버프",
+   "summary": "멀린이 주는 스킬로 웨어울프 바이 나이트를 키우고 사스콰치를 싸게 낸다.",
    "source": "rsl-224507467219",
-   "cards": [
-    "DeafeningChord",
-    "MajesticWingbeat",
-    "NicholasScratch",
-    "VampireKillmonger",
-    "JoaquinTorres",
-    "Merlin",
-    "Rogue",
-    "ScarletWitchQueenOfChaos",
-    "WerewolfByNight",
-    "MotherAskani",
-    "SuperiorIronMan",
-    "Sasquatch"
-   ]
+   "cards": ["DeafeningChord", "MajesticWingbeat", "NicholasScratch", "VampireKillmonger", "JoaquinTorres", "Merlin", "Rogue", "ScarletWitchQueenOfChaos", "WerewolfByNight", "MotherAskani", "SuperiorIronMan", "Sasquatch"]
   },
   {
    "id": "rsl-224507455259-1",
    "name": "세라 컨트롤 갬빗 샹치",
+   "archetype": "컨트롤·방해",
+   "summary": "세라로 비용을 줄여 샹치와 섀도우 킹, 킬몽거 같은 견제 카드를 한꺼번에 낸다.",
    "source": "rsl-224507455259",
-   "cards": [
-    "Surge",
-    "GrandMaster",
-    "ScarletWitch",
-    "MobiusMMobius",
-    "GambitAndShangChi",
-    "Killmonger",
-    "ShadowKing",
-    "Gladiator",
-    "ShangChi",
-    "Stardust",
-    "Sera",
-    "Enchantress"
-   ]
+   "cards": ["Surge", "GrandMaster", "ScarletWitch", "MobiusMMobius", "GambitAndShangChi", "Killmonger", "ShadowKing", "Gladiator", "ShangChi", "Stardust", "Sera", "Enchantress"]
   },
   {
    "id": "rsl-224504746761-1",
    "name": "맨스파이더 블랙팬서",
+   "archetype": "출현 콤보",
+   "summary": "심비오트스파이더맨과 블랙팬서를 맨스파이더와 엮고 아르님졸라와 태스크마스터로 복사한다.",
    "source": "rsl-224504746761",
-   "cards": [
-    "Agony",
-    "RavonnaRenslayer",
-    "Hulkbuster",
-    "PeniParker",
-    "Magik",
-    "LunaSnow",
-    "AbsorbingMan",
-    "SymbioteSpiderMan",
-    "ManSpider",
-    "BlackPanther",
-    "ArnimZola",
-    "Taskmaster"
-   ]
+   "cards": ["Agony", "RavonnaRenslayer", "Hulkbuster", "PeniParker", "Magik", "LunaSnow", "AbsorbingMan", "SymbioteSpiderMan", "ManSpider", "BlackPanther", "ArnimZola", "Taskmaster"]
   },
   {
    "id": "rsl-224504742385-1",
    "name": "시니스터 식스 갤럭투스",
+   "archetype": "갤럭투스",
+   "tier": {"rank": 2, "week": "2026-12-27"},
+   "summary": "웨이브로 갤럭투스를 앞당기고 시니스터 식스로 남은 구역을 가져간다.",
    "source": "rsl-224504742385",
-   "cards": [
-    "Nightcrawler",
-    "HydraBob",
-    "Martyr",
-    "AdamWarlock",
-    "FastballSpecial",
-    "Lizard",
-    "Crystal",
-    "LunaSnow",
-    "Wave",
-    "AdamantiumInfusion",
-    "Galactus",
-    "SinisterSix"
-   ]
+   "cards": ["Nightcrawler", "HydraBob", "Martyr", "AdamWarlock", "FastballSpecial", "Lizard", "Crystal", "LunaSnow", "Wave", "AdamantiumInfusion", "Galactus", "SinisterSix"]
   },
   {
    "id": "rsl-224504739612-1",
    "name": "아발론 쇼우 라오",
+   "archetype": "버프",
+   "summary": "아서 펜드래곤과 문 걸로 카드를 늘리고 죽지 않는 자 쇼우 라오로 마무리한다.",
    "source": "rsl-224504739612",
-   "cards": [
-    "MajesticWingbeat",
-    "KittyPryde",
-    "Quinjet",
-    "Surge",
-    "CaptainBritain",
-    "ScarletWitchQueenOfChaos",
-    "ArthurPendragon",
-    "MotherAskani",
-    "MoonGirl",
-    "ShouLao",
-    "SuperiorIronMan",
-    "SirPercyBlackKnight"
-   ]
+   "cards": ["MajesticWingbeat", "KittyPryde", "Quinjet", "Surge", "CaptainBritain", "ScarletWitchQueenOfChaos", "ArthurPendragon", "MotherAskani", "MoonGirl", "ShouLao", "SuperiorIronMan", "SirPercyBlackKnight"]
   },
   {
    "id": "rsl-224504736650-1",
    "name": "둠 위치 문스톤 온슬로트",
+   "archetype": "지속",
+   "summary": "문스톤과 미스틱, 온슬로트로 아이언맨과 둠 위치의 지속 효과를 늘린다.",
    "source": "rsl-224504736650",
-   "cards": [
-    "RavonnaRenslayer",
-    "MrFantastic",
-    "Mystique",
-    "Magik",
-    "Prodigy",
-    "PsylockeFracturedFrontier",
-    "LunaSnow",
-    "DoomWitch",
-    "Moonstone",
-    "IronMan",
-    "Sera",
-    "Onslaught"
-   ]
+   "cards": ["RavonnaRenslayer", "MrFantastic", "Mystique", "Magik", "Prodigy", "PsylockeFracturedFrontier", "LunaSnow", "DoomWitch", "Moonstone", "IronMan", "Sera", "Onslaught"]
   },
   {
    "id": "rsl-224504484331-1",
    "name": "드래곤 로드 빅덱 안티 폴라",
+   "archetype": "빅덱·4코",
+   "summary": "주빌리와 드래곤 로드로 큰 카드를 꺼내고 닥터 둠 둠스데이로 효과를 반복한다.",
    "source": "rsl-224504484331",
-   "cards": [
-    "Jubilee",
-    "ArthurPendragon",
-    "IronLad",
-    "IronMan",
-    "DragonLord",
-    "RogueScionOfDivision",
-    "Gorr",
-    "DrDoomDoomsday",
-    "AntiPolarMagneto",
-    "SirPercyBlackKnight",
-    "FinFangFoom",
-    "MonstroOctopus"
-   ]
+   "cards": ["Jubilee", "ArthurPendragon", "IronLad", "IronMan", "DragonLord", "RogueScionOfDivision", "Gorr", "DrDoomDoomsday", "AntiPolarMagneto", "SirPercyBlackKnight", "FinFangFoom", "MonstroOctopus"]
   },
   {
    "id": "rsl-224504483213-1",
    "name": "스타로드 스톰 서퍼 녹턴",
+   "archetype": "서퍼",
+   "summary": "브루드와 녹턴을 실버 서퍼로 강화하고 기근의 기사 스톰으로 구역을 잡는다.",
    "source": "rsl-224504483213",
-   "cards": [
-    "StormHorseman",
-    "Brood",
-    "SilverSurfer",
-    "DraxAvatarOfLife",
-    "GambitAndShangChi",
-    "Killmonger",
-    "Rogue",
-    "ShadowKing",
-    "Copycat",
-    "Nocturne",
-    "LunaSnow",
-    "StarlordMasterOfTheSun"
-   ]
+   "cards": ["StormHorseman", "Brood", "SilverSurfer", "DraxAvatarOfLife", "GambitAndShangChi", "Killmonger", "Rogue", "ShadowKing", "Copycat", "Nocturne", "LunaSnow", "StarlordMasterOfTheSun"]
   },
   {
    "id": "rsl-224504481985-1",
    "name": "뱀파이어 다크호크",
+   "archetype": "컨트롤·방해",
+   "tier": {"rank": 3, "week": "2026-12-20"},
+   "summary": "록슬라이드와 코르그로 돌을 넣어 다크호크를 키우고 뱀파이어 카드로 받친다.",
    "source": "rsl-224504481985",
-   "cards": [
-    "SilverSable",
-    "Korg",
-    "VampireKillmonger",
-    "ZombieBlade",
-    "CassandraNova",
-    "Terrax",
-    "VampireAmericaChavez",
-    "Rockslide",
-    "VampireDeaconFrost",
-    "Darkhawk",
-    "DrDoomDoomsday",
-    "VampireEnchantress"
-   ]
+   "cards": ["SilverSable", "Korg", "VampireKillmonger", "ZombieBlade", "CassandraNova", "Terrax", "VampireAmericaChavez", "Rockslide", "VampireDeaconFrost", "Darkhawk", "DrDoomDoomsday", "VampireEnchantress"]
   },
   {
    "id": "rsl-224504479879-1",
    "name": "타노스 부서진 프론티어 바이러스",
+   "archetype": "탕노스·타노스",
+   "summary": "테크노 오가닉 바이러스와 생성 카드로 버티고 타노스 부서진 프론티어로 마무리한다.",
    "source": "rsl-224504479879",
-   "cards": [
-    "Iceman",
-    "KingEitri",
-    "MariaHill",
-    "HydraBob",
-    "TechnoOrganicVirus",
-    "IronPatriot",
-    "ScarletWitch",
-    "ShadowlandsDaredevil",
-    "Cable",
-    "Rogue",
-    "Stardust",
-    "ThanosFracturedFrontier"
-   ]
+   "cards": ["Iceman", "KingEitri", "MariaHill", "HydraBob", "TechnoOrganicVirus", "IronPatriot", "ScarletWitch", "ShadowlandsDaredevil", "Cable", "Rogue", "Stardust", "ThanosFracturedFrontier"]
   },
   {
    "id": "rsl-224504478709-1",
    "name": "드래곤 로드 빅덱 졸라",
+   "archetype": "빅덱·4코",
+   "summary": "주빌리와 드래곤 로드로 큰 카드를 꺼내고 아르님졸라와 오딘으로 반복한다.",
    "source": "rsl-224504478709",
-   "cards": [
-    "Jubilee",
-    "Leech",
-    "IronLad",
-    "IronMan",
-    "DragonLord",
-    "ArnimZola",
-    "Gorr",
-    "DrDoomDoomsday",
-    "SirPercyBlackKnight",
-    "Odin",
-    "FinFangFoom",
-    "MonstroOctopus"
-   ]
+   "cards": ["Jubilee", "Leech", "IronLad", "IronMan", "DragonLord", "ArnimZola", "Gorr", "DrDoomDoomsday", "SirPercyBlackKnight", "Odin", "FinFangFoom", "MonstroOctopus"]
   },
   {
    "id": "rsl-224503185191-1",
    "name": "팬토멕스",
+   "archetype": "파괴",
+   "tier": {"rank": 2, "week": "2026-12-20"},
    "summary": "좀비 캡틴 마블과 팬토멕스에 파괴·테크를 섞어 구역을 장악한다.",
    "source": "rsl-224503185191",
-   "cards": [
-    "Hood",
-    "Blade",
-    "WildChild",
-    "BuckyBarnes",
-    "Carnage",
-    "Marrow",
-    "MobiusMMobius",
-    "Gambit",
-    "Killmonger",
-    "ShadowKing",
-    "ZombieCaptainMarvel",
-    "Fantomex"
-   ]
+   "cards": ["Hood", "Blade", "WildChild", "BuckyBarnes", "Carnage", "Marrow", "MobiusMMobius", "Gambit", "Killmonger", "ShadowKing", "ZombieCaptainMarvel", "Fantomex"]
   },
   {
    "id": "rsl-224503183479-1",
    "name": "좀비 갤럭티 아담 워록",
+   "archetype": "버프",
+   "summary": "슈리와 스틱으로 한 장을 크게 키우고 좀비 갤럭티로 복사한다.",
    "source": "rsl-224503183479",
-   "cards": [
-    "DeafeningChord",
-    "MajesticWingbeat",
-    "AmericaChavez",
-    "Echo",
-    "AdamWarlock",
-    "JenniferKale",
-    "MrFantasticFirstSteps",
-    "LunaSnow",
-    "Wong",
-    "Shuri",
-    "Stick",
-    "ZombieGalacti"
-   ]
+   "cards": ["DeafeningChord", "MajesticWingbeat", "AmericaChavez", "Echo", "AdamWarlock", "JenniferKale", "MrFantasticFirstSteps", "LunaSnow", "Wong", "Shuri", "Stick", "ZombieGalacti"]
   },
   {
    "id": "rsl-224503181681-1",
    "name": "윌슨 피스크 바이러스 컨트롤",
+   "archetype": "컨트롤·방해",
+   "summary": "테크노 오가닉 바이러스와 섀도우 킹으로 견제하고 스카와 사스콰치를 싸게 낸다.",
    "source": "rsl-224503181681",
-   "cards": [
-    "KingEitri",
-    "TechnoOrganicVirus",
-    "Tarantula",
-    "ShadowlandsDaredevil",
-    "Lizard",
-    "Cosmo",
-    "ShadowKing",
-    "Starbrand",
-    "Stardust",
-    "WilsonFisk",
-    "Sasquatch",
-    "Skaar"
-   ]
+   "cards": ["KingEitri", "TechnoOrganicVirus", "Tarantula", "ShadowlandsDaredevil", "Lizard", "Cosmo", "ShadowKing", "Starbrand", "Stardust", "WilsonFisk", "Sasquatch", "Skaar"]
   },
   {
    "id": "rsl-224503177779-1",
    "name": "돌덱 오지만디아스",
+   "archetype": "컨트롤·방해",
+   "summary": "데브리와 라이노로 돌을 깔고 패트리어트와 오지만디아스로 자리를 막는다.",
    "source": "rsl-224503177779",
-   "cards": [
-    "Sandstorm",
-    "ZombieMisterFantastic",
-    "CaptainBritain",
-    "Herbie",
-    "ScarletWitch",
-    "Rhino",
-    "Patriot",
-    "Debrii",
-    "SeleneHorseman",
-    "Stryfe",
-    "Ozymandias",
-    "DrDoomDoomsday"
-   ]
+   "cards": ["Sandstorm", "ZombieMisterFantastic", "CaptainBritain", "Herbie", "ScarletWitch", "Rhino", "Patriot", "Debrii", "SeleneHorseman", "Stryfe", "Ozymandias", "DrDoomDoomsday"]
   },
   {
    "id": "rsl-224503176730-1",
    "name": "오로라 테크",
+   "archetype": "오로라",
+   "summary": "갬빗샹치둠스데이와 스타더스트로 견제하며 오로라로 마무리한다.",
    "source": "rsl-224503176730",
-   "cards": [
-    "SpiderHam",
-    "HydraBob",
-    "SamWilson",
-    "Herbie",
-    "MobiusMMobius",
-    "Cosmo",
-    "GambitAndShangChi",
-    "MrFantasticFirstSteps",
-    "Stardust",
-    "CosmicGhostRider",
-    "TheThingFirstSteps",
-    "Aurora"
-   ]
+   "cards": ["SpiderHam", "HydraBob", "SamWilson", "Herbie", "MobiusMMobius", "Cosmo", "GambitAndShangChi", "MrFantasticFirstSteps", "Stardust", "CosmicGhostRider", "TheThingFirstSteps", "Aurora"]
   },
   {
    "id": "rsl-224503175118-1",
    "name": "엔 사바 누르 빅덱",
+   "archetype": "빅덱·4코",
+   "summary": "엔 사바 누르와 주빌리로 큰 카드를 꺼내고 닥터 둠 둠스데이로 효과를 반복한다.",
    "source": "rsl-224503175118",
-   "cards": [
-    "CaptainBritain",
-    "CalibanHorseman",
-    "Jubilee",
-    "SuperSkrull",
-    "EnSabahNur",
-    "CaptainMarvel",
-    "IronLad",
-    "DragonLord",
-    "Gorr",
-    "DrDoomDoomsday",
-    "AntiPolarMagneto",
-    "FinFangFoom"
-   ]
+   "cards": ["CaptainBritain", "CalibanHorseman", "Jubilee", "SuperSkrull", "EnSabahNur", "CaptainMarvel", "IronLad", "DragonLord", "Gorr", "DrDoomDoomsday", "AntiPolarMagneto", "FinFangFoom"]
   },
   {
    "id": "rsl-224503171119-1",
    "name": "스콜피온 하즈맷 세라",
+   "archetype": "출현 콤보",
+   "tier": {"rank": 3, "week": "2026-12-20"},
+   "summary": "해즈맷과 스콜피온으로 상대 파워를 깎고 세라로 비용을 줄여 몰아 낸다.",
    "source": "rsl-224503171119",
-   "cards": [
-    "LadyBullseye",
-    "Scorpion",
-    "Mystique",
-    "Magik",
-    "Hazmat",
-    "Prodigy",
-    "PsylockeFracturedFrontier",
-    "LunaSnow",
-    "Jubilee",
-    "Sera",
-    "ScorpionBrandNewDay",
-    "DrDoomDoomsday"
-   ]
+   "cards": ["LadyBullseye", "Scorpion", "Mystique", "Magik", "Hazmat", "Prodigy", "PsylockeFracturedFrontier", "LunaSnow", "Jubilee", "Sera", "ScorpionBrandNewDay", "DrDoomDoomsday"]
   },
   {
    "id": "rsl-224501771235-1",
    "name": "님로드 파괴 폴른 원",
+   "archetype": "파괴",
+   "summary": "슈리로 님로드를 키운 뒤 베놈과 아르님졸라로 파괴해 퍼뜨린다.",
    "source": "rsl-224501771235",
-   "cards": [
-    "FastballSpecial",
-    "KnightsVow",
-    "KidOmega",
-    "Carnage",
-    "Venom",
-    "AdamantiumInfusion",
-    "Shuri",
-    "SymbioteSpiderMan",
-    "BlackPanther",
-    "FallenOne",
-    "Nimrod",
-    "ArnimZola"
-   ]
+   "cards": ["FastballSpecial", "KnightsVow", "KidOmega", "Carnage", "Venom", "AdamantiumInfusion", "Shuri", "SymbioteSpiderMan", "BlackPanther", "FallenOne", "Nimrod", "ArnimZola"]
   },
   {
    "id": "rsl-224501768280-1",
    "name": "인비저블 우먼 & 네이머 빅덱",
+   "archetype": "빅덱·4코",
+   "summary": "닥터 둠과 닥터 둠 2099, 닥터 둠 둠스데이로 여러 구역에 힘을 나눈다.",
    "source": "rsl-224501768280",
-   "cards": [
-    "Moondragon",
-    "CaptainBritain",
-    "GambitAndShangChi",
-    "InvisibleWomanAndNamor",
-    "ArthurPendragon",
-    "Doom2099",
-    "IronLad",
-    "DragonLord",
-    "CosmicGhostRider",
-    "DrDoom",
-    "DrDoomDoomsday",
-    "AntiPolarMagneto"
-   ]
+   "cards": ["Moondragon", "CaptainBritain", "GambitAndShangChi", "InvisibleWomanAndNamor", "ArthurPendragon", "Doom2099", "IronLad", "DragonLord", "CosmicGhostRider", "DrDoom", "DrDoomDoomsday", "AntiPolarMagneto"]
   },
   {
    "id": "rsl-224501765556-1",
    "name": "클루 픽시",
+   "archetype": "출현 콤보",
+   "summary": "픽시로 비용을 뒤섞어 핀 팡 품과 닥터 둠 둠스데이 같은 큰 카드를 일찍 낸다.",
    "source": "rsl-224501765556",
-   "cards": [
-    "NicoMinoru",
-    "MariaHill",
-    "Pixie",
-    "MobiusMMobius",
-    "Mordred",
-    "LunaSnow",
-    "RedOnslaught",
-    "Stryfe",
-    "RogueScionOfDivision",
-    "Kluh",
-    "DrDoomDoomsday",
-    "FinFangFoom"
-   ]
+   "cards": ["NicoMinoru", "MariaHill", "Pixie", "MobiusMMobius", "Mordred", "LunaSnow", "RedOnslaught", "Stryfe", "RogueScionOfDivision", "Kluh", "DrDoomDoomsday", "FinFangFoom"]
   },
   {
    "id": "rsl-224501764127-1",
    "name": "아발론 미드레인지",
+   "archetype": "빅덱·4코",
+   "summary": "자부로 4비용 카드를 앞당기고 랜슬롯과 아서 펜드래곤으로 판을 잡는다.",
    "source": "rsl-224501764127",
-   "cards": [
-    "Zabu",
-    "Surge",
-    "CaptainBritain",
-    "ScarletWitch",
-    "MrFantasticFirstSteps",
-    "SuperSkrull",
-    "ArthurPendragon",
-    "MotherAskani",
-    "NegasonicTeenageWarhead",
-    "WolverineHorseman",
-    "Lancelot",
-    "SirPercyBlackKnight"
-   ]
+   "cards": ["Zabu", "Surge", "CaptainBritain", "ScarletWitch", "MrFantasticFirstSteps", "SuperSkrull", "ArthurPendragon", "MotherAskani", "NegasonicTeenageWarhead", "WolverineHorseman", "Lancelot", "SirPercyBlackKnight"]
   },
   {
    "id": "rsl-224507467219-2",
    "name": "멀린 울프 비숍",
+   "archetype": "버프",
+   "summary": "멀린이 주는 스킬로 비숍과 웨어울프 바이 나이트를 키우고 사스콰치를 싸게 낸다.",
    "source": "rsl-224507467219",
-   "cards": [
-    "MajesticWingbeat",
-    "NicholasScratch",
-    "VampireKillmonger",
-    "JoaquinTorres",
-    "Merlin",
-    "Bishop",
-    "MobiusMMobius",
-    "Venus",
-    "ScarletWitchQueenOfChaos",
-    "WerewolfByNight",
-    "Stardust",
-    "Sasquatch"
-   ]
+   "cards": ["MajesticWingbeat", "NicholasScratch", "VampireKillmonger", "JoaquinTorres", "Merlin", "Bishop", "MobiusMMobius", "Venus", "ScarletWitchQueenOfChaos", "WerewolfByNight", "Stardust", "Sasquatch"]
   },
   {
    "id": "rsl-224507467219-3",
    "name": "좀비 갤럭티 자부",
+   "archetype": "버프",
+   "summary": "슈리와 스틱으로 한 장을 키우고 좀비 갤럭티로 복사한다. 자부로 4비용 카드를 앞당긴다.",
    "source": "rsl-224507467219",
-   "cards": [
-    "DeafeningChord",
-    "MajesticWingbeat",
-    "Zabu",
-    "Echo",
-    "AdamWarlock",
-    "Surge",
-    "Magik",
-    "MrFantasticFirstSteps",
-    "Wong",
-    "Shuri",
-    "Stick",
-    "ZombieGalacti"
-   ]
+   "cards": ["DeafeningChord", "MajesticWingbeat", "Zabu", "Echo", "AdamWarlock", "Surge", "Magik", "MrFantasticFirstSteps", "Wong", "Shuri", "Stick", "ZombieGalacti"]
   },
   {
    "id": "rsl-224507467219-4",
    "name": "맨스파이더 갤럭투스",
+   "archetype": "갤럭투스",
+   "summary": "심비오트스파이더맨과 맨스파이더로 한 구역을 키우고 갤럭투스로 나머지를 없앤다.",
    "source": "rsl-224507467219",
-   "cards": [
-    "MajesticWingbeat",
-    "Agony",
-    "KnightsVow",
-    "Tarantula",
-    "Hulkbuster",
-    "PeniParker",
-    "Maverick",
-    "SymbioteSpiderMan",
-    "ManSpider",
-    "FallenOne",
-    "Taskmaster",
-    "Galactus"
-   ]
+   "cards": ["MajesticWingbeat", "Agony", "KnightsVow", "Tarantula", "Hulkbuster", "PeniParker", "Maverick", "SymbioteSpiderMan", "ManSpider", "FallenOne", "Taskmaster", "Galactus"]
   },
   {
    "id": "dc-643467-1",
    "name": "조카스타 팬토멕스",
+   "archetype": "파괴",
    "summary": "조카스타·프로디지와 키드 오메가, 패스트볼 스페셜로 팬토멕스 발동을 연계한다.",
    "source": "dc-643467",
-   "cards": [
-    "Fantomex",
-    "KarimaShapandar",
-    "AirWalker",
-    "Gambit",
-    "Jocasta",
-    "Prodigy",
-    "ShadowKing",
-    "FastballSpecial",
-    "KidOmega",
-    "Marrow",
-    "WildChild",
-    "Blade"
-   ]
+   "cards": ["Fantomex", "KarimaShapandar", "AirWalker", "Gambit", "Jocasta", "Prodigy", "ShadowKing", "FastballSpecial", "KidOmega", "Marrow", "WildChild", "Blade"]
   },
   {
    "id": "dc-643261-1",
    "name": "엔 사바 누르 오딘 빅덱",
+   "archetype": "빅덱·4코",
    "summary": "주빌리·엔 사바 누르·드라큘라로 고파워 카드를 전개한다.",
    "source": "dc-643261",
-   "cards": [
-    "Quicksilver",
-    "Domino",
-    "Debrii",
-    "Dracula",
-    "Jubilee",
-    "EnSabahNur",
-    "DragonLord",
-    "Odin",
-    "Magneto",
-    "Hulk",
-    "Giganto",
-    "Infinaut"
-   ]
+   "cards": ["Quicksilver", "Domino", "Debrii", "Dracula", "Jubilee", "EnSabahNur", "DragonLord", "Odin", "Magneto", "Hulk", "Giganto", "Infinaut"]
   },
   {
    "id": "dc-642290-1",
    "name": "뉴갬빗 생성",
+   "archetype": "손패·생성",
    "summary": "복사·생성 카드와 마더 아스카니, 문 걸을 이용해 갬빗을 활용한다.",
    "source": "dc-642290",
-   "cards": [
-    "MoonGirl",
-    "MotherAskani",
-    "Frigga",
-    "ShadowKing",
-    "Mirage",
-    "VictoriaHand",
-    "GrandMaster",
-    "Quinjet",
-    "LinLie",
-    "InvisibleWoman",
-    "HopeSummers",
-    "GambitHorseman"
-   ]
+   "cards": ["MoonGirl", "MotherAskani", "Frigga", "ShadowKing", "Mirage", "VictoriaHand", "GrandMaster", "Quinjet", "LinLie", "InvisibleWoman", "HopeSummers", "GambitHorseman"]
   },
   {
    "id": "dc-640908-1",
    "name": "기근 셀레네 컨트롤",
+   "archetype": "컨트롤·방해",
    "summary": "오지만디아스와 셀레네를 중심으로 돌·테크 카드로 상대 전개를 제한한다.",
    "source": "dc-640908",
-   "cards": [
-    "Juggernaut",
-    "Cosmo",
-    "Debrii",
-    "Patriot",
-    "Armor",
-    "Rhino",
-    "Sandstorm",
-    "Nightcrawler",
-    "SquirrelGirl",
-    "Ozymandias",
-    "SeleneHorseman",
-    "Legion"
-   ]
+   "cards": ["Juggernaut", "Cosmo", "Debrii", "Patriot", "Armor", "Rhino", "Sandstorm", "Nightcrawler", "SquirrelGirl", "Ozymandias", "SeleneHorseman", "Legion"]
   },
   {
    "id": "dc-640908-2",
    "name": "기근 셀레네 패트리어트",
+   "archetype": "지속",
    "summary": "패트리어트·블루 마블·울트론에 발키리와 셀레네를 결합한다.",
    "source": "dc-640908",
-   "cards": [
-    "Ultron",
-    "BlueMarvel",
-    "Valkyrie",
-    "EnSabahNur",
-    "SeleneHorseman",
-    "MobiusMMobius",
-    "Patriot",
-    "Pixie",
-    "AntMan",
-    "Hood",
-    "SquirrelGirl",
-    "Wasp"
-   ]
+   "cards": ["Ultron", "BlueMarvel", "Valkyrie", "EnSabahNur", "SeleneHorseman", "MobiusMMobius", "Patriot", "Pixie", "AntMan", "Hood", "SquirrelGirl", "Wasp"]
   },
   {
    "id": "dc-644315-1",
    "name": "오로라 굿스터프",
+   "archetype": "오로라",
    "summary": "저비용 카드와 드랙스·이스카·새로운 출발 씽을 깔고 오로라로 마무리한다.",
    "source": "dc-644315",
-   "cards": [
-    "Aurora",
-    "SamWilson",
-    "Cosmo",
-    "TheThingFirstSteps",
-    "ZombieMisterFantastic",
-    "Iceman",
-    "HydraBob",
-    "KateBishop",
-    "Venus",
-    "DraxAvatarOfLife",
-    "Isca",
-    "SpiderHam"
-   ]
+   "cards": ["Aurora", "SamWilson", "Cosmo", "TheThingFirstSteps", "ZombieMisterFantastic", "Iceman", "HydraBob", "KateBishop", "Venus", "DraxAvatarOfLife", "Isca", "SpiderHam"]
   },
   {
    "id": "dc-644691-1",
    "name": "턴종 둠",
+   "archetype": "빅덱·4코",
    "summary": "턴 종료 지원 카드와 닥터 둠 2099를 중심으로 둠·새로운 출발 갤럭투스를 활용한다.",
    "source": "dc-644691",
-   "cards": [
-    "DrDoom",
-    "GalactusFirstSteps",
-    "CosmicGhostRider",
-    "Sandman",
-    "Doom2099",
-    "IronLad",
-    "Isca",
-    "CalibanHorseman",
-    "DraxAvatarOfLife",
-    "InvisibleWomanFirstSteps",
-    "Chamber",
-    "Moondragon"
-   ]
+   "cards": ["DrDoom", "GalactusFirstSteps", "CosmicGhostRider", "Sandman", "Doom2099", "IronLad", "Isca", "CalibanHorseman", "DraxAvatarOfLife", "InvisibleWomanFirstSteps", "Chamber", "Moondragon"]
   },
   {
    "id": "dc-644004-1",
    "name": "로난 테크",
+   "archetype": "컨트롤·방해",
    "summary": "마스터 몰드와 막시무스로 상대 손패를 채우고 로난과 테크 카드로 구역을 잡는다.",
    "source": "dc-644004",
-   "cards": [
-    "Ronan",
-    "Maximus",
-    "MasterMold",
-    "ShadowKing",
-    "Supergiant",
-    "NegasonicTeenageWarhead",
-    "Cosmo",
-    "Askanison",
-    "Killmonger",
-    "ScarletWitch",
-    "Makkari",
-    "DragonOfTheMoon"
-   ]
+   "cards": ["Ronan", "Maximus", "MasterMold", "ShadowKing", "Supergiant", "NegasonicTeenageWarhead", "Cosmo", "Askanison", "Killmonger", "ScarletWitch", "Makkari", "DragonOfTheMoon"]
   },
   {
    "id": "dc-645210-1",
    "name": "웡 갬빗",
+   "archetype": "출현 콤보",
    "summary": "매직과 세라로 콤보를 준비해 웡·온슬로트·미스틱·오딘으로 갬빗을 반복한다.",
    "source": "dc-645210",
-   "cards": [
-    "Gambit",
-    "Magik",
-    "Scorn",
-    "Wong",
-    "AdamWarlock",
-    "Sera",
-    "Onslaught",
-    "Crystal",
-    "Odin",
-    "Mystique",
-    "Psylocke",
-    "Chameleon"
-   ]
+   "cards": ["Gambit", "Magik", "Scorn", "Wong", "AdamWarlock", "Sera", "Onslaught", "Crystal", "Odin", "Mystique", "Psylocke", "Chameleon"]
   },
   {
    "id": "dc-644704-1",
    "name": "레이디 불스아이 콤보",
+   "archetype": "출현 콤보",
    "summary": "웡·심비오트 스파이더맨·슈리 등을 레이디 불스아이와 연계한다.",
    "source": "dc-644704",
-   "cards": [
-    "FinFangFoom",
-    "Taskmaster",
-    "FallenOne",
-    "StarlordMasterOfTheSun",
-    "Shuri",
-    "SymbioteSpiderMan",
-    "StormHorseman",
-    "LadyBullseye",
-    "Sunspot",
-    "Wong",
-    "Magik",
-    "ManSpider"
-   ]
+   "cards": ["FinFangFoom", "Taskmaster", "FallenOne", "StarlordMasterOfTheSun", "Shuri", "SymbioteSpiderMan", "StormHorseman", "LadyBullseye", "Sunspot", "Wong", "Magik", "ManSpider"]
   },
   {
    "id": "dc-645876-1",
    "name": "망치 록조",
+   "archetype": "망치",
    "summary": "토르·베타 레이 빌과 록조·제인 포스터·오딘을 중심으로 망치를 활용한다.",
    "source": "dc-645876",
-   "cards": [
-    "Odin",
-    "JaneFoster",
-    "EnSabahNur",
-    "BetaRayBill",
-    "Stryfe",
-    "MobiusMMobius",
-    "Pixie",
-    "Lockjaw",
-    "KingEitri",
-    "Wasp",
-    "Gorr",
-    "Thor"
-   ]
+   "cards": ["Odin", "JaneFoster", "EnSabahNur", "BetaRayBill", "Stryfe", "MobiusMMobius", "Pixie", "Lockjaw", "KingEitri", "Wasp", "Gorr", "Thor"]
   },
   {
    "id": "dc-646958-1",
    "name": "턴종 조카스타",
+   "archetype": "컨트롤·방해",
    "summary": "인비저블 우먼 퍼스트 스텝·조카스타·프로디지와 턴 종료 카드들을 연계한다.",
    "source": "dc-646958",
-   "cards": [
-    "Fantasticar",
-    "Isca",
-    "InvisibleWomanFirstSteps",
-    "Jocasta",
-    "AdamWarlock",
-    "Sunspot",
-    "HydraBob",
-    "Havok",
-    "BlackCat",
-    "Thena",
-    "Prodigy",
-    "LukeCage"
-   ]
+   "cards": ["Fantasticar", "Isca", "InvisibleWomanFirstSteps", "Jocasta", "AdamWarlock", "Sunspot", "HydraBob", "Havok", "BlackCat", "Thena", "Prodigy", "LukeCage"]
   },
   {
    "id": "dc-648050-1",
    "name": "이동 다크호크 탕노스",
+   "archetype": "이동",
    "summary": "배트록·크레이븐·실크와 다크호크·테락스, 탕노스를 결합한다.",
    "source": "dc-648050",
-   "cards": [
-    "Batroc",
-    "Korg",
-    "SpiderManBrandNewDay",
-    "Kraven",
-    "SamWilson",
-    "Silk",
-    "HydraStomper",
-    "Terrax",
-    "Viv",
-    "Darkhawk",
-    "ThanosFracturedFrontier",
-    "WilsonFisk"
-   ]
+   "cards": ["Batroc", "Korg", "SpiderManBrandNewDay", "Kraven", "SamWilson", "Silk", "HydraStomper", "Terrax", "Viv", "Darkhawk", "ThanosFracturedFrontier", "WilsonFisk"]
   },
   {
    "id": "dc-648050-2",
    "name": "테크 위칸 탕노스",
+   "archetype": "탕노스·타노스",
    "summary": "위칸과 제인 포스터 부서진 프론티어에 코스모·샹치·섀도우 킹 등 테크를 결합한다.",
    "source": "dc-648050",
-   "cards": [
-    "Quicksilver",
-    "Domino",
-    "Cosmo",
-    "MobiusMMobius",
-    "JaneFosterFracturedFrontier",
-    "PsylockeFracturedFrontier",
-    "ShadowKing",
-    "ShangChi",
-    "Wiccan",
-    "ThanosFracturedFrontier",
-    "WilsonFisk",
-    "GalactusFirstSteps"
-   ]
+   "cards": ["Quicksilver", "Domino", "Cosmo", "MobiusMMobius", "JaneFosterFracturedFrontier", "PsylockeFracturedFrontier", "ShadowKing", "ShangChi", "Wiccan", "ThanosFracturedFrontier", "WilsonFisk", "GalactusFirstSteps"]
   },
   {
    "id": "dc-648050-3",
    "name": "뉴갬빗 생성 테크",
+   "archetype": "손패·생성",
    "summary": "퀸젯·로키·프리가·마더 아스카니와 죽음의 기사 갬빗을 결합한다.",
    "source": "dc-648050",
-   "cards": [
-    "Quinjet",
-    "Loki",
-    "TechnoOrganicVirus",
-    "IronPatriot",
-    "Mirage",
-    "Frigga",
-    "Mercury",
-    "ShadowKing",
-    "Copycat",
-    "GambitHorseman",
-    "MotherAskani",
-    "Stardust"
-   ]
+   "cards": ["Quinjet", "Loki", "TechnoOrganicVirus", "IronPatriot", "Mirage", "Frigga", "Mercury", "ShadowKing", "Copycat", "GambitHorseman", "MotherAskani", "Stardust"]
   },
   {
    "id": "dc-648050-4",
    "name": "망치 록조 탕노스",
+   "archetype": "망치",
    "summary": "토르·베타 레이 빌·제인 포스터·록조에 탕노스를 섞는다.",
    "source": "dc-648050",
-   "cards": [
-    "Wasp",
-    "NicoMinoru",
-    "KingEitri",
-    "Lockjaw",
-    "ShadowlandsDaredevil",
-    "Phastos",
-    "Thor",
-    "BetaRayBill",
-    "EnSabahNur",
-    "ThanosFracturedFrontier",
-    "JaneFoster",
-    "Gorr"
-   ]
+   "cards": ["Wasp", "NicoMinoru", "KingEitri", "Lockjaw", "ShadowlandsDaredevil", "Phastos", "Thor", "BetaRayBill", "EnSabahNur", "ThanosFracturedFrontier", "JaneFoster", "Gorr"]
   },
   {
    "id": "dc-648050-5",
    "name": "빅 위칸 탕노스",
+   "archetype": "탕노스·타노스",
    "summary": "위칸·블링크로 핀 팡 품과 새로운 출발 갤럭투스 등 고비용 카드를 활용한다.",
    "source": "dc-648050",
-   "cards": [
-    "Quicksilver",
-    "Domino",
-    "CalibanHorseman",
-    "JaneFosterFracturedFrontier",
-    "Viv",
-    "Copycat",
-    "KarenPage",
-    "Wiccan",
-    "Blink",
-    "ThanosFracturedFrontier",
-    "GalactusFirstSteps",
-    "FinFangFoom"
-   ]
+   "cards": ["Quicksilver", "Domino", "CalibanHorseman", "JaneFosterFracturedFrontier", "Viv", "Copycat", "KarenPage", "Wiccan", "Blink", "ThanosFracturedFrontier", "GalactusFirstSteps", "FinFangFoom"]
   },
   {
    "id": "dc-648050-6",
    "name": "쌍노스 오로라",
+   "archetype": "오로라",
    "summary": "타노스와 탕노스, 오로라·멋진 앤디·이스카를 결합한다.",
    "source": "dc-648050",
-   "cards": [
-    "KingEitri",
-    "AwesomeAndy",
-    "Herbie",
-    "MarvelBoy",
-    "DraxAvatarOfLife",
-    "Venus",
-    "PsylockeFracturedFrontier",
-    "Caiera",
-    "Isca",
-    "ThanosFracturedFrontier",
-    "Aurora",
-    "Thanos"
-   ]
+   "cards": ["KingEitri", "AwesomeAndy", "Herbie", "MarvelBoy", "DraxAvatarOfLife", "Venus", "PsylockeFracturedFrontier", "Caiera", "Isca", "ThanosFracturedFrontier", "Aurora", "Thanos"]
   },
   {
    "id": "dc-648050-7",
    "name": "웡 아가모토 탕노스",
+   "archetype": "출현 콤보",
    "summary": "웡·아가모토·루나 스노우와 레이디 불스아이·뉴갬빗을 결합한다.",
    "source": "dc-648050",
-   "cards": [
-    "Quinjet",
-    "KingEitri",
-    "Surge",
-    "LadyBullseye",
-    "Valentina",
-    "JaneFosterFracturedFrontier",
-    "PsylockeFracturedFrontier",
-    "GambitHorseman",
-    "LunaSnow",
-    "Wong",
-    "ThanosFracturedFrontier",
-    "Agamotto"
-   ]
+   "cards": ["Quinjet", "KingEitri", "Surge", "LadyBullseye", "Valentina", "JaneFosterFracturedFrontier", "PsylockeFracturedFrontier", "GambitHorseman", "LunaSnow", "Wong", "ThanosFracturedFrontier", "Agamotto"]
   },
   {
    "id": "dc-648050-8",
    "name": "블링크 빅덱",
+   "archetype": "빅덱·4코",
    "summary": "일렉트로·주빌리·록조·블링크로 고비용 카드를 전개한다.",
    "source": "dc-648050",
-   "cards": [
-    "Chamber",
-    "Lockjaw",
-    "Electro",
-    "Jubilee",
-    "DragonLord",
-    "Blink",
-    "WarMachine",
-    "ArnimZola",
-    "GalactusFirstSteps",
-    "Giganto",
-    "Infinaut",
-    "FinFangFoom"
-   ]
+   "cards": ["Chamber", "Lockjaw", "Electro", "Jubilee", "DragonLord", "Blink", "WarMachine", "ArnimZola", "GalactusFirstSteps", "Giganto", "Infinaut", "FinFangFoom"]
   },
   {
    "id": "dc-648050-9",
    "name": "오로라 굿스터프 (어썸 앤디)",
+   "archetype": "오로라",
    "summary": "멋진 앤디·샘 윌슨·드랙스·이스카·새로운 출발 씽을 오로라와 결합한다.",
    "source": "dc-648050",
-   "cards": [
-    "SpiderHam",
-    "HydraBob",
-    "Tarantula",
-    "ZombieMisterFantastic",
-    "AwesomeAndy",
-    "SamWilson",
-    "Cosmo",
-    "DraxAvatarOfLife",
-    "Venus",
-    "Isca",
-    "TheThingFirstSteps",
-    "Aurora"
-   ]
+   "cards": ["SpiderHam", "HydraBob", "Tarantula", "ZombieMisterFantastic", "AwesomeAndy", "SamWilson", "Cosmo", "DraxAvatarOfLife", "Venus", "Isca", "TheThingFirstSteps", "Aurora"]
   },
   {
    "id": "dc-648050-10",
    "name": "엘사 키티",
+   "archetype": "버프",
    "summary": "키티 프라이드·비숍·엘사 블러드스톤과 여러 저비용 카드를 활용한다.",
    "source": "dc-648050",
-   "cards": [
-    "KittyPryde",
-    "SpiderManBrandNewDay",
-    "SubMariner",
-    "Clea",
-    "JeffTheBabyDolphin",
-    "Lockheed",
-    "Angela",
-    "Bishop",
-    "MarvelBoy",
-    "Venus",
-    "ElsaBloodstone",
-    "ShangChi"
-   ]
+   "cards": ["KittyPryde", "SpiderManBrandNewDay", "SubMariner", "Clea", "JeffTheBabyDolphin", "Lockheed", "Angela", "Bishop", "MarvelBoy", "Venus", "ElsaBloodstone", "ShangChi"]
   },
   {
    "id": "dc-648050-11",
    "name": "뉴갬빗 문걸 생성",
+   "archetype": "손패·생성",
    "summary": "퀸젯·빅토리아 핸드·미라지·프리가·문 걸로 생성과 복사를 연계한다.",
    "source": "dc-648050",
-   "cards": [
-    "Quinjet",
-    "MariaHill",
-    "VictoriaHand",
-    "LinLie",
-    "Mirage",
-    "Frigga",
-    "ShadowKing",
-    "ZombieScarletWitch",
-    "GambitHorseman",
-    "WhiteQueen",
-    "MotherAskani",
-    "MoonGirl"
-   ]
+   "cards": ["Quinjet", "MariaHill", "VictoriaHand", "LinLie", "Mirage", "Frigga", "ShadowKing", "ZombieScarletWitch", "GambitHorseman", "WhiteQueen", "MotherAskani", "MoonGirl"]
   },
   {
    "id": "dc-648050-12",
    "name": "카터 서퍼",
+   "archetype": "서퍼",
    "summary": "캡틴 카터·실버 서퍼·프로디지와 세라·블링크를 결합한다.",
    "source": "dc-648050",
-   "cards": [
-    "SpiderManBrandNewDay",
-    "StormHorseman",
-    "Brood",
-    "CaptainCarter",
-    "SilverSurfer",
-    "Venus",
-    "Prodigy",
-    "PsylockeFracturedFrontier",
-    "ShadowKing",
-    "LunaSnow",
-    "Sera",
-    "Blink"
-   ]
+   "cards": ["SpiderManBrandNewDay", "StormHorseman", "Brood", "CaptainCarter", "SilverSurfer", "Venus", "Prodigy", "PsylockeFracturedFrontier", "ShadowKing", "LunaSnow", "Sera", "Blink"]
   },
   {
    "id": "dc-648050-13",
    "name": "저거노트 탕노스",
+   "archetype": "탕노스·타노스",
    "summary": "스파이더맨BND·저거노트와 탕노스·윌슨 피스크를 조합한다.",
    "source": "dc-648050",
-   "cards": [
-    "NicoMinoru",
-    "SpiderManBrandNewDay",
-    "KingEitri",
-    "Surge",
-    "IronPatriot",
-    "ShadowlandsDaredevil",
-    "Cable",
-    "JaneFosterFracturedFrontier",
-    "Kraglin",
-    "Juggernaut",
-    "ThanosFracturedFrontier",
-    "WilsonFisk"
-   ]
+   "cards": ["NicoMinoru", "SpiderManBrandNewDay", "KingEitri", "Surge", "IronPatriot", "ShadowlandsDaredevil", "Cable", "JaneFosterFracturedFrontier", "Kraglin", "Juggernaut", "ThanosFracturedFrontier", "WilsonFisk"]
   },
   {
    "id": "dc-648050-14",
    "name": "망치 히트 멍키 탕노스",
+   "archetype": "망치",
    "summary": "토르·베타 레이 빌·제인 포스터의 망치 파츠에 저비용 카드와 히트 멍키를 섞는다.",
    "source": "dc-648050",
-   "cards": [
-    "Wasp",
-    "Iceman",
-    "NicoMinoru",
-    "KingEitri",
-    "HydraBob",
-    "AdamWarlock",
-    "Surge",
-    "HitMonkey",
-    "Thor",
-    "BetaRayBill",
-    "ThanosFracturedFrontier",
-    "JaneFoster"
-   ]
+   "cards": ["Wasp", "Iceman", "NicoMinoru", "KingEitri", "HydraBob", "AdamWarlock", "Surge", "HitMonkey", "Thor", "BetaRayBill", "ThanosFracturedFrontier", "JaneFoster"]
   },
   {
    "id": "dc-648050-15",
    "name": "웡 쇼우 라오 탕노스",
+   "archetype": "버프",
    "summary": "키티 프라이드·서지·루나 스노우·웡·쇼우 라오를 결합한다.",
    "source": "dc-648050",
-   "cards": [
-    "MajesticWingbeat",
-    "KittyPryde",
-    "Agony",
-    "NicoMinoru",
-    "SpiderManBrandNewDay",
-    "AdamWarlock",
-    "Surge",
-    "JaneFosterFracturedFrontier",
-    "LunaSnow",
-    "Wong",
-    "ShouLao",
-    "ThanosFracturedFrontier"
-   ]
+   "cards": ["MajesticWingbeat", "KittyPryde", "Agony", "NicoMinoru", "SpiderManBrandNewDay", "AdamWarlock", "Surge", "JaneFosterFracturedFrontier", "LunaSnow", "Wong", "ShouLao", "ThanosFracturedFrontier"]
   },
   {
    "id": "dc-648050-16",
    "name": "스타브랜드 몬스트로 탕노스",
+   "archetype": "탕노스·타노스",
    "summary": "리저드·코스모·스타브랜드·스카와 몬스트로를 조합한다.",
    "source": "dc-648050",
-   "cards": [
-    "KingEitri",
-    "Martyr",
-    "TechnoOrganicVirus",
-    "Tarantula",
-    "ShadowlandsDaredevil",
-    "Lizard",
-    "Cosmo",
-    "Starbrand",
-    "ThanosFracturedFrontier",
-    "WilsonFisk",
-    "Skaar",
-    "MonstroOctopus"
-   ]
+   "cards": ["KingEitri", "Martyr", "TechnoOrganicVirus", "Tarantula", "ShadowlandsDaredevil", "Lizard", "Cosmo", "Starbrand", "ThanosFracturedFrontier", "WilsonFisk", "Skaar", "MonstroOctopus"]
   },
   {
    "id": "dc-648050-17",
    "name": "블링크 저거노트 탕노스",
+   "archetype": "탕노스·타노스",
    "summary": "블링크·그랜드 마스터·스타호크·저거노트를 조합한다.",
    "source": "dc-648050",
-   "cards": [
-    "Quicksilver",
-    "GrandMaster",
-    "Starhawk",
-    "Cable",
-    "Domino",
-    "Venus",
-    "JaneFosterFracturedFrontier",
-    "Crystal",
-    "Juggernaut",
-    "KarenPage",
-    "Blink",
-    "ThanosFracturedFrontier"
-   ]
+   "cards": ["Quicksilver", "GrandMaster", "Starhawk", "Cable", "Domino", "Venus", "JaneFosterFracturedFrontier", "Crystal", "Juggernaut", "KarenPage", "Blink", "ThanosFracturedFrontier"]
   },
   {
    "id": "dc-648050-18",
    "name": "픽시 웡 탕노스",
+   "archetype": "출현 콤보",
    "summary": "픽시·뫼비우스·웡과 코스믹 고스트 라이더·핀 팡 품을 결합한다.",
    "source": "dc-648050",
-   "cards": [
-    "Wasp",
-    "NicoMinoru",
-    "SpiderManBrandNewDay",
-    "AdamWarlock",
-    "Pixie",
-    "MobiusMMobius",
-    "JaneFosterFracturedFrontier",
-    "PsylockeFracturedFrontier",
-    "Wong",
-    "CosmicGhostRider",
-    "ThanosFracturedFrontier",
-    "FinFangFoom"
-   ]
+   "cards": ["Wasp", "NicoMinoru", "SpiderManBrandNewDay", "AdamWarlock", "Pixie", "MobiusMMobius", "JaneFosterFracturedFrontier", "PsylockeFracturedFrontier", "Wong", "CosmicGhostRider", "ThanosFracturedFrontier", "FinFangFoom"]
   },
   {
    "id": "dc-648050-19",
    "name": "인피니티 울트론 위칸 탕노스",
+   "archetype": "탕노스·타노스",
    "summary": "위칸으로 인피니티 울트론·알리오스·새로운 출발 갤럭투스를 활용한다.",
    "source": "dc-648050",
-   "cards": [
-    "Quicksilver",
-    "Domino",
-    "Venus",
-    "JaneFosterFracturedFrontier",
-    "PsylockeFracturedFrontier",
-    "KarenPage",
-    "Wiccan",
-    "CosmicGhostRider",
-    "InfinityUltron",
-    "ThanosFracturedFrontier",
-    "Alioth",
-    "GalactusFirstSteps"
-   ]
+   "cards": ["Quicksilver", "Domino", "Venus", "JaneFosterFracturedFrontier", "PsylockeFracturedFrontier", "KarenPage", "Wiccan", "CosmicGhostRider", "InfinityUltron", "ThanosFracturedFrontier", "Alioth", "GalactusFirstSteps"]
   },
   {
    "id": "dc-648050-20",
    "name": "스타더스트 위칸 탕노스",
+   "archetype": "탕노스·타노스",
    "summary": "위칸에 스타더스트·코스믹 고스트 라이더·윌슨 피스크·갤럭투스를 결합한다.",
    "source": "dc-648050",
-   "cards": [
-    "Quicksilver",
-    "Domino",
-    "Speed",
-    "JaneFosterFracturedFrontier",
-    "PsylockeFracturedFrontier",
-    "Copycat",
-    "Stardust",
-    "Wiccan",
-    "CosmicGhostRider",
-    "ThanosFracturedFrontier",
-    "WilsonFisk",
-    "GalactusFirstSteps"
-   ]
+   "cards": ["Quicksilver", "Domino", "Speed", "JaneFosterFracturedFrontier", "PsylockeFracturedFrontier", "Copycat", "Stardust", "Wiccan", "CosmicGhostRider", "ThanosFracturedFrontier", "WilsonFisk", "GalactusFirstSteps"]
   },
   {
    "id": "dc-648050-21",
    "name": "쌍노스 록조 오로라",
+   "archetype": "오로라",
    "summary": "타노스·탕노스·록조·위칸·오로라·모킹버드를 조합한다.",
    "source": "dc-648050",
-   "cards": [
-    "KingEitri",
-    "ZombieMisterFantastic",
-    "Lockjaw",
-    "SamWilson",
-    "PsylockeFracturedFrontier",
-    "EnSabahNur",
-    "Wiccan",
-    "TheThingFirstSteps",
-    "ThanosFracturedFrontier",
-    "Aurora",
-    "Mockingbird",
-    "Thanos"
-   ]
+   "cards": ["KingEitri", "ZombieMisterFantastic", "Lockjaw", "SamWilson", "PsylockeFracturedFrontier", "EnSabahNur", "Wiccan", "TheThingFirstSteps", "ThanosFracturedFrontier", "Aurora", "Mockingbird", "Thanos"]
   },
   {
    "id": "dc-648050-22",
    "name": "쌍노스 오로라 블루 마블",
+   "archetype": "오로라",
    "summary": "타노스와 탕노스에 블루 마블·오로라·모킹버드를 섞는다.",
    "source": "dc-648050",
-   "cards": [
-    "SpiderHam",
-    "HydraBob",
-    "ZombieMisterFantastic",
-    "Herbie",
-    "MarvelBoy",
-    "DraxAvatarOfLife",
-    "PsylockeFracturedFrontier",
-    "BlueMarvel",
-    "ThanosFracturedFrontier",
-    "Aurora",
-    "Mockingbird",
-    "Thanos"
-   ]
+   "cards": ["SpiderHam", "HydraBob", "ZombieMisterFantastic", "Herbie", "MarvelBoy", "DraxAvatarOfLife", "PsylockeFracturedFrontier", "BlueMarvel", "ThanosFracturedFrontier", "Aurora", "Mockingbird", "Thanos"]
   },
   {
    "id": "dc-648050-23",
    "name": "히트 멍키 바운스 탕노스",
+   "archetype": "탕노스·타노스",
    "summary": "팔콘·비스트·문 걸로 저비용 카드를 되돌려 히트 멍키를 활용한다.",
    "source": "dc-648050",
-   "cards": [
-    "Hawkeye",
-    "RocketRaccoon",
-    "AmericaChavez",
-    "Iceman",
-    "NicoMinoru",
-    "Boomerang",
-    "Toxin",
-    "Falcon",
-    "HitMonkey",
-    "Beast",
-    "MoonGirl",
-    "ThanosFracturedFrontier"
-   ]
+   "cards": ["Hawkeye", "RocketRaccoon", "AmericaChavez", "Iceman", "NicoMinoru", "Boomerang", "Toxin", "Falcon", "HitMonkey", "Beast", "MoonGirl", "ThanosFracturedFrontier"]
   },
   {
    "id": "dc-648050-24",
    "name": "스틱 위칸 탕노스",
+   "archetype": "탕노스·타노스",
    "summary": "위칸과 스틱·매버릭·드랙스·아이언맨을 결합한다.",
    "source": "dc-648050",
-   "cards": [
-    "Quicksilver",
-    "JuggernautHorseman",
-    "GrandMaster",
-    "Domino",
-    "Maverick",
-    "DraxAvatarOfLife",
-    "JaneFosterFracturedFrontier",
-    "PsylockeFracturedFrontier",
-    "Stick",
-    "Wiccan",
-    "IronMan",
-    "ThanosFracturedFrontier"
-   ]
+   "cards": ["Quicksilver", "JuggernautHorseman", "GrandMaster", "Domino", "Maverick", "DraxAvatarOfLife", "JaneFosterFracturedFrontier", "PsylockeFracturedFrontier", "Stick", "Wiccan", "IronMan", "ThanosFracturedFrontier"]
   },
   {
    "id": "dc-644190-1",
    "name": "콘슈 버리기",
+   "archetype": "버리기",
    "summary": "콘슈·모독·드라큘라·아포칼립스로 손패를 버리며 파워를 쌓는다.",
    "source": "dc-644190",
-   "cards": [
-    "Khonshu",
-    "Morbius",
-    "Blade",
-    "Apocalypse",
-    "CorvusGlaive",
-    "Dracula",
-    "Gambit",
-    "Scorn",
-    "Modok",
-    "LadySif",
-    "ProximaMidnight",
-    "WeaponH"
-   ]
+   "cards": ["Khonshu", "Morbius", "Blade", "Apocalypse", "CorvusGlaive", "Dracula", "Gambit", "Scorn", "Modok", "LadySif", "ProximaMidnight", "WeaponH"]
   },
   {
    "id": "dc-644190-2",
    "name": "슈자 버리기",
+   "archetype": "버리기",
    "summary": "슈퍼자이언트·문 걸·블링크로 모독의 막턴 발동을 노린다.",
    "source": "dc-644190",
-   "cards": [
-    "MoonGirl",
-    "Supergiant",
-    "Modok",
-    "Morbius",
-    "Marrow",
-    "Wolverine",
-    "Miek",
-    "ProximaMidnight",
-    "TheCollector",
-    "Daken",
-    "Scorn",
-    "Blink"
-   ]
+   "cards": ["MoonGirl", "Supergiant", "Modok", "Morbius", "Marrow", "Wolverine", "Miek", "ProximaMidnight", "TheCollector", "Daken", "Scorn", "Blink"]
   },
   {
    "id": "dc-644190-3",
    "name": "다켄 버리기",
+   "archetype": "버리기",
    "summary": "다켄·불스아이·스웜과 모독으로 반복 버리기를 활용한다.",
    "source": "dc-644190",
-   "cards": [
-    "ColleenWing",
-    "Modok",
-    "Bullseye",
-    "Morbius",
-    "Swarm",
-    "Blade",
-    "TheCollector",
-    "Scorn",
-    "Daken",
-    "Miek",
-    "GrandMaster",
-    "Frigga"
-   ]
+   "cards": ["ColleenWing", "Modok", "Bullseye", "Morbius", "Swarm", "Blade", "TheCollector", "Scorn", "Daken", "Miek", "GrandMaster", "Frigga"]
   },
   {
    "id": "dc-644190-4",
    "name": "좀비 버리기",
+   "archetype": "버리기",
    "summary": "좀비 파워맨과 대령 아메리카에 콘슈·모독 등 버리기 파츠를 결합한다.",
    "source": "dc-644190",
-   "cards": [
-    "ZombiePowerMan",
-    "ColonelAmerica",
-    "Scorn",
-    "Morbius",
-    "Khonshu",
-    "Apocalypse",
-    "ProximaMidnight",
-    "Blade",
-    "Modok",
-    "CorvusGlaive",
-    "Swarm",
-    "WeaponH"
-   ]
+   "cards": ["ZombiePowerMan", "ColonelAmerica", "Scorn", "Morbius", "Khonshu", "Apocalypse", "ProximaMidnight", "Blade", "Modok", "CorvusGlaive", "Swarm", "WeaponH"]
   },
   {
    "id": "dc-644190-5",
    "name": "보급형 버리기",
+   "archetype": "버리기",
    "summary": "드라큘라·아포칼립스·모독·콘슈를 중심으로 구성한 대체형 버리기덱.",
    "source": "dc-644190",
-   "cards": [
-    "Morbius",
-    "Apocalypse",
-    "Blade",
-    "Dracula",
-    "Modok",
-    "LadySif",
-    "Khonshu",
-    "Gambit",
-    "CorvusGlaive",
-    "ColleenWing",
-    "Swarm",
-    "MoonKnight"
-   ]
+   "cards": ["Morbius", "Apocalypse", "Blade", "Dracula", "Modok", "LadySif", "Khonshu", "Gambit", "CorvusGlaive", "ColleenWing", "Swarm", "MoonKnight"]
   },
   {
    "id": "dc-634649-1",
    "name": "버리기 세레브로",
+   "archetype": "세레브로",
    "summary": "바스트·세레브로·미스틱과 블레이드·스웜·문 나이트를 결합한다.",
    "source": "dc-634649",
-   "cards": [
-    "Mystique",
-    "Cerebro",
-    "KateBishop",
-    "BlackSwan",
-    "Bast",
-    "Chameleon",
-    "Blade",
-    "Swarm",
-    "MoonKnight",
-    "Cosmo",
-    "LukeCage",
-    "Daredevil"
-   ]
+   "cards": ["Mystique", "Cerebro", "KateBishop", "BlackSwan", "Bast", "Chameleon", "Blade", "Swarm", "MoonKnight", "Cosmo", "LukeCage", "Daredevil"]
   },
   {
    "id": "dc-644912-1",
    "name": "문걸 모독",
+   "archetype": "버리기",
    "summary": "문 걸로 매로우·울버린을 복사하고 인비저블 우먼 또는 슈퍼자이언트와 모독을 연계한다.",
    "source": "dc-644912",
-   "cards": [
-    "Miek",
-    "SpiderHam",
-    "Morbius",
-    "Marrow",
-    "Wolverine",
-    "InvisibleWoman",
-    "Daken",
-    "MoonGirl",
-    "ProximaMidnight",
-    "Supergiant",
-    "Modok",
-    "Blink"
-   ]
+   "cards": ["Miek", "SpiderHam", "Morbius", "Marrow", "Wolverine", "InvisibleWoman", "Daken", "MoonGirl", "ProximaMidnight", "Supergiant", "Modok", "Blink"]
   },
   {
    "id": "dc-644719-1",
    "name": "캡틴 카터 콤보",
+   "archetype": "버프",
    "summary": "캡틴 카터와 매버릭·스틱·프로디지·마더 아스카니를 활용한 강화 콤보다.",
    "source": "dc-644719",
-   "cards": [
-    "Agony",
-    "GrandMaster",
-    "StormHorseman",
-    "Brood",
-    "CaptainCarter",
-    "Maverick",
-    "HopeSummers",
-    "Prodigy",
-    "MotherAskani",
-    "Stick",
-    "SpiderManBrandNewDay",
-    "WolverineHorseman"
-   ]
+   "cards": ["Agony", "GrandMaster", "StormHorseman", "Brood", "CaptainCarter", "Maverick", "HopeSummers", "Prodigy", "MotherAskani", "Stick", "SpiderManBrandNewDay", "WolverineHorseman"]
   },
   {
    "id": "dc-645249-1",
    "name": "마카리 모건 (아크엔젤)",
+   "archetype": "파괴",
    "summary": "모건 르 페이와 마카리, 아크엔젤에 웨폰 X 울버린·파괴 파츠를 결합한다.",
    "source": "dc-645249",
-   "cards": [
-    "SilverSable",
-    "Carnage",
-    "NicoMinoru",
-    "WeaponXWolverine",
-    "ArchangelHorseman",
-    "Venom",
-    "MorganLeFay",
-    "UncleBen",
-    "Makkari",
-    "Angel",
-    "Killmonger",
-    "Muse"
-   ]
+   "cards": ["SilverSable", "Carnage", "NicoMinoru", "WeaponXWolverine", "ArchangelHorseman", "Venom", "MorganLeFay", "UncleBen", "Makkari", "Angel", "Killmonger", "Muse"]
   },
   {
    "id": "dc-645744-1",
    "name": "프로페서 X 이동 갤럭투스",
+   "archetype": "이동",
    "summary": "이동 카드와 프로페서 X·저거노트로 구역을 제어하고 새로운 출발 갤럭투스를 쓴다.",
    "source": "dc-645744",
-   "cards": [
-    "SpiderManBrandNewDay",
-    "Kraven",
-    "SamWilson",
-    "Silk",
-    "HydraStomper",
-    "GalactusFirstSteps",
-    "Cosmo",
-    "Venus",
-    "Batroc",
-    "Juggernaut",
-    "MaryJane",
-    "ProfessorX"
-   ]
+   "cards": ["SpiderManBrandNewDay", "Kraven", "SamWilson", "Silk", "HydraStomper", "GalactusFirstSteps", "Cosmo", "Venus", "Batroc", "Juggernaut", "MaryJane", "ProfessorX"]
   },
   {
    "id": "dc-647825-1",
    "name": "패스트볼 시니스터",
+   "archetype": "갤럭투스",
    "summary": "패스트볼 스페셜·아다만티움주입과 시니스터 식스에 파괴 파츠를 섞는다.",
    "source": "dc-647825",
-   "cards": [
-    "AdamWarlock",
-    "AdamantiumInfusion",
-    "Crystal",
-    "FastballSpecial",
-    "Lizard",
-    "Martyr",
-    "Shanna",
-    "SinisterSix",
-    "Titania",
-    "Venom",
-    "Wasp",
-    "Yellowjacket"
-   ]
+   "cards": ["AdamWarlock", "AdamantiumInfusion", "Crystal", "FastballSpecial", "Lizard", "Martyr", "Shanna", "SinisterSix", "Titania", "Venom", "Wasp", "Yellowjacket"]
   },
   {
    "id": "dc-645338-1",
    "name": "뮤즈 도르마무",
+   "archetype": "파괴",
    "summary": "웨폰 X 울버린·뮤즈·데스와 도르마무를 결합한 파괴덱.",
    "source": "dc-645338",
-   "cards": [
-    "Death",
-    "Dormammu",
-    "Killmonger",
-    "Muse",
-    "Venom",
-    "Debrii",
-    "BuckyBarnes",
-    "WeaponXWolverine",
-    "MoiraX",
-    "SquirrelGirl",
-    "UncleBen",
-    "Tombstone"
-   ]
+   "cards": ["Death", "Dormammu", "Killmonger", "Muse", "Venom", "Debrii", "BuckyBarnes", "WeaponXWolverine", "MoiraX", "SquirrelGirl", "UncleBen", "Tombstone"]
   },
   {
    "id": "dc-649662-1",
    "name": "카멜레온 서퍼",
+   "archetype": "서퍼",
    "summary": "포지로 브루드·쇼를 강화한 뒤 세라와 서퍼·카멜레온을 연계한다.",
    "source": "dc-649662",
-   "cards": [
-    "SebastianShaw",
-    "Brood",
-    "SilverSurfer",
-    "Forge",
-    "RedGuardian",
-    "Venus",
-    "Sera",
-    "Nova",
-    "Makkari",
-    "Killmonger",
-    "Chameleon",
-    "Gambit"
-   ]
+   "cards": ["SebastianShaw", "Brood", "SilverSurfer", "Forge", "RedGuardian", "Venus", "Sera", "Nova", "Makkari", "Killmonger", "Chameleon", "Gambit"]
   },
   {
    "id": "dc-649683-1",
    "name": "위칸 쌍노스 오로라",
+   "archetype": "오로라",
    "summary": "위칸으로 에너지를 확보하고 타노스·탕노스·오로라와 뉴주빌리로 타점을 만든다.",
    "source": "dc-649683",
-   "cards": [
-    "Venus",
-    "MarvelBoy",
-    "Thanos",
-    "Wiccan",
-    "JaneFosterFracturedFrontier",
-    "JubileeSilverSurfer",
-    "Aurora",
-    "KingEitri",
-    "SpiderManBrandNewDay",
-    "StrangeSupreme",
-    "ThanosFracturedFrontier",
-    "ShangChiMasterOfTheRings"
-   ]
+   "cards": ["Venus", "MarvelBoy", "Thanos", "Wiccan", "JaneFosterFracturedFrontier", "JubileeSilverSurfer", "Aurora", "KingEitri", "SpiderManBrandNewDay", "StrangeSupreme", "ThanosFracturedFrontier", "ShangChiMasterOfTheRings"]
   },
   {
    "id": "dc-651265-1",
    "name": "웡 네거티브",
+   "archetype": "출현 콤보",
    "summary": "사일록·라보나로 네거티브를 앞당기고 제인 포스터로 낮아진 비용의 카드를 뽑아 마무리한다.",
    "source": "dc-651265",
-   "cards": [
-    "JaneFoster",
-    "MrNegative",
-    "IronMan",
-    "Wong",
-    "Psylocke",
-    "RavonnaRenslayer",
-    "ShadowKing",
-    "Mystique",
-    "Taskmaster",
-    "Sage",
-    "Gorr",
-    "Magik"
-   ]
+   "cards": ["JaneFoster", "MrNegative", "IronMan", "Wong", "Psylocke", "RavonnaRenslayer", "ShadowKing", "Mystique", "Taskmaster", "Sage", "Gorr", "Magik"]
   },
   {
    "id": "dc-651460-1",
    "name": "마더 아스카니 좀비",
+   "archetype": "좀비",
    "summary": "비너스로 토큰을 강화하고 마더 아스카니·좀비 자이언트 맨·업소빙맨을 연계한다.",
    "source": "dc-651460",
-   "cards": [
-    "AbsorbingMan",
-    "JeffTheBabyDolphin",
-    "KittyPryde",
-    "MajesticWingbeat",
-    "MotherAskani",
-    "SpiderManBrandNewDay",
-    "TheHunger",
-    "Venus",
-    "ZombieGiantMan",
-    "ZombieMisterFantastic",
-    "ZombieScarletWitch",
-    "ZombieSentry"
-   ]
+   "cards": ["AbsorbingMan", "JeffTheBabyDolphin", "KittyPryde", "MajesticWingbeat", "MotherAskani", "SpiderManBrandNewDay", "TheHunger", "Venus", "ZombieGiantMan", "ZombieMisterFantastic", "ZombieScarletWitch", "ZombieSentry"]
   },
   {
    "id": "dc-651460-2",
    "name": "탕노스 좀비",
+   "archetype": "좀비",
    "summary": "탕노스를 중반 피니셔로 활용하면서 비너스·좀비 자이언트 맨과 토큰 강화 파츠를 섞는다.",
    "source": "dc-651460",
-   "cards": [
-    "AbsorbingMan",
-    "Crystal",
-    "JaneFosterFracturedFrontier",
-    "KittyPryde",
-    "Surge",
-    "ThanosFracturedFrontier",
-    "TheHunger",
-    "Venus",
-    "ZombieGiantMan",
-    "ZombieMisterFantastic",
-    "ZombieScarletWitch",
-    "ZombieSentry"
-   ]
+   "cards": ["AbsorbingMan", "Crystal", "JaneFosterFracturedFrontier", "KittyPryde", "Surge", "ThanosFracturedFrontier", "TheHunger", "Venus", "ZombieGiantMan", "ZombieMisterFantastic", "ZombieScarletWitch", "ZombieSentry"]
   },
   {
    "id": "dc-651481-1",
    "name": "유기농 탕노스",
+   "archetype": "탕노스·타노스",
    "summary": "테크노 오가닉 바이러스와 저비용 카드에 레드 헐크·스타브랜드·스카를 섞어 강한 타점을 만든다.",
    "source": "dc-651481",
-   "cards": [
-    "AdamWarlock",
-    "HydraBob",
-    "Juggernaut",
-    "KingEitri",
-    "Martyr",
-    "RedHulkFracturedFrontier",
-    "ShadowlandsDaredevil",
-    "Skaar",
-    "Starbrand",
-    "Tarantula",
-    "TechnoOrganicVirus",
-    "ThanosFracturedFrontier"
-   ]
+   "cards": ["AdamWarlock", "HydraBob", "Juggernaut", "KingEitri", "Martyr", "RedHulkFracturedFrontier", "ShadowlandsDaredevil", "Skaar", "Starbrand", "Tarantula", "TechnoOrganicVirus", "ThanosFracturedFrontier"]
   },
   {
    "id": "dc-651481-2",
    "name": "아이언 패트리어트 탕노스",
+   "archetype": "탕노스·타노스",
    "summary": "아이언 패트리어트의 생성 카드와 비너스·마블 보이 등으로 탕노스를 지원한다.",
    "source": "dc-651481",
-   "cards": [
-    "AmericaChavez",
-    "BlackCat",
-    "HydraBob",
-    "IronPatriot",
-    "JaneFosterFracturedFrontier",
-    "JeffTheBabyDolphin",
-    "MarvelBoy",
-    "NicoMinoru",
-    "SpiderManBrandNewDay",
-    "Surge",
-    "ThanosFracturedFrontier",
-    "Venus"
-   ]
+   "cards": ["AmericaChavez", "BlackCat", "HydraBob", "IronPatriot", "JaneFosterFracturedFrontier", "JeffTheBabyDolphin", "MarvelBoy", "NicoMinoru", "SpiderManBrandNewDay", "Surge", "ThanosFracturedFrontier", "Venus"]
   },
   {
    "id": "dc-651481-3",
    "name": "시니스터 좀비 졸라",
+   "archetype": "좀비",
    "summary": "비너스와 좀비 토큰을 준비한 뒤 좀비 자이언트 맨을 내고 아르님 졸라로 복사한다.",
    "source": "dc-651481",
-   "cards": [
-    "ArnimZola",
-    "JeffTheBabyDolphin",
-    "KittyPryde",
-    "SinisterSix",
-    "SpiderManBrandNewDay",
-    "Surge",
-    "TheHunger",
-    "Venus",
-    "ZombieGiantMan",
-    "ZombieMisterFantastic",
-    "ZombieScarletWitch",
-    "ZombieSentry"
-   ]
+   "cards": ["ArnimZola", "JeffTheBabyDolphin", "KittyPryde", "SinisterSix", "SpiderManBrandNewDay", "Surge", "TheHunger", "Venus", "ZombieGiantMan", "ZombieMisterFantastic", "ZombieScarletWitch", "ZombieSentry"]
   },
   {
    "id": "dc-651481-4",
    "name": "헬카우 오로라 탕노스",
+   "archetype": "오로라",
    "summary": "헬카우 FF·레드 헐크 FF와 오로라·탕노스의 타점을 루크 케이지로 보조한다.",
    "source": "dc-651481",
-   "cards": [
-    "Aurora",
-    "AwesomeAndy",
-    "HellcowFracturedFrontier",
-    "HydraBob",
-    "Iceman",
-    "Isca",
-    "LukeCage",
-    "RedHulkFracturedFrontier",
-    "SamWilson",
-    "SpiderHam",
-    "ThanosFracturedFrontier",
-    "Venus"
-   ]
+   "cards": ["Aurora", "AwesomeAndy", "HellcowFracturedFrontier", "HydraBob", "Iceman", "Isca", "LukeCage", "RedHulkFracturedFrontier", "SamWilson", "SpiderHam", "ThanosFracturedFrontier", "Venus"]
   },
   {
    "id": "dc-651481-5",
    "name": "시니스터 쌍노스",
+   "archetype": "탕노스·타노스",
    "summary": "시니스터 식스의 합체와 타노스·탕노스, 모킹버드·사스콰치 등을 결합한다.",
    "source": "dc-651481",
-   "cards": [
-    "Cosmo",
-    "GambitHorseman",
-    "IronPatriot",
-    "KingEitri",
-    "MariaHill",
-    "Mockingbird",
-    "PsylockeFracturedFrontier",
-    "Sasquatch",
-    "SinisterSix",
-    "Thanos",
-    "ThanosFracturedFrontier",
-    "Valentina"
-   ]
+   "cards": ["Cosmo", "GambitHorseman", "IronPatriot", "KingEitri", "MariaHill", "Mockingbird", "PsylockeFracturedFrontier", "Sasquatch", "SinisterSix", "Thanos", "ThanosFracturedFrontier", "Valentina"]
   },
   {
    "id": "dc-658721-1",
    "name": "좀비 모건 피닉스",
+   "archetype": "파괴",
    "summary": "좀비 베놈으로 토큰을 늘리고 모건 르 페이 또는 피닉스로 파괴한 좀비를 되살려 강화한다.",
    "source": "dc-658721",
-   "cards": [
-    "TheHunger",
-    "NicoMinoru",
-    "ZombieNova",
-    "Carnage",
-    "Angel",
-    "Venom",
-    "ZombieVenom",
-    "MorganLeFay",
-    "Tombstone",
-    "ZombieMisterFantastic",
-    "ThePhoenixForce",
-    "Iceman"
-   ]
+   "cards": ["TheHunger", "NicoMinoru", "ZombieNova", "Carnage", "Angel", "Venom", "ZombieVenom", "MorganLeFay", "Tombstone", "ZombieMisterFantastic", "ThePhoenixForce", "Iceman"]
   },
   {
    "id": "dc-657797-1",
    "name": "인비저블 우먼 테크",
+   "archetype": "컨트롤·방해",
    "summary": "인비저블 우먼을 중심으로 갬빗·킬몽거·섀도우 킹·스타더스트 등 테크를 활용한다.",
    "source": "dc-657797",
-   "cards": [
-    "GrandMaster",
-    "WildChild",
-    "InvisibleWoman",
-    "Killmonger",
-    "ShadowKing",
-    "MobiusMMobius",
-    "Stardust",
-    "Malekith",
-    "Gambit",
-    "LunaSnow",
-    "Rhino",
-    "Maximus"
-   ]
+   "cards": ["GrandMaster", "WildChild", "InvisibleWoman", "Killmonger", "ShadowKing", "MobiusMMobius", "Stardust", "Malekith", "Gambit", "LunaSnow", "Rhino", "Maximus"]
+  },
+  {
+   "id": "weekly-2026-12-27-1",
+   "name": "4코 굿스터프",
+   "archetype": "빅덱·4코",
+   "tier": {"rank": 1, "week": "2026-12-27"},
+   "summary": "자부로 4비용 카드를 앞당기고 아서 펜드래곤과 전쟁의 기사 울버린으로 힘을 만든다.",
+   "source": "weekly-2026-12-27",
+   "cards": ["Zabu", "Surge", "CaptainBritain", "MrFantasticFirstSteps", "ShangChi", "ArthurPendragon", "MotherAskani", "NegasonicTeenageWarhead", "WolverineHorseman", "Lancelot", "Legion", "SirPercyBlackKnight"]
+  },
+  {
+   "id": "weekly-2026-12-27-2",
+   "name": "둠 트리오",
+   "archetype": "빅덱·4코",
+   "tier": {"rank": 1, "week": "2026-12-27"},
+   "summary": "닥터 둠, 닥터 둠 2099, 닥터 둠 둠스데이로 모든 구역에 힘을 나눈다.",
+   "source": "weekly-2026-12-27",
+   "cards": ["Psylocke", "Mordred", "Jubilee", "SuperSkrull", "ArthurPendragon", "Doom2099", "IronLad", "IronMan", "DragonLord", "DrDoom", "AntiPolarMagneto", "DrDoomDoomsday"]
+  },
+  {
+   "id": "weekly-2026-12-27-3",
+   "name": "둠둠 안티매그",
+   "archetype": "빅덱·4코",
+   "tier": {"rank": 2, "week": "2026-12-27"},
+   "summary": "엔 사바 누르와 주빌리로 큰 카드를 꺼내고 닥터 둠 둠스데이와 안티 폴라 매그니토로 마무리한다.",
+   "source": "weekly-2026-12-27",
+   "cards": ["CaptainBritain", "CalibanHorseman", "Jubilee", "ArthurPendragon", "EnSabahNur", "CaptainMarvel", "IronLad", "DragonLord", "Gorr", "AntiPolarMagneto", "DrDoomDoomsday", "SirPercyBlackKnight"]
+  },
+  {
+   "id": "weekly-2026-12-27-4",
+   "name": "위니 탕노스 (장로용)",
+   "archetype": "탕노스·타노스",
+   "tier": {"rank": 2, "week": "2026-12-27"},
+   "summary": "비너스와 마블 보이로 저비용 카드를 강화하고 달의 엘더 드래곤과 타노스 부서진 프론티어로 마무리한다.",
+   "source": "weekly-2026-12-27",
+   "cards": ["SpiderHam", "AmericaChavez", "NicoMinoru", "SpiderManBrandNewDay", "Nightcrawler", "AdamWarlock", "YelenaBelovaDoomsday", "MarvelBoy", "Venus", "JaneFosterFracturedFrontier", "ThanosFracturedFrontier", "ElderDragonOfTheMoon"]
+  },
+  {
+   "id": "weekly-2026-12-27-5",
+   "name": "톡식 서퍼",
+   "archetype": "서퍼",
+   "tier": {"rank": 2, "week": "2026-12-27"},
+   "summary": "해즈맷과 웡으로 상대 파워를 깎고 루크 케이지로 내 카드를 지키며 실버 서퍼로 강화한다.",
+   "source": "weekly-2026-12-27",
+   "cards": ["LukeCage", "Ironheart", "Mystique", "Brood", "Magik", "SilverSurfer", "Hazmat", "Rogue", "Wong", "AbsorbingMan", "Sera", "Odin"]
+  },
+  {
+   "id": "weekly-2026-12-27-6",
+   "name": "하에볼 테크",
+   "archetype": "하이 에볼루셔너리",
+   "tier": {"rank": 2, "week": "2026-12-27"},
+   "summary": "하이 에볼루셔너리로 무능력 카드를 강화하고 샹치와 인챈트리스로 견제한다.",
+   "source": "weekly-2026-12-27",
+   "cards": ["Sunspot", "Nebula", "MistyKnight", "Scorpion", "Shocker", "Cyclops", "ShangChi", "HighEvolutionary", "TheThing", "Enchantress", "Abomination", "Hulk"]
+  },
+  {
+   "id": "weekly-2026-12-27-7",
+   "name": "부스트",
+   "archetype": "버프",
+   "tier": {"rank": 2, "week": "2026-12-27"},
+   "summary": "미스터 시니스터와 브루드를 매버릭, 캡틴 카터, 스틱으로 강화한다.",
+   "source": "weekly-2026-12-27",
+   "cards": ["Agony", "SpiderManBrandNewDay", "KnightsVow", "Surge", "MrSinister", "Brood", "CaptainCarter", "Maverick", "Prodigy", "ProfessorXDoomsday", "JubileeSilverSurfer", "Stick"]
+  },
+  {
+   "id": "weekly-2026-12-27-8",
+   "name": "스콜매그",
+   "archetype": "빅덱·4코",
+   "tier": {"rank": 2, "week": "2026-12-27"},
+   "summary": "스콜피온으로 상대 손패를, 라우페이로 구역을 약하게 하고 안티 폴라 매그니토로 마무리한다.",
+   "source": "weekly-2026-12-27",
+   "cards": ["PolarisHorseman", "Scorpion", "HellcowFracturedFrontier", "JaneFosterFracturedFrontier", "KarimaShapandar", "Laufey", "CaptainMarvel", "IronLad", "Ikari", "DragonLord", "AntiPolarMagneto", "ScorpionBrandNewDay"]
+  },
+  {
+   "id": "weekly-2026-12-27-9",
+   "name": "좀비",
+   "archetype": "좀비",
+   "tier": {"rank": 2, "week": "2026-12-27"},
+   "summary": "좀비 자이언트맨과 좀비 스칼렛 위치로 무리를 불리고 비너스로 강화한다.",
+   "source": "weekly-2026-12-27",
+   "cards": ["MajesticWingbeat", "TheHunger", "NicholasScratch", "VampireKillmonger", "JoaquinTorres", "ZombieMisterFantastic", "ZombieBlade", "Venus", "ScarletWitchQueenOfChaos", "ZombieScarletWitch", "ZombieGiantMan", "Sasquatch"]
+  },
+  {
+   "id": "weekly-2026-12-27-10",
+   "name": "디컨 도르마무",
+   "archetype": "파괴",
+   "tier": {"rank": 2, "week": "2026-12-27"},
+   "summary": "뱀파이어 디컨 프로스트와 라우페이로 파워를 빼앗으며 도르마무 소환 의식을 함께 진행한다.",
+   "source": "weekly-2026-12-27",
+   "cards": ["SilverSable", "Elektra", "NicoMinoru", "SquirrelGirl", "ZombieBlade", "Tombstone", "WerewolfByNight", "ZombieVenom", "DragonOfTheMoon", "Laufey", "VampireDeaconFrost", "Dormammu"]
+  },
+  {
+   "id": "weekly-2026-12-27-11",
+   "name": "웨폰X 도르마무",
+   "archetype": "파괴",
+   "tier": {"rank": 2, "week": "2026-12-27"},
+   "summary": "웨폰 X 울버린과 엑스-23을 반복해서 파괴하며 도르마무 소환 의식을 진행하고 데스를 싸게 낸다.",
+   "source": "weekly-2026-12-27",
+   "cards": ["X23", "MoiraX", "NicoMinoru", "SquirrelGirl", "UncleBen", "WeaponXWolverine", "Tombstone", "Killmonger", "Venom", "Debrii", "Dormammu", "Death"]
+  },
+  {
+   "id": "weekly-2026-12-27-12",
+   "name": "패트 울트론",
+   "archetype": "지속",
+   "tier": {"rank": 3, "week": "2026-12-27"},
+   "summary": "무능력 카드를 패트리어트와 블루 마블로 강화하고 울트론과 온슬로트로 마무리한다.",
+   "source": "weekly-2026-12-27",
+   "cards": ["AntMan", "SquirrelGirl", "MistyKnight", "Dazzler", "LukeCage", "Mystique", "Patriot", "Cosmo", "KaZar", "BlueMarvel", "Ultron", "Onslaught"]
+  },
+  {
+   "id": "weekly-2026-12-27-13",
+   "name": "헬캐 버리기",
+   "archetype": "손패·생성",
+   "tier": {"rank": 3, "week": "2026-12-27"},
+   "summary": "레이디 시프와 소드마스터로 헬리캐리어를 버려 손패를 채우고 데빌 다이노소어를 키운다.",
+   "source": "weekly-2026-12-27",
+   "cards": ["BlackKnight", "Agent13", "MadThinker", "TheCollector", "SwordMaster", "MajorVictory", "LadySif", "GhostRider", "NickFury", "DevilDinosaur", "Helicarrier", "Infinaut"]
+  },
+  {
+   "id": "weekly-2026-12-27-14",
+   "name": "클루 테크",
+   "archetype": "탕노스·타노스",
+   "tier": {"rank": 3, "week": "2026-12-27"},
+   "summary": "퀵실버와 도미노로 위칸을 켜고 클루와 타노스 부서진 프론티어로 마무리한다.",
+   "source": "weekly-2026-12-27",
+   "cards": ["Quicksilver", "Domino", "MobiusMMobius", "Rogue", "ScarletWitchQueenOfChaos", "ShadowKing", "Copycat", "Stardust", "Wiccan", "ThanosFracturedFrontier", "Kluh", "VampireEnchantress"]
+  },
+  {
+   "id": "weekly-2026-12-27-15",
+   "name": "세라 컨트롤",
+   "archetype": "컨트롤·방해",
+   "tier": {"rank": 3, "week": "2026-12-27"},
+   "summary": "세라로 비용을 줄여 샹치, 섀도우 킹, 킬몽거 같은 견제 카드를 한꺼번에 낸다.",
+   "source": "weekly-2026-12-27",
+   "cards": ["LukeCage", "GrandMaster", "Cable", "InvisibleWoman", "MobiusMMobius", "Gambit", "Killmonger", "Rogue", "ShadowKing", "ShangChi", "CaptainMarvel", "Sera"]
+  },
+  {
+   "id": "weekly-2026-12-27-16",
+   "name": "갤럭투스 클래식",
+   "archetype": "갤럭투스",
+   "tier": {"rank": 3, "week": "2026-12-27"},
+   "summary": "웨이브로 갤럭투스를 앞당겨 구역을 없애고 널과 데스로 마무리한다.",
+   "source": "weekly-2026-12-27",
+   "cards": ["Iceman", "Daredevil", "Wolverine", "GreenGoblin", "Electro", "Wave", "NegasonicTeenageWarhead", "Hobgoblin", "Knull", "Galactus", "Destroyer", "Death"]
+  },
+  {
+   "id": "weekly-2026-12-27-17",
+   "name": "불스아이 콤보",
+   "archetype": "버리기",
+   "tier": {"rank": 3, "week": "2026-12-27"},
+   "summary": "불스아이와 모독으로 스웜과 미에크를 활용해 한꺼번에 버린다.",
+   "source": "weekly-2026-12-27",
+   "cards": ["Miek", "Scorn", "Swarm", "Morbius", "TheCollector", "ColleenWing", "Bullseye", "Magik", "Jocasta", "Prodigy", "Crystal", "Modok"]
+  },
+  {
+   "id": "weekly-2026-12-27-18",
+   "name": "헬라 버리기",
+   "archetype": "버리기",
+   "tier": {"rank": 3, "week": "2026-12-27"},
+   "summary": "레이디 시프와 블랙 나이트로 큰 카드를 버리고 헬라로 되살린다.",
+   "source": "weekly-2026-12-27",
+   "cards": ["BlackKnight", "RedShift", "SwordMaster", "GhostTheFirstRider", "Morph", "LadySif", "Jubilee", "GhostRider", "IronMan", "Hela", "Infinaut", "FinFangFoom"]
+  },
+  {
+   "id": "weekly-2026-12-20-1",
+   "name": "둠둠 램프",
+   "archetype": "빅덱·4코",
+   "tier": {"rank": 1, "week": "2026-12-20"},
+   "summary": "주빌리와 드래곤 로드로 큰 카드를 꺼내고 닥터 둠 둠스데이로 효과를 반복한다.",
+   "source": "weekly-2026-12-20",
+   "cards": ["CaptainBritain", "PsylockeFracturedFrontier", "Jubilee", "ArthurPendragon", "IronMan", "DragonLord", "CosmicGhostRider", "DrDoomDoomsday", "SirPercyBlackKnight", "GalactusFirstSteps", "FinFangFoom", "MonstroOctopus"]
+  },
+  {
+   "id": "weekly-2026-12-20-2",
+   "name": "애거사 버리기 (아서)",
+   "archetype": "버리기",
+   "tier": {"rank": 3, "week": "2026-12-20"},
+   "summary": "블랙 볼트로 상대 손패를 버리게 해 스태처를 싸게 내고 애거사 하크니스와 아서 펜드래곤을 더한다.",
+   "source": "weekly-2026-12-20",
+   "cards": ["BlackKnight", "CaptainBritain", "RedShift", "SwordMaster", "ArthurPendragon", "Juggernaut", "GhostRider", "Legion", "Stature", "BlackBolt", "SirPercyBlackKnight", "AgathaHarkness"]
+  },
+  {
+   "id": "weekly-2026-12-20-3",
+   "name": "로난 호크 (둠스둠)",
+   "archetype": "컨트롤·방해",
+   "tier": {"rank": 3, "week": "2026-12-20"},
+   "summary": "코르그와 록슬라이드로 다크호크를 키우고 마스터 몰드로 집행관 로난을 키운다.",
+   "source": "weekly-2026-12-20",
+   "cards": ["Iceman", "Korg", "BaronMordo", "GrandMaster", "MasterMold", "CassandraNova", "Terrax", "Rockslide", "IronLad", "Darkhawk", "Ronan", "DrDoomDoomsday"]
+  },
+  {
+   "id": "weekly-2026-12-20-4",
+   "name": "지속 리빙",
+   "archetype": "지속",
+   "tier": {"rank": 3, "week": "2026-12-20"},
+   "summary": "아이언맨과 온슬로트를 미스틱으로 겹치고 리빙 트리뷰널로 파워를 나눈다.",
+   "source": "weekly-2026-12-20",
+   "cards": ["RavonnaRenslayer", "Mystique", "Magik", "PsylockeFracturedFrontier", "Jubilee", "SuperSkrull", "IronLad", "IronMan", "Sera", "DrDoomDoomsday", "Onslaught", "LivingTribunal"]
+  },
+  {
+   "id": "weekly-2026-12-20-5",
+   "name": "헬리캐리어 버리기",
+   "archetype": "버리기",
+   "tier": {"rank": 3, "week": "2026-12-20"},
+   "summary": "헬리캐리어를 버려 손패를 채우고 빅토리아 핸드로 생성 카드를 강화하며 콜렉터를 키운다.",
+   "source": "weekly-2026-12-20",
+   "cards": ["BlackKnight", "Blade", "Swarm", "Morbius", "RedShift", "TheCollector", "VictoriaHand", "ColleenWing", "SwordMaster", "CorvusGlaive", "Helicarrier", "WeaponH"]
   }
  ]
 }

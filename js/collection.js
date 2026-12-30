@@ -19,19 +19,25 @@ export function parseDeckLists(data,cards){
     const ids=Array.isArray(d.cards)?d.cards:[];
     if(!d.id||seen.has(d.id)||!d.name||!sources.has(d.source)||new Set(ids).size!==DECK_SIZE||ids.length!==DECK_SIZE||!ids.every(id=>known.has(id)))throw Error('덱 자료 오류: '+(d.id||d.name));
     seen.add(d.id);
-    return {id:d.id,name:d.name,summary:typeof d.summary==='string'?d.summary:'',cards:ids,source:sources.get(d.source)};
+    return {id:d.id,name:d.name,summary:typeof d.summary==='string'?d.summary:'',archetype:d.archetype??'',tier:d.tier??null,cards:ids,source:sources.get(d.source)};
   });
 }
 export function deckGaps(decks,owned){
   return decks.map((deck,order)=>({deck,order,missing:deck.cards.filter(id=>!owned.has(id))}))
     .sort((a,b)=>a.missing.length-b.missing.length||a.order-b.order);
 }
-// Every registered deck, newest first, before any card is picked.
-export function deckShelves(decks){
-  const latest=list=>[...list].sort((a,b)=>b.source.date.localeCompare(a.source.date));
-  const starter=decks.filter(d=>d.source.shelf==='starter'),rsl=decks.filter(d=>d.source.id.startsWith('rsl-')),rest=decks.filter(d=>!starter.includes(d)&&!rsl.includes(d));
-  return [{key:'starter',title:'4·5풀 카드 없는 덱',decks:latest(starter)},{key:'rsl',title:'루트레코드 소개 덱',decks:latest(rsl)},{key:'dc',title:'디시 덱 글',decks:latest(rest)}].filter(s=>s.decks.length);
+// Every registered deck by what it does, before any card is picked. Decks in
+// the current tier list lead their group; the rest follow, newest first.
+export const latestWeek=decks=>decks.reduce((week,d)=>d.tier?.week>week?d.tier.week:week,'');
+export function deckShelves(decks,archetypes=[]){
+  const week=latestWeek(decks),rank=d=>d.tier?.week===week?d.tier.rank:9;
+  const latest=list=>[...list].sort((a,b)=>rank(a)-rank(b)||b.source.date.localeCompare(a.source.date));
+  const kinds=[...new Set([...archetypes,...decks.map(d=>d.archetype)])].filter(Boolean);
+  return kinds.map(kind=>({key:kind,title:kind,decks:latest(decks.filter(d=>d.archetype===kind))})).filter(s=>s.decks.length);
 }
+export const starterDecks=decks=>decks.filter(d=>d.source.shelf==='starter');
+export const rootrecordDecks=decks=>decks.filter(d=>d.source.id.startsWith('rsl-')).sort((a,b)=>b.source.date.localeCompare(a.source.date));
+
 // Cards that finish a deck on their own, the ones finishing most decks first.
 export function nextCards(gaps,limit=5){
   const found=new Map();
