@@ -10,6 +10,33 @@ const make = (tag, text = '', cls = '') => {
 };
 const type = document.querySelector('[data-update-type]').dataset.updateType;
 const target = byId('update-content');
+const GROUPS = [['nerf', '하향'], ['buff', '상향'], ['adjust', '조정']];
+function changeRow({card, name, from, to, text}) {
+  const row = make('li', '', 'change-row'), title = make(card ? 'a' : 'strong', name, 'change-name');
+  if (card) title.href = './cards.html?v=dev#card=' + card;
+  row.append(title);
+  if (from) {
+    const stats = make('span', '', 'change-stats'), [[c1, p1], [c2, p2]] = [from, to].map(value => value.split('/'));
+    stats.append(from + ' → ', make('b', to));
+    stats.setAttribute('aria-label', '비용 ' + c1 + ' 파워 ' + p1 + '에서 비용 ' + c2 + ' 파워 ' + p2 + '로');
+    row.append(stats);
+  }
+  if (text) row.append(make('small', text));
+  return row;
+}
+function changeList(changes) {
+  const box = make('div', '', 'change-groups');
+  box.append(make('p', '비용/파워 · 카드 ' + changes.length + '장', 'change-key'));
+  for (const [type, label] of GROUPS) {
+    const rows = changes.filter(change => change.type === type);
+    if (!rows.length) continue;
+    const list = make('ul', '', 'change-list'), head = make('h3', label + ' ' + rows.length + '장', 'change-head');
+    head.dataset.type = type;
+    list.append(...rows.map(changeRow));
+    box.append(head, list);
+  }
+  return box;
+}
 function notice(item) {
   const row = make('li', '', 'schedule-row');
   row.dataset.tone = 'updates';
@@ -19,7 +46,7 @@ function notice(item) {
   const body = make('div', '', 'schedule-body');
   const link = withTitleIcon(make('a', item.title, 'schedule-title'), 'calendar');
   link.href = item.url;
-  body.append(make('span', item.kind, 'schedule-kind'), link, make('p', item.note));
+  body.append(make('span', item.kind, 'schedule-kind'), link, item.changes?.length ? changeList(item.changes) : make('p', item.note));
   row.append(date, body);
   return row;
 }

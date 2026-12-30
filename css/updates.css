@@ -123,3 +123,15 @@
 :root[data-theme="light"]:has(.update-page), :root[data-theme="light"] body:has(.update-page) { background:#fff; }
 /* The shared light theme still paints links with its old blue. */
 :root[data-theme="light"] .update-page a { color:var(--comic-ink); }
+
+/* Every changed card, grouped by what happened to it. */
+.update-page .change-key { margin:.5rem 0 0; font-size:14px; color:var(--comic-muted); }
+.update-page .change-head { display:inline-block; margin:14px 0 4px; padding:3px 9px; border-radius:3px; color:#FFF; background:#5B6070; font-size:15px; line-height:1.4; }
+.update-page .change-head[data-type="nerf"] { background:#B3261E; }
+.update-page .change-head[data-type="buff"] { background:#1E6B45; }
+.change-list { list-style:none; margin:0; padding:0; }
+.change-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 10px; align-items:center; min-height:44px; border-bottom:1px solid var(--comic-line); }
+.update-page .change-name { display:flex; align-items:center; min-height:44px; color:var(--comic-ink); font-size:16px; font-weight:600; word-break:keep-all; }
+.change-stats { font-size:15px; font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--comic-muted); }
+.change-stats b { color:var(--comic-ink); font-size:17px; }
+.change-row small { grid-column:1 / -1; padding-bottom:8px; font-size:14px; line-height:1.45; color:var(--comic-muted); word-break:keep-all; }

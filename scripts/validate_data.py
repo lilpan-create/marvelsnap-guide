@@ -344,6 +344,14 @@ class Validator:
             if row.get("kind") not in ("밸런스 조정 (OTA)", "OTA", "클라이언트 패치"):
                 self.error(p + ".kind", "unknown update type")
             self.url(row.get("url"), p + ".url")
+            for j, change in enumerate(self.array(row.get("changes", []), p + ".changes")):
+                q = f"{p}.changes[{j}]"
+                change = self.obj(change, q)
+                self.string(change.get("name"), q + ".name")
+                if change.get("type") not in ("nerf", "buff", "adjust"):
+                    self.error(q + ".type", "unknown change type")
+                if ("from" in change) != ("to" in change) or not ("to" in change or "text" in change):
+                    self.error(q, "needs from and to, or text")
         self.counts["updates"] = len(rows)
 
     def external(self, value):
