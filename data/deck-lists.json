@@ -480,6 +480,104 @@
    "author": "루트레코드 (WinterHan 덱)",
    "date": "2026-12-02",
    "url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224501764127"
+  },
+  {
+   "id": "dc-643467",
+   "title": "디시 덱 글",
+   "author": "익명 이용자",
+   "date": "2026-06-19",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=643467"
+  },
+  {
+   "id": "dc-643261",
+   "title": "디시 덱 글",
+   "author": "익명 이용자",
+   "date": "2026-06-17",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=643261"
+  },
+  {
+   "id": "dc-642290",
+   "title": "디시 덱 글",
+   "author": "익명 이용자",
+   "date": "2026-06-08",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=642290"
+  },
+  {
+   "id": "dc-640908",
+   "title": "디시 덱 글",
+   "author": "lilpan",
+   "date": "2026-05-27",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=640908"
+  },
+  {
+   "id": "dc-644315",
+   "title": "디시 덱 글",
+   "author": "익명 이용자",
+   "date": "2026-06-30",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644315"
+  },
+  {
+   "id": "dc-644691",
+   "title": "디시 덱 글",
+   "author": "익명 이용자",
+   "date": "2026-07-04",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644691"
+  },
+  {
+   "id": "dc-644004",
+   "title": "디시 덱 글",
+   "author": "견과",
+   "date": "2026-06-26",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644004"
+  },
+  {
+   "id": "dc-645210",
+   "title": "디시 덱 글",
+   "author": "AcePhers",
+   "date": "2026-07-11",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=645210"
+  },
+  {
+   "id": "dc-644704",
+   "title": "디시 덱 글",
+   "author": "익명 이용자",
+   "date": "2026-07-04",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644704"
+  },
+  {
+   "id": "dc-645876",
+   "title": "디시 덱 글",
+   "author": "박학독행",
+   "date": "2026-07-21",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=645876"
+  },
+  {
+   "id": "dc-646958",
+   "title": "디시 덱 글",
+   "author": "익명 이용자",
+   "date": "2026-07-30",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=646958"
+  },
+  {
+   "id": "dc-648050",
+   "title": "디시 덱 글",
+   "author": "팔큡만함",
+   "date": "2026-08-08",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=648050"
+  },
+  {
+   "id": "dc-644190",
+   "title": "디시 덱 글",
+   "author": "섬넷",
+   "date": "2026-06-29",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644190"
+  },
+  {
+   "id": "dc-634649",
+   "title": "디시 덱 글",
+   "author": "lilpan 글의 댓글",
+   "date": "2026-03-15",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=634649"
   }
  ],
  "decks": [
@@ -2248,6 +2346,804 @@
     "FallenOne",
     "Taskmaster",
     "Galactus"
+   ]
+  },
+  {
+   "id": "dc-643467-1",
+   "name": "조카스타 팬토멕스",
+   "source": "dc-643467",
+   "cards": [
+    "Fantomex",
+    "KarimaShapandar",
+    "AirWalker",
+    "Gambit",
+    "Jocasta",
+    "Prodigy",
+    "ShadowKing",
+    "FastballSpecial",
+    "KidOmega",
+    "Marrow",
+    "WildChild",
+    "Blade"
+   ]
+  },
+  {
+   "id": "dc-643261-1",
+   "name": "엔 사바 누르 오딘 빅덱",
+   "source": "dc-643261",
+   "cards": [
+    "Quicksilver",
+    "Domino",
+    "Debrii",
+    "Dracula",
+    "Jubilee",
+    "EnSabahNur",
+    "DragonLord",
+    "Odin",
+    "Magneto",
+    "Hulk",
+    "Giganto",
+    "Infinaut"
+   ]
+  },
+  {
+   "id": "dc-642290-1",
+   "name": "뉴갬빗 생성",
+   "source": "dc-642290",
+   "cards": [
+    "MoonGirl",
+    "MotherAskani",
+    "Frigga",
+    "ShadowKing",
+    "Mirage",
+    "VictoriaHand",
+    "GrandMaster",
+    "Quinjet",
+    "LinLie",
+    "InvisibleWoman",
+    "HopeSummers",
+    "GambitHorseman"
+   ]
+  },
+  {
+   "id": "dc-640908-1",
+   "name": "기근 셀레네 컨트롤",
+   "source": "dc-640908",
+   "cards": [
+    "Juggernaut",
+    "Cosmo",
+    "Debrii",
+    "Patriot",
+    "Armor",
+    "Rhino",
+    "Sandstorm",
+    "Nightcrawler",
+    "SquirrelGirl",
+    "Ozymandias",
+    "SeleneHorseman",
+    "Legion"
+   ]
+  },
+  {
+   "id": "dc-640908-2",
+   "name": "기근 셀레네 패트리어트",
+   "source": "dc-640908",
+   "cards": [
+    "Ultron",
+    "BlueMarvel",
+    "Valkyrie",
+    "EnSabahNur",
+    "SeleneHorseman",
+    "MobiusMMobius",
+    "Patriot",
+    "Pixie",
+    "AntMan",
+    "Hood",
+    "SquirrelGirl",
+    "Wasp"
+   ]
+  },
+  {
+   "id": "dc-644315-1",
+   "name": "오로라 굿스터프",
+   "source": "dc-644315",
+   "cards": [
+    "Aurora",
+    "SamWilson",
+    "Cosmo",
+    "TheThingFirstSteps",
+    "ZombieMisterFantastic",
+    "Iceman",
+    "HydraBob",
+    "KateBishop",
+    "Venus",
+    "DraxAvatarOfLife",
+    "Isca",
+    "SpiderHam"
+   ]
+  },
+  {
+   "id": "dc-644691-1",
+   "name": "턴종 둠",
+   "source": "dc-644691",
+   "cards": [
+    "DrDoom",
+    "GalactusFirstSteps",
+    "CosmicGhostRider",
+    "Sandman",
+    "Doom2099",
+    "IronLad",
+    "Isca",
+    "CalibanHorseman",
+    "DraxAvatarOfLife",
+    "InvisibleWomanFirstSteps",
+    "Chamber",
+    "Moondragon"
+   ]
+  },
+  {
+   "id": "dc-644004-1",
+   "name": "로난 테크",
+   "source": "dc-644004",
+   "cards": [
+    "Ronan",
+    "Maximus",
+    "MasterMold",
+    "ShadowKing",
+    "Supergiant",
+    "NegasonicTeenageWarhead",
+    "Cosmo",
+    "Askanison",
+    "Killmonger",
+    "ScarletWitch",
+    "Makkari",
+    "DragonOfTheMoon"
+   ]
+  },
+  {
+   "id": "dc-645210-1",
+   "name": "웡 갬빗",
+   "source": "dc-645210",
+   "cards": [
+    "Gambit",
+    "Magik",
+    "Scorn",
+    "Wong",
+    "AdamWarlock",
+    "Sera",
+    "Onslaught",
+    "Crystal",
+    "Odin",
+    "Mystique",
+    "Psylocke",
+    "Chameleon"
+   ]
+  },
+  {
+   "id": "dc-644704-1",
+   "name": "레이디 불스아이 콤보",
+   "source": "dc-644704",
+   "cards": [
+    "FinFangFoom",
+    "Taskmaster",
+    "FallenOne",
+    "StarlordMasterOfTheSun",
+    "Shuri",
+    "SymbioteSpiderMan",
+    "StormHorseman",
+    "LadyBullseye",
+    "Sunspot",
+    "Wong",
+    "Magik",
+    "ManSpider"
+   ]
+  },
+  {
+   "id": "dc-645876-1",
+   "name": "망치 록조",
+   "source": "dc-645876",
+   "cards": [
+    "Odin",
+    "JaneFoster",
+    "EnSabahNur",
+    "BetaRayBill",
+    "Stryfe",
+    "MobiusMMobius",
+    "Pixie",
+    "Lockjaw",
+    "KingEitri",
+    "Wasp",
+    "Gorr",
+    "Thor"
+   ]
+  },
+  {
+   "id": "dc-646958-1",
+   "name": "턴종 조카스타",
+   "source": "dc-646958",
+   "cards": [
+    "Fantasticar",
+    "Isca",
+    "InvisibleWomanFirstSteps",
+    "Jocasta",
+    "AdamWarlock",
+    "Sunspot",
+    "HydraBob",
+    "Havok",
+    "BlackCat",
+    "Thena",
+    "Prodigy",
+    "LukeCage"
+   ]
+  },
+  {
+   "id": "dc-648050-1",
+   "name": "이동 다크호크 탕노스",
+   "source": "dc-648050",
+   "cards": [
+    "Batroc",
+    "Korg",
+    "SpiderManBrandNewDay",
+    "Kraven",
+    "SamWilson",
+    "Silk",
+    "HydraStomper",
+    "Terrax",
+    "Viv",
+    "Darkhawk",
+    "ThanosFracturedFrontier",
+    "WilsonFisk"
+   ]
+  },
+  {
+   "id": "dc-648050-2",
+   "name": "테크 위칸 탕노스",
+   "source": "dc-648050",
+   "cards": [
+    "Quicksilver",
+    "Domino",
+    "Cosmo",
+    "MobiusMMobius",
+    "JaneFosterFracturedFrontier",
+    "PsylockeFracturedFrontier",
+    "ShadowKing",
+    "ShangChi",
+    "Wiccan",
+    "ThanosFracturedFrontier",
+    "WilsonFisk",
+    "GalactusFirstSteps"
+   ]
+  },
+  {
+   "id": "dc-648050-3",
+   "name": "뉴갬빗 생성 테크",
+   "source": "dc-648050",
+   "cards": [
+    "Quinjet",
+    "Loki",
+    "TechnoOrganicVirus",
+    "IronPatriot",
+    "Mirage",
+    "Frigga",
+    "Mercury",
+    "ShadowKing",
+    "Copycat",
+    "GambitHorseman",
+    "MotherAskani",
+    "Stardust"
+   ]
+  },
+  {
+   "id": "dc-648050-4",
+   "name": "망치 록조 탕노스",
+   "source": "dc-648050",
+   "cards": [
+    "Wasp",
+    "NicoMinoru",
+    "KingEitri",
+    "Lockjaw",
+    "ShadowlandsDaredevil",
+    "Phastos",
+    "Thor",
+    "BetaRayBill",
+    "EnSabahNur",
+    "ThanosFracturedFrontier",
+    "JaneFoster",
+    "Gorr"
+   ]
+  },
+  {
+   "id": "dc-648050-5",
+   "name": "빅 위칸 탕노스",
+   "source": "dc-648050",
+   "cards": [
+    "Quicksilver",
+    "Domino",
+    "CalibanHorseman",
+    "JaneFosterFracturedFrontier",
+    "Viv",
+    "Copycat",
+    "KarenPage",
+    "Wiccan",
+    "Blink",
+    "ThanosFracturedFrontier",
+    "GalactusFirstSteps",
+    "FinFangFoom"
+   ]
+  },
+  {
+   "id": "dc-648050-6",
+   "name": "쌍노스 오로라",
+   "source": "dc-648050",
+   "cards": [
+    "KingEitri",
+    "AwesomeAndy",
+    "Herbie",
+    "MarvelBoy",
+    "DraxAvatarOfLife",
+    "Venus",
+    "PsylockeFracturedFrontier",
+    "Caiera",
+    "Isca",
+    "ThanosFracturedFrontier",
+    "Aurora",
+    "Thanos"
+   ]
+  },
+  {
+   "id": "dc-648050-7",
+   "name": "웡 아가모토 탕노스",
+   "source": "dc-648050",
+   "cards": [
+    "Quinjet",
+    "KingEitri",
+    "Surge",
+    "LadyBullseye",
+    "Valentina",
+    "JaneFosterFracturedFrontier",
+    "PsylockeFracturedFrontier",
+    "GambitHorseman",
+    "LunaSnow",
+    "Wong",
+    "ThanosFracturedFrontier",
+    "Agamotto"
+   ]
+  },
+  {
+   "id": "dc-648050-8",
+   "name": "블링크 빅덱",
+   "source": "dc-648050",
+   "cards": [
+    "Chamber",
+    "Lockjaw",
+    "Electro",
+    "Jubilee",
+    "DragonLord",
+    "Blink",
+    "WarMachine",
+    "ArnimZola",
+    "GalactusFirstSteps",
+    "Giganto",
+    "Infinaut",
+    "FinFangFoom"
+   ]
+  },
+  {
+   "id": "dc-648050-9",
+   "name": "오로라 굿스터프 (어썸 앤디)",
+   "source": "dc-648050",
+   "cards": [
+    "SpiderHam",
+    "HydraBob",
+    "Tarantula",
+    "ZombieMisterFantastic",
+    "AwesomeAndy",
+    "SamWilson",
+    "Cosmo",
+    "DraxAvatarOfLife",
+    "Venus",
+    "Isca",
+    "TheThingFirstSteps",
+    "Aurora"
+   ]
+  },
+  {
+   "id": "dc-648050-10",
+   "name": "엘사 키티",
+   "source": "dc-648050",
+   "cards": [
+    "KittyPryde",
+    "SpiderManBrandNewDay",
+    "SubMariner",
+    "Clea",
+    "JeffTheBabyDolphin",
+    "Lockheed",
+    "Angela",
+    "Bishop",
+    "MarvelBoy",
+    "Venus",
+    "ElsaBloodstone",
+    "ShangChi"
+   ]
+  },
+  {
+   "id": "dc-648050-11",
+   "name": "뉴갬빗 문걸 생성",
+   "source": "dc-648050",
+   "cards": [
+    "Quinjet",
+    "MariaHill",
+    "VictoriaHand",
+    "LinLie",
+    "Mirage",
+    "Frigga",
+    "ShadowKing",
+    "ZombieScarletWitch",
+    "GambitHorseman",
+    "WhiteQueen",
+    "MotherAskani",
+    "MoonGirl"
+   ]
+  },
+  {
+   "id": "dc-648050-12",
+   "name": "카터 서퍼",
+   "source": "dc-648050",
+   "cards": [
+    "SpiderManBrandNewDay",
+    "StormHorseman",
+    "Brood",
+    "CaptainCarter",
+    "SilverSurfer",
+    "Venus",
+    "Prodigy",
+    "PsylockeFracturedFrontier",
+    "ShadowKing",
+    "LunaSnow",
+    "Sera",
+    "Blink"
+   ]
+  },
+  {
+   "id": "dc-648050-13",
+   "name": "저거노트 탕노스",
+   "source": "dc-648050",
+   "cards": [
+    "NicoMinoru",
+    "SpiderManBrandNewDay",
+    "KingEitri",
+    "Surge",
+    "IronPatriot",
+    "ShadowlandsDaredevil",
+    "Cable",
+    "JaneFosterFracturedFrontier",
+    "Kraglin",
+    "Juggernaut",
+    "ThanosFracturedFrontier",
+    "WilsonFisk"
+   ]
+  },
+  {
+   "id": "dc-648050-14",
+   "name": "망치 히트 멍키 탕노스",
+   "source": "dc-648050",
+   "cards": [
+    "Wasp",
+    "Iceman",
+    "NicoMinoru",
+    "KingEitri",
+    "HydraBob",
+    "AdamWarlock",
+    "Surge",
+    "HitMonkey",
+    "Thor",
+    "BetaRayBill",
+    "ThanosFracturedFrontier",
+    "JaneFoster"
+   ]
+  },
+  {
+   "id": "dc-648050-15",
+   "name": "웡 쇼우 라오 탕노스",
+   "source": "dc-648050",
+   "cards": [
+    "MajesticWingbeat",
+    "KittyPryde",
+    "Agony",
+    "NicoMinoru",
+    "SpiderManBrandNewDay",
+    "AdamWarlock",
+    "Surge",
+    "JaneFosterFracturedFrontier",
+    "LunaSnow",
+    "Wong",
+    "ShouLao",
+    "ThanosFracturedFrontier"
+   ]
+  },
+  {
+   "id": "dc-648050-16",
+   "name": "스타브랜드 몬스트로 탕노스",
+   "source": "dc-648050",
+   "cards": [
+    "KingEitri",
+    "Martyr",
+    "TechnoOrganicVirus",
+    "Tarantula",
+    "ShadowlandsDaredevil",
+    "Lizard",
+    "Cosmo",
+    "Starbrand",
+    "ThanosFracturedFrontier",
+    "WilsonFisk",
+    "Skaar",
+    "MonstroOctopus"
+   ]
+  },
+  {
+   "id": "dc-648050-17",
+   "name": "블링크 저거노트 탕노스",
+   "source": "dc-648050",
+   "cards": [
+    "Quicksilver",
+    "GrandMaster",
+    "Starhawk",
+    "Cable",
+    "Domino",
+    "Venus",
+    "JaneFosterFracturedFrontier",
+    "Crystal",
+    "Juggernaut",
+    "KarenPage",
+    "Blink",
+    "ThanosFracturedFrontier"
+   ]
+  },
+  {
+   "id": "dc-648050-18",
+   "name": "픽시 웡 탕노스",
+   "source": "dc-648050",
+   "cards": [
+    "Wasp",
+    "NicoMinoru",
+    "SpiderManBrandNewDay",
+    "AdamWarlock",
+    "Pixie",
+    "MobiusMMobius",
+    "JaneFosterFracturedFrontier",
+    "PsylockeFracturedFrontier",
+    "Wong",
+    "CosmicGhostRider",
+    "ThanosFracturedFrontier",
+    "FinFangFoom"
+   ]
+  },
+  {
+   "id": "dc-648050-19",
+   "name": "인피니티 울트론 위칸 탕노스",
+   "source": "dc-648050",
+   "cards": [
+    "Quicksilver",
+    "Domino",
+    "Venus",
+    "JaneFosterFracturedFrontier",
+    "PsylockeFracturedFrontier",
+    "KarenPage",
+    "Wiccan",
+    "CosmicGhostRider",
+    "InfinityUltron",
+    "ThanosFracturedFrontier",
+    "Alioth",
+    "GalactusFirstSteps"
+   ]
+  },
+  {
+   "id": "dc-648050-20",
+   "name": "스타더스트 위칸 탕노스",
+   "source": "dc-648050",
+   "cards": [
+    "Quicksilver",
+    "Domino",
+    "Speed",
+    "JaneFosterFracturedFrontier",
+    "PsylockeFracturedFrontier",
+    "Copycat",
+    "Stardust",
+    "Wiccan",
+    "CosmicGhostRider",
+    "ThanosFracturedFrontier",
+    "WilsonFisk",
+    "GalactusFirstSteps"
+   ]
+  },
+  {
+   "id": "dc-648050-21",
+   "name": "쌍노스 록조 오로라",
+   "source": "dc-648050",
+   "cards": [
+    "KingEitri",
+    "ZombieMisterFantastic",
+    "Lockjaw",
+    "SamWilson",
+    "PsylockeFracturedFrontier",
+    "EnSabahNur",
+    "Wiccan",
+    "TheThingFirstSteps",
+    "ThanosFracturedFrontier",
+    "Aurora",
+    "Mockingbird",
+    "Thanos"
+   ]
+  },
+  {
+   "id": "dc-648050-22",
+   "name": "쌍노스 오로라 블루 마블",
+   "source": "dc-648050",
+   "cards": [
+    "SpiderHam",
+    "HydraBob",
+    "ZombieMisterFantastic",
+    "Herbie",
+    "MarvelBoy",
+    "DraxAvatarOfLife",
+    "PsylockeFracturedFrontier",
+    "BlueMarvel",
+    "ThanosFracturedFrontier",
+    "Aurora",
+    "Mockingbird",
+    "Thanos"
+   ]
+  },
+  {
+   "id": "dc-648050-23",
+   "name": "히트 멍키 바운스 탕노스",
+   "source": "dc-648050",
+   "cards": [
+    "Hawkeye",
+    "RocketRaccoon",
+    "AmericaChavez",
+    "Iceman",
+    "NicoMinoru",
+    "Boomerang",
+    "Toxin",
+    "Falcon",
+    "HitMonkey",
+    "Beast",
+    "MoonGirl",
+    "ThanosFracturedFrontier"
+   ]
+  },
+  {
+   "id": "dc-648050-24",
+   "name": "스틱 위칸 탕노스",
+   "source": "dc-648050",
+   "cards": [
+    "Quicksilver",
+    "JuggernautHorseman",
+    "GrandMaster",
+    "Domino",
+    "Maverick",
+    "DraxAvatarOfLife",
+    "JaneFosterFracturedFrontier",
+    "PsylockeFracturedFrontier",
+    "Stick",
+    "Wiccan",
+    "IronMan",
+    "ThanosFracturedFrontier"
+   ]
+  },
+  {
+   "id": "dc-644190-1",
+   "name": "콘슈 버리기",
+   "source": "dc-644190",
+   "cards": [
+    "Khonshu",
+    "Morbius",
+    "Blade",
+    "Apocalypse",
+    "CorvusGlaive",
+    "Dracula",
+    "Gambit",
+    "Scorn",
+    "Modok",
+    "LadySif",
+    "ProximaMidnight",
+    "WeaponH"
+   ]
+  },
+  {
+   "id": "dc-644190-2",
+   "name": "슈자 버리기",
+   "source": "dc-644190",
+   "cards": [
+    "MoonGirl",
+    "Supergiant",
+    "Modok",
+    "Morbius",
+    "Marrow",
+    "Wolverine",
+    "Miek",
+    "ProximaMidnight",
+    "TheCollector",
+    "Daken",
+    "Scorn",
+    "Blink"
+   ]
+  },
+  {
+   "id": "dc-644190-3",
+   "name": "다켄 버리기",
+   "source": "dc-644190",
+   "cards": [
+    "ColleenWing",
+    "Modok",
+    "Bullseye",
+    "Morbius",
+    "Swarm",
+    "Blade",
+    "TheCollector",
+    "Scorn",
+    "Daken",
+    "Miek",
+    "GrandMaster",
+    "Frigga"
+   ]
+  },
+  {
+   "id": "dc-644190-4",
+   "name": "좀비 버리기",
+   "source": "dc-644190",
+   "cards": [
+    "ZombiePowerMan",
+    "ColonelAmerica",
+    "Scorn",
+    "Morbius",
+    "Khonshu",
+    "Apocalypse",
+    "ProximaMidnight",
+    "Blade",
+    "Modok",
+    "CorvusGlaive",
+    "Swarm",
+    "WeaponH"
+   ]
+  },
+  {
+   "id": "dc-644190-5",
+   "name": "보급형 버리기",
+   "source": "dc-644190",
+   "cards": [
+    "Morbius",
+    "Apocalypse",
+    "Blade",
+    "Dracula",
+    "Modok",
+    "LadySif",
+    "Khonshu",
+    "Gambit",
+    "CorvusGlaive",
+    "ColleenWing",
+    "Swarm",
+    "MoonKnight"
+   ]
+  },
+  {
+   "id": "dc-634649-1",
+   "name": "버리기 세레브로",
+   "source": "dc-634649",
+   "cards": [
+    "Mystique",
+    "Cerebro",
+    "KateBishop",
+    "BlackSwan",
+    "Bast",
+    "Chameleon",
+    "Blade",
+    "Swarm",
+    "MoonKnight",
+    "Cosmo",
+    "LukeCage",
+    "Daredevil"
    ]
   }
  ]
