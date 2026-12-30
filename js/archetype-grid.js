@@ -13,7 +13,7 @@ export function archetypeGrid(shelves,row,opened='',onOpen=()=>{}){
     if(at>=0){const art=el('span','kind-art');art.style.setProperty('--at',at);art.setAttribute('aria-hidden','true');tile.append(art);}else tile.classList.add('is-wide');
     // The one name too long for a narrow tile may break here.
     const [head,tail]=shelf.title.split('에볼루');name.append(head);if(tail){name.classList.add('is-long');name.append('에볼루',el('wbr'),tail);}
-    tile.append(el('span','kind-count',shelf.decks.length+'개'));tile.setAttribute('aria-label',shelf.title+' 덱 '+shelf.decks.length+'개');
+    tile.append(el('span','kind-count',shelf.decks.length+'개'));tile.setAttribute('aria-label',shelf.title.replace(/ 덱$/,'')+' 덱 '+shelf.decks.length+'개');
     tile.addEventListener('click',()=>show(tile.getAttribute('aria-expanded')==='true'?-1:i,true));return tile;
   });
   function show(index,tapped){
@@ -24,7 +24,7 @@ export function archetypeGrid(shelves,row,opened='',onOpen=()=>{}){
     if(!shelf){panel.remove();return;}
     const list=el('ul','my-decks-list'),close=el('button','kind-close',shelf.title+' 접기');close.type='button';
     list.append(...shelf.decks.map(row));close.addEventListener('click',()=>{show(-1);tiles[index].focus({preventScroll:true});tiles[index].scrollIntoView({block:'center'});});
-    panel.replaceChildren(el('h3','',shelf.title+' 덱 '+shelf.decks.length+'개'),list,close);
+    panel.replaceChildren(el('h3','',shelf.title.replace(/ 덱$/,'')+' 덱 '+shelf.decks.length+'개'),list,close);
     tiles[rowEnd(index,tiles.length)].after(panel);
     if(tapped){scrollBy({top:tiles[index].getBoundingClientRect().top-top,behavior:'instant'});reveal(panel);}
   }
