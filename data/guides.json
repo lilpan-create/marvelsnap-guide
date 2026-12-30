@@ -1609,6 +1609,368 @@
         "프로페서 X",
         "교수"
       ]
+    },
+    {
+      "id": "dc-629976",
+      "title": "❓뉴비) 노베 입문 가이드",
+      "description": "보상으로 카드 모으기와 기본 용어",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629976",
+      "categories": [
+        "beginner"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-01-27T00:50:36+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-01-27 작성. 보상과 상품는 작성 당시 기준.",
+      "display": {
+        "title": "돈을 덜 쓰는 뉴비 입문 가이드",
+        "description": "일일 임무, 얼라이언스, 이벤트 보상을 꾸준히 받아 카드를 모으는 방법과 자주 쓰는 용어, 효과가 처리되는 순서를 설명하는 입문 글.",
+        "context": "2026.01.27 게시 · 작성 당시 기준",
+        "preview": "보상으로 카드 모으기와 기본 용어"
+      },
+      "aliases": [
+        "노베",
+        "무과금 입문",
+        "효과 순서"
+      ]
+    },
+    {
+      "id": "dc-630869",
+      "title": "뉴비) 냅계명 10선",
+      "description": "챙길 것과 피할 것 10가지",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=630869",
+      "categories": [
+        "beginner"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-02-03T17:57:32+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-02-03 작성. 보상과 상품는 작성 당시 기준.",
+      "display": {
+        "title": "뉴비가 지킬 10가지",
+        "description": "리딤코드, 골드 번들, 카드 업그레이드, 팩을 여는 순서처럼 뉴비가 챙길 것과 피할 것을 열 가지로 정리한 체크리스트.",
+        "context": "2026.02.03 게시 · 작성 당시 기준",
+        "preview": "챙길 것과 피할 것 10가지"
+      },
+      "aliases": [
+        "냅계명",
+        "뉴비 체크리스트"
+      ]
+    },
+    {
+      "id": "dc-634175",
+      "title": "❓뉴비) 5풀 한 장 덱 정리 (1~3풀) (수정완, 두장덱 추가)",
+      "description": "1~3풀에 5풀을 한두 장 더한 덱",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=634175",
+      "categories": [
+        "strategy"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-03-11T00:22:20+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-03-11 작성. 카드 수치와 메타 평가는 작성 당시 기준.",
+      "display": {
+        "title": "5풀 한두 장으로 짜는 덱",
+        "description": "1~3풀 카드에 5풀 카드를 한 장이나 두 장만 더해 만드는 덱을 정리한 글. 아리솀, 나이트메어, 스크림, 바스티온 등을 다룬다.",
+        "context": "2026.03.11 게시 · 작성 당시 기준",
+        "preview": "1~3풀에 5풀을 한두 장 더한 덱"
+      },
+      "aliases": [
+        "5풀 한장",
+        "뉴비 덱",
+        "저풀"
+      ]
+    },
+    {
+      "id": "dc-632735",
+      "title": "❓뉴비) 이벤트와 가성비 카드 (1)",
+      "description": "이벤트 보상 구조와 모을 카드",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=632735",
+      "categories": [
+        "economy"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-02-22T05:51:48+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-02-22 작성. 보상과 재화 가격는 작성 당시 기준.",
+      "display": {
+        "title": "이벤트와 가성비 카드 (1편)",
+        "description": "이벤트 모드의 입장 재화와 보상 구조, 생텀 결전과 그랜드 아레나의 특징을 보고 어떤 카드를 모을지 설명하는 글.",
+        "context": "2026.02.22 게시 · 작성 당시 기준",
+        "preview": "이벤트 보상 구조와 모을 카드"
+      },
+      "aliases": [
+        "가성비",
+        "이벤트 카드"
+      ]
+    },
+    {
+      "id": "dc-632781",
+      "title": "❓뉴비) 이벤트와 가성비 카드 (2)",
+      "description": "적은 카드로 짜는 덱과 범용 카드",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=632781",
+      "categories": [
+        "economy"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-02-22T22:37:45+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-02-22 작성. 보상과 재화 가격는 작성 당시 기준.",
+      "display": {
+        "title": "이벤트와 가성비 카드 (2편)",
+        "description": "덱의 종류를 나누고, 한두 장으로 완성되는 덱과 여러 덱에 두루 넣을 수 있는 가성비 카드를 소개하는 글.",
+        "context": "2026.02.22 게시 · 작성 당시 기준",
+        "preview": "적은 카드로 짜는 덱과 범용 카드"
+      },
+      "aliases": [
+        "가성비",
+        "범용 카드"
+      ]
+    },
+    {
+      "id": "dc-631969",
+      "title": "늅) 아레나 덱 기본정보 (약 스압)",
+      "description": "챔피언별 덱 구성과 카드 배치",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=631969",
+      "categories": [
+        "modes"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-02-13T04:17:07+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-02-13 작성. 금지 카드와 덱 평가는 작성 당시 기준.",
+      "display": {
+        "title": "그랜드 아레나 덱 기본 정보",
+        "description": "챔피언별 덱의 카드 구성과 대응법을 정리하고, 스킬과 파괴 카드를 어느 구역에 놓을지 설명하는 글.",
+        "context": "2026.02.13 게시 · 작성 당시 기준",
+        "preview": "챔피언별 덱 구성과 카드 배치"
+      },
+      "aliases": [
+        "아레나",
+        "챔피언"
+      ]
+    },
+    {
+      "id": "dc-664886",
+      "title": "9000점 → 9300점 빅덱 / 메타에 관한 짧은 소견",
+      "description": "9300점 빅덱의 콤보 순서",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=664886",
+      "categories": [
+        "archetype"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-12-16T22:46:25+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-12-16 작성. 카드 수치와 메타 평가는 작성 당시 기준.",
+      "display": {
+        "title": "빅덱 운영과 메타 소견",
+        "description": "상위권 빅덱의 카드 몇 장을 바꿔 9300점까지 올린 기록. 주요 콤보 순서와 빅덱, 버프덱, 콤보덱의 유불리를 함께 적었다.",
+        "context": "2026.12.16 게시 · 이한겨울",
+        "preview": "9300점 빅덱의 콤보 순서"
+      },
+      "aliases": [
+        "빅덱",
+        "짐 해먼드",
+        "오딘"
+      ]
+    },
+    {
+      "id": "dc-663911",
+      "title": "8700점 → 9000점 데스 FF덱 + 지금 메타에 관한 고찰",
+      "description": "9000점 데스FF덱과 스타더스트 메타",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=663911",
+      "categories": [
+        "archetype"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-12-07T11:39:50+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-12-07 작성. 카드 수치와 메타 평가는 작성 당시 기준.",
+      "display": {
+        "title": "데스FF덱과 메타 고찰",
+        "description": "데스FF덱으로 9000점에 오른 과정과 카드를 바꾼 이유를 설명하고, 당시 메타에서 스타더스트가 갖는 영향을 살펴보는 글. 덱 코드도 있다.",
+        "context": "2026.12.07 게시 · 이한겨울",
+        "preview": "9000점 데스FF덱과 스타더스트 메타"
+      },
+      "aliases": [
+        "데스FF",
+        "Death Fractured Frontier"
+      ]
+    },
+    {
+      "id": "dc-662752",
+      "title": "정복전 17연승 + 인피테두리 2개 딴 덱 (수정함)",
+      "description": "상대 덱별 대응법과 덱 코드",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=662752",
+      "categories": [
+        "strategy"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-11-30T15:35:29+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-11-30 작성. 카드 수치와 메타 평가는 작성 당시 기준.",
+      "display": {
+        "title": "정복전 17연승 덱",
+        "description": "정복전에서 17연승한 덱을 덱 코드와 함께 소개하고, 상대 덱마다 어떻게 대응하는지 정리한 글.",
+        "context": "2026.11.30 게시 · 이한겨울",
+        "preview": "상대 덱별 대응법과 덱 코드"
+      },
+      "aliases": [
+        "정복전",
+        "마더 아스카니",
+        "인피 테두리"
+      ]
+    },
+    {
+      "id": "dc-661956",
+      "title": "9300점 강화된 아서 펜드래건 덱",
+      "description": "데인저와 림보 대응 중심 운영",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=661956",
+      "categories": [
+        "archetype"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-11-25T10:27:26+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-11-25 작성. 카드 수치와 메타 평가는 작성 당시 기준.",
+      "display": {
+        "title": "아서 펜드래곤 덱 (9300점)",
+        "description": "9000점대 아서 펜드래곤 덱을 손봐 9300점까지 올린 기록. 데인저로 핵심 카드를 끊는 방법과 림보를 없애는 운영을 다룬다.",
+        "context": "2026.11.25 게시 · 이한겨울",
+        "preview": "데인저와 림보 대응 중심 운영"
+      },
+      "aliases": [
+        "아서 펜드래곤",
+        "아서 펜드래건",
+        "아서",
+        "데인저"
+      ]
+    },
+    {
+      "id": "dc-659943",
+      "title": "2026 골든건틀렛 월드 챔피언십 우승덱",
+      "description": "월드 챔피언십 우승 덱 이미지",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=659943",
+      "categories": [
+        "strategy"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-11-08T14:06:44+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-11-08 작성. 카드 수치와 메타 평가는 작성 당시 기준.",
+      "display": {
+        "title": "골든 건틀렛 2026 우승 덱",
+        "description": "2026 골든 건틀렛 월드 챔피언십에서 우승한 덱을 이미지로 올린 글. 카드별 설명은 없다.",
+        "context": "2026.11.08 게시 · 이한겨울",
+        "preview": "월드 챔피언십 우승 덱 이미지"
+      },
+      "aliases": [
+        "골든건틀렛",
+        "건틀릿",
+        "대회 덱",
+        "우승덱"
+      ]
+    },
+    {
+      "id": "dc-658721",
+      "title": "9200점 좀비 모건 피닉스 덱 (수정함)",
+      "description": "좀비를 깔고 키우는 모건 르 페이 덱",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=658721",
+      "categories": [
+        "archetype"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-10-27T15:13:21+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-10-27 작성. 카드 수치와 메타 평가는 작성 당시 기준.",
+      "display": {
+        "title": "좀비 모건 피닉스 덱 (9200점)",
+        "description": "좀비를 여러 장 깔고 파괴와 재생성을 되풀이하는 모건 르 페이 덱을 소개하고, 톡신 대신 아이스맨을 넣은 수정판을 설명하는 글.",
+        "context": "2026.10.27 게시 · 이한겨울",
+        "preview": "좀비를 깔고 키우는 모건 르 페이 덱"
+      },
+      "aliases": [
+        "모건 르 페이",
+        "좀비",
+        "피닉스"
+      ]
+    },
+    {
+      "id": "dc-657797",
+      "title": "9000점 인비저블 우먼 테크 덱",
+      "description": "라이노와 막시무스를 넣은 테크 구성",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=657797",
+      "categories": [
+        "archetype"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-10-18T15:38:22+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-10-18 작성. 카드 수치와 메타 평가는 작성 당시 기준.",
+      "display": {
+        "title": "인비저블 우먼 테크 덱 (9000점)",
+        "description": "스타더스트와 탕노스를 상대하려고 인비저블 우먼 덱을 여러 번 고친 과정과, 라이노와 막시무스를 넣은 최종 구성을 설명하는 글.",
+        "context": "2026.10.18 게시 · 이한겨울",
+        "preview": "라이노와 막시무스를 넣은 테크 구성"
+      },
+      "aliases": [
+        "인비저블 우먼",
+        "인비저블우먼",
+        "라이노",
+        "막시무스"
+      ]
     }
   ],
   "placements": [
@@ -1655,6 +2017,20 @@
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644250"
     },
     {
+      "id": "dc-629976",
+      "category": "beginner",
+      "title": "❓뉴비) 노베 입문 가이드",
+      "description": "보상으로 카드 모으기와 기본 용어",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629976"
+    },
+    {
+      "id": "dc-630869",
+      "category": "beginner",
+      "title": "뉴비) 냅계명 10선",
+      "description": "챙길 것과 피할 것 10가지",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=630869"
+    },
+    {
       "id": "dc-664671",
       "category": "economy",
       "title": "획득 티어표 정리 ~2티어",
@@ -1695,6 +2071,20 @@
       "title": "시즌패스 경험치 파밍 미세 팁",
       "description": "경험치 획득 조건과 파밍 팁 (2026년 6월)",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644309"
+    },
+    {
+      "id": "dc-632735",
+      "category": "economy",
+      "title": "❓뉴비) 이벤트와 가성비 카드 (1)",
+      "description": "이벤트 보상 구조와 모을 카드",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=632735"
+    },
+    {
+      "id": "dc-632781",
+      "category": "economy",
+      "title": "❓뉴비) 이벤트와 가성비 카드 (2)",
+      "description": "적은 카드로 짜는 덱과 범용 카드",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=632781"
     },
     {
       "id": "dc-630865",
@@ -1767,11 +2157,46 @@
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667230"
     },
     {
+      "id": "dc-634175",
+      "category": "strategy",
+      "title": "❓뉴비) 5풀 한 장 덱 정리 (1~3풀) (수정완, 두장덱 추가)",
+      "description": "1~3풀에 5풀을 한두 장 더한 덱",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=634175"
+    },
+    {
+      "id": "dc-662752",
+      "category": "strategy",
+      "title": "정복전 17연승 + 인피테두리 2개 딴 덱 (수정함)",
+      "description": "상대 덱별 대응법과 덱 코드",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=662752"
+    },
+    {
+      "id": "dc-659943",
+      "category": "strategy",
+      "title": "2026 골든건틀렛 월드 챔피언십 우승덱",
+      "description": "월드 챔피언십 우승 덱 이미지",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=659943"
+    },
+    {
       "id": "dc-666997",
       "category": "archetype",
       "title": "메타덱을 알아보자 - 둠둠",
       "description": "두 가지 구성과 대체 카드",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=666997"
+    },
+    {
+      "id": "dc-664886",
+      "category": "archetype",
+      "title": "9000점 → 9300점 빅덱 / 메타에 관한 짧은 소견",
+      "description": "9300점 빅덱의 콤보 순서",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=664886"
+    },
+    {
+      "id": "dc-663911",
+      "category": "archetype",
+      "title": "8700점 → 9000점 데스 FF덱 + 지금 메타에 관한 고찰",
+      "description": "9000점 데스FF덱과 스타더스트 메타",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=663911"
     },
     {
       "id": "dc-663656",
@@ -1816,11 +2241,32 @@
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=662145"
     },
     {
+      "id": "dc-661956",
+      "category": "archetype",
+      "title": "9300점 강화된 아서 펜드래건 덱",
+      "description": "데인저와 림보 대응 중심 운영",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=661956"
+    },
+    {
       "id": "dc-660724",
       "category": "archetype",
       "title": "수정) 6등) 자작덱 4가지 버전 / 자세한 설명(난이도 하)",
       "description": "네 가지 버전과 스톤 사용법",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=660724"
+    },
+    {
+      "id": "dc-658721",
+      "category": "archetype",
+      "title": "9200점 좀비 모건 피닉스 덱 (수정함)",
+      "description": "좀비를 깔고 키우는 모건 르 페이 덱",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=658721"
+    },
+    {
+      "id": "dc-657797",
+      "category": "archetype",
+      "title": "9000점 인비저블 우먼 테크 덱",
+      "description": "라이노와 막시무스를 넣은 테크 구성",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=657797"
     },
     {
       "id": "dc-657393",
@@ -2010,6 +2456,13 @@
       "title": "그랜드 아레나",
       "description": "챔피언 선택·스킬·덱 구성",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=643101"
+    },
+    {
+      "id": "dc-631969",
+      "category": "modes",
+      "title": "늅) 아레나 덱 기본정보 (약 스압)",
+      "description": "챔피언별 덱 구성과 카드 배치",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=631969"
     },
     {
       "id": "dc-640883",
