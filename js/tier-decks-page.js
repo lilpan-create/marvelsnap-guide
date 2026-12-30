@@ -1,19 +1,32 @@
-// The newest tier list with every deck's twelve cards on the page itself.
+// Every week's tier list, with each deck's twelve cards on the page itself.
 import {parseCatalog} from './cards.js?v=dev';
 import {deckRow} from './deck-row.js?v=dev';
-import {parseDeckLists,tierDecks} from './collection.js?v=dev';
+import {parseDeckLists,tierDecks,weekTiers} from './collection.js?v=dev';
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node;};
 const day=v=>Number(v.slice(5,7))+'월 '+Number(v.slice(8))+'일';
-try{
-  const [a,b]=await Promise.all(['cards','deck-lists'].map(n=>fetch('./data/'+n+'.json?v=dev')));
-  if(!a.ok||!b.ok)throw Error();
-  const {cards}=parseCatalog(await a.json(),{published:true}),{week,tiers}=tierDecks(parseDeckLists(await b.json(),cards));
-  if(!week)throw Error();
-  const all=tiers.flatMap(t=>t.decks),spare=all.filter(d=>d.tier.alternateOf).length,total=all.length-spare;
+const get=name=>fetch('./data/'+name+'.json?v=dev').then(r=>{if(!r.ok)throw Error();return r.json();});
+let cards=[];
+function show(week,tiers,url,newest){
+  const all=tiers.flatMap(t=>t.decks),spare=all.filter(d=>d.tier?.alternateOf).length,total=all.length-spare;
   $('tier-decks-note').textContent=day(week)+' 티어표 '+total+'개'+(spare?'와 대체 덱 '+spare+'개':'')+'입니다. 덱을 누르면 카드 12장이 펼쳐집니다.';
   $('tier-decks').replaceChildren(...tiers.map(({rank,decks})=>{
-    const part=el('section','tier-part'),title=el('h3','','티어 '+rank+' '),list=el('ul','tier-list');
-    title.append(el('span','weekly-count',decks.length+'개'));list.append(...decks.map(d=>deckRow(d,cards,rank===1)));part.append(title,list);return part;
+    const part=el('section','tier-part'),title=el('h3','',rank?'티어 '+rank+' ':'주목할 덱 '),list=el('ul','tier-list');
+    title.append(el('span','weekly-count',decks.length+'개'));list.append(...decks.map(d=>deckRow(d,cards,newest&&rank===1)));part.append(title,list);return part;
   }));
+  const source=$('tier-source');source.hidden=!url;
+  if(url){const a=el('a','','Marvel Snap Zone ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';source.replaceChildren('티어 기준: ',a,' · 덱 정리: lilpan');}
+}
+try{
+  // The page still opens on the newest list when the past weeks fail to load.
+  const [a,b,past]=await Promise.all([get('cards'),get('deck-lists'),get('tier-weeks').catch(()=>({weeks:[]}))]);
+  cards=parseCatalog(a,{published:true}).cards;
+  const decks=parseDeckLists(b,cards),{week,tiers}=tierDecks(decks);
+  if(!week)throw Error();
+  const weeks=[...past.weeks].sort((x,y)=>y.week.localeCompare(x.week)),pick=$('tier-week');
+  const open=value=>{const entry=weeks.find(w=>w.week===value);show(value,value===week?tiers:weekTiers(entry,decks),entry?.url,value===week);};
+  if(!weeks.some(w=>w.week===week))weeks.unshift({week,decks:[]});
+  pick.replaceChildren(...weeks.map(w=>{const o=el('option','',day(w.week)+(w.week===week?' (최신)':''));o.value=w.week;return o;}));
+  pick.value=week;pick.addEventListener('change',()=>open(pick.value));$('tier-controls').hidden=weeks.length<2;
+  open(week);
 }catch{$('tier-decks-note').textContent='티어 덱을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.';}

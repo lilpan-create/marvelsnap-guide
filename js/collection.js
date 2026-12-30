@@ -33,6 +33,13 @@ export function tierDecks(decks){
   const week=latestWeek(decks),now=decks.filter(d=>week&&d.tier?.week===week);
   return {week,tiers:[...new Set(now.map(d=>d.tier.rank))].sort((a,b)=>a-b).map(rank=>({rank,decks:now.filter(d=>d.tier.rank===rank)}))};
 }
+// Past weeks keep only a name, a rank and twelve cards. A deck registered with
+// the same cards lends its archetype and description.
+export function weekTiers(entry,decks=[]){
+  const key=list=>[...list].sort().join(),known=new Map(decks.map(d=>[key(d.cards),d]));
+  const rows=entry.decks.map(d=>{const same=known.get(key(d.cards));return {name:d.name,rank:d.rank,cards:d.cards,archetype:same?.archetype??'',summary:same?.summary??''};});
+  return [...new Set(rows.map(d=>d.rank))].sort((a,b)=>(a||9)-(b||9)).map(rank=>({rank,decks:rows.filter(d=>d.rank===rank)}));
+}
 export function deckShelves(decks,archetypes=[]){
   const week=latestWeek(decks),rank=d=>d.tier?.week===week?d.tier.rank:9;
   const latest=list=>[...list].sort((a,b)=>rank(a)-rank(b)||b.source.date.localeCompare(a.source.date));
