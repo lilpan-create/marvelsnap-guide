@@ -29,7 +29,8 @@ let boundaryTimer = null;
 let categoryNames;
 let guides;
 let placementsByGuide;
-const foldState = createFoldState();
+// Guide categories start closed, so the whole list fits on one screen.
+const foldState = createFoldState(key => key.startsWith('category:'));
 const sectionFolds = new Map();
 const descriptionControllers = new WeakMap();
 let descriptionSerial = 0;
@@ -312,6 +313,7 @@ function categoryGroup(category, items) {
   body.append(...items.map(card));
   group.append(head, body);
   bindFold(button, body, foldState, 'category:' + category.id, category.name + ' 공략');
+  head.addEventListener('click', event => { if (!button.contains(event.target)) button.click(); });
   return group;
 }
 
@@ -704,7 +706,7 @@ function renderUrgent(now=Date.now()) {
   }
   byId('home-urgent-content').replaceChildren(list.children.length?list:make('p','확인된 진행 중 일정이 없습니다.'));
 }
-// The answer to "what is on now" comes before the month grid.
+// "What is on now" follows the calendar and the chosen day.
 function renderSeasonToday(now=Date.now()) {
   const box=byId('season-today');
   if(!box||!seasonData)return;
@@ -803,7 +805,7 @@ function showSeason(source) {
   const today=make('section','','season-today');
   today.id='season-today';
   today.setAttribute('aria-label','오늘 일정');
-  target.append(today,seasonCalendar(sorted, data.verifiedAt, data.mainEventIds??[]));
+  target.append(seasonCalendar(sorted, data.verifiedAt, data.mainEventIds??[]),today);
   renderSeasonToday();
   if (cards.children.length) target.append(withTitleIcon(make('h3', '시즌 패스 및 신규 카드', 'schedule-subheading'),'cards'), cards);
   const lastDate = item => calendarRange(item)[1];
