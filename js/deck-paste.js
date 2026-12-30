@@ -6,12 +6,11 @@ export function resolvePaste(value,cards){
   if(/^[A-Za-z0-9+/=\s]+$/.test(text))text=text.replace(/\s/g,'');
   const result=parseDeckCode(text,cards);
   const share=/#deck=([\w.-]+)/.exec(text)?.[1].split('.');
-  // A deliberately shared unfinished deck is still allowed, but a game code
-  // must resolve to exactly twelve unique cards. Never commit a partial decode.
+  // A deliberately shared unfinished deck needs no warning. Keep all known
+  // cards from incomplete game codes without guessing unresolved IDs.
   const sharedExactly=share?.length===result.ids.length&&share.every((id,i)=>id.toLowerCase()===result.ids[i].toLowerCase());
   if(result.missing||result.ids.length!==DECK_SIZE&&!sharedExactly){
-    const unresolved=result.missing?' · 미인식/중복/초과 '+result.missing+'장':'';
-    throw Error('덱 코드가 완전하지 않습니다. '+result.ids.length+'/'+DECK_SIZE+'장 확인'+unresolved+'. 기존 덱은 변경하지 않았습니다. 원본 코드를 다시 복사해 주세요.');
+    return {...result,warning:'신규카드/코드 길이 문제로 온전히 불러오지 못했습니다.'};
   }
   return result;
 }
@@ -23,7 +22,7 @@ export function setupPaste(getCards,use){
   const show=open=>{box.hidden=!open;button.setAttribute('aria-expanded',String(open));};
   const say=text=>{error.textContent=text;error.hidden=!text;};
   const load=text=>{
-    try{const found=resolvePaste(text,getCards());field.value='';show(false);say('');use(found);return true;}
+    try{const found=resolvePaste(text,getCards());field.value='';show(false);say('');use(found);say(found.warning||'');if(found.warning&&$('deck-panel'))error.scrollIntoView({block:'center'});return true;}
     catch(err){say(err.message);return false;}
   };
   button.addEventListener('click',async()=>{

@@ -112,13 +112,15 @@ test('a game export whose line breaks were copied as \\n text still opens',()=>{
   assert.deepEqual(new Set(parseDeckCode('# (1) A\\n#\\n'+deckCode(ids)+'\\n#\\n# 붙여넣으세요.',all).ids),new Set(ids));
 });
 
-// Regression tests for lossless deck paste (operator report 2026-12-30).
+// Regression tests for partial deck paste and warning (operator report 2026-12-30).
 {
 // Operator-reported 1228 deck, exact source code, not a generated round trip.
 const reported='WmI0LFNyZzUsQ3B0bkJydG5FLE1yRm50c3RjRnJzdFN0cHMxNSxTaG5nQ2g4LEFydGhyUG5kcmduRixNdGhyQXNrbkMsTmdzbmNUbmdXcmhkMTcsV2x2cm5IcnNtbjExLExuY2x0OCxMZ242LFNyUHJjQmxja0tuZ2h0MTM=';
 const twelve=['Zabu','Surge','CaptainBritain','MrFantasticFirstSteps','ShangChi','ArthurPendragon','MotherAskani','NegasonicTeenageWarhead','WolverineHorseman','Lancelot','Legion','SirPercyBlackKnight'];
 const expected={ids:twelve,missing:0};
 const broken=atob(reported).replace('CptnBrtnE','CptnBrtnF');
+const warning='신규카드/코드 길이 문제로 온전히 불러오지 못했습니다.';
+const eleven=twelve.filter(id=>id!=='CaptainBritain');
 test('operator-reported source code including Captain Britain resolves all twelve',()=>{
   assert.deepEqual(resolvePaste(reported,cards),expected);
   assert.deepEqual(resolvePaste(longDeckCode(twelve,'4코 굿스터프'),cards),expected);
@@ -130,15 +132,19 @@ test('wrapped and invisible clipboard characters do not lose a card',()=>{
   assert.deepEqual(resolvePaste(reported.slice(0,24)+'\u200B'+reported.slice(24),cards),expected);
   assert.deepEqual(resolvePaste(reported.slice(0,24)+'\\n'+reported.slice(24),cards),expected);
 });
-test('reject unknown, short, duplicated and oversized game codes instead of loading a partial deck',()=>{
-  for(const raw of [broken,atob(reported).split(',').slice(1).join(','),atob(reported).replace('CptnBrtnE','Srg5'),atob(reported)+',AntMn6'])assert.throws(()=>resolvePaste(btoa(raw),cards),/기존 덱은 변경하지 않았습니다/);
+test('unknown, short, duplicated and oversized game codes load known cards and show a warning',()=>{
+  for(const [raw,ids,missing] of [[broken,eleven,1],[atob(reported).split(',').slice(1).join(','),twelve.slice(1),0],[atob(reported).replace('CptnBrtnE','Srg5'),eleven,1],[atob(reported)+',AntMn6',twelve,1]]){
+    assert.deepEqual(resolvePaste(btoa(raw),cards),{ids,missing,warning});
+  }
   const unknownLong=btoa(JSON.stringify({Cards:twelve.map(CardDefId=>({CardDefId:CardDefId==='CaptainBritain'?'NoSuchCard':CardDefId}))}));
-  assert.throws(()=>resolvePaste(unknownLong,cards),/11\/12장 확인/);
+  assert.deepEqual(resolvePaste(unknownLong,cards),{ids:eleven,missing:1,warning});
+  assert.throws(()=>resolvePaste('???',cards),/덱 코드를 읽지 못했습니다/);
+  assert.throws(()=>resolvePaste(btoa('NoSuchCard'),cards),/덱 코드를 읽지 못했습니다/);
 });
-test('valid unfinished share links stay supported, damaged links do not',()=>{
+test('valid unfinished share links stay supported, damaged links warn',()=>{
   const partial=twelve.slice(0,5);
   assert.deepEqual(resolvePaste(deckHash(partial),cards),{ids:partial,missing:0});
-  assert.throws(()=>resolvePaste(deckHash([...partial,'NoSuchCard']),cards),/기존 덱은 변경하지 않았습니다/);
+  assert.deepEqual(resolvePaste(deckHash([...partial,'NoSuchCard']),cards),{ids:partial,missing:1,warning});
   assert.deepEqual(resolvePaste(deckHash(twelve),cards),expected);
 });
 test('every published card can round-trip in both valid twelve-card code formats',()=>{
@@ -148,22 +154,35 @@ test('every published card can round-trip in both valid twelve-card code formats
     for(const code of [deckCode(ids),longDeckCode(ids,'테스트')])assert.deepEqual(resolvePaste(code,cards),{ids,missing:0});
   }
 });
-test('the shared UI keeps existing deck and input when clipboard or typed code is incomplete',async()=>{
+test('the shared UI loads partial input, warns after rendering, and preserves existing deck on unreadable input',async()=>{
   const map=new Map();
-  for(const id of ['deck-paste','deck-paste-box','deck-code-input','deck-error','deck-code-load']){
-    map.set(id,{hidden:true,value:'',textContent:'',listeners:{},setAttribute(){},focus(){},addEventListener(name,fn){this.listeners[name]=fn;}});
+  for(const id of ['deck-paste','deck-paste-box','deck-code-input','deck-error','deck-code-load','deck-panel']){
+    map.set(id,{hidden:true,value:'',textContent:'',listeners:{},scrolled:false,setAttribute(){},focus(){},scrollIntoView(){this.scrolled=true;},addEventListener(name,fn){this.listeners[name]=fn;}});
   }
   let clip=btoa(broken),loaded=['AntMan'];
   const beforeDoc=Object.getOwnPropertyDescriptor(globalThis,'document'),beforeNav=Object.getOwnPropertyDescriptor(globalThis,'navigator');
   try{
     Object.defineProperty(globalThis,'document',{configurable:true,value:{getElementById:id=>map.get(id)}});
     Object.defineProperty(globalThis,'navigator',{configurable:true,value:{clipboard:{readText:async()=>clip}}});
-    setupPaste(()=>cards,r=>{loaded=r.ids;});
+    setupPaste(()=>cards,r=>{loaded=r.ids;map.get('deck-error').textContent='';map.get('deck-error').hidden=true;});
     await map.get('deck-paste').listeners.click();
-    assert.deepEqual(loaded,['AntMan']);
+    assert.deepEqual(loaded,eleven);
+    assert.equal(map.get('deck-paste-box').hidden,true);
+    assert.equal(map.get('deck-code-input').value,'');
+    assert.equal(map.get('deck-error').textContent,warning);
+    assert.equal(map.get('deck-error').hidden,false);
+    assert.equal(map.get('deck-error').scrolled,true);
+    clip='???';
+    await map.get('deck-paste').listeners.click();
+    assert.deepEqual(loaded,eleven);
     assert.equal(map.get('deck-paste-box').hidden,false);
     assert.equal(map.get('deck-code-input').value,clip);
-    assert.match(map.get('deck-error').textContent,/11\/12장 확인/);
+    assert.match(map.get('deck-error').textContent,/덱 코드를 읽지 못했습니다/);
+    map.get('deck-code-input').value=btoa(atob(reported).split(',').slice(1).join(','));
+    map.get('deck-code-load').listeners.click();
+    assert.deepEqual(loaded,twelve.slice(1));
+    assert.equal(map.get('deck-error').textContent,warning);
+    assert.equal(map.get('deck-error').hidden,false);
     map.get('deck-code-input').value=reported;
     map.get('deck-code-load').listeners.click();
     assert.deepEqual(loaded,twelve);
