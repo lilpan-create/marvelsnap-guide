@@ -1,26 +1,7 @@
 {
  "schemaVersion": 1,
  "verifiedAt": "2026-12-30",
- "archetypes": [
-  "파괴",
-  "버리기",
-  "이동",
-  "지속",
-  "출현 콤보",
-  "버프",
-  "서퍼",
-  "좀비",
-  "탕노스·타노스",
-  "손패·생성",
-  "빅덱·4코",
-  "컨트롤·방해",
-  "오로라",
-  "망치",
-  "갤럭투스",
-  "세레브로",
-  "하이 에볼루셔너리",
-  "아리솀"
- ],
+ "archetypes": ["파괴", "버리기", "이동", "지속", "출현 콤보", "버프", "서퍼", "좀비", "탕노스·타노스", "손패·생성", "빅덱·4코", "컨트롤·방해", "오로라", "망치", "갤럭투스", "세레브로", "하이 에볼루셔너리", "아리솀"],
  "sources": [
   {
    "id": "dc-664948",
@@ -703,6 +684,13 @@
    "author": "lilpan",
    "date": "2026-12-20",
    "url": "https://snap-deck-maker.longberyl1.chatgpt.site/"
+  },
+  {
+   "id": "dc-661956",
+   "title": "9300점 강화된 아서 펜드래건 덱",
+   "author": "이한겨울",
+   "date": "2026-11-25",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=661956"
   }
  ],
  "decks": [
@@ -2143,6 +2131,14 @@
    "summary": "헬리캐리어를 버려 손패를 채우고 빅토리아 핸드로 생성 카드를 강화하며 콜렉터를 키운다.",
    "source": "weekly-2026-12-20",
    "cards": ["BlackKnight", "Blade", "Swarm", "Morbius", "RedShift", "TheCollector", "VictoriaHand", "ColleenWing", "SwordMaster", "CorvusGlaive", "Helicarrier", "WeaponH"]
+  },
+  {
+   "id": "dc-661956-1",
+   "name": "아서 펜드래곤 미드레인지",
+   "archetype": "빅덱·4코",
+   "summary": "자부로 4비용 카드를 앞당기고 랜슬롯과 아서 펜드래곤, 전쟁의 기사 울버린으로 힘을 만든다.",
+   "source": "dc-661956",
+   "cards": ["Zabu", "Surge", "MrFantasticFirstSteps", "WolverineHorseman", "JubileeSilverSurfer", "ArthurPendragon", "Lancelot", "CaptainBritain", "ScarletWitch", "JeffTheBabyDolphin", "ShangChi", "IronLad"]
   }
  ]
 }
