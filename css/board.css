@@ -22,9 +22,10 @@
 @media(min-width:768px) {
   #page-home > .season-hero { grid-column:1; grid-row:1; }
   #page-home > .home-urgent { grid-column:2; grid-row:1; }
-  #page-home > .home-menu { grid-column:1 / -1; grid-row:2; }
+  #page-home > .home-webshop { grid-column:1 / -1; grid-row:2; }
+  #page-home > .home-menu { grid-column:1 / -1; grid-row:3; }
   .home-menu ul { grid-template-columns:repeat(4,minmax(0,1fr)); }
-  #page-home > .home-news { grid-column:1 / -1; grid-row:3; }
+  #page-home > .home-news { grid-column:1 / -1; grid-row:4; }
 }
 
 /* Guide list: a title, its date and a star per row until summaries are asked for. */
@@ -92,3 +93,36 @@
 #page-guides .guide-group .group-body { margin-inline-start:16px; }
 #page-guides[data-summary="hidden"] #results.grouped-results { gap:10px; }
 #page-guides .guide-group:has(.group-body:not([hidden])) { margin-bottom:10px; }
+
+
+/* Main action below the season row; one link in both themes. */
+:root .guide-shell #page-home .home-webshop {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center;
+  gap:12px; min-width:0; min-height:76px; padding:10px 14px;
+  color:var(--comic-yellow); background:#17283F;
+  border:var(--comic-panel-border); border-color:var(--comic-yellow);
+  border-radius:var(--comic-panel-radius); box-shadow:var(--comic-panel-shadow);
+  text-decoration:none;
+}
+#page-home .webshop-gift { width:36px; height:36px; }
+#page-home .webshop-copy { display:grid; gap:3px; min-width:0; word-break:keep-all; overflow-wrap:anywhere; }
+#page-home .webshop-copy strong { font:700 22px/1.2 var(--comic-title); color:inherit; }
+#page-home .webshop-copy small { font-size:14px; line-height:1.3; color:#F4F6FA; }
+#page-home .webshop-arrow {
+  display:grid; place-items:center; width:38px; height:38px; border-radius:4px;
+  background:var(--comic-yellow); color:var(--comic-black); font-size:24px; line-height:1;
+  border:2px solid var(--comic-black);
+}
+:root .guide-shell #page-home .home-webshop:hover .webshop-copy strong { text-decoration:underline; }
+#page-home .home-webshop:focus-visible { outline:3px solid var(--comic-sky); outline-offset:3px; }
+:root[data-theme="light"] #page-home .home-webshop:focus-visible { outline-color:var(--comic-blue); }
+#page-home .home-webshop:active { transform:translate(2px,2px); box-shadow:2px 2px 0 var(--comic-shadow); }
+@media(max-width:340px) {
+  :root .guide-shell #page-home .home-webshop { padding:10px; gap:8px; }
+  #page-home .webshop-gift { width:30px; height:30px; }
+  #page-home .webshop-copy strong { font-size:20px; }
+  #page-home .webshop-arrow { width:34px; height:34px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #page-home .home-webshop:active { transform:none; }
+}

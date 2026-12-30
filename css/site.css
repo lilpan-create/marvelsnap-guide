@@ -1356,19 +1356,21 @@ body { line-height: 1.6; }
   border:var(--comic-panel-border); border-radius:var(--comic-panel-radius);
   box-shadow:var(--comic-panel-shadow);
 }
-#page-tools #tool-shortcuts, #page-tools #external-links {
+#page-tools #tool-shortcuts, #page-tools #external-links, #page-tools #external-sites {
   display:grid; gap:8px; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; padding:0;
 }
-#page-tools #external-links { grid-template-columns:repeat(4,minmax(0,1fr)); }
-#page-tools #tool-shortcuts li, #page-tools #external-links li { min-width:0; }
-#page-tools #tool-shortcuts a, #page-tools #external-links a {
+#page-tools #external-links { grid-template-columns:repeat(3,minmax(0,1fr)); }
+#page-tools #tool-shortcuts, #page-tools #external-sites { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#page-tools #external-body > ul + ul, #page-tools #external-sites { margin-top:10px; }
+#page-tools #tool-shortcuts li, #page-tools #external-links li, #page-tools #external-sites li { min-width:0; }
+#page-tools #tool-shortcuts a, #page-tools #external-links a, #page-tools #external-sites a {
   display:flex; align-items:center; min-height:44px; height:100%; width:100%;
   padding:8px 10px; border:2px solid var(--comic-line); border-radius:4px;
   background:var(--comic-paper); color:var(--comic-ink);
   font-size:14px; font-weight:500; text-decoration:none;
   word-break:keep-all; overflow-wrap:anywhere;
 }
-#page-tools #tool-shortcuts a:hover, #page-tools #external-links a:hover { text-decoration:underline; }
+#page-tools #tool-shortcuts a:hover, #page-tools #external-links a:hover, #page-tools #external-sites a:hover { text-decoration:underline; }
 #page-tools .directory-more {
   display:inline-flex; align-items:center; gap:6px; min-height:44px;
   color:var(--comic-black); background:var(--comic-yellow);
@@ -1410,8 +1412,9 @@ body { line-height: 1.6; }
   #page-tools .service-destinations { grid-template-columns:minmax(0,1fr); }
   #page-tools .service-destinations a.directory-card { min-height:62px; }
   #page-tools .tool-links, #page-tools #external { padding:12px; }
-  #page-tools #tool-shortcuts { grid-template-columns:minmax(0,1fr); }
+  #page-tools #tool-shortcuts { grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); }
   #page-tools #external-links { grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); }
+  #page-tools #external-sites { grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); }
 }
 
 /* V.225 — A concept calendar. Only the season section is affected.
@@ -2156,4 +2159,10 @@ body { line-height: 1.6; }
   #page-season .calendar-event-band.band-compact .band-short { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; min-width:0; }
   #page-home .urgent-item a { word-break:keep-all; overflow-wrap:anywhere; }
   #page-home .urgent-item { column-gap:5px; }
+}
+
+/* Phone link lists: no arrow on a line of its own, no hole after an odd link. */
+@media(max-width:480px) {
+  #page-tools #tool-shortcuts a, #page-tools #external-links a, #page-tools #external-sites a { padding-inline:7px; letter-spacing:-.02em; }
+  #page-tools #external-links li:last-child:nth-child(odd) { grid-column:1 / -1; }
 }

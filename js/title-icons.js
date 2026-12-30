@@ -34,9 +34,10 @@ export function scheduleTitleIcon(kind){
 }
 export function serviceTitleIcon(section,url){
  if(section==='season-links'||section==='update-links')return 'calendar';
+ if(section==='external-sites'&&url==='https://snap.fan/cards/')return 'cards';
  if(section==='tool-shortcuts'){
   if(url==='https://snapcomplete.com/play/decks')return 'stats';
-  if(['https://snap.fan/cards/','https://snap.untapped.gg/ko/cards'].includes(url))return 'cards';
+  if(url==='https://snap.untapped.gg/ko/cards')return 'cards';
  }
  return 'tools';
 }
