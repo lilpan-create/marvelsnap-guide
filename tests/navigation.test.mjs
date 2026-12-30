@@ -23,7 +23,7 @@ test('approved season banner is the first home content; all prior anchors remain
 test('guide and data sections reside in separate page containers', () => {
   const guide = html.slice(html.indexOf('id="page-guides"'),html.indexOf('id="page-tools"'));
   const tool = html.slice(html.indexOf('id="page-tools"'),html.indexOf('id="feedback"'));
-  for (const id of ['search-form','guides','personal','starter-section']) assert.ok(guide.includes('id="'+id+'"'));
+  for (const id of ['search-form','search-more','guides','personal']) assert.ok(guide.includes('id="'+id+'"'));
   for (const url of ['cards.html','meta.html','currency.html','snap-deck-maker.longberyl1.chatgpt.site']) assert.ok(tool.includes(url));
   assert.ok(tool.includes('id="external"'));
   assert.ok(!guide.includes('id="season"'));

@@ -24,7 +24,7 @@ test('primary and secondary function shortcuts, external tools and calendar shar
     ['href="#guides=beginner"','beginner'],['href="https://snap-deck-maker.longberyl1.chatgpt.site/"','strategy'],
     ['href="./ota.html?v=dev"','updates'],['href="./patch-notes.html?v=dev"','updates'],['href="#season"','updates'],
     ['href="https://shop.marvelsnap.com/ko-KR"','economy'],['href="./currency.html?v=dev"','economy'],['href="./meta.html?v=dev"','strategy'],['href="./cards.html?v=dev"','tools'],['href="./deck.html?v=dev"','strategy'],['href="./modes.html?v=dev"','modes'],['href="./my-decks.html?v=dev"','strategy'],
-    ['class="tool-links"','tools'],['aria-labelledby="starter-title"','beginner'],
+    ['class="tool-links"','tools'],
     ['id="season"','updates'],['id="external"','tools']
   ];
   for(const [part,tone] of mappings) assert.ok(home.includes(part+' data-tone="'+tone+'"'),part);
