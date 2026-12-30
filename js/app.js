@@ -2,7 +2,7 @@ import { homeSeason, newsRows, latestWeekly, latestNotice, activeMainEvent, shor
 import { categoryTitleIcon, guideTitleIcon, scheduleTitleIcon, serviceTitleIcon, withTitleIcon } from './title-icons.js?v=dev';
 import { pageRoute, seasonDateFromHash } from './navigation.js?v=dev';
 import { filterGuideResults, searchContext, searchRecovery } from './search.js?v=dev';
-import { monthWeeks, calendarDay, calendarRange, weekBands, koreaDate, monthShift, knownInstant, eventState, ddayLabel, eventProgress, activeEvents, sortByEventState, dayCount, eventStatus, upcomingEvents } from './calendar.js?v=dev';
+import { monthWeeks, calendarDay, calendarRange, weekBands, eventShades, koreaDate, monthShift, knownInstant, eventState, ddayLabel, eventProgress, activeEvents, sortByEventState, dayCount, eventStatus, upcomingEvents } from './calendar.js?v=dev';
 import { guideDisplay } from './presentation.js?v=dev';
 import { scheduleTone } from './tones.js?v=dev';
 import { createFoldState, bindFold, bindDescription } from './disclosures.js?v=dev';
@@ -439,6 +439,8 @@ function eventLinks(item) {
 function scheduleRow(item, date) {
   const row = make('li', '', 'schedule-row');
   row.dataset.tone = scheduleTone(item.kind);
+  const shade = eventShades(seasonData?.events ?? [], seasonData?.mainEventIds ?? []).get(item.id);
+  if (shade) row.dataset.shade = shade;
   const value = make('div', date, 'schedule-date');
   const body = make('div', '', 'schedule-body');
   const kind = make('span', item.kind, 'schedule-kind');
@@ -553,7 +555,7 @@ function seasonCalendar(events, verifiedAt, mainIds=[]) {
     today=koreaDate();
     const weeks = monthWeeks(month);
     title.textContent = month.slice(0, 4) + '년 ' + Number(month.slice(5)) + '월';
-    const monthCells=[];
+    const monthCells=[], shades=eventShades(events,mainIds);
     const shortLabels={arena:'아레나','team-clash':'팀 클래시',draft:'드래프트',winterverse:'윈터버스 출석',twitch:'트위치'};
     for (const week of weeks) {
       const row=make('div','','calendar-week');
@@ -597,6 +599,7 @@ function seasonCalendar(events, verifiedAt, mainIds=[]) {
         stripe.type='button';
         stripe.dataset.eventId=item.id;
         stripe.dataset.tone=scheduleTone(item.kind);
+        stripe.dataset.shade=shades.get(item.id);
         stripe.dataset.uncertain=String(unknown);
         stripe.style.gridColumn=from+' / '+(to+1);
         stripe.style.gridRow=String(lane+2);
@@ -688,7 +691,7 @@ function renderSeasonToday(now=Date.now()) {
   const box=byId('season-today');
   if(!box||!seasonData)return;
   const events=seasonData.events??[], focused=box.contains(document.activeElement)?document.activeElement.dataset.eventId:null;
-  const end=events.find(item=>item.kind==='시즌');
+  const end=events.find(item=>item.kind==='시즌'), shades=eventShades(events,seasonData.mainEventIds??[]);
   const head=make('div','','today-head');
   head.append(make('h3','오늘 '+shortDate(koreaDate(new Date(now)))));
   const left=end?ddayLabel(end,now):'';
@@ -699,6 +702,7 @@ function renderSeasonToday(now=Date.now()) {
     for(const item of items) {
       const li=make('li',''),button=make('button','','today-event');
       li.dataset.tone=scheduleTone(item.kind);
+      const shade=shades.get(item.id);if(shade)li.dataset.shade=shade;
       button.type='button';button.dataset.eventId=item.id;
       button.setAttribute('aria-controls','calendar-detail');
       const active=eventState(item,now)==='active';

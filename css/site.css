@@ -1963,9 +1963,15 @@ body { line-height: 1.6; }
 #page-season #season .calendar-filters { display:grid;grid-template-columns:minmax(44px,.6fr) repeat(3,minmax(0,1fr));gap:4px;margin:8px 0; }
 #page-season #season .calendar-filter { color:var(--comic-ink);background:var(--comic-surface);border:2px solid var(--comic-line);border-radius:4px;min-height:44px;font-size:13px;font-weight:600; }
 #page-season #season .calendar-filter[aria-pressed="true"] { background:var(--comic-yellow);color:var(--comic-black);border-color:var(--comic-black);box-shadow:inset 0 -3px 0 var(--comic-blue); }
-#page-season #season .calendar-filter[data-tone="updates"]::before,#page-season .calendar-marker[data-tone="updates"] { background:var(--comic-blue); }
-#page-season #season .calendar-filter[data-tone="modes"]::before,#page-season .calendar-marker[data-tone="modes"] { background:var(--comic-red); }
-#page-season #season .calendar-filter[data-tone="economy"]::before,#page-season .calendar-marker[data-tone="economy"] { background:var(--comic-dot); }
+/* Type = color and shape: event circle, new content diamond, shop square. */
+#page-season { --cal-modes:#FF5F63;--cal-updates:var(--comic-sky);--cal-economy:#3DDC97; }
+:root[data-theme="light"] #page-season,#page-season .calendar-day[aria-current="date"],#page-season .calendar-filter[aria-pressed="true"] {
+  --cal-modes:#D91F27;--cal-updates:#1F4FD8;--cal-economy:#0B6E4F;
+}
+#page-season #season .calendar-filter[data-tone]::before,#page-season .calendar-marker { width:9px;height:9px;border-radius:50%;background:var(--cal-modes); }
+#page-season #season .calendar-filter[data-tone="updates"]::before,#page-season .calendar-marker[data-tone="updates"] { background:var(--cal-updates);border-radius:1px;transform:rotate(45deg) scale(.88); }
+#page-season #season .calendar-filter[data-tone="economy"]::before,#page-season .calendar-marker[data-tone="economy"] { background:var(--cal-economy);border-radius:1px; }
+#page-season .calendar-markers { gap:4px;min-height:10px; }
 #page-season #season .calendar-hint { color:var(--comic-muted);font-size:13px;line-height:1.4; margin:8px 0; }
 #page-season #season .calendar-weekdays { color:var(--comic-ink);font-size:13px;gap:3px;border-bottom:2px solid var(--comic-line); }
 #page-season #season .calendar-weekdays > * { color:var(--comic-ink); }
@@ -1978,18 +1984,27 @@ body { line-height: 1.6; }
 #page-season #season .calendar-day[aria-pressed="true"] { box-shadow:inset 0 -4px 0 var(--comic-blue);border-color:var(--comic-blue); }
 #page-season #season .calendar-blank { border:1px dashed var(--comic-line);border-radius:4px; }
 #page-season .calendar-event-band { min-height:24px;border:2px solid var(--comic-line);border-radius:4px;font-size:13px;padding:3px 2px;line-height:1.13;white-space:normal;overflow-wrap:anywhere;text-overflow:clip; }
-#page-season .calendar-event-band[data-tone="updates"] { color:white;background:var(--comic-blue); }
-#page-season .calendar-event-band[data-tone="modes"] { color:white;background:var(--comic-red); }
-#page-season .calendar-event-band[data-tone="economy"] { color:var(--comic-black);background:var(--comic-yellow); }
+/* Each main event has its own shade (eventShades). Yellow stays with today and selection. */
+#page-season [data-tone="modes"] { --band:#D91F27;--band-ink:white; }
+#page-season [data-tone="modes"][data-shade="1"] { --band:#A81C86; }
+#page-season [data-tone="modes"][data-shade="2"] { --band:#FF9A3D;--band-ink:var(--comic-black); }
+#page-season [data-tone="economy"] { --band:#6FE3B4;--band-ink:var(--comic-black); }
+#page-season [data-tone="economy"][data-shade="1"] { --band:#0B6E4F;--band-ink:white; }
+#page-season [data-tone="economy"][data-shade="2"] { --band:#C4E86B;--band-ink:var(--comic-black); }
+#page-season [data-tone="updates"] { --band:#1F4FD8;--band-ink:white; }
+#page-season [data-tone="updates"][data-shade="1"] { --band:#7CCBF2;--band-ink:var(--comic-black); }
+#page-season [data-tone="updates"][data-shade="2"] { --band:#5A3FC0; }
+#page-season .calendar-event-band[data-tone] { color:var(--band-ink);background:var(--band);font-weight:700; }
 #page-season .calendar-event-band[data-uncertain="true"] { border-style:dashed; }
 #page-season .calendar-event-band .band-full,#page-season .calendar-event-band .band-short { overflow:visible;white-space:normal;overflow-wrap:anywhere; }
 #page-season #season .calendar-detail-heading { font:700 22px/1.15 var(--comic-title);color:var(--comic-ink);border-bottom:2px solid var(--comic-line);margin:0 0 10px;padding-bottom:8px; }
 #page-season #season .schedule-row,#page-home .schedule-row {
   border:2px solid var(--comic-line);border-radius:4px;box-shadow:none;background:var(--comic-surface);color:var(--comic-ink);padding:10px;
 }
-#page-season #season .schedule-row[data-tone] { border-inline-start:5px solid var(--comic-blue); }
-#page-season #season .schedule-row[data-tone="modes"] { border-inline-start-color:var(--comic-red); }
-#page-season #season .schedule-row[data-tone="economy"] { border-inline-start-color:var(--comic-dot); }
+#page-season #season .schedule-row[data-tone] { border-inline-start:8px solid var(--cal-updates); }
+#page-season #season .schedule-row[data-tone="modes"] { border-inline-start-color:var(--cal-modes); }
+#page-season #season .schedule-row[data-tone="economy"] { border-inline-start-color:var(--cal-economy); }
+#page-season #season .schedule-row[data-shade] { border-inline-start-color:var(--band); }
 #page-season #season .schedule-row[data-status="ended"] { opacity:.72; }
 #page-season #season .schedule-row .schedule-title,#page-home .schedule-row .schedule-title { color:var(--comic-ink);font-size:15px;font-weight:600;min-height:44px;display:flex;align-items:center; }
 #page-season #season .schedule-date,#page-season #season .schedule-kind,#page-season #season .schedule-body p,
@@ -2054,9 +2069,10 @@ body { line-height: 1.6; }
 .season-today .today-group + .today-group { margin-top:12px; }
 .season-today .today-group > p { margin:0;font-size:14px;color:var(--comic-muted); }
 .season-today ul { list-style:none;margin:0;padding:0;border-top:2px solid var(--comic-line); }
-.season-today li { display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--comic-line);border-inline-start:5px solid var(--comic-blue); }
-.season-today li[data-tone="modes"] { border-inline-start-color:var(--comic-red); }
-.season-today li[data-tone="economy"] { border-inline-start-color:var(--comic-dot); }
+.season-today li { display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--comic-line);border-inline-start:8px solid var(--cal-updates,var(--comic-blue)); }
+.season-today li[data-tone="modes"] { border-inline-start-color:var(--cal-modes,var(--comic-red)); }
+.season-today li[data-tone="economy"] { border-inline-start-color:var(--cal-economy,var(--comic-dot)); }
+#page-season .season-today li[data-shade] { border-inline-start-color:var(--band); }
 .season-today .today-event { flex:1;min-width:0;min-height:48px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 8px;align-items:center;padding:6px 0 6px 10px;text-align:start;color:inherit;background:none;border:0;font:inherit;cursor:pointer; }
 .season-today .today-event strong { font-size:15px;line-height:1.3;overflow-wrap:anywhere; }
 .season-today .today-event small { grid-column:1;font-size:13px;color:var(--comic-muted); }
@@ -2079,7 +2095,11 @@ body { line-height: 1.6; }
   .season-today .today-group + .today-group { margin-top:0; }
   .season-today .today-modes { justify-self:start; }
 }
-@media(max-width:359px) { #page-season #season .calendar-filter[data-tone]::before { display:none; } }
+@media(max-width:359px) {
+  #page-season #season .calendar-filter[data-tone] { flex-direction:column;gap:3px; }
+  #page-season .calendar-marker { width:7px;height:7px; }
+  #page-season .calendar-markers { gap:2px; }
+}
 
 /* Old address: where the site moved. */
 .move-notice { width:min(100% - 2rem,72rem); box-sizing:border-box; margin:12px auto 0; padding:10px 12px; display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; color:var(--comic-black); background:var(--comic-yellow); border:3px solid var(--comic-black); border-radius:6px; }
