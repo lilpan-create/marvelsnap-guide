@@ -180,7 +180,7 @@ test('data tools separate local tool destinations from external service links wi
     ['./my-decks.html?v=dev', './deck.html?v=dev', './cards.html?v=dev', './modes.html?v=dev', './meta.html?v=dev', './currency.html?v=dev']);
   assert.equal([...local.matchAll(/<small>[^<]+<\/small>/g)].length, 6);
   assert.deepEqual([...external.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
-    ['https://shop.marvelsnap.com/ko-KR', 'https://marvelsnap.com/infiniteleaderboard/', 'https://snap-deck-maker.longberyl1.chatgpt.site/']);
+    ['https://shop.marvelsnap.com/ko-KR', 'https://marvelsnap.com/infiniteleaderboard/', 'https://snapcomplete.com/leaderboard/global/alliances', 'https://snap-deck-maker.longberyl1.chatgpt.site/']);
   assert.match(html, /id="tool-shortcuts"/);
   assert.match(html, /id="external-links"/);
   assert.match(html, /aria-controls="external-body"/);
@@ -274,13 +274,13 @@ test('recovery action is conditional and neither category recovery nor query edi
   assert.doesNotMatch(action,/search.value\s*=/);
 });
 
-test('V.223 directory uses nine unified cards with icons and explicit destination arrows', () => {
+test('V.223 directory uses ten unified cards with icons and explicit destination arrows', () => {
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
   const directory=html.slice(html.indexOf('<div id="page-tools"'),html.indexOf('<section id="feedback"'));
-  assert.equal([...directory.matchAll(/class="ui-card directory-card"/g)].length,9);
-  assert.equal([...directory.matchAll(/class="directory-icon"/g)].length,9);
+  assert.equal([...directory.matchAll(/class="ui-card directory-card"/g)].length,10);
+  assert.equal([...directory.matchAll(/class="directory-icon"/g)].length,10);
   assert.equal([...directory.matchAll(/class="directory-arrow" aria-hidden="true">›/g)].length,6);
-  assert.equal([...directory.matchAll(/class="directory-arrow" aria-hidden="true">↗/g)].length,3);
+  assert.equal([...directory.matchAll(/class="directory-arrow" aria-hidden="true">↗/g)].length,4);
   assert.match(directory,/data-fold-key="external"[^>]*aria-controls="external-body"/);
   assert.match(directory,/href="#external" class="directory-more"/);
   assert.match(directory,/id="tool-shortcuts"/);
