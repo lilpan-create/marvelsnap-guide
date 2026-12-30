@@ -4,7 +4,7 @@
 
 ## 현재 상태
 
-- 공개 버전: V.350 (2026-12-30). [사이트](https://snapguide-kr.pages.dev/) · [옛 주소](https://lilpan-create.github.io/marvelsnap-guide/) · [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)
+- 공개 버전: V.351 (2026-12-30). [사이트](https://snapguide-kr.pages.dev/) · [옛 주소](https://lilpan-create.github.io/marvelsnap-guide/) · [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)
 - 디자인: B 코믹 패널. 규격은 [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md).
 - 공개 카드 자료: 524장(SnapComplete 2026-12-23, 사이클롭스 둠스데이만 2026-12-30, 2026-12-29 사용 허가). 이름·비용·파워·출시일과 직접 정리한 분류만 넣는다. 카드 그림, 효과 원문, 덱 티어, 개인 자료는 넣지 않는다.
 
@@ -37,7 +37,8 @@
 | V.231 카드 도감 | 5/6 | 일부 완료 | 실제 휴대폰 확인이 남음. |
 | 카드 자료 공개 허가 | 3/6 | 일부 완료 | SnapComplete 기본 카드 자료는 2026-12-29 운영자 수신 회신으로 사이트·GitHub 사용 허가 확인(출처 링크 필수). DotGG(Marvel Snap Zone), 공식 크리에이터팀의 답장 대기. Snap.Fan은 메일이 반송되어 X로 문의해야 함. |
 | 디시 글 미반영 자료 정리 | 4/6 | 일부 완료 | 2026년 글 목록 전체 확인, 공략 12편 요약과 미등록 후보를 [문서](docs/DC-POSTS-BACKLOG.md)로 정리. 후보 본문, 이미지·영상 글 4건, 사이트 등록이 남음. |
-| V.350 지난 주차 덱, 작성자 표시 | 4/6 | 일부 완료 | `data/weekly-cards.json`과 js/deck-row.js(PR #67). 12월 28일 도르마무 출현 1개는 후보가 둘이라 링크로 남음. 그뭔씹(649736), 총재화 정리(630891), 링크 모음(630865)의 작성자 확인이 남음. |
+| V.351 도르마무 구분, 드래프트 시각 | 4/6 | 일부 완료 | 웨폰X 도르마무는 `tier.alternateOf`로 대체 덱 표시(PR #68). 드래프트와 상점 종료를 겨울철 리셋 04:00로 수정. 게임 안 남은 시간으로 확인이 남음. |
+| V.350 지난 주차 덱, 작성자 표시 | 5/6 | 일부 완료 | PR #67 병합, 배포, 공개 버전 확인 완료. |
 | V.349 0비용 카드 시너지 | 5/6 | 일부 완료 | PR #66 병합, 배포, 공개 버전 확인 완료. |
 | V.348 전체 검토 수정 | 5/6 | 일부 완료 | PR #65 병합, 배포, 공개 버전 확인 완료. |
 | V.347 주차별 덱 바로 보기 | 5/6 | 일부 완료 | PR #64 병합, 배포, 공개 버전 확인 완료. Marvel Snap Zone 3주 기록은 카드 목록이 없어 링크로 남음. 실제 휴대폰 확인이 남음. |

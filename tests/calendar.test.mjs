@@ -69,7 +69,7 @@ test('KST civil day changes at 15:00 UTC; date-only unknown remains a source dat
  assert.equal(item('twitch').endsAt,'2026-12-24T03:59:00+09:00');
  assert.equal(item('winterverse').startsAt,undefined);
  assert.equal(events.filter(e=>e.startsAt||e.endsAt).length,31);
- assert.equal(events.filter(e=>e.timeBasis==='server-reset').length,19);
+ assert.equal(events.filter(e=>e.timeBasis==='server-reset').length,21);
 });
 test('approved 5 events only; spans clip at weeks and overlap without collisions',()=>{
  assert.deepEqual(season.mainEventIds,['arena','team-clash','draft','winterverse','twitch']);

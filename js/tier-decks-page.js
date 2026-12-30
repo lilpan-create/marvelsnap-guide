@@ -10,8 +10,8 @@ try{
   if(!a.ok||!b.ok)throw Error();
   const {cards}=parseCatalog(await a.json(),{published:true}),{week,tiers}=tierDecks(parseDeckLists(await b.json(),cards));
   if(!week)throw Error();
-  const total=tiers.reduce((n,t)=>n+t.decks.length,0);
-  $('tier-decks-note').textContent=day(week)+' 티어표 '+total+'개입니다. 덱을 누르면 카드 12장이 펼쳐집니다.';
+  const all=tiers.flatMap(t=>t.decks),spare=all.filter(d=>d.tier.alternateOf).length,total=all.length-spare;
+  $('tier-decks-note').textContent=day(week)+' 티어표 '+total+'개'+(spare?'와 대체 덱 '+spare+'개':'')+'입니다. 덱을 누르면 카드 12장이 펼쳐집니다.';
   $('tier-decks').replaceChildren(...tiers.map(({rank,decks})=>{
     const part=el('section','tier-part'),title=el('h3','','티어 '+rank+' '),list=el('ul','tier-list');
     title.append(el('span','weekly-count',decks.length+'개'));list.append(...decks.map(d=>deckRow(d,cards,rank===1)));part.append(title,list);return part;

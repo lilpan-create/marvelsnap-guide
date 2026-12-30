@@ -179,9 +179,11 @@
       "endDate": "2027-01-02",
       "note": "모듈 추가 · 4풀 보상: 인커전 이벤트",
       "url": "https://marvelsnap.helpshift.com/hc/en/3-marvel-snap/faq/723-limited-time-game-mode-draft/",
-      "startsAt": "2026-12-18T05:00:00+09:00",
-      "endsAt": "2027-01-03T04:59:00+09:00",
-      "timeNote": "공식 안내의 시작 시각은 05:00입니다. 공식 영상에는 04:00로 나와 있어 안내 쪽을 따랐습니다.",
+      "startsAt": "2026-12-18T04:00:00+09:00",
+      "endsAt": "2027-01-03T04:00:00+09:00",
+      "timeBasis": "server-reset",
+      "timeSource": "https://marvelsnapzone.com/schedule/",
+      "timeNote": "공식 안내에는 태평양 시각 11:59(한국 04:59)로 적혀 있지만 일일 리셋 기준이라고도 되어 있어, 겨울철 리셋 시각인 04:00로 맞췄습니다.",
       "mode": "draft",
       "card": "IncursionEvent"
     },
@@ -419,7 +421,10 @@
       "title": "드래프트 상점 종료",
       "startDate": "2027-01-04",
       "url": "https://marvelsnap.helpshift.com/hc/en/3-marvel-snap/faq/723-limited-time-game-mode-draft/",
-      "endsAt": "2027-01-05T04:59:00+09:00"
+      "endsAt": "2027-01-05T04:00:00+09:00",
+      "timeBasis": "server-reset",
+      "timeSource": "https://marvelsnapzone.com/schedule/",
+      "timeNote": "공식 안내에는 태평양 시각 11:59(한국 04:59)로 적혀 있지만 일일 리셋 기준이라고도 되어 있어, 겨울철 리셋 시각인 04:00로 맞췄습니다."
     },
     {
       "id": "season-end",
