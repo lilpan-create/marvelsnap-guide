@@ -157,8 +157,8 @@ function setup(){
       status('삭제했습니다: '+d.name,'되돌리기',()=>{decks=old;store();renderSaved();status('');});
     }
   });
-  setupPaste(()=>cards,({ids,missing})=>{
-    openDeck(ids,ids.length+'장을 불러왔습니다.'+(missing?' '+missing+'장은 카드 도감에 없어 빠졌습니다.':''));showDeck();
+  setupPaste(()=>cards,({ids})=>{
+    openDeck(ids,ids.length+'장을 불러왔습니다.');showDeck();
   });
   // The shortcut is only useful once the deck itself has scrolled away.
   new IntersectionObserver(([entry])=>{panelSeen=entry.isIntersecting;$('deck-bar').hidden=panelSeen||!deck.length;}).observe($('deck-slots'));

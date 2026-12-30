@@ -158,9 +158,9 @@ function renderPasted(){
   li.querySelector('.my-actions').append(button('','닫기',()=>{pasted=null;renderPasted();$('deck-paste').focus();}));
   $('my-pasted').replaceChildren(li);
 }
-function usePasted({ids,missing}){
-  const set=new Set(ids),same=ids.length===12&&decks.find(d=>d.cards.every(id=>set.has(id)));
-  pasted=same||{id:'pasted',name:'붙여넣은 덱',cards:ids,summary:missing?missing+'장은 카드 도감에 없어 빠졌습니다.':''};
+function usePasted({ids,warning}){
+  const set=new Set(ids),same=!warning&&ids.length===12&&decks.find(d=>d.cards.every(id=>set.has(id)));
+  pasted=same||{id:'pasted',name:'붙여넣은 덱',cards:ids,summary:warning||''};
   shown.add('paste-'+pasted.id);renderPasted();$('my-pasted').scrollIntoView({block:'center'});
 }
 function render(){renderCards();renderPasted();renderDecks();renderShelf();}
