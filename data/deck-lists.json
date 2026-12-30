@@ -2666,7 +2666,7 @@
    "id": "weekly-2026-12-27-11",
    "name": "웨폰X 도르마무",
    "archetype": "파괴",
-   "tier": {"rank": 2, "week": "2026-12-27"},
+   "tier": {"rank": 2, "week": "2026-12-27", "alternateOf": "weekly-2026-12-27-10"},
    "summary": "웨폰 X 울버린과 엑스-23을 반복해서 파괴하며 도르마무 소환 의식을 진행하고 데스를 싸게 낸다.",
    "source": "weekly-2026-12-27",
    "cards": ["X23", "MoiraX", "NicoMinoru", "SquirrelGirl", "UncleBen", "WeaponXWolverine", "Tombstone", "Killmonger", "Venom", "Debrii", "Dormammu", "Death"]

@@ -42,7 +42,7 @@ function render(){
     group.append(summary,list);grid.append(group);
   }
   article.append(grid);
-  article.append(el('p','원문 티어 기준입니다. 덱을 누르면 카드 12장이 펼쳐집니다. ↗ 표시가 있는 덱은 원문으로 이동합니다.','meta-muted weekly-note'));
+  article.append(el('p','원문 티어 기준입니다. 덱을 누르면 카드 12장이 펼쳐집니다.','meta-muted weekly-note'));
   const comparison=el('p',cmp.previous?'직전 주차 '+dateText(cmp.previous.date)+' 비교 · 출처 티어 변화':'비교할 직전 주차 기록이 없습니다.','meta-muted weekly-comparison');
   comparison.id='weekly-comparison';article.append(comparison);
   if(cmp.previous){

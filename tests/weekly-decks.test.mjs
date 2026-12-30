@@ -133,5 +133,5 @@ test('stored weekly card lists name real decks and hold twelve known cards',()=>
   const names=new Set(archive.reports.find(r=>r.id===id).decks.map(d=>d.archetypeId));
   for(const [deck,ids] of Object.entries(decks)){assert.ok(names.has(deck),deck);assert.equal(new Set(ids).size,12,deck);assert.ok(ids.every(c=>known.has(c)),deck);}
  }
- assert.deepEqual(Object.values(lists).map(v=>Object.keys(v).length),[20,15,18]);
+ assert.deepEqual(Object.values(lists).map(v=>Object.keys(v).length),[21,15,18]);
 });
