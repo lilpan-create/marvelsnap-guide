@@ -1,4 +1,4 @@
-import {activeEvents,ddayLabel,eventState} from './calendar.js?v=dev';
+import {activeEvents,ddayLabel,eventState,seasonAt} from './calendar.js?v=dev';
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node;};
 
@@ -33,7 +33,7 @@ async function start(){
     const res=await fetch('./data/modes.json?v=dev');if(!res.ok)throw Error();
     const {modes}=await res.json();
     // Without the season file only the "on now" label is missing.
-    let events=[];try{const s=await fetch('./data/season.json?v=dev');if(s.ok)events=(await s.json()).events??[];}catch{}
+    let events=[];try{const s=await fetch('./data/season.json?v=dev');if(s.ok)events=seasonAt(await s.json()).events??[];}catch{}
     const live=id=>events.find(e=>e.mode===id&&eventState(e)==='active');
     const ordered=orderModes(modes,events);
     $('mode-jumps').replaceChildren(...ordered.map(m=>{const a=el('a','',m.name);a.href='#'+m.id;if(live(m.id))a.dataset.live='true';return a;}));

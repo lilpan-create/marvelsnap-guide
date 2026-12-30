@@ -130,6 +130,8 @@ export function eventState(item, now=Date.now()) {
   const last=end!==null?koreaDate(new Date(end)):(item.endDate??(start!==null?koreaDate(new Date(start)):item.startDate));
   if (end!==null && now>=end) return 'ended';
   if (start!==null && now<start) return 'upcoming';
+  // A date from before the official notice never says that something is on.
+  if (item.forecast) return 'unknown';
   if (start!==null && end!==null && start<=now && now<end) return 'active';
   if (start===null && first && today<first) return 'upcoming';
   if (end===null && last && today>last) return 'ended';
@@ -172,6 +174,7 @@ const STARTED={'신규 카드':'출시됨','밸런스 조정 (OTA)':'적용됨'}
 export function eventStatus(item, now=Date.now()) {
   const state=eventState(item,now), dday=ddayLabel(item,now);
   const start=knownInstant(item.startsAt), today=koreaDate(new Date(now));
+  if (item.forecast) return {state,label:state==='upcoming'?'예상':'예상일 지남 · 공식 확인 전'};
   if (state==='active') return {state,label:'진행 중 · '+dday};
   if (state==='upcoming') return {state,label:start===null&&dday?dday:'예정'};
   if (start!==null && !item.endsAt && !item.endDate) {
@@ -189,4 +192,19 @@ export function upcomingEvents(events, now=Date.now(), limit=3) {
     .sort((a,b)=>calendarRange(a)[0].localeCompare(calendarRange(b)[0])||
       (knownInstant(a.startsAt??a.endsAt)??Infinity)-(knownInstant(b.startsAt??b.endsAt)??Infinity)||a.id.localeCompare(b.id))
     .slice(0,limit);
+}
+
+// season.json may hold the next season. Its dates are listed ahead of time, and
+// it becomes the current one at its own start, without another release.
+export function seasonAt(data, now=Date.now()) {
+  const next=data?.next, start=knownInstant(next?.startsAt);
+  if (start===null) return data;
+  const events=data.events??[], coming=next.events??[], main=data.mainEventIds??[], nextMain=next.mainEventIds??[];
+  if (now<start) return {...data,upcoming:{title:next.title,startsAt:next.startsAt},events:[...events,...coming],mainEventIds:[...main,...nextMain]};
+  // Longer events, such as a login calendar, carry over into the new season.
+  const day=koreaDate(new Date(start));
+  const kept=events.filter(item=>{const end=knownInstant(item.endsAt);return end!==null?end>start:calendarRange(item)[1]>=day;})
+    .filter(item=>item.endsAt||item.endDate);
+  const ids=new Set(kept.map(item=>item.id));
+  return {...next,events:[...coming,...kept],mainEventIds:[...nextMain,...main.filter(id=>ids.has(id))]};
 }
