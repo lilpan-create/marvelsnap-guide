@@ -28,7 +28,7 @@ test('primary and secondary function shortcuts, external tools and calendar shar
     ['id="season"','updates'],['id="external"','tools']
   ];
   for(const [part,tone] of mappings) assert.ok(home.includes(part+' data-tone="'+tone+'"'),part);
-  assert.equal([...home.matchAll(/<a [^>]+data-tone="/g)].length,22);
+  assert.equal([...home.matchAll(/<a [^>]+data-tone="/g)].length,19);
   assert.match(home,/href="#season" data-page-link="season" data-tone="updates"/);
   assert.match(home,/href="#personal" data-page-link="personal" data-tone="beginner"/);
   assert.ok(currency.includes('class="wrap calculator" data-tone="economy"'));

@@ -1,32 +1,42 @@
 {
   "links": [
     {
-      "url": "https://snapcomplete.com/",
-      "title": "SnapComplete ↗"
-    },
-    {
-      "url": "https://marvelsnapzone.com/",
-      "title": "Marvel Snap Zone ↗"
-    },
-    {
-      "url": "https://snap.untapped.gg/",
-      "title": "Untapped.gg ↗"
-    }
-  ],
-  "shortcuts": [
-    {
-      "title": "언탭 한글 카드 도감 ↗",
-      "url": "https://snap.untapped.gg/ko/cards"
+      "title": "스냅컴플 ↗",
+      "url": "https://snapcomplete.com/"
     },
     {
       "title": "스냅컴플 덱 통계 ↗",
       "url": "https://snapcomplete.com/play/decks"
+    },
+    {
+      "title": "얼라이언스 랭킹 ↗",
+      "url": "https://snapcomplete.com/leaderboard/global/alliances"
+    },
+    {
+      "title": "마블스냅존 ↗",
+      "url": "https://marvelsnapzone.com/"
+    },
+    {
+      "title": "언탭 ↗",
+      "url": "https://snap.untapped.gg/"
+    },
+    {
+      "title": "언탭 카드 도감 ↗",
+      "url": "https://snap.untapped.gg/ko/cards"
     }
   ],
   "externalSites": [
     {
-      "url": "https://snap.fan/",
-      "title": "Snap.fan ↗"
+      "title": "공식 웹상점 ↗",
+      "url": "https://shop.marvelsnap.com/ko-KR"
+    },
+    {
+      "title": "공식 글로벌 랭킹 ↗",
+      "url": "https://marvelsnap.com/infiniteleaderboard/"
+    },
+    {
+      "title": "스냅팬 ↗",
+      "url": "https://snap.fan/"
     },
     {
       "title": "스냅팬 카드 도감 ↗",

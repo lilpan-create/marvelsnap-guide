@@ -360,7 +360,6 @@ class Validator:
         path = "data/external-links.json"
         data = self.obj(value, path)
         self.counts["externalLinks"] = self.links(data.get("links"), path + ".links")
-        self.counts["shortcuts"] = self.links(data.get("shortcuts"), path + ".shortcuts")
         self.counts["externalSites"] = self.links(data.get("externalSites"), path + ".externalSites")
 
     def home(self, root, guide_ids, category_ids, source, feedback):

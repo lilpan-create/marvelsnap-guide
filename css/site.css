@@ -981,10 +981,8 @@ body { line-height: 1.6; }
 }
 
 /* V.204 — distinguish local data tools from external service links. */
-#page-tools .tool-destinations,
-#page-tools .service-destinations { margin: 0; }
-#page-tools .tool-destinations li,
-#page-tools .service-destinations li { min-width: 0; }
+#page-tools .tool-destinations { margin: 0; }
+#page-tools .tool-destinations li { min-width: 0; }
 #page-tools .tool-destinations a {
   display: flex;
   flex-direction: column;
@@ -1009,19 +1007,6 @@ body { line-height: 1.6; }
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-#page-tools .service-destinations {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-#page-tools .service-destinations a {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  min-height: 48px;
-  height: 100%;
-  font-weight: 500;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
 @media (max-width: 38rem) {
   #page-tools .tool-destinations {
     grid-template-columns: minmax(0, 1fr);
@@ -1030,7 +1015,6 @@ body { line-height: 1.6; }
     min-height: 76px;
     padding: .65rem .8rem;
   }
-  #page-tools .service-destinations a { padding-inline: .5rem; }
 }
 
 /* V.210: one of eight decorative title prefixes. The actual title string
@@ -1313,13 +1297,11 @@ body { line-height: 1.6; }
 }
 #page-tools .directory-heading .a-icon { color:inherit; width:22px; height:22px; }
 #page-tools .directory-heading .icon-cards::after { background:var(--comic-paper); }
-#page-tools .tool-destinations, #page-tools .service-destinations {
+#page-tools .tool-destinations {
   display:grid; gap:12px; padding:0; list-style:none;
 }
 #page-tools .tool-destinations { grid-template-columns:repeat(3,minmax(0,1fr)); }
-#page-tools .service-destinations { grid-template-columns:repeat(2,minmax(0,1fr)); }
-#page-tools .tool-destinations a.directory-card,
-#page-tools .service-destinations a.directory-card {
+#page-tools .tool-destinations a.directory-card {
   display:grid; grid-template-columns:auto minmax(0,1fr) auto;
   align-items:center; justify-content:normal; gap:10px;
   background:var(--comic-surface); color:var(--comic-ink);
@@ -1328,7 +1310,6 @@ body { line-height: 1.6; }
   text-decoration:none; text-align:start; height:100%; min-width:0;
   min-height:94px; padding:12px;
 }
-#page-tools .service-destinations a.directory-card { min-height:62px; }
 #page-tools .directory-copy { display:grid; gap:4px; min-width:0; }
 #page-tools .directory-copy strong {
   color:inherit; font-size:18px; font-weight:700; line-height:1.35;
@@ -1345,9 +1326,8 @@ body { line-height: 1.6; }
 }
 #page-tools .directory-icon .a-icon { width:24px; height:24px; }
 #page-tools .directory-arrow { color:var(--comic-ink); font-size:22px; font-weight:500; flex:none; line-height:1; }
-#page-tools .service-destinations .directory-arrow { font-size:16px; }
-#page-tools :is(.tool-destinations,.service-destinations) a.directory-card:hover .directory-copy strong { text-decoration:underline; }
-#page-tools :is(.tool-destinations,.service-destinations) a.directory-card:active {
+#page-tools .tool-destinations a.directory-card:hover .directory-copy strong { text-decoration:underline; }
+#page-tools .tool-destinations a.directory-card:active {
   transform:translate(2px,2px); box-shadow:2px 2px 0 var(--comic-shadow);
 }
 #page-tools .tool-links, #page-tools #external {
@@ -1355,21 +1335,18 @@ body { line-height: 1.6; }
   border:var(--comic-panel-border); border-radius:var(--comic-panel-radius);
   box-shadow:var(--comic-panel-shadow);
 }
-#page-tools #tool-shortcuts, #page-tools #external-links, #page-tools #external-sites {
-  display:grid; gap:8px; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; padding:0;
+#page-tools #external-links, #page-tools #external-sites {
+  display:grid; gap:8px; grid-template-columns:repeat(2,minmax(0,1fr)); margin:0; padding:0;
 }
-#page-tools #external-links { grid-template-columns:repeat(3,minmax(0,1fr)); }
-#page-tools #tool-shortcuts, #page-tools #external-sites { grid-template-columns:repeat(2,minmax(0,1fr)); }
-#page-tools #external-body > ul + ul, #page-tools #external-sites { margin-top:10px; }
-#page-tools #tool-shortcuts li, #page-tools #external-links li, #page-tools #external-sites li { min-width:0; }
-#page-tools #tool-shortcuts a, #page-tools #external-links a, #page-tools #external-sites a {
+#page-tools #external-links li, #page-tools #external-sites li { min-width:0; }
+#page-tools #external-links a, #page-tools #external-sites a {
   display:flex; align-items:center; min-height:44px; height:100%; width:100%;
   padding:8px 10px; border:2px solid var(--comic-line); border-radius:4px;
   background:var(--comic-paper); color:var(--comic-ink);
   font-size:14px; font-weight:500; text-decoration:none;
   word-break:keep-all; overflow-wrap:anywhere;
 }
-#page-tools #tool-shortcuts a:hover, #page-tools #external-links a:hover, #page-tools #external-sites a:hover { text-decoration:underline; }
+#page-tools #external-links a:hover, #page-tools #external-sites a:hover { text-decoration:underline; }
 #page-tools .directory-more {
   display:inline-flex; align-items:center; gap:6px; min-height:44px;
   color:var(--comic-black); background:var(--comic-yellow);
@@ -1390,7 +1367,7 @@ body { line-height: 1.6; }
 #page-tools :is(a,button):focus-visible { outline:3px solid var(--comic-blue); outline-offset:3px; }
 :root:not([data-theme="light"]) #page-tools :is(a,button):focus-visible { outline-color:var(--comic-sky); }
 @media(prefers-reduced-motion:reduce) {
-  #page-tools :is(.tool-destinations,.service-destinations) a.directory-card:active { transform:none; }
+  #page-tools .tool-destinations a.directory-card:active { transform:none; }
 }
 @media(max-width:60rem) {
   #page-tools .tool-destinations { grid-template-columns:minmax(0,1fr); }
@@ -1400,20 +1377,15 @@ body { line-height: 1.6; }
   #page-tools #tools-title h1 { font-size:23px; }
   #page-tools .directory-heading { font-size:20px; }
   #page-tools .tools-group { margin-bottom:20px; }
-  #page-tools .tool-destinations, #page-tools .service-destinations { gap:10px; }
-  #page-tools .tool-destinations a.directory-card, #page-tools .service-destinations a.directory-card {
+  #page-tools .tool-destinations { gap:10px; }
+  #page-tools .tool-destinations a.directory-card {
     padding:10px; gap:9px;
   }
   #page-tools .directory-icon { width:40px; height:40px; }
   #page-tools .directory-icon .a-icon { width:22px; height:22px; }
   #page-tools .directory-copy strong { font-size:16px; }
   #page-tools .directory-copy small { font-size:13px; }
-  #page-tools .service-destinations { grid-template-columns:minmax(0,1fr); }
-  #page-tools .service-destinations a.directory-card { min-height:62px; }
   #page-tools .tool-links, #page-tools #external { padding:12px; }
-  #page-tools #tool-shortcuts { grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); }
-  #page-tools #external-links { grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); }
-  #page-tools #external-sites { grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); }
 }
 
 /* V.225 — A concept calendar. Only the season section is affected.
@@ -2160,8 +2132,10 @@ body { line-height: 1.6; }
   #page-home .urgent-item { column-gap:5px; }
 }
 
-/* Phone link lists: no arrow on a line of its own, no hole after an odd link. */
+/* Phone link lists: no arrow on a line of its own. */
 @media(max-width:480px) {
-  #page-tools #tool-shortcuts a, #page-tools #external-links a, #page-tools #external-sites a { padding-inline:7px; letter-spacing:-.02em; }
-  #page-tools #external-links li:last-child:nth-child(odd) { grid-column:1 / -1; }
+  #page-tools #external-links a, #page-tools #external-sites a { padding-inline:7px; letter-spacing:-.02em; }
+}
+@media(max-width:350px) {
+  #page-tools #external-links a, #page-tools #external-sites a { padding-inline:5px; font-size:13px; letter-spacing:-.05em; }
 }

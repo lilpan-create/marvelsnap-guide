@@ -45,7 +45,6 @@ class ValidationTests(unittest.TestCase):
                                      "kind": "OTA", "note": "내용", "url": url}],
                         "links": [{"title": "패치", "url": url}]},
             "external-links": {"links": [{"title": "통계", "url": url}],
-                               "shortcuts": [{"title": "도감", "url": url}],
                                "externalSites": [{"title": "외부", "url": url}]},
         }
         (self.root / "data").mkdir()
