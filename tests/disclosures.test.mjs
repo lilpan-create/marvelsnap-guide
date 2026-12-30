@@ -95,8 +95,8 @@ test('main controls have four distinct existing section targets and preserve all
   for(const m of matches) assert.equal([...html.matchAll(new RegExp('id="'+m[2]+'"','g'))].length,1);
   const catalog=JSON.parse(readFileSync(new URL('../data/guides.json',import.meta.url),'utf8'));
   const categories=JSON.parse(readFileSync(new URL('../data/categories.json',import.meta.url),'utf8'));
-  assert.deepEqual(categories.map(c=>catalog.placements.filter(i=>i.category===c.id).length),[8,8,3,10,30,4,9,2]);
-  assert.equal(catalog.guides.length,73); assert.equal(catalog.placements.length,74);
+  assert.deepEqual(categories.map(c=>catalog.placements.filter(i=>i.category===c.id).length),[7,8,3,10,30,4,9,2]);
+  assert.equal(catalog.guides.length,72); assert.equal(catalog.placements.length,73);
 });
 
 test('guide categories start closed and remember what was opened',()=>{
