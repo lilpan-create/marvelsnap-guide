@@ -105,21 +105,24 @@
    "title": "4, 5풀 없는 복귀/뉴비 추천 덱 - 1",
    "author": "냥꾼유저",
    "date": "2026-06-29",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644217"
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644217",
+   "shelf": "starter"
   },
   {
    "id": "dc-644219",
    "title": "4, 5풀 없는 복귀/뉴비 추천 덱 - 2",
    "author": "냥꾼유저",
    "date": "2026-06-29",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644219"
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644219",
+   "shelf": "starter"
   },
   {
    "id": "dc-644250",
    "title": "4, 5풀 없는 복귀/뉴비 추천 덱 - 3",
    "author": "냥꾼유저",
    "date": "2026-06-29",
-   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644250"
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644250",
+   "shelf": "starter"
   },
   {
    "id": "dc-660724",
@@ -1185,7 +1188,7 @@
   },
   {
    "id": "dc-644250-4",
-   "name": "블롭 스타츄",
+   "name": "블랙 볼트 스태처",
    "source": "dc-644250",
    "cards": [
     "Zabu",
@@ -1200,6 +1203,25 @@
     "DoctorOctopus",
     "Stature",
     "BlackBolt"
+   ]
+  },
+  {
+   "id": "dc-644250-5",
+   "name": "5파워 세레브로",
+   "source": "dc-644250",
+   "cards": [
+    "Juggernaut",
+    "Sera",
+    "DrDoom",
+    "Polaris",
+    "Mystique",
+    "Cerebro",
+    "Silk",
+    "Rhino",
+    "Mysterio",
+    "Titania",
+    "Martyr",
+    "RocketRaccoon"
    ]
   },
   {

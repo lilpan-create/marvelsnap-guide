@@ -107,7 +107,7 @@ function renderDecks(){
     $('my-results-title').textContent='등록된 덱';
     $('my-summary').textContent='모두 '+decks.length+'개입니다. 가진 카드를 고르면 만들 수 있는 덱부터 보여줍니다.';
     $('my-list').replaceChildren(...deckShelves(decks).filter(s=>s.key!=='rsl').map(({key,title,decks:rows})=>{
-      const box=el('details','my-far'),list=el('ul','my-decks-list');box.dataset.key=key;box.open=opened.has(key);
+      const box=el('details','my-far'),list=el('ul','my-decks-list');box.dataset.key=key;box.open=opened.has(key);if(key==='starter')box.id='starter-decks';
       list.append(...rows.map(deck=>deckRow({deck,missing:[]},'','h3')));box.append(el('summary','',title+' '+rows.length+'개'),list);return box;
     }));
     return;

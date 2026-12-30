@@ -29,8 +29,8 @@ export function deckGaps(decks,owned){
 // Every registered deck, newest first, before any card is picked.
 export function deckShelves(decks){
   const latest=list=>[...list].sort((a,b)=>b.source.date.localeCompare(a.source.date));
-  const rsl=decks.filter(d=>d.source.id.startsWith('rsl-')),rest=decks.filter(d=>!d.source.id.startsWith('rsl-'));
-  return [{key:'rsl',title:'루트레코드 소개 덱',decks:latest(rsl)},{key:'dc',title:'디시 덱 글',decks:latest(rest)}].filter(s=>s.decks.length);
+  const starter=decks.filter(d=>d.source.shelf==='starter'),rsl=decks.filter(d=>d.source.id.startsWith('rsl-')),rest=decks.filter(d=>!starter.includes(d)&&!rsl.includes(d));
+  return [{key:'starter',title:'4·5풀 카드 없는 덱',decks:latest(starter)},{key:'rsl',title:'루트레코드 소개 덱',decks:latest(rsl)},{key:'dc',title:'디시 덱 글',decks:latest(rest)}].filter(s=>s.decks.length);
 }
 // Cards that finish a deck on their own, the ones finishing most decks first.
 export function nextCards(gaps,limit=5){
