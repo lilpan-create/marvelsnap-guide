@@ -1,0 +1,38 @@
+/* One set of rules for every page. Loaded last, so page styles cannot drift apart.
+   Titles 25/20px without emoji, yellow = selected or main action, text 13px or more. */
+:root:not([data-theme="light"]) .guide-shell { --comic-line:#8D93A0; --comic-shadow:#050609; }
+:root:not([data-theme="light"]) .guide-shell .book-page { --book-line:#8D93A0; --book-shadow:#050609; --ui-border:#8D93A0; }
+.guide-shell [data-title-icon]::before { content:none; }
+
+/* Page titles share a size, a color and a left edge. */
+.guide-shell #main :is(#tools-title,.book-heading,.calculator-heading,.meta-heading,.update-heading) h1,
+.guide-shell #main.deck-page h1, .guide-shell #main.modes-page h1,
+.guide-shell #main #page-season #season h1, .guide-shell #main #page-guides .page-title { font-size:25px; line-height:1.2; letter-spacing:-.02em; color:var(--comic-ink); }
+.guide-shell .book-page .book-heading, .guide-shell .book-page .book-heading > div { border:0; padding-inline:0; }
+
+/* Section titles. */
+.guide-shell #main #page-home :is(.home-urgent,.home-news) h2,
+.guide-shell #main #page-guides :is(#guides,#discovery) .section-heading h2,
+.guide-shell #main.deck-page h2, .guide-shell #main .mode-card h2 { font-size:20px; line-height:1.25; }
+
+.guide-shell #main #page-season #season .schedule-heading { font-size:18px; }
+.guide-shell #main #page-guides .personal-count { font-size:13px; }
+
+/* Card names read as names. */
+.guide-shell #main .book-name h2 { font-size:18px; font-weight:600; }
+
+/* Small text. */
+.guide-shell #main :is(.book-tags li,.book-stat small,.book-stat span,.book-name p,.book-name small,.book-meta,.book-detail dt,.personal-count,.board-tag,.my-list-cards small) { font-size:13px; }
+.guide-shell #main.meta-page :is(small,.meta-tag,.tag,li,dt,span) { font-size:max(13px,1em); }
+
+/* Selected is yellow everywhere; blue stays with energy cost. */
+.guide-shell #main :is(.book-chip,.deck-energy button)[aria-pressed="true"] { color:#111; background:var(--comic-yellow); border-color:#111; }
+
+/* Buttons that repeat on every row, or that few visitors need, stay quiet. */
+.guide-shell #main.book-page .book-actions .book-import-button { color:var(--comic-ink); background:var(--comic-surface); border-color:var(--comic-line); }
+.guide-shell #main.my-decks .my-all { color:var(--comic-ink); background:var(--comic-surface); }
+.guide-shell #main #page-guides[data-summary="hidden"] #starter .bookmark-toggle:not([aria-pressed="true"]) { background-color:transparent; border-color:transparent; }
+
+/* Links inside pages use the text color, not the browser-like blue. */
+.guide-shell #main :is(.mode-jumps a:not([data-live]),.tool-context-link), .guide-shell footer a { color:var(--comic-ink); }
+@media (max-width:26rem) { .guide-shell #main.book-page { width:calc(100% - 2rem); } }
