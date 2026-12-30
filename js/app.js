@@ -492,7 +492,7 @@ function koreaTime(value) {
 
 function eventDate(item) {
   if (item.startsAt || item.endsAt) {
-    const basis = ({'server-reset':' · 공지 리셋 기준','weekly-reset':' · 주간 교체 기준','reported-utc':' · UTC 기록 환산','ota-schedule':' · OTA 일정표 기준'})[item.timeBasis] ?? '';
+    const basis = ({'server-reset':' · 공지 리셋 기준','weekly-reset':' · 주간 교체 기준','reported-utc':' · UTC 기록 환산','ota-schedule':' · 업데이트 일정표 기준'})[item.timeBasis] ?? '';
     return [item.startsAt, item.endsAt].filter(Boolean).map(value => koreaTime(value) + (item.timeBasis === 'ota-schedule' ? '경' : '')).join(' ~ ') + ' (KST)' + basis + (item.endDate && (!item.startsAt || !item.endsAt) ? ' · 일부 시각 미확인' : '');
   }
   return [item.startDate, item.endDate].filter(Boolean).map(sourceDate).join(' ~ ') + ' · 원문 날짜 (한국 시각 미확인)';
@@ -529,6 +529,7 @@ function scheduleRow(item, date) {
     body.append(make('span',label,'schedule-status'));
   }
   body.append(kind, title);
+  if (item.titleEn) body.append(make('p', '영어 이름: ' + item.titleEn, 'schedule-title-en'));
   if (item.note) body.append(make('p', item.note));
   if (item.timeNote) body.append(make('p', item.timeNote, 'schedule-time-note'));
   const more=eventLinks(item);

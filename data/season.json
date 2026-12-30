@@ -5,7 +5,8 @@
     {
       "id": "release-duo",
       "kind": "신규 카드",
-      "title": "Invisible Woman & Namor Doomsday",
+      "title": "인비저블 우먼 & 네이머 둠스데이",
+      "titleEn": "Invisible Woman & Namor Doomsday",
       "startDate": "2026-12-01",
       "note": "5풀",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
@@ -16,7 +17,8 @@
     {
       "id": "location-throne",
       "kind": "구역",
-      "title": "Throne of Doom",
+      "title": "둠의 왕좌",
+      "titleEn": "Throne of Doom",
       "startDate": "2026-12-02",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
     },
@@ -48,7 +50,8 @@
     {
       "id": "rush-1207",
       "kind": "미니 이벤트",
-      "title": "Hyper Cube Rush",
+      "title": "하이퍼큐브 러시",
+      "titleEn": "Hyper Cube Rush",
       "startDate": "2026-12-07",
       "endDate": "2026-12-09",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
@@ -60,7 +63,8 @@
     {
       "id": "release-yelena",
       "kind": "신규 카드",
-      "title": "Yelena Belova Doomsday",
+      "title": "옐레나 벨로바 둠스데이",
+      "titleEn": "Yelena Belova Doomsday",
       "startDate": "2026-12-08",
       "note": "5풀",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
@@ -72,7 +76,8 @@
     {
       "id": "system",
       "kind": "앨범·상점",
-      "title": "System Overload 앨범 / System Studios 테이크오버",
+      "title": "시스템 오버로드 앨범 / 시스템 스튜디오 테이크오버",
+      "titleEn": "System Overload 앨범 / System Studios 테이크오버",
       "startDate": "2026-12-08",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
       "startsAt": "2026-12-09T04:00:00+09:00",
@@ -83,7 +88,8 @@
     {
       "id": "steampunk",
       "kind": "상점",
-      "title": "Steampunk 피처드 세트",
+      "title": "스팀펑크 피처드 세트",
+      "titleEn": "Steampunk 피처드 세트",
       "startDate": "2026-12-10",
       "endDate": "2026-12-14",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
@@ -95,7 +101,8 @@
     {
       "id": "tournament",
       "kind": "대회",
-      "title": "Snowball Showdown: Double Trouble",
+      "title": "눈싸움 대회: 더블 트러블",
+      "titleEn": "Snowball Showdown: Double Trouble",
       "startDate": "2026-12-12",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
     },
@@ -124,7 +131,8 @@
     {
       "id": "release-professor",
       "kind": "신규 카드",
-      "title": "Professor X Doomsday",
+      "title": "프로페서 X 둠스데이",
+      "titleEn": "Professor X Doomsday",
       "startDate": "2026-12-15",
       "note": "5풀",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
@@ -136,7 +144,8 @@
     {
       "id": "winterverse",
       "kind": "출석 보상",
-      "title": "Winterverse 로그인 캘린더",
+      "title": "윈터버스 로그인 캘린더",
+      "titleEn": "Winterverse 로그인 캘린더",
       "startDate": "2026-12-15",
       "endDate": "2027-01-10",
       "note": "총 21개 보상",
@@ -145,7 +154,8 @@
     {
       "id": "rush-1216",
       "kind": "미니 이벤트",
-      "title": "Hyper Cube Rush",
+      "title": "하이퍼큐브 러시",
+      "titleEn": "Hyper Cube Rush",
       "startDate": "2026-12-16",
       "endDate": "2026-12-18",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
@@ -171,7 +181,8 @@
     {
       "id": "twitch",
       "kind": "보상",
-      "title": "Twitch Drops",
+      "title": "트위치 드랍스",
+      "titleEn": "Twitch Drops",
       "startDate": "2026-12-17",
       "endDate": "2026-12-23",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
@@ -183,7 +194,8 @@
     {
       "id": "tournament-set",
       "kind": "상점",
-      "title": "Winterverse Tournament 피처드 세트",
+      "title": "윈터버스 토너먼트 피처드 세트",
+      "titleEn": "Winterverse Tournament 피처드 세트",
       "startDate": "2026-12-17",
       "endDate": "2026-12-21",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
@@ -207,7 +219,8 @@
     {
       "id": "sprint-1218",
       "kind": "미니 이벤트",
-      "title": "XP Sprint",
+      "title": "XP 스프린트",
+      "titleEn": "XP Sprint",
       "startDate": "2026-12-18",
       "endDate": "2026-12-20",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
@@ -219,7 +232,8 @@
     {
       "id": "draft-xp-1220",
       "kind": "미니 이벤트",
-      "title": "Draft XP Collection Event",
+      "title": "드래프트 XP 수집 이벤트",
+      "titleEn": "Draft XP Collection Event",
       "startDate": "2026-12-20",
       "endDate": "2026-12-22",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
@@ -231,7 +245,8 @@
     {
       "id": "release-fantastic",
       "kind": "신규 카드",
-      "title": "Mister Fantastic & Beast Doomsday",
+      "title": "미스터 판타스틱 & 비스트 둠스데이",
+      "titleEn": "Mister Fantastic & Beast Doomsday",
       "startDate": "2026-12-22",
       "note": "5풀",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
@@ -242,7 +257,8 @@
     {
       "id": "winter-album",
       "kind": "앨범·상점",
-      "title": "Yule Be Sorry 앨범 / Winter 테이크오버",
+      "title": "율 비 쏘리 앨범 / 윈터 테이크오버",
+      "titleEn": "Yule Be Sorry 앨범 / Winter 테이크오버",
       "startDate": "2026-12-22",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
       "startsAt": "2026-12-23T04:00:00+09:00",
@@ -253,7 +269,8 @@
     {
       "id": "sprint-1222",
       "kind": "미니 이벤트",
-      "title": "XP Sprint",
+      "title": "XP 스프린트",
+      "titleEn": "XP Sprint",
       "startDate": "2026-12-22",
       "endDate": "2026-12-24",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
@@ -265,14 +282,16 @@
     {
       "id": "location-mansion",
       "kind": "구역",
-      "title": "X-Mansion Ruins",
+      "title": "엑스 맨션 폐허",
+      "titleEn": "X-Mansion Ruins",
       "startDate": "2026-12-23",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/"
     },
     {
       "id": "rush-1224",
       "kind": "미니 이벤트",
-      "title": "Christmas Eve Hyper Cube Rush",
+      "title": "크리스마스이브 하이퍼큐브 러시",
+      "titleEn": "Christmas Eve Hyper Cube Rush",
       "startDate": "2026-12-24",
       "endDate": "2026-12-25",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
@@ -284,7 +303,8 @@
     {
       "id": "snowbird",
       "kind": "상점",
-      "title": "Snowbird 피처드 세트",
+      "title": "스노버드 피처드 세트",
+      "titleEn": "Snowbird 피처드 세트",
       "startDate": "2026-12-24",
       "endDate": "2026-12-28",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
@@ -296,7 +316,8 @@
     {
       "id": "draft-xp-1225",
       "kind": "미니 이벤트",
-      "title": "Draft XP Collection Event",
+      "title": "드래프트 XP 수집 이벤트",
+      "titleEn": "Draft XP Collection Event",
       "startDate": "2026-12-25",
       "endDate": "2026-12-26",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
@@ -308,7 +329,8 @@
     {
       "id": "sprint-1226",
       "kind": "미니 이벤트",
-      "title": "XP Sprint",
+      "title": "XP 스프린트",
+      "titleEn": "XP Sprint",
       "startDate": "2026-12-26",
       "endDate": "2026-12-28",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
@@ -320,7 +342,8 @@
     {
       "id": "draft-xp-1228",
       "kind": "미니 이벤트",
-      "title": "Draft XP Collection Event",
+      "title": "드래프트 XP 수집 이벤트",
+      "titleEn": "Draft XP Collection Event",
       "startDate": "2026-12-28",
       "endDate": "2026-12-30",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
@@ -332,7 +355,8 @@
     {
       "id": "release-cyclops",
       "kind": "신규 카드",
-      "title": "Cyclops Doomsday",
+      "title": "사이클롭스 둠스데이",
+      "titleEn": "Cyclops Doomsday",
       "startDate": "2026-12-29",
       "note": "5풀",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
@@ -344,7 +368,8 @@
     {
       "id": "draft-xp-1230",
       "kind": "미니 이벤트",
-      "title": "Draft XP Collection Event",
+      "title": "드래프트 XP 수집 이벤트",
+      "titleEn": "Draft XP Collection Event",
       "startDate": "2026-12-30",
       "endDate": "2027-01-01",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
@@ -356,7 +381,8 @@
     {
       "id": "new-year",
       "kind": "미니 이벤트",
-      "title": "New Year’s Day Mini-Event",
+      "title": "새해 미니 이벤트",
+      "titleEn": "New Year’s Day Mini-Event",
       "startDate": "2027-01-01",
       "endDate": "2027-01-03",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
@@ -368,7 +394,8 @@
     {
       "id": "rush-0103",
       "kind": "미니 이벤트",
-      "title": "Hyper Cube Rush",
+      "title": "하이퍼큐브 러시",
+      "titleEn": "Hyper Cube Rush",
       "startDate": "2027-01-03",
       "endDate": "2027-01-05",
       "url": "https://marvelsnap.com/new-season-doomsday-unleashed/",
@@ -410,11 +437,11 @@
   "title": "2026년 12월 · Doomsday: Unleashed",
   "passCards": [
     {
-      "title": "Doctor Doom Doomsday",
+      "title": "닥터 둠 둠스데이",
       "kind": "프리미엄 패스"
     },
     {
-      "title": "Gambit & Shang-Chi Doomsday",
+      "title": "갬빗 & 샹치 둠스데이",
       "kind": "슈퍼 프리미엄 패스"
     }
   ],
@@ -447,11 +474,11 @@
     ],
     "passCards": [
       {
-        "title": "Thor Doomsday",
+        "title": "토르 둠스데이",
         "kind": "프리미엄 패스 (예상)"
       },
       {
-        "title": "Steve Rogers Doomsday",
+        "title": "스티브 로저스 둠스데이",
         "kind": "슈퍼 프리미엄 패스 (예상)"
       }
     ],
@@ -464,7 +491,8 @@
       {
         "id": "release-antman",
         "kind": "신규 카드",
-        "title": "Ant Man Doomsday",
+        "title": "앤트맨 둠스데이",
+        "titleEn": "Ant Man Doomsday",
         "startDate": "2027-01-05",
         "note": "이벤트 패스 · 공식 발표 전 예상",
         "url": "https://snap.untapped.gg/en/schedule/seasons/2027-01",
@@ -476,7 +504,8 @@
       {
         "id": "release-samwilson",
         "kind": "신규 카드",
-        "title": "Sam Wilson & Nightcrawler Doomsday",
+        "title": "샘 윌슨 & 나이트크롤러 둠스데이",
+        "titleEn": "Sam Wilson & Nightcrawler Doomsday",
         "startDate": "2027-01-05",
         "note": "5풀 · 공식 발표 전 예상",
         "url": "https://snap.untapped.gg/en/schedule/seasons/2027-01",
@@ -502,7 +531,8 @@
       {
         "id": "release-mbaku",
         "kind": "신규 카드",
-        "title": "M'Baku & The Thing Doomsday",
+        "title": "음바쿠 & 더 씽 둠스데이",
+        "titleEn": "M'Baku & The Thing Doomsday",
         "startDate": "2027-01-12",
         "note": "5풀 · 공식 발표 전 예상",
         "url": "https://snap.untapped.gg/en/schedule/seasons/2027-01",
@@ -510,6 +540,17 @@
         "timeBasis": "weekly-reset",
         "timeSource": "https://snap.untapped.gg/en/schedule",
         "forecast": true
+      },
+      {
+        "id": "patch-2027-01-12",
+        "kind": "클라이언트 패치",
+        "title": "게임 패치",
+        "startDate": "2027-01-12",
+        "url": "https://marvelsnapzone.com/update-schedule/",
+        "startsAt": "2027-01-13T01:00:00+09:00",
+        "timeBasis": "ota-schedule",
+        "timeSource": "https://marvelsnapzone.com/update-schedule/",
+        "timeNote": "마블스냅 디스코드에 올라온 패치 일정입니다. 시각은 평소 배포 시각으로 계산한 예정 시각입니다."
       },
       {
         "id": "sanctum",
@@ -532,18 +573,17 @@
         "kind": "밸런스 조정 (OTA)",
         "title": "OTA 밸런스 조정",
         "startDate": "2027-01-14",
-        "note": "공식 발표 전 예상",
-        "url": "https://snapcomplete.com/schedule/seasons/2027-01",
+        "url": "https://marvelsnapzone.com/update-schedule/",
         "startsAt": "2027-01-15T07:00:00+09:00",
         "timeBasis": "ota-schedule",
         "timeSource": "https://marvelsnapzone.com/update-schedule/",
-        "timeNote": "공식 발표 전 자료입니다. 날짜와 내용이 바뀔 수 있습니다.",
-        "forecast": true
+        "timeNote": "마블스냅 디스코드에 올라온 패치 일정입니다. 시각은 평소 배포 시각으로 계산한 예정 시각입니다."
       },
       {
         "id": "release-ghost",
         "kind": "신규 카드",
-        "title": "Ghost Doomsday",
+        "title": "고스트 둠스데이",
+        "titleEn": "Ghost Doomsday",
         "startDate": "2027-01-18",
         "note": "이벤트 패스 · 공식 발표 전 예상",
         "url": "https://snap.untapped.gg/en/schedule/seasons/2027-01",
@@ -569,7 +609,8 @@
       {
         "id": "release-bucky",
         "kind": "신규 카드",
-        "title": "Bucky Barnes Doomsday",
+        "title": "버키 반스 둠스데이",
+        "titleEn": "Bucky Barnes Doomsday",
         "startDate": "2027-01-19",
         "note": "5풀 · 공식 발표 전 예상",
         "url": "https://snap.untapped.gg/en/schedule/seasons/2027-01",
@@ -581,7 +622,8 @@
       {
         "id": "release-walker",
         "kind": "신규 카드",
-        "title": "John Walker Doomsday",
+        "title": "존 워커 둠스데이",
+        "titleEn": "John Walker Doomsday",
         "startDate": "2027-01-19",
         "note": "5풀 · 공식 발표 전 예상",
         "url": "https://snap.untapped.gg/en/schedule/seasons/2027-01",
@@ -593,7 +635,8 @@
       {
         "id": "release-panther",
         "kind": "신규 카드",
-        "title": "Black Panther Doomsday",
+        "title": "블랙팬서 둠스데이",
+        "titleEn": "Black Panther Doomsday",
         "startDate": "2027-01-26",
         "note": "5풀 · 공식 발표 전 예상",
         "url": "https://snap.untapped.gg/en/schedule/seasons/2027-01",
@@ -607,18 +650,16 @@
         "kind": "밸런스 조정 (OTA)",
         "title": "OTA 밸런스 조정",
         "startDate": "2027-01-28",
-        "note": "공식 발표 전 예상",
-        "url": "https://snapcomplete.com/schedule/seasons/2027-01",
+        "url": "https://marvelsnapzone.com/update-schedule/",
         "startsAt": "2027-01-29T07:00:00+09:00",
         "timeBasis": "ota-schedule",
         "timeSource": "https://marvelsnapzone.com/update-schedule/",
-        "timeNote": "공식 발표 전 자료입니다. 날짜와 내용이 바뀔 수 있습니다.",
-        "forecast": true
+        "timeNote": "마블스냅 디스코드에 올라온 패치 일정입니다. 시각은 평소 배포 시각으로 계산한 예정 시각입니다."
       },
       {
         "id": "season-end-0202",
         "kind": "시즌",
-        "title": "Doomsday: Reckoning 시즌 종료",
+        "title": "1월 시즌(Doomsday: Reckoning) 종료",
         "startDate": "2027-02-02",
         "url": "https://snap.untapped.gg/en/schedule/seasons/2027-01",
         "endsAt": "2027-02-03T04:00:00+09:00",

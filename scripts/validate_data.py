@@ -286,6 +286,8 @@ class Validator:
             for key in ("title", "kind"):
                 self.string(row.get(key), p + "." + key)
             self.url(row.get("url"), p + ".url")
+            if "titleEn" in row:
+                self.string(row["titleEn"], p + ".titleEn")
             if "note" in row:
                 self.string(row["note"], p + ".note", empty=True)
             start = self.date(row.get("startDate"), p + ".startDate")
