@@ -1,4 +1,5 @@
 import {test} from 'node:test';
+import {resolvePaste,setupPaste} from '../js/deck-paste.js';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {parseCatalog} from '../js/cards.js';
@@ -110,3 +111,67 @@ test('a game export whose line breaks were copied as \\n text still opens',()=>{
   const all=JSON.parse(readFileSync(new URL('../data/cards.json',import.meta.url),'utf8')).cards,ids=all.slice(0,12).map(c=>c.id);
   assert.deepEqual(new Set(parseDeckCode('# (1) A\\n#\\n'+deckCode(ids)+'\\n#\\n# 붙여넣으세요.',all).ids),new Set(ids));
 });
+
+// Regression tests for lossless deck paste (operator report 2026-12-30).
+{
+// Operator-reported 1228 deck, exact source code, not a generated round trip.
+const reported='WmI0LFNyZzUsQ3B0bkJydG5FLE1yRm50c3RjRnJzdFN0cHMxNSxTaG5nQ2g4LEFydGhyUG5kcmduRixNdGhyQXNrbkMsTmdzbmNUbmdXcmhkMTcsV2x2cm5IcnNtbjExLExuY2x0OCxMZ242LFNyUHJjQmxja0tuZ2h0MTM=';
+const twelve=['Zabu','Surge','CaptainBritain','MrFantasticFirstSteps','ShangChi','ArthurPendragon','MotherAskani','NegasonicTeenageWarhead','WolverineHorseman','Lancelot','Legion','SirPercyBlackKnight'];
+const expected={ids:twelve,missing:0};
+const broken=atob(reported).replace('CptnBrtnE','CptnBrtnF');
+test('operator-reported source code including Captain Britain resolves all twelve',()=>{
+  assert.deepEqual(resolvePaste(reported,cards),expected);
+  assert.deepEqual(resolvePaste(longDeckCode(twelve,'4코 굿스터프'),cards),expected);
+  assert.deepEqual(resolvePaste('덱 코드: '+reported,cards),expected);
+});
+test('wrapped and invisible clipboard characters do not lose a card',()=>{
+  assert.deepEqual(resolvePaste(reported.match(/.{1,23}/g).join('\n'),cards),expected);
+  assert.deepEqual(resolvePaste(reported.match(/.{1,23}/g).join(' '),cards),expected);
+  assert.deepEqual(resolvePaste(reported.slice(0,24)+'\u200B'+reported.slice(24),cards),expected);
+  assert.deepEqual(resolvePaste(reported.slice(0,24)+'\\n'+reported.slice(24),cards),expected);
+});
+test('reject unknown, short, duplicated and oversized game codes instead of loading a partial deck',()=>{
+  for(const raw of [broken,atob(reported).split(',').slice(1).join(','),atob(reported).replace('CptnBrtnE','Srg5'),atob(reported)+',AntMn6'])assert.throws(()=>resolvePaste(btoa(raw),cards),/기존 덱은 변경하지 않았습니다/);
+  const unknownLong=btoa(JSON.stringify({Cards:twelve.map(CardDefId=>({CardDefId:CardDefId==='CaptainBritain'?'NoSuchCard':CardDefId}))}));
+  assert.throws(()=>resolvePaste(unknownLong,cards),/11\/12장 확인/);
+});
+test('valid unfinished share links stay supported, damaged links do not',()=>{
+  const partial=twelve.slice(0,5);
+  assert.deepEqual(resolvePaste(deckHash(partial),cards),{ids:partial,missing:0});
+  assert.throws(()=>resolvePaste(deckHash([...partial,'NoSuchCard']),cards),/기존 덱은 변경하지 않았습니다/);
+  assert.deepEqual(resolvePaste(deckHash(twelve),cards),expected);
+});
+test('every published card can round-trip in both valid twelve-card code formats',()=>{
+  assert.equal(new Set(cards.map(c=>shortName(c.id))).size,cards.length);
+  for(let i=0;i<cards.length;i+=12){
+    const start=Math.min(i,cards.length-12),ids=cards.slice(start,start+12).map(c=>c.id);
+    for(const code of [deckCode(ids),longDeckCode(ids,'테스트')])assert.deepEqual(resolvePaste(code,cards),{ids,missing:0});
+  }
+});
+test('the shared UI keeps existing deck and input when clipboard or typed code is incomplete',async()=>{
+  const map=new Map();
+  for(const id of ['deck-paste','deck-paste-box','deck-code-input','deck-error','deck-code-load']){
+    map.set(id,{hidden:true,value:'',textContent:'',listeners:{},setAttribute(){},focus(){},addEventListener(name,fn){this.listeners[name]=fn;}});
+  }
+  let clip=btoa(broken),loaded=['AntMan'];
+  const beforeDoc=Object.getOwnPropertyDescriptor(globalThis,'document'),beforeNav=Object.getOwnPropertyDescriptor(globalThis,'navigator');
+  try{
+    Object.defineProperty(globalThis,'document',{configurable:true,value:{getElementById:id=>map.get(id)}});
+    Object.defineProperty(globalThis,'navigator',{configurable:true,value:{clipboard:{readText:async()=>clip}}});
+    setupPaste(()=>cards,r=>{loaded=r.ids;});
+    await map.get('deck-paste').listeners.click();
+    assert.deepEqual(loaded,['AntMan']);
+    assert.equal(map.get('deck-paste-box').hidden,false);
+    assert.equal(map.get('deck-code-input').value,clip);
+    assert.match(map.get('deck-error').textContent,/11\/12장 확인/);
+    map.get('deck-code-input').value=reported;
+    map.get('deck-code-load').listeners.click();
+    assert.deepEqual(loaded,twelve);
+    assert.equal(map.get('deck-paste-box').hidden,true);
+    assert.equal(map.get('deck-error').hidden,true);
+  }finally{
+    if(beforeDoc)Object.defineProperty(globalThis,'document',beforeDoc);else delete globalThis.document;
+    if(beforeNav)Object.defineProperty(globalThis,'navigator',beforeNav);else delete globalThis.navigator;
+  }
+});
+}
