@@ -18,9 +18,13 @@ const live = () => typeof location !== 'undefined' && location.hostname === COUN
 const storage = () => { try { return window.localStorage; } catch { return null; } };
 const send = body => fetch(API, { method: 'POST', body: JSON.stringify(body), keepalive: true }).catch(() => null);
 
-export function countGuide(id) {
-  if (live() && claim('guide:' + id, storage())) send({ guide: id });
+// True once the server has counted this open.
+export async function countGuide(id) {
+  return live() && claim('guide:' + id, storage()) ? Boolean((await send({ guide: id }))?.ok) : false;
 }
+// Most opened first, each guide once; ties keep the usual order.
+export const bySeen = (items, seen) => [...new Map(items.map(item => [item.id, item])).values()]
+  .sort((a, b) => (seen[b.id] ?? 0) - (seen[a.id] ?? 0));
 export async function readCounts() {
   if (!live()) return null;
   try { const response = await fetch(API); return response.ok ? await response.json() : null; } catch { return null; }

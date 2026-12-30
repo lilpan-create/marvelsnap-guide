@@ -1,7 +1,7 @@
 import { siteMatches, SITE_SEARCH_LIMIT } from './site-search.js?v=dev';
 import { sortDeck, deckHash, deckCode, readDecks, nameOf, deckStats, DECK_KEY, DECK_LIMIT, DECK_SIZE } from './deck.js?v=dev';
 import { tierDecks, weekDecks } from './collection.js?v=dev';
-import { countGuide, readCounts, visited } from './views.js?v=dev';
+import { bySeen, countGuide, readCounts, visited } from './views.js?v=dev';
 import { homeSeason, newsRows, latestWeekly, latestNotice, activeMainEvent, shortDate } from './home-summary.js?v=dev';
 import { categoryTitleIcon, guideTitleIcon, scheduleTitleIcon, serviceTitleIcon, withTitleIcon } from './title-icons.js?v=dev';
 import { pageRoute, seasonDateFromHash, tabRoute, turnDirection } from './navigation.js?v=dev';
@@ -11,7 +11,7 @@ import { guideDisplay } from './presentation.js?v=dev';
 import { scheduleTone } from './tones.js?v=dev';
 import { reveal, revealSummaries, createFoldState, bindFold, bindDescription } from './disclosures.js?v=dev';
 import { STORAGE_KEY, readPreferences, writePreferences, toggleBookmark, recordRecent } from './preferences.js?v=dev';
-import { GUIDE_VIEW_PREFIX, createGuideViews, guideViewLabel, isGuideOpen } from './guide-views.js?v=dev';
+import { isGuideOpen } from './guide-views.js?v=dev';
 
 const byId = id => document.getElementById(id);
 const search = byId('query');
@@ -23,6 +23,7 @@ function syncPreviewVisibility() {
   for (const preview of document.querySelectorAll('.guide-preview')) preview.hidden = !previewToggle.checked;
 }
 previewToggle.addEventListener('change', syncPreviewVisibility);
+byId('sort-seen').addEventListener('change', () => render());
 syncPreviewVisibility();
 let catalog;
 let seasonData = null;
@@ -86,27 +87,6 @@ function make(tag, text, className) {
 const initialPreferences = readPreferences();
 let preferences = initialPreferences.state;
 let storageAvailable = initialPreferences.available;
-const guideViews = createGuideViews();
-
-function updateGuideViewCount(node) {
-  const state = guideViews.read(node.dataset.viewCountId);
-  node.textContent = guideViewLabel(state);
-  node.title = state.persistent ? '이 브라우저에서 원문 링크를 연 횟수' : '브라우저 저장이 불가능하여 현재 탭의 원문 열람 횟수만 표시';
-}
-
-function syncGuideViewCounts() {
-  const nodes = document.querySelectorAll('[data-view-count-id]');
-  const wasPersistent = guideViews.isPersistent();
-  for (const node of nodes) updateGuideViewCount(node);
-  if (wasPersistent && !guideViews.isPersistent()) for (const node of nodes) updateGuideViewCount(node);
-}
-
-function guideViewCount(id) {
-  const node = make('span', '', 'guide-view-count');
-  node.dataset.viewCountId = id;
-  updateGuideViewCount(node);
-  return node;
-}
 
 function showStorageStatus() {
   const status = byId('personal-status');
@@ -162,11 +142,12 @@ function bookmarkButton(id) {
 function wireGuideLink(link, id) {
   const opened = event => {
     if (event.defaultPrevented || (event.type === 'auxclick' && event.button !== 1)) return;
-    if (isGuideOpen(event)) {
-      countGuide(id);
-      guideViews.record(id);
-      syncGuideViewCounts();
-    }
+    if (isGuideOpen(event)) countGuide(id).then(counted => {
+      if (!counted || !publicCounts) return;
+      publicCounts.guides[id] = (publicCounts.guides[id] ?? 0) + 1;
+      // The order stays put until the list is drawn again.
+      document.querySelectorAll('[data-seen]').forEach(showSeen);
+    });
     preferences = recordRecent(preferences, id);
     savePreferences();
     // Keep the activated anchor in place until the native navigation has started.
@@ -223,7 +204,6 @@ function initializePreferences() {
   });
   window.addEventListener('storage', event => {
     if ((event.key === null || event.key === DECK_KEY) && location.hash === '#personal') renderSavedDecks();
-    if (event.key === null || event.key?.startsWith(GUIDE_VIEW_PREFIX)) syncGuideViewCounts();
     if (event.key !== STORAGE_KEY && event.key !== null) return;
     const loaded = readPreferences();
     if (!loaded.available) return;
@@ -298,7 +278,7 @@ function card(item) {
   }
   actions.append(bookmarkButton(item.id));
   const stats = make('div', '', 'card-stats');
-  stats.append(label, guideViewCount(item.id));
+  stats.append(label);
   meta.append(stats, actions);
   node.append(heading);
   if (preview) node.append(preview);
@@ -314,14 +294,14 @@ function card(item) {
 let publicCounts = null;
 const seenText = n => n.toLocaleString('ko-KR');
 function showSeen(node) {
-  const n = publicCounts?.guides?.[node.dataset.seen];
-  node.textContent = n ? ' · 조회 ' + seenText(n) : '';
+  node.textContent = publicCounts ? ' · 누적\u00a0조회\u00a0' + seenText(publicCounts.guides[node.dataset.seen] ?? 0) : '';
 }
 async function showPublicCounts() {
   await visited;
   publicCounts = await readCounts();
   if (!publicCounts) return;
   document.querySelectorAll('[data-seen]').forEach(showSeen);
+  byId('sort-seen').closest('label').hidden = false;
   byId('site-visits').textContent = '방문 오늘 ' + seenText(publicCounts.today) + ' · 전체 ' + seenText(publicCounts.total);
   byId('site-visits').append(make('small', ' (브라우저별 하루 1회 · KST)', 'visit-basis'));
   byId('site-visits').hidden = false;
@@ -492,7 +472,9 @@ function render() {
   const query = search.value.trim();
   const active = location.hash === '#starter' ? 'beginner' : location.hash.startsWith('#guides=') ? location.hash.slice(8) : '';
   const selected = categoryNames.has(active) ? active : '';
-  const { shown, counts } = filterGuideResults(catalog, placementsByGuide, categoryNames, query, selected);
+  const popular = Boolean(publicCounts) && byId('sort-seen').checked;
+  const { shown: found, counts } = filterGuideResults(catalog, placementsByGuide, categoryNames, query, selected);
+  const shown = popular ? bySeen(found, publicCounts.guides) : found;
   for (const button of filters.children) {
     const id = button.dataset.category;
     button.setAttribute('aria-pressed', String(id === selected));
@@ -513,9 +495,9 @@ function render() {
   // Keep the announced result and the visible recovery action in sync.
   // Keep search results unique and filtered results flat, as before. The
   // unfiltered catalogue exposes its existing contiguous categories.
-  const grouped = !query && !selected;
+  const grouped = !query && !selected && !popular;
   result.classList.toggle('grouped-results', grouped);
-  result.classList.toggle('reading-order', selected === 'beginner' && !query);
+  result.classList.toggle('reading-order', selected === 'beginner' && !query && !popular);
   if (grouped) {
     result.replaceChildren(...catalog.categories.map(category => ({
       category, items: shown.filter(item => item.category === category.id)

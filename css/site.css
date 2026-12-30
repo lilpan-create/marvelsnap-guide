@@ -1111,7 +1111,6 @@ body { line-height: 1.6; }
 /* Device-local guide opens: metadata, not an external view counter. */
 .card-stats { display:flex; flex-direction:column; align-items:flex-start; gap:.2rem; min-width:0; }
 .card-stats .category { align-self:auto; }
-.guide-view-count { color:var(--muted); font-size:.8rem; line-height:1.4; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
 #page-guides .card-stats { align-items:flex-end; text-align:end; }
 @media (max-width:38rem) {
   #page-guides .card-stats { align-items:flex-start; text-align:start; }
@@ -1577,7 +1576,7 @@ body { line-height: 1.6; }
 #page-guides .search-result-bar {
   margin:10px 0 14px; padding:5px 0; border-bottom:2px solid var(--comic-line);
 }
-#page-guides :is(#count,#search-context,#load-status,.personal-note,.personal-empty,.personal-count,.guide-view-count) {
+#page-guides :is(#count,#search-context,#load-status,.personal-note,.personal-empty,.personal-count) {
   color:var(--comic-muted);
 }
 #page-guides #count { font-weight:600; }
