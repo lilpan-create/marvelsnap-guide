@@ -11,7 +11,9 @@ test('screens slide in the order of the bottom tabs',()=>{
 });
 test('moving inside one screen does not slide',()=>{
  assert.equal(turnDirection('','#home'),null);
- assert.equal(turnDirection('#guides','#personal'),null);
+ // 내 저장 is its own screen, even though it shares the guide panel.
+ assert.equal(turnDirection('#guides','#personal'),'next');assert.equal(turnDirection('#personal','#guides=beginner'),'prev');
+ assert.equal(turnDirection('#guides','#guides=beginner'),null);
  assert.equal(turnDirection('#season','#season=2026-12-30'),null);
 });
 test('the slide has a fallback and a reduced-motion version',()=>{

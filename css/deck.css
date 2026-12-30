@@ -110,3 +110,5 @@
 @media(max-width:22rem) { .deck-slots { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media(prefers-reduced-motion:reduce) { .deck-page * { transition:none !important; } }
 @media(max-width:22.5rem) { .deck-energy { grid-template-columns:repeat(5,minmax(0,1fr)); } }
+
+.deck-page .deck-links { display:flex; justify-content:space-between; gap:1rem; margin:0; }

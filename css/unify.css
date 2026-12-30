@@ -100,3 +100,21 @@
 #page-season #season .brief-list .schedule-row { border:0; background:none; box-shadow:none; padding:0 4px 8px 10px; }
 #page-season #season .brief-list .schedule-title { font-size:14px; }
 #page-season .brief-list :is(.schedule-status,.schedule-kind,.schedule-body > p:not(.schedule-time-note,.schedule-more,.schedule-title-en)) { display:none; }
+
+/* 내 저장: its own screen, saved decks first. */
+#page-guides[data-mine] > :not(:has(#personal)):not(#personal), #page-guides[data-mine] :has(> #personal) > :not(#personal) { display:none; }
+#page-guides:not([data-mine]) #personal { display:none; }
+#page-guides .saved-decks { grid-column:1 / -1; }
+#page-guides .saved-decks .personal-panel-head a { min-height:44px; display:inline-flex; align-items:center; color:var(--comic-ink); font-size:15px; font-weight:600; }
+.saved-deck { padding:12px 0; border-top:2px solid var(--comic-line); }
+.saved-deck-head { display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+.saved-deck-head strong { min-width:0; font-size:17px; line-height:1.35; overflow-wrap:anywhere; }
+.saved-deck-head span { flex:none; font-size:14px; color:var(--comic-muted); }
+.saved-deck-actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:8px; }
+#page-guides .saved-deck-actions :is(a,button) { min-height:44px; padding:5px 6px; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:600; text-decoration:none; border:2px solid var(--comic-line); border-radius:6px; }
+#page-guides .saved-deck-actions button { color:var(--comic-ink); background:transparent; }
+#page-guides .saved-deck-actions a { color:#FFF; background:var(--comic-red); }
+.saved-deck-cards { list-style:none; margin:0; padding:10px 0 0; display:grid; grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr)); gap:6px 10px; }
+.saved-deck-cards li { display:flex; align-items:center; gap:7px; min-width:0; font-size:15px; line-height:1.3; word-break:keep-all; }
+.saved-deck-cards span { display:grid; place-items:center; flex:none; width:24px; height:24px; border-radius:3px; background:var(--comic-blue); color:#FFF; font:700 15px/1 var(--comic-title); }
+.saved-deck-note { margin:8px 0 0; font-size:14px; line-height:1.5; overflow-wrap:anywhere; }
