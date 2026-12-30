@@ -1698,33 +1698,6 @@
       ]
     },
     {
-      "id": "dc-630869",
-      "title": "뉴비) 냅계명 10선",
-      "description": "챙길 것과 피할 것 10가지",
-      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=630869",
-      "categories": [
-        "beginner"
-      ],
-      "tags": [],
-      "image": null,
-      "publishedAt": "2026-02-03T17:57:32+09:00",
-      "updatedAt": null,
-      "verifiedAt": "2026-12-30",
-      "status": "link-verified",
-      "freshness": "time-sensitive",
-      "freshnessNote": "2026-02-03 작성. 보상과 상품는 작성 당시 기준.",
-      "display": {
-        "title": "뉴비가 지킬 10가지",
-        "description": "리딤코드, 골드 번들, 카드 업그레이드, 팩을 여는 순서처럼 뉴비가 챙길 것과 피할 것을 열 가지로 정리한 체크리스트.",
-        "context": "2026.02.03 게시 · 작성 당시 기준 · lilpan",
-        "preview": "챙길 것과 피할 것 10가지"
-      },
-      "aliases": [
-        "냅계명",
-        "뉴비 체크리스트"
-      ]
-    },
-    {
       "id": "dc-634175",
       "title": "❓뉴비) 5풀 한 장 덱 정리 (1~3풀) (수정완, 두장덱 추가)",
       "description": "1~3풀에 5풀을 한두 장 더한 덱",
@@ -2081,13 +2054,6 @@
       "title": "❓뉴비) 노베 입문 가이드",
       "description": "보상으로 카드 모으기와 기본 용어",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629976"
-    },
-    {
-      "id": "dc-630869",
-      "category": "beginner",
-      "title": "뉴비) 냅계명 10선",
-      "description": "챙길 것과 피할 것 10가지",
-      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=630869"
     },
     {
       "id": "dc-664671",
