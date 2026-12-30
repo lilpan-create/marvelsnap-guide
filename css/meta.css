@@ -305,3 +305,6 @@
 /* The shared light theme still paints links with its old blue. */
 :root[data-theme="light"] .meta-page a { color:var(--comic-ink); }
 :root[data-theme="light"] .meta-page input:not(:user-invalid,[aria-invalid="true"]) { border-color:var(--comic-line); }
+
+/* Operator tools stay out of the way of readers. */
+:root:not([data-operator]) .meta-page [data-operator] { display:none; }

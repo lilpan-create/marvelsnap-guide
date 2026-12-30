@@ -87,11 +87,11 @@ test('Escape dismisses hover even when focus is elsewhere without changing other
   const a=preview(), b=preview(); a.card.emit('pointerenter',{pointerType:'mouse'}); b.button.emit('click');
   a.control.dismiss(); assert.equal(a.detail.hidden,true); assert.equal(b.detail.hidden,false);
 });
-test('main controls have six distinct existing section targets and preserve all category placement counts', () => {
+test('main controls have five distinct existing section targets and preserve all category placement counts', () => {
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
   const matches=[...html.matchAll(/data-fold-key="([^"]+)"[^>]*aria-controls="([^"]+)"/g)];
-  assert.equal(matches.length,6);
-  assert.deepEqual(matches.map(m=>m[1]),['season','guides','personal','starter','external','feedback']);
+  assert.equal(matches.length,5);
+  assert.deepEqual(matches.map(m=>m[1]),['season','guides','personal','external','feedback']);
   for(const m of matches) assert.equal([...html.matchAll(new RegExp('id="'+m[2]+'"','g'))].length,1);
   const catalog=JSON.parse(readFileSync(new URL('../data/guides.json',import.meta.url),'utf8'));
   const categories=JSON.parse(readFileSync(new URL('../data/categories.json',import.meta.url),'utf8'));

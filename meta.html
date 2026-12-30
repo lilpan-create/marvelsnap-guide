@@ -35,9 +35,17 @@
 <header class="bar"><div class="wrap"><a href="./" class="site-brand"><span>마블스냅 <strong>가이드</strong></span></a><nav aria-label="주 메뉴" class="page-nav"><a href="./?v=dev#home" data-tone="updates">홈</a><a href="./?v=dev#season" data-tone="updates">캘린더</a><a href="./?v=dev#guides" data-tone="beginner">공략</a><a href="./?v=dev#tools" aria-current="location" data-tone="tools">도구</a><a href="./?v=dev#personal" data-tone="beginner">내 공략</a><a href="./ota.html?v=dev" data-tone="updates">OTA</a><a href="./patch-notes.html?v=dev" data-tone="updates">패치노트</a></nav><div class="header-actions"><a class="header-search" href="./?v=dev#guides" aria-label="공략 검색"><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a><button type="button" id="theme-toggle" hidden>밝은 테마</button></div></div></header>
 <main id="main" tabindex="-1" class="wrap meta-page" data-tone="strategy">
 <a class="tool-context-link" href="./#guides=strategy">덱·메타 공략 ›</a>
-<header class="meta-heading"><h1 data-title-icon="stats">주차별 메타 기록</h1><a class="weekly-jump" href="#weekly-decks">주간 덱 바로가기</a></header>
+<header class="meta-heading"><h1 data-title-icon="stats">주차별 메타 기록</h1></header>
 <noscript><p>기록을 보려면 JavaScript를 활성화해 주세요.</p></noscript>
 <div id="meta-error" role="alert" class="meta-error" hidden></div>
+<section id="weekly-decks" class="meta-panel weekly-decks-panel" aria-labelledby="weekly-decks-title">
+<div class="meta-panel-head"><h2 id="weekly-decks-title" data-title-icon="cards">이번 주 티어 덱</h2><span class="meta-tag">원문 링크</span></div>
+<div class="weekly-archive-controls" id="weekly-controls" hidden>
+<label for="weekly-report">리포트 주차</label><select id="weekly-report" aria-controls="weekly-content"></select>
+<p class="meta-muted" id="weekly-report-count" role="status"></p>
+</div>
+<div id="weekly-content" aria-busy="true"><p role="status">주간 덱 기록을 불러오는 중입니다.</p></div>
+</section>
 <section class="meta-panel evaluation-panel" aria-labelledby="eval-title">
 <div class="meta-panel-head"><h2 id="eval-title" data-title-icon="stats">주간 메타 평가</h2><span class="meta-tag">작성자 평가</span></div>
 <div class="eval-intro">
@@ -50,7 +58,7 @@
 </div>
 <p id="eval-count" role="status">평가 불러오는 중…</p>
 <div id="eval-public" class="meta-records"></div>
-<details class="eval-editor"><summary data-title-icon="stats">주간 평가 작성 · 비공개 초안</summary>
+<details class="eval-editor" data-operator><summary data-title-icon="stats">주간 평가 작성 · 비공개 초안</summary>
 <p class="meta-muted">직접 작성한 평가만 입력하세요. 초안은 현재 탭에만 남습니다. 새로고침·탭 닫기 전 JSON으로 백업하세요. 공개 등록은 별도 승인 후 진행합니다.</p>
 <form id="eval-form" class="eval-form">
 <label>집계 시작일<input name="periodStart" type="date" required></label>
@@ -86,15 +94,7 @@
 <div id="eval-drafts" class="meta-records"></div>
 </details>
 </section>
-<section id="weekly-decks" class="meta-panel weekly-decks-panel" aria-labelledby="weekly-decks-title">
-<div class="meta-panel-head"><h2 id="weekly-decks-title" data-title-icon="cards">주간 덱</h2><span class="meta-tag">원문 링크</span></div>
-<div class="weekly-archive-controls" id="weekly-controls" hidden>
-<label for="weekly-report">리포트 주차</label><select id="weekly-report" aria-controls="weekly-content"></select>
-<p class="meta-muted" id="weekly-report-count" role="status"></p>
-</div>
-<div id="weekly-content" aria-busy="true"><p role="status">주간 덱 기록을 불러오는 중입니다.</p></div>
-</section>
-<section class="meta-panel" aria-labelledby="records-title">
+<section class="meta-panel" aria-labelledby="records-title" data-when-records>
 <div class="meta-panel-head"><h2 id="records-title" data-title-icon="stats">공개 통계 기록</h2><span id="record-origin" class="meta-tag">공개 데이터</span></div>
 <p class="meta-muted">자체 수집 또는 재공개가 허가된 자료의 주차별 기록입니다. 다른 출처의 통계는 합산하지 않습니다. 평균 큐브는 경기당 값입니다.</p>
 <div class="meta-filters" id="meta-filters" hidden>
@@ -111,7 +111,7 @@
 <p class="meta-muted">과거 공략 원문입니다. 통계값은 이 기록 시스템에 복제하지 않았습니다.</p>
 <ul id="meta-references" class="meta-references"></ul>
 </section>
-<section class="meta-panel" aria-labelledby="preview-title">
+<section class="meta-panel" aria-labelledby="preview-title" data-operator>
 <h2 id="preview-title" data-title-icon="stats">허가된 자료 미리보기</h2>
 <p class="meta-muted">등록 권한을 확인한 JSON 자료만 입력하세요. 미리보기는 이 페이지에서만 처리하며, 서버에 전송하거나 공개하지 않습니다. 새로고침하면 사라집니다.</p>
 <details id="meta-import"><summary>JSON 입력 및 검증</summary>

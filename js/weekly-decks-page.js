@@ -28,15 +28,8 @@ function render(){
   heading.append(date,document.createTextNode(' · '+report.season));
   const source=el('p','','weekly-source');
   source.append(href(report.sourceName,report.sourceUrl),document.createTextNode(' · '+report.author+' · '+modes[report.mode]+' · '+report.decks.length+'개'));
-  article.append(heading,source,el('p','원문 티어 기준입니다. 카드 구성과 덱 코드는 개별 덱 링크에서 확인하세요(새 탭).','meta-muted weekly-note'));
+  article.append(heading,source);
   const cmp=compareWeekly(report,reports);
-  const comparison=el('p',cmp.previous?'직전 주차 '+dateText(cmp.previous.date)+' 비교 · 출처 티어 변화':'비교할 직전 주차 기록이 없습니다.','meta-muted weekly-comparison');
-  comparison.id='weekly-comparison';article.append(comparison);
-  if(cmp.previous){
-    const changed=[...cmp.changes.values()].filter(x=>x.type==='changed').length;
-    const currentOnly=[...cmp.changes.values()].filter(x=>x.type==='current-only').length;
-    article.append(el('p','티어 변경 '+changed+'개 · 이번에만 '+currentOnly+'개 · 직전에만 '+cmp.previousOnly.length+'개','weekly-comparison-count'));
-  }
   const grid=el('div','','weekly-tier-grid');
   for(const tier of [1,2,3]){
     const decks=report.decks.filter(d=>d.tier===tier);
@@ -46,6 +39,14 @@ function render(){
     group.append(summary,list);grid.append(group);
   }
   article.append(grid);
+  article.append(el('p','원문 티어 기준입니다. 카드 구성과 덱 코드는 개별 덱 링크에서 확인하세요(새 탭).','meta-muted weekly-note'));
+  const comparison=el('p',cmp.previous?'직전 주차 '+dateText(cmp.previous.date)+' 비교 · 출처 티어 변화':'비교할 직전 주차 기록이 없습니다.','meta-muted weekly-comparison');
+  comparison.id='weekly-comparison';article.append(comparison);
+  if(cmp.previous){
+    const changed=[...cmp.changes.values()].filter(x=>x.type==='changed').length;
+    const currentOnly=[...cmp.changes.values()].filter(x=>x.type==='current-only').length;
+    article.append(el('p','티어 변경 '+changed+'개 · 이번에만 '+currentOnly+'개 · 직전에만 '+cmp.previousOnly.length+'개','weekly-comparison-count'));
+  }
   if(cmp.previousOnly.length){
     const prior=el('details','','weekly-previous-only weekly-tier');
     prior.append(el('summary','직전 기록에만 포함 · '+cmp.previousOnly.length+'개'));

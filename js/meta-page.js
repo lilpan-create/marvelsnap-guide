@@ -54,10 +54,14 @@ function render(){
   $('record-count').textContent=state.active.length?a.length+'건 / 전체 '+state.active.length+'건':state.preview?'미리보기 기록 없음':'등록된 공개 통계가 아직 없습니다. 사용 권한 및 원자료 확인 후 등록합니다.';
   $('meta-records').replaceChildren(...a.map(card));if(state.active.length&&!a.length)$('meta-records').append(node('p','검색 조건에 맞는 기록이 없습니다.','meta-muted'));
 }
-function setRecords(records,preview){state.active=records;state.preview=preview;refreshFilters();render();}
+// Input tools are for the operator: they show at meta.html#operator only.
+const operator=()=>location.hash==='#operator';
+function showOperator(){document.documentElement.toggleAttribute('data-operator',operator());$('records-title').closest('section').hidden=!operator()&&!state.active.length;}
+function setRecords(records,preview){state.active=records;state.preview=preview;refreshFilters();render();showOperator();}
 function error(e){$('meta-error').textContent=e;$('meta-error').hidden=false;}
 async function get(name){const r=await fetch('./data/'+name+'.json'+version);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
 async function init(){
+  showOperator();addEventListener('hashchange',showOperator);
   document.documentElement.dataset.theme=readPreferences().state.theme;window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY)document.documentElement.dataset.theme=readPreferences().state.theme});
   for(const id of ['meta-period','meta-source','meta-mode','meta-query'])$(id).addEventListener(id==='meta-query'?'input':'change',render);
   $('preview-apply').addEventListener('click',()=>{

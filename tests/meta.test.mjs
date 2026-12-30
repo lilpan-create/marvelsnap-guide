@@ -66,7 +66,9 @@ test('weekly deck archive is distinct from public statistics and author evaluati
  const section=html.split('<section id="weekly-decks"')[1].split('</section>')[0];
  assert.match(section,/id="weekly-report"/);
  assert.match(section,/id="weekly-content"/);
- assert.match(html,/href="#weekly-decks"/);
+ // Readers get the week's decks first; input tools wait behind #operator.
+ assert.ok(html.indexOf('id="weekly-decks"')<html.indexOf('evaluation-panel'));
+ for(const part of [/<details class="eval-editor" data-operator>/,/aria-labelledby="preview-title" data-operator>/]) assert.match(html,part);
  assert.match(html,/weekly-decks-page\.js\?v=dev/);
  assert.doesNotMatch(section,/data-deck-code|data-win-rate|data-cube-average/);
 });

@@ -1,3 +1,5 @@
+import { siteMatches } from './site-search.js?v=dev';
+import { sortDeck, deckHash } from './deck.js?v=dev';
 import { countGuide, readCounts, visited } from './views.js?v=dev';
 import { homeSeason, newsRows, latestWeekly, latestNotice, activeMainEvent, shortDate } from './home-summary.js?v=dev';
 import { categoryTitleIcon, guideTitleIcon, scheduleTitleIcon, serviceTitleIcon, withTitleIcon } from './title-icons.js?v=dev';
@@ -316,6 +318,40 @@ async function showPublicCounts() {
   byId('site-visits').hidden = false;
 }
 
+// Card and deck data load with the first query, not with the page.
+let siteData = null;
+async function loadSiteData() {
+  const [cards, decks, modes] = await Promise.all(['cards', 'deck-lists', 'modes'].map(loadData));
+  return { cards: cards.cards, decks: decks.decks, modes: modes.modes };
+}
+async function renderSiteSearch() {
+  const box = byId('search-more'), query = search.value;
+  if (!query.trim()) { box.hidden = true; box.replaceChildren(); return; }
+  siteData ??= loadSiteData().catch(() => { siteData = null; return {}; });
+  const data = await siteData;
+  if (search.value !== query) return;
+  const href = {
+    카드: c => ['./cards.html?v=dev#card=' + c.id, c.nameKo || c.nameEn, c.type === 'skill' ? c.cost + '비용 스킬' : c.cost + '비용 ' + c.power + '파워', c.effectSummary],
+    덱: d => ['./deck.html?v=dev' + deckHash(sortDeck(d.cards, data.cards).map(c => c.id)), d.name, '카드 12장', ''],
+    모드: m => ['./modes.html?v=dev#' + m.id, m.name, '모드 요약', ''],
+    일정: e => ['#season=' + calendarRange(e)[0], e.title, eventStatus(e).label, ''],
+  };
+  const groups = siteMatches(query, { ...data, events: seasonData?.events ?? [] });
+  box.replaceChildren(...groups.map(({ title, total, items }) => {
+    const part = make('div', '', 'search-group'), list = make('ul', '');
+    part.append(make('h2', title + ' ' + (total > items.length ? total + '건 중 ' + items.length + '건' : total + '건')), list);
+    for (const item of items) {
+      const [url, name, side, text] = href[title](item), row = make('li', ''), link = make('a', '');
+      link.href = url;
+      link.append(make('strong', name), make('span', side));
+      if (text) link.append(make('small', text));
+      row.append(link); list.append(row);
+    }
+    return part;
+  }));
+  box.hidden = !groups.length;
+}
+
 function categoryGroup(category, items) {
   const group = make('section', '', 'guide-group');
   group.style.setProperty('--category', category.color);
@@ -341,7 +377,7 @@ function categoryGroup(category, items) {
 
 function render() {
   const query = search.value.trim();
-  const active = location.hash.startsWith('#guides=') ? location.hash.slice(8) : '';
+  const active = location.hash === '#starter' ? 'beginner' : location.hash.startsWith('#guides=') ? location.hash.slice(8) : '';
   const selected = categoryNames.has(active) ? active : '';
   const { shown, counts } = filterGuideResults(catalog, placementsByGuide, categoryNames, query, selected);
   for (const button of filters.children) {
@@ -366,6 +402,7 @@ function render() {
   // unfiltered catalogue exposes its existing contiguous categories.
   const grouped = !query && !selected;
   result.classList.toggle('grouped-results', grouped);
+  result.classList.toggle('reading-order', selected === 'beginner' && !query);
   if (grouped) {
     result.replaceChildren(...catalog.categories.map(category => ({
       category, items: shown.filter(item => item.category === category.id)
@@ -394,13 +431,12 @@ function showPage() {
   byId('feedback').hidden = hash !== '#feedback';
   const key = hash.startsWith('#guides=') ? 'guides' : hash.slice(1);
   expandSection(key);
-  if (hash === '#starter') expandSection('starter');
   document.title = ({home:'시즌·홈',season:'시즌 캘린더',guides:'공략',tools:'데이터·도구'})[page] + ' | 마블스냅 통합 가이드';
 }
 
 function navigate() {
   showPage();
-  if (['#personal','#starter'].includes(location.hash)) search.value = '';
+  if (['#personal','#starter'].includes(location.hash)) { search.value = ''; renderSiteSearch(); }
   if (catalog) render();
   const hash = location.hash;
   if (pageRoute(hash)==='season') {
@@ -409,7 +445,7 @@ function navigate() {
     window.scrollTo(0,0);
     return;
   }
-  const target = hash === '#starter' ? byId('starter-section') : hash.startsWith('#guides=') ? byId('guides') : ['#season','#updates','#personal','#external','#feedback'].includes(hash) ? byId(hash.slice(1)) : null;
+  const target = hash === '#starter' || hash.startsWith('#guides=') ? byId('guides') : ['#season','#updates','#personal','#external','#feedback'].includes(hash) ? byId(hash.slice(1)) : null;
   if (target) target.scrollIntoView();
   else window.scrollTo(0, 0);
 }
@@ -511,6 +547,29 @@ function scheduleList(items, dateFor) {
   return list;
 }
 
+// A day shows one line per event; the dates and sources open on a tap.
+function briefList(items) {
+  const list = make('ul', '', 'brief-list');
+  for (const item of items) {
+    const row = make('li', ''), box = make('details', ''), head = make('summary', ''), name = make('span', '', 'brief-name');
+    row.dataset.tone = scheduleTone(item.kind);
+    row.dataset.eventId = item.id;
+    const shade = eventShades(seasonData?.events ?? [], seasonData?.mainEventIds ?? []).get(item.id);
+    if (shade) row.dataset.shade = shade;
+    const active = eventState(item) === 'active', left = active ? timeLeft(item) : null;
+    name.append(make('strong', item.title), make('small', [item.kind, item.note].filter(Boolean).join(' · ')));
+    const side = make('span', left ? left.label : eventStatus(item).label, 'brief-side');
+    if (active) side.dataset.state = left.soon ? 'soon' : 'active';
+    head.append(name, side);
+    const full = scheduleList([item], eventDate);
+    full.querySelector('.schedule-title').textContent = '원문 보기 ↗';
+    full.querySelector('.schedule-title').setAttribute('aria-label', item.title + ' 원문 보기');
+    box.append(head, full);
+    row.append(box); list.append(row);
+  }
+  return list;
+}
+
 function seasonCalendar(events, verifiedAt, mainIds=[]) {
   const wrapper = make('div', '', 'season-calendar');
   const panel = make('div', '', 'calendar-panel');
@@ -574,7 +633,10 @@ function seasonCalendar(events, verifiedAt, mainIds=[]) {
     setCalendarSelection(date, null);
     const { items } = calendarDay(events, date, activeTone);
     detailHeading.textContent = sourceDate(date) + ' · ' + dayCount(items,date).label;
-    detail.replaceChildren(items.length ? scheduleList(sortByEventState(items), eventDate) : make('p', activeTone ? '선택한 종류의 등록된 일정이 없습니다.' : '등록된 일정이 없습니다.'));
+    // The one-minute refresh must not close what the reader has open.
+    const open = new Set([...detail.querySelectorAll('.brief-list > li:has(> details[open])')].map(row => row.dataset.eventId));
+    detail.replaceChildren(items.length ? briefList(sortByEventState(items)) : make('p', activeTone ? '선택한 종류의 등록된 일정이 없습니다.' : '등록된 일정이 없습니다.'));
+    for (const row of detail.querySelectorAll('.brief-list > li')) row.firstElementChild.open = open.has(row.dataset.eventId);
   }
 
   function showEvent(item, moveFocus=true) {
@@ -728,19 +790,19 @@ function renderUrgent(now=Date.now()) {
   }
   byId('home-urgent-content').replaceChildren(list.children.length?list:make('p','확인된 진행 중 일정이 없습니다.'));
 }
-// "What is on now" follows the calendar and the chosen day.
+// What is on now is in the chosen day; this box looks ahead.
 function renderSeasonToday(now=Date.now()) {
   const box=byId('season-today');
   if(!box||!seasonData)return;
   const events=seasonData.events??[], focused=box.contains(document.activeElement)?document.activeElement.dataset.eventId:null;
   const end=events.find(item=>item.kind==='시즌'), shades=eventShades(events,seasonData.mainEventIds??[]);
   const head=make('div','','today-head');
-  head.append(make('h3','오늘 '+shortDate(koreaDate(new Date(now)))));
+  head.append(make('h3','다음 일정'));
   const left=end?ddayLabel(end,now):'';
   if(left)head.append(make('p','시즌 종료 '+(left==='오늘 종료'?'오늘':left),'today-season'));
   const group=(name,items,empty)=>{
     const part=make('div','','today-group'),list=make('ul','');
-    part.append(make('h4',name));
+    if(name)part.append(make('h4',name));
     for(const item of items) {
       const li=make('li',''),button=make('button','','today-event');
       li.dataset.tone=scheduleTone(item.kind);
@@ -762,8 +824,7 @@ function renderSeasonToday(now=Date.now()) {
   };
   const all=make('a','모든 모드 한 장 요약 ›','today-modes');
   all.href='./modes.html?v=dev';
-  box.replaceChildren(head,group('진행 중',activeEvents(events,now),'시각이 확인된 진행 중 일정이 없습니다.'),
-    group('다음 일정',upcomingEvents(events.filter(item=>item!==end),now),'등록된 다음 일정이 없습니다.'),all);
+  box.replaceChildren(head,group('',upcomingEvents(events.filter(item=>item!==end),now,5),'등록된 다음 일정이 없습니다.'),all);
   if(focused)box.querySelector('[data-event-id="'+focused+'"]')?.focus({preventScroll:true});
 }
 function refreshSeasonClock() {
@@ -826,7 +887,7 @@ function showSeason(source) {
   const sorted = [...(data.events??[])].sort((a, b) => a.startDate.localeCompare(b.startDate));
   const today=make('section','','season-today');
   today.id='season-today';
-  today.setAttribute('aria-label','오늘 일정');
+  today.setAttribute('aria-label','다음 일정');
   target.append(seasonCalendar(sorted, data.verifiedAt, data.mainEventIds??[]),today);
   renderSeasonToday();
   if (cards.children.length) target.append(withTitleIcon(make('h3', '시즌 패스 및 신규 카드', 'schedule-subheading'),'cards'), cards);
@@ -927,8 +988,6 @@ async function initialize() {
     button.addEventListener('click', () => { expandSection('guides'); location.hash = id ? 'guides=' + id : 'guides'; });
     filters.append(button);
   }
-  byId('starter').replaceChildren(...catalog.placements
-    .filter(item => item.category === 'beginner').map(card));
   news.guides = catalog.guides.filter(guide => guide.publishedAt).map(guide => {
     return {tag: '공략', url: guide.url, date: guide.publishedAt.slice(0, 10), title: guideDisplay(guide).title, guide: guide.id};
   });
@@ -940,11 +999,13 @@ async function initialize() {
   renderPersonal();
   byId('personal-link').addEventListener('click', () => {
     search.value = '';
+    renderSiteSearch();
     render();
     if (location.hash === '#personal') byId('personal').scrollIntoView();
   });
   byId('reset-search').addEventListener('click', () => {
     search.value = '';
+    renderSiteSearch();
     if (location.hash !== '#guides') location.hash = 'guides';
     expandSection('guides');
     render();
@@ -964,7 +1025,7 @@ async function initialize() {
       byId('search-form').scrollIntoView({block:'nearest'});
     }
   });
-  search.addEventListener('input', render);
+  search.addEventListener('input', () => { render(); renderSiteSearch(); });
   byId('search-form').addEventListener('submit', event => {
     event.preventDefault();
     expandSection('guides');

@@ -68,3 +68,35 @@
 
 /* Visits, above the footer links. */
 .guide-shell .site-visits { flex:1 0 100%; margin:0; font-size:14px; color:var(--comic-muted); font-variant-numeric:tabular-nums; }
+
+/* Search results from the whole site, above the guides. */
+.search-more { margin:0 0 10px; }
+.guide-shell #main #page-guides .search-more h2 { margin:12px 0 2px; font-size:16px; line-height:1.3; color:var(--comic-ink); }
+.search-more ul { list-style:none; margin:0; padding:0; border-top:2px solid var(--comic-line); }
+.search-more li { border-bottom:1px solid var(--comic-line); }
+.guide-shell .search-more a { min-height:48px; padding:7px 4px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1px 10px; align-content:center; align-items:baseline; color:var(--comic-ink); text-decoration:none; }
+.search-more strong { font-size:16px; font-weight:600; overflow-wrap:anywhere; }
+.search-more span { font-size:13px; color:var(--comic-muted); white-space:nowrap; }
+.search-more small { grid-column:1 / -1; font-size:14px; line-height:1.4; color:var(--comic-muted); word-break:keep-all; }
+
+/* The beginner list is read in order. */
+#page-guides #results.reading-order { counter-reset:step; }
+#page-guides .reading-order .card { counter-increment:step; }
+#page-guides .reading-order .guide-title-text::before { content:counter(step) "." !important; display:inline; width:auto; margin:0 .35em 0 0; font:inherit; font-weight:700; }
+
+/* A day in the calendar: one line per event. */
+.brief-list { list-style:none; margin:0; padding:0; }
+#page-season .brief-list > li { border-bottom:1px solid var(--comic-line); border-inline-start:4px solid var(--cal-updates); }
+#page-season .brief-list > li[data-tone="modes"] { border-inline-start-color:var(--cal-modes); }
+#page-season .brief-list > li[data-tone="economy"] { border-inline-start-color:var(--cal-economy); }
+#page-season .brief-list > li[data-shade] { border-inline-start-color:var(--band); }
+.brief-list summary { min-height:52px; padding:7px 4px 7px 10px; display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; list-style:none; }
+.brief-list summary::-webkit-details-marker { display:none; }
+.brief-name { min-width:0; } .brief-name strong { display:block; font-size:15px; line-height:1.35; overflow-wrap:anywhere; }
+.brief-name small { display:block; font-size:13px; line-height:1.4; color:var(--comic-muted); word-break:keep-all; }
+.brief-side { flex:none; font-size:13px; font-weight:700; padding:3px 7px; border-radius:3px; background:var(--cal-soft); }
+.brief-side[data-state="active"] { color:#111; background:var(--comic-yellow); }
+.brief-side[data-state="soon"] { color:#FFF; background:var(--comic-red); }
+#page-season #season .brief-list .schedule-row { border:0; background:none; box-shadow:none; padding:0 4px 8px 10px; }
+#page-season #season .brief-list .schedule-title { font-size:14px; }
+#page-season .brief-list :is(.schedule-status,.schedule-kind,.schedule-body > p:not(.schedule-time-note,.schedule-more)) { display:none; }
