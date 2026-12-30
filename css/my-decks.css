@@ -52,6 +52,10 @@
 .my-decks .my-shelf > summary { width:auto; justify-content:space-between; margin-top:0; }
 .my-kind-count { color:var(--comic-muted); font-weight:600; }
 
-.my-only-box { margin:.6rem 0 0; }
-.my-decks #my-only { width:100%; }
-.my-decks #my-only[aria-pressed="true"] { color:#111; background:var(--comic-yellow); border-color:#111; }
+/* Cards the reader does not have lose their colour, here and in the full list. */
+.my-missing { display:flex; flex-wrap:wrap; gap:.35rem; margin:.3rem 0 0; padding:0; list-style:none; }
+.my-missing li { display:inline-flex; align-items:center; gap:.35rem; padding:.2rem .55rem .2rem .25rem; font-size:.9rem; border:1px dashed var(--comic-line); border-radius:4px; }
+:is(.my-missing li,.my-list-cards .is-missing) { color:var(--comic-muted); filter:grayscale(1); }
+:is(.my-missing,.my-list-cards .is-missing) .my-cost { color:#FFF; background:#5F6368; }
+.my-list-cards .is-missing span:nth-child(2) { font-weight:500; text-decoration:none; }
+.my-list-cards .is-missing small { color:var(--comic-ink); background:transparent; border:1px solid var(--comic-line); }
