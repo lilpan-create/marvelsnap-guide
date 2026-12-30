@@ -35,6 +35,19 @@ export function deckShelves(decks,archetypes=[]){
   const kinds=[...new Set([...archetypes,...decks.map(d=>d.archetype)])].filter(Boolean);
   return kinds.map(kind=>({key:kind,title:kind,decks:latest(decks.filter(d=>d.archetype===kind))})).filter(s=>s.decks.length);
 }
+// Every typed word must fit the deck's name, archetype, description or one of its cards.
+export function searchDecks(decks,query,cards){
+  const plain=v=>String(v??'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+  const words=String(query??'').split(/\s+/).map(plain).filter(Boolean);if(!words.length)return decks;
+  const names=new Map(cards.map(c=>[c.id,[c.nameKo,c.nameEn,...(c.aliases??[])].map(plain)]));
+  const every=(list,test)=>words.every(w=>list.some(t=>test(t,w)));
+  // A deck called 서퍼 comes before one that merely holds a card with 서퍼 in its name.
+  const rank=d=>{
+    const title=[d.name,d.archetype].map(plain),held=d.cards.flatMap(id=>names.get(id)??[]);
+    return every(title,(t,w)=>t.includes(w))?0:every([...title,...held],(t,w)=>t===w||title.includes(t)&&t.includes(w))?1:every([...title,...held,plain(d.summary)],(t,w)=>t.includes(w))?2:3;
+  };
+  return decks.map(d=>[rank(d),d]).filter(([r])=>r<3).sort((a,b)=>a[0]-b[0]).map(([,d])=>d);
+}
 export const starterDecks=decks=>decks.filter(d=>d.source.shelf==='starter');
 export const rootrecordDecks=decks=>decks.filter(d=>d.source.id.startsWith('rsl-')).sort((a,b)=>b.source.date.localeCompare(a.source.date));
 
