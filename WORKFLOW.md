@@ -4,7 +4,7 @@
 
 ## 현재 상태
 
-- 공개 버전: V.324 (2026-12-30). [사이트](https://snapguide-kr.pages.dev/) · [옛 주소](https://lilpan-create.github.io/marvelsnap-guide/) · [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)
+- 공개 버전: V.325 (2026-12-30). [사이트](https://snapguide-kr.pages.dev/) · [옛 주소](https://lilpan-create.github.io/marvelsnap-guide/) · [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)
 - 디자인: B 코믹 패널. 규격은 [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md).
 - 공개 카드 자료: 523장(SnapComplete 2026-12-23, 2026-12-29 사용 허가). 이름·비용·파워·출시일과 직접 정리한 분류만 넣는다. 카드 그림, 효과 원문, 덱 티어, 개인 자료는 넣지 않는다.
 
@@ -37,7 +37,8 @@
 | V.231 카드 도감 | 5/6 | 일부 완료 | 실제 휴대폰 확인이 남음. |
 | 카드 자료 공개 허가 | 3/6 | 일부 완료 | SnapComplete 기본 카드 자료는 2026-12-29 운영자 수신 회신으로 사이트·GitHub 사용 허가 확인(출처 링크 필수). DotGG(Marvel Snap Zone), 공식 크리에이터팀의 답장 대기. Snap.Fan은 메일이 반송되어 X로 문의해야 함. |
 | 디시 글 미반영 자료 정리 | 4/6 | 일부 완료 | 2026년 글 목록 전체 확인, 공략 12편 요약과 미등록 후보를 [문서](docs/DC-POSTS-BACKLOG.md)로 정리. 후보 본문, 이미지·영상 글 4건, 사이트 등록이 남음. |
-| V.324 홈 바로가기 색상 | 4/6 | 일부 완료 | 지피티 색상 시안을 홈 바로가기 4개에만 적용(PR #39). 실제 휴대폰 확인이 남음. |
+| V.325 전체 디자인 통일 | 4/6 | 일부 완료 | 화면 13개 검수 결과를 css/unify.css로 반영(PR #41). 실제 휴대폰 확인이 남음. |
+| V.324 홈 바로가기 색상 | 5/6 | 일부 완료 | PR #39 병합, 배포, 공개 버전 확인 완료. 실제 휴대폰 확인이 남음.
 | V.323 대표 주소를 Cloudflare Pages로 | 5/6 | 일부 완료 | PR #38 병합, 배포. 새 주소와 옛 주소의 버전 확인 완료. 실제 휴대폰에서 이동 안내와 내용 옮기기 확인이 남음.
 | V.322 공략 목록 정리 | 4/6 | 일부 완료 | 단톡방 피드백(볼드, 한눈에, RSL) 반영(PR #37). RSL 설명·참여 방법·일정 내용과 실제 휴대폰 확인이 남음. |
 | V.321 캘린더 일정 색 구분 | 5/6 | 일부 완료 | PR #36 병합, 배포 완료. 실제 휴대폰 확인이 남음.
