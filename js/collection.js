@@ -26,6 +26,12 @@ export function deckGaps(decks,owned){
   return decks.map((deck,order)=>({deck,order,missing:deck.cards.filter(id=>!owned.has(id))}))
     .sort((a,b)=>a.missing.length-b.missing.length||a.order-b.order);
 }
+// Every registered deck, newest first, before any card is picked.
+export function deckShelves(decks){
+  const latest=list=>[...list].sort((a,b)=>b.source.date.localeCompare(a.source.date));
+  const rsl=decks.filter(d=>d.source.id.startsWith('rsl-')),rest=decks.filter(d=>!d.source.id.startsWith('rsl-'));
+  return [{key:'rsl',title:'루트레코드 소개 덱',decks:latest(rsl)},{key:'dc',title:'디시 덱 글',decks:latest(rest)}].filter(s=>s.decks.length);
+}
 // Cards that finish a deck on their own, the ones finishing most decks first.
 export function nextCards(gaps,limit=5){
   const found=new Map();

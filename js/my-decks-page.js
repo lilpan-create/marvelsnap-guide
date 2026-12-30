@@ -1,6 +1,6 @@
 import {parseCatalog,applySeries,selectCards} from './cards.js?v=dev';
 import {nameOf,sortDeck,synergyLinks,deckCode,deckHash} from './deck.js?v=dev';
-import {COLLECTION_KEY,seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,nextCards,standIns} from './collection.js?v=dev';
+import {COLLECTION_KEY,seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,nextCards,standIns} from './collection.js?v=dev';
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node;};
 const button=(cls,txt,run)=>{const b=el('button',cls,txt);b.type='button';b.addEventListener('click',run);return b;};
@@ -64,19 +64,20 @@ async function copyCode(deck){
   }
 }
 const names=ids=>sortDeck(ids,cards).map(nameOf).join(', ');
-function deckRow({deck,missing}){
+function deckRow({deck,missing},shelf=''){
   const li=el('li','my-deck'),head=el('div','my-deck-head');
   head.append(el('h4','',deck.name));if(missing.length)head.append(el('span','my-gap',missing.length+'장 모자람'));
   li.append(head);
+  if(shelf)li.append(el('p','my-help',deck.source.author.replace(/^루트레코드 \((.+)\)$/,'$1')+' · '+deck.source.date.replaceAll('-','.')));
   if(missing.length&&missing.length<=4){
     li.append(el('p','','없는 카드: '+names(missing)));
     const other=standIns(deck,owned,cards,links,Math.max(3,missing.length));
     if(other.length)li.append(el('p','my-help','대신 넣어 볼 카드: '+other.map(nameOf).join(', ')));
   }
   const box=el('div','my-deck-cards'),list=el('ul','my-list-cards');
-  box.id='cards-'+deck.id;box.hidden=!shown.has(deck.id);
+  const key=shelf+deck.id;box.id='cards-'+key;box.hidden=!shown.has(key);
   for(const c of sortDeck(deck.cards,cards)){
-    const has=owned.has(c.id),item=el('li',has?'':'is-missing'),cost=el('span','my-cost',c.cost??'');
+    const has=!owned.size||owned.has(c.id),item=el('li',has?'':'is-missing'),cost=el('span','my-cost',c.cost??'');
     item.append(cost,el('span','',nameOf(c)));if(!has)item.append(el('small','','없음'));list.append(item);
   }
   const source=el('p','my-help'),a=el('a','',deck.source.title+' ↗');
@@ -84,7 +85,7 @@ function deckRow({deck,missing}){
   box.append(list,source);
   const view=button('','카드 보기',()=>{
     box.hidden=!box.hidden;view.setAttribute('aria-expanded',String(!box.hidden));
-    if(box.hidden)shown.delete(deck.id);else shown.add(deck.id);
+    if(box.hidden)shown.delete(key);else shown.add(key);
   });
   view.setAttribute('aria-expanded',String(!box.hidden));view.setAttribute('aria-controls',box.id);view.setAttribute('aria-label',deck.name+' 카드 12장 보기');
   const actions=el('div','my-actions'),open=el('a','my-open','덱 열기');
@@ -95,14 +96,23 @@ function deckRow({deck,missing}){
 function renderDecks(){
   const gaps=deckGaps(decks,owned),ready=gaps.filter(g=>!g.missing.length),near=gaps.filter(g=>g.missing.length&&g.missing.length<=2),far=gaps.filter(g=>g.missing.length>2);
   const opened=new Set([...$('my-list').querySelectorAll('details[data-key][open]')].map(d=>d.dataset.key));
-  $('my-bar-count').textContent=ready.length+'개';$('my-bar').hidden=!owned.size;
+  $('my-bar-label').textContent=owned.size?'바로 가능':'등록된 덱';$('my-bar-count').textContent=(owned.size?ready.length:decks.length)+'개';$('my-bar').hidden=!decks.length;
   const next=nextCards(gaps);$('my-next').hidden=!owned.size||!next.length;
   $('my-next-list').replaceChildren(...next.map(({id,decks:list})=>{
     const c=byId.get(id),li=el('li'),body=el('div','deck-row-body'),cost=el('span','deck-cost',c.cost??''),add=button('deck-toggle','있음',()=>toggle(id));
     cost.setAttribute('aria-hidden','true');add.setAttribute('aria-label',nameOf(c)+' 있음으로 표시');
     body.append(el('strong','',nameOf(c)),el('small','','시리즈 '+seriesOf(c)),el('p','',list.map(d=>d.name).join(', ')+' 완성'));li.append(cost,body,add);return li;
   }));
-  if(!owned.size){$('my-summary').textContent='가진 카드를 고르면 등록된 덱 '+decks.length+'개와 비교합니다.';$('my-list').replaceChildren();return;}
+  if(!owned.size){
+    $('my-results-title').textContent='등록된 덱';
+    $('my-summary').textContent='모두 '+decks.length+'개입니다. 가진 카드를 고르면 만들 수 있는 덱부터 보여줍니다.';
+    $('my-list').replaceChildren(...deckShelves(decks).filter(s=>s.key!=='rsl').map(({key,title,decks:rows})=>{
+      const box=el('details','my-far'),list=el('ul','my-decks-list');box.dataset.key=key;box.open=opened.has(key);
+      list.append(...rows.map(deck=>deckRow({deck,missing:[]})));box.append(el('summary','',title+' '+rows.length+'개'),list);return box;
+    }));
+    return;
+  }
+  $('my-results-title').textContent='만들 수 있는 덱';
   $('my-summary').textContent='등록된 덱 '+decks.length+'개 중 바로 가능 '+ready.length+'개, 1~2장 모자람 '+near.length+'개';
   const group=(key,title,rows)=>{
     if(!rows.length)return [];
@@ -112,7 +122,13 @@ function renderDecks(){
   };
   $('my-list').replaceChildren(...group('ready','바로 가능',ready),...group('near','1~2장 모자람',near),...group('far','3장 이상 모자란 덱',far));
 }
-function render(){renderCards();renderDecks();}
+function renderShelf(){
+  const rows=deckShelves(decks).find(s=>s.key==='rsl')?.decks??[];
+  $('rsl').hidden=!rows.length;$('rsl-count').textContent=rows.length+'개';
+  $('rsl-list').replaceChildren(...rows.map(deck=>deckRow({deck,missing:owned.size?deck.cards.filter(id=>!owned.has(id)):[]},'rsl-')));
+}
+function showShelf(){if(location.hash==='#rsl'&&!$('rsl').hidden){$('rsl-box').open=true;$('rsl').scrollIntoView({block:'start'});$('rsl').focus({preventScroll:true});}}
+function render(){renderCards();renderDecks();renderShelf();}
 function setup(){
   for(const c of cards){const key=seriesOf(c);if(!key)continue;if(!bySeries.has(key))bySeries.set(key,[]);bySeries.get(key).push(c);}
   bySeries=new Map([...bySeries].sort((a,b)=>a[0]-b[0]).map(([k,list])=>[k,sortDeck(list.map(c=>c.id),cards)]));
@@ -127,5 +143,5 @@ try{
   cards=applySeries(parseCatalog(await a.json(),{published:true}),await b.json()).cards;byId=new Map(cards.map(x=>[x.id,x]));
   decks=parseDeckLists(await c.json(),cards);links=synergyLinks(cards);
   let raw=null;try{raw=localStorage.getItem(COLLECTION_KEY);}catch{}
-  owned=readCollection(raw,cards);setup();render();$('my-body').hidden=false;
+  owned=readCollection(raw,cards);setup();render();$('my-body').hidden=false;showShelf();addEventListener('hashchange',showShelf);
 }catch{$('deck-error').textContent='덱 자료를 열 수 없습니다. 잠시 뒤 새로고침해 주세요.';$('deck-error').hidden=false;}
