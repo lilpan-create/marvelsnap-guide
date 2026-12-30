@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import { guideDisplay } from '../js/presentation.js';
 import { matches, searchContext, filterGuideResults, searchRecovery } from '../js/search.js';
 
@@ -180,11 +181,16 @@ test('data tools separate local tool destinations from external service links wi
     ['./my-decks.html?v=dev', './deck.html?v=dev', './cards.html?v=dev', './modes.html?v=dev', './meta.html?v=dev', './currency.html?v=dev']);
   assert.equal([...local.matchAll(/<small>[^<]+<\/small>/g)].length, 6);
   assert.deepEqual([...external.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
-    ['https://shop.marvelsnap.com/ko-KR', 'https://marvelsnap.com/infiniteleaderboard/', 'https://snapcomplete.com/leaderboard/global/alliances']);
+    ['https://shop.marvelsnap.com/ko-KR', 'https://marvelsnap.com/infiniteleaderboard/']);
+  const statistics=html.slice(html.indexOf('<section id="external"'),html.indexOf('<section id="feedback"'));
+  assert.match(statistics,/href="https:\/\/snapcomplete\.com\/leaderboard\/global\/alliances"/);
+  assert.doesNotMatch(external,/snapcomplete\.com/);
+  assert.match(html, /id="external-sites"/);
   assert.match(html, /id="tool-shortcuts"/);
   assert.match(html, /id="external-links"/);
   assert.match(html, /aria-controls="external-body"/);
-  assert.match(html, /href="#external"/);
+  // The statistics section follows directly, so no jump link sits between them.
+  assert.match(html, /id="external-sites"><\/ul>\s*<\/div><\/section>\s*<section id="external"/);
 });
 
 test('detailed public descriptions explain the guide without internal audit notes',()=>{
@@ -223,7 +229,7 @@ test('V.210 guide titles use exactly the approved eight icon types and stable gu
  assert.equal(scheduleTitleIcon('구역'),'calendar');
  assert.equal(scheduleTitleIcon('밸런스 조정 (OTA)'),'calendar');
  assert.equal(serviceTitleIcon('tool-shortcuts','https://snapcomplete.com/play/decks'),'stats');
- assert.equal(serviceTitleIcon('tool-shortcuts','https://snap.fan/cards/'),'cards');
+ assert.equal(serviceTitleIcon('external-sites','https://snap.fan/cards/'),'cards');
  assert.equal(serviceTitleIcon('external-links','https://snapcomplete.com/'),'tools');
 });
 test('V.210 icon decoration stays separate from title data, compact calendar strips and actions',async()=>{
@@ -282,15 +288,16 @@ test('V.223 directory uses nine unified cards with icons and explicit destinatio
   assert.equal([...directory.matchAll(/class="directory-arrow" aria-hidden="true">›/g)].length,6);
   assert.equal([...directory.matchAll(/class="directory-arrow" aria-hidden="true">↗/g)].length,3);
   assert.match(directory,/data-fold-key="external"[^>]*aria-controls="external-body"/);
-  assert.match(directory,/href="#external" class="directory-more"/);
   assert.match(directory,/id="tool-shortcuts"/);
   assert.match(directory,/id="external-links"/);
 });
 test('V.223 dynamic external references remain separated from local tool navigation',()=>{
  const ext=JSON.parse(readFileSync(new URL('../data/external-links.json',import.meta.url),'utf8'));
- assert.deepEqual(ext.links.map(x=>x.url),['https://snapcomplete.com/','https://marvelsnapzone.com/','https://snap.untapped.gg/','https://snap.fan/']);
- assert.deepEqual(ext.shortcuts.map(x=>x.url),['https://snap.fan/cards/','https://snap.untapped.gg/ko/cards','https://snapcomplete.com/play/decks']);
- assert.ok([...ext.links,...ext.shortcuts].every(x=>x.title.endsWith('↗')));
+ assert.deepEqual(ext.links.map(x=>x.url),['https://snapcomplete.com/','https://marvelsnapzone.com/','https://snap.untapped.gg/']);
+ assert.deepEqual(ext.shortcuts.map(x=>x.url),['https://snap.untapped.gg/ko/cards','https://snapcomplete.com/play/decks']);
+ assert.deepEqual(ext.externalSites.map(x=>x.url),['https://snap.fan/','https://snap.fan/cards/']);
+ assert.ok([...ext.links,...ext.shortcuts,...ext.externalSites].every(x=>x.title.endsWith('↗')));
+ assert.equal(new Set([...ext.links,...ext.shortcuts,...ext.externalSites].map(x=>x.url)).size,7);
 });
 test('B comic tools directory uses scoped panel, semantic colors and responsive rules',()=>{
  const source=readFileSync(new URL('../css/site.css',import.meta.url),'utf8');
@@ -330,5 +337,53 @@ test('every page has an icon, a description and a share preview that exists',()=
   assert.ok(page.includes('property="og:url" content="'+site+(file==='index.html'?'':file)+'"'),file);
   const image=page.match(/property="og:image" content="([^"]+)"/)[1];assert.ok(image.startsWith(site),file);
   for(const path of [image.slice(site.length),...[...page.matchAll(/rel="(?:icon|apple-touch-icon)"[^>]*href="\.\/([^"?]+)/g)].map(m=>m[1])])assert.ok(readFileSync(new URL('../'+path,import.meta.url)).length>500,path);
+ }
+});
+
+test('webshop is one native link immediately after the season and before the home navigation',()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const home=html.slice(html.indexOf('<div id="page-home"'),html.indexOf('<div id="page-season"'));
+ const banner=home.match(/<\/section>\s*(<a class="home-webshop" [\s\S]*?<\/a>)\s*<nav class="home-menu"/)?.[1];
+ assert.ok(banner);
+ assert.match(banner,/href="https:\/\/shop\.marvelsnap\.com\/ko-KR"/);
+ assert.match(banner,/<strong>무료 보상 받기<\/strong><small>공식 웹상점<\/small>/);
+ assert.equal([...banner.matchAll(/<a /g)].length,1);
+ assert.doesNotMatch(banner,/매일|\d+ 크레딧/);
+ const css=readFileSync(new URL('../css/board.css',import.meta.url),'utf8');
+ assert.match(css,/#page-home > \.season-hero \{ grid-column:1; grid-row:1; \}/);
+ assert.match(css,/#page-home > \.home-urgent \{ grid-column:2; grid-row:1; \}/);
+ assert.match(css,/#page-home > \.home-webshop \{ grid-column:1 \/ -1; grid-row:2; \}/);
+ assert.match(css,/#page-home > \.home-menu \{ grid-column:1 \/ -1; grid-row:3; \}/);
+ assert.match(css,/#page-home > \.home-news \{ grid-column:1 \/ -1; grid-row:4; \}/);
+ assert.match(css,/\.home-webshop:focus-visible \{ outline:3px solid/);
+ assert.match(css,/min-height:76px/);
+ assert.match(css,/@media\(max-width:340px\)/);
+ assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
+ // Text and action contrast on their declared color surfaces in both themes.
+ const lum=hex=>{const rgb=hex.match(/.{2}/g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];};
+ const contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+ for(const [ink,bg] of [['FFD02E','17283F'],['F4F6FA','17283F'],['111111','FFD02E']])assert.ok(contrast(ink,bg)>=4.5);
+});
+test('supplementary links load into the correct category and each list reports a fetch error', async()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const external=html.slice(html.indexOf('<div class="tool-links"'),html.indexOf('<section id="external"'));
+ const stats=html.slice(html.indexOf('<section id="external"'),html.indexOf('<section id="feedback"'));
+ assert.match(external,/>외부 사이트<\/h2>/);
+ assert.match(external,/id="external-sites"/);
+ assert.doesNotMatch(external,/id="(?:external-links|tool-shortcuts)"/);
+ assert.match(stats,/>통계 사이트<\/h2>/);
+ assert.match(stats,/id="external-links"/); assert.match(stats,/id="tool-shortcuts"/);
+ assert.doesNotMatch(stats,/id="external-sites"/);
+ const data=JSON.parse(readFileSync(new URL('../data/external-links.json',import.meta.url),'utf8'));
+ const source=readFileSync(new URL('../js/app.js',import.meta.url),'utf8');
+ const fn=source.slice(source.indexOf('function loadSupplementary()'),source.indexOf('window.setInterval(refreshSeasonClock'));
+ for(const fail of [false,true]){
+   const lists=new Map();
+   const loadData=async name=>{if(name==='external-links'){if(fail)throw Error('offline');return data;}return {};};
+   const context={loadData,showLinks:(id,links)=>lists.set(id,links),byId:id=>({replaceChildren:(message)=>lists.set(id,message)}),make:(tag,text)=>text,showSeason:()=>{},showUpdates:()=>{},showWeeklySummary:()=>{},showTierNews:()=>{},supplementaryFailure:()=>{}};
+   await runInNewContext(fn+'\nloadSupplementary()',context);
+   for(const [id,key] of [['external-links','links'],['tool-shortcuts','shortcuts'],['external-sites','externalSites']]){
+     assert.equal(lists.get(id),fail?'링크를 불러오지 못했습니다.':data[key]);
+   }
  }
 });

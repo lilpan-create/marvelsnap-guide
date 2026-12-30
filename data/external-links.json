@@ -11,17 +11,9 @@
     {
       "url": "https://snap.untapped.gg/",
       "title": "Untapped.gg ↗"
-    },
-    {
-      "url": "https://snap.fan/",
-      "title": "Snap.fan ↗"
     }
   ],
   "shortcuts": [
-    {
-      "title": "스냅팬 카드 도감 ↗",
-      "url": "https://snap.fan/cards/"
-    },
     {
       "title": "언탭 한글 카드 도감 ↗",
       "url": "https://snap.untapped.gg/ko/cards"
@@ -29,6 +21,16 @@
     {
       "title": "스냅컴플 덱 통계 ↗",
       "url": "https://snapcomplete.com/play/decks"
+    }
+  ],
+  "externalSites": [
+    {
+      "url": "https://snap.fan/",
+      "title": "Snap.fan ↗"
+    },
+    {
+      "title": "스냅팬 카드 도감 ↗",
+      "url": "https://snap.fan/cards/"
     }
   ]
 }
