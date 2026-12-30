@@ -1,5 +1,7 @@
 import {parseCatalog,applySeries,selectCards,facetOptions,TYPE_LABELS} from './cards.js?v=dev';
 import {DECK_SIZE,DECK_LIMIT,DECK_KEY,nameOf,sortDeck,deckStats,synergyLinks,recommend,deckHash,readDeckHash,deckCode,longDeckCode,parseDeckCode,readDecks,cleanName} from './deck.js?v=dev';
+import {revealSummaries} from './disclosures.js?v=dev';
+revealSummaries();
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node;};
 const STEP=20;

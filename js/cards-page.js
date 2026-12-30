@@ -1,4 +1,6 @@
 import {parseCatalog,applySeries,viewHash,readView,synergyRows,parseLocal,selectCards,facetOptions,TYPE_LABELS,displayValue,roleTitle,paginateCards} from './cards.js?v=dev';
+import {revealSummaries} from './disclosures.js?v=dev';
+revealSummaries();
 const $=id=>document.getElementById(id);
 const FACETS={energy:'에너지',powerGroup:'파워',type:'카드 유형',keywords:'키워드',abilities:'능력',acquisition:'시리즈'};
 const keys=Object.keys(FACETS);

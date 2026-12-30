@@ -1,6 +1,8 @@
 import { guideTitleIcon, withTitleIcon } from './title-icons.js?v=dev';
 import {validateMeta,compareRecord,sortRecords,MODES,RIGHTS,FILTER_KEYS} from './meta.js?v=dev';
 import {readPreferences,STORAGE_KEY} from './preferences.js?v=dev';
+import {revealSummaries} from './disclosures.js?v=dev';
+revealSummaries();
 const $=id=>document.getElementById(id);
 const node=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e};
 const version=new URL(import.meta.url).search;

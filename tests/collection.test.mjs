@@ -36,7 +36,9 @@ test('the saved collection survives bad data and drops unknown cards',()=>{
 test('every deck can be browsed before a card is picked, newest first',()=>{
  const shelves=deckShelves(decks);
  assert.equal(shelves.flatMap(s=>s.decks).length,decks.length);
- assert.equal(shelves[0].title,'루트레코드 소개 덱');assert.equal(shelves[0].decks.length,54);
+ assert.deepEqual(shelves.map(s=>s.key),['starter','rsl','dc']);assert.equal(shelves[1].title,'루트레코드 소개 덱');assert.equal(shelves[1].decks.length,54);
+ // Beginners see these first, so a card of series 4 or 5 must never slip in.
+ const low=upTo(3);assert.equal(shelves[0].decks.length,20);for(const d of shelves[0].decks)assert.ok(d.cards.every(id=>low.has(id)),d.id);
  for(const s of shelves)assert.deepEqual(s.decks.map(d=>d.source.date),s.decks.map(d=>d.source.date).sort().reverse());
  assert.deepEqual(deckShelves([]),[]);
 });

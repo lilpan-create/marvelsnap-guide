@@ -1,6 +1,8 @@
 import {parseCatalog,applySeries,selectCards} from './cards.js?v=dev';
 import {nameOf,sortDeck,synergyLinks,deckCode,deckHash} from './deck.js?v=dev';
 import {COLLECTION_KEY,seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,nextCards,standIns} from './collection.js?v=dev';
+import {reveal,revealSummaries} from './disclosures.js?v=dev';
+revealSummaries();
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node;};
 const button=(cls,txt,run)=>{const b=el('button',cls,txt);b.type='button';b.addEventListener('click',run);return b;};
@@ -85,7 +87,7 @@ function deckRow({deck,missing},shelf='',level='h4'){
   box.append(list,source);
   const view=button('','카드 보기',()=>{
     box.hidden=!box.hidden;view.setAttribute('aria-expanded',String(!box.hidden));
-    if(box.hidden)shown.delete(key);else shown.add(key);
+    if(box.hidden)shown.delete(key);else{shown.add(key);reveal(box);}
   });
   view.setAttribute('aria-expanded',String(!box.hidden));view.setAttribute('aria-controls',box.id);view.setAttribute('aria-label',deck.name+' 카드 12장 보기');
   const actions=el('div','my-actions'),open=el('a','my-open','덱 열기');
@@ -107,7 +109,7 @@ function renderDecks(){
     $('my-results-title').textContent='등록된 덱';
     $('my-summary').textContent='모두 '+decks.length+'개입니다. 가진 카드를 고르면 만들 수 있는 덱부터 보여줍니다.';
     $('my-list').replaceChildren(...deckShelves(decks).filter(s=>s.key!=='rsl').map(({key,title,decks:rows})=>{
-      const box=el('details','my-far'),list=el('ul','my-decks-list');box.dataset.key=key;box.open=opened.has(key);
+      const box=el('details','my-far'),list=el('ul','my-decks-list');box.dataset.key=key;box.open=opened.has(key);if(key==='starter')box.id='starter-decks';
       list.append(...rows.map(deck=>deckRow({deck,missing:[]},'','h3')));box.append(el('summary','',title+' '+rows.length+'개'),list);return box;
     }));
     return;
