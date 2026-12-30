@@ -1,0 +1,4 @@
+# Cloudflare Pages. The old addresses read this file before they send anyone here.
+/VERSION
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-cache
