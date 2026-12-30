@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {parseCatalog,applySeries} from '../js/cards.js';
 import {synergyLinks,deckCode,parseDeckCode} from '../js/deck.js';
-import {seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,starterDecks,rootrecordDecks,searchDecks,nextCards,standIns} from '../js/collection.js';
+import {seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,championDecks,starterDecks,rootrecordDecks,searchDecks,nextCards,standIns} from '../js/collection.js';
 const read=p=>JSON.parse(readFileSync(new URL('../data/'+p,import.meta.url),'utf8'));
 const cards=applySeries(parseCatalog(read('cards.json'),{published:true}),read('card-series.json')).cards,data=read('deck-lists.json'),decks=parseDeckLists(data,cards);
 const upTo=n=>new Set(cards.filter(c=>seriesOf(c)&&seriesOf(c)<=n).map(c=>c.id));
@@ -53,4 +53,9 @@ test('decks are found by name, card and archetype together',()=>{
  const surfer=find('서퍼').map(d=>/서퍼/.test(d.name+d.archetype));assert.ok(surfer[0]);assert.deepEqual(surfer,[...surfer].sort((a,b)=>b-a));
  const both=find('서퍼 브루드');assert.ok(both.length);for(const d of both)assert.ok(d.cards.includes('Brood')||d.summary.includes('브루드'));
  assert.ok(find('닥터둠').every(d=>JSON.stringify(d).includes('Doom')||/닥터 ?둠/.test(d.summary+d.name)));
+});
+test('champion decks name the event and the winner, newest first',()=>{
+ const list=championDecks(decks);assert.ok(list.length>=6);
+ assert.ok(list.every(d=>/우승$/.test(d.source.title)&&d.source.author&&d.source.url.startsWith('https://')));
+ assert.deepEqual(list.map(d=>d.source.date),list.map(d=>d.source.date).sort().reverse());
 });
