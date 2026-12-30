@@ -4,6 +4,46 @@
  "archetypes": ["파괴", "버리기", "이동", "지속", "출현 콤보", "버프", "서퍼", "좀비", "탕노스·타노스", "손패·생성", "빅덱·4코", "컨트롤·방해", "오로라", "망치", "갤럭투스", "세레브로", "하이 에볼루셔너리", "아리솀"],
  "sources": [
   {
+   "id": "cup-gauntlet-2026-q2",
+   "title": "골든 건틀릿 2026 Q2 우승",
+   "author": "UnhlpfulYoda",
+   "date": "2026-06-07",
+   "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=642198",
+   "shelf": "champion"
+  },
+  {
+   "id": "cup-gauntlet-2026-q3",
+   "title": "골든 건틀릿 2026 Q3 우승",
+   "author": "Zapgaze",
+   "date": "2026-08-16",
+   "url": "https://www.lospaziobianco.it/worstsnapblogever/2026/08/17/golden-gauntlet-q3-i-mazzi-finalisti-e-qualche-statistica/",
+   "shelf": "champion"
+  },
+  {
+   "id": "cup-gauntlet-2026-q4",
+   "title": "골든 건틀릿 2026 Q4 우승",
+   "author": "MR Lander",
+   "date": "2026-10-11",
+   "url": "https://www.lospaziobianco.it/worstsnapblogever/2026/10/12/golden-gauntlet-qualifier-4-i-mazzi-finalisti-numeri-e-curiosita/",
+   "shelf": "champion"
+  },
+  {
+   "id": "cup-gauntlet-2026-world",
+   "title": "골든 건틀릿 2026 월드 챔피언십 우승",
+   "author": "GammaLego",
+   "date": "2026-11-08",
+   "url": "https://www.lospaziobianco.it/worstsnapblogever/2026/11/08/golden-gauntlet-world-championship-vincitori-e-curiosita/",
+   "shelf": "champion"
+  },
+  {
+   "id": "cup-snowball-2026-12",
+   "title": "스노우볼 쇼다운 2026년 12월 우승",
+   "author": "Gabomi06",
+   "date": "2026-12-12",
+   "url": "https://www.lospaziobianco.it/worstsnapblogever/2026/12/14/snowball-showdown-vincitore-mazzi-imbattuti-e-curiosita/",
+   "shelf": "champion"
+  },
+  {
    "id": "dc-667491",
    "title": "디시 덱 글",
    "author": "익명 이용자",
@@ -925,6 +965,54 @@
   }
  ],
  "decks": [
+  {
+   "id": "cup-gauntlet-2026-q2-1",
+   "name": "오지만디아스 슈퍼자이언트",
+   "archetype": "컨트롤·방해",
+   "summary": "오지만디아스와 데브리, 라이노로 자리를 막고 슈퍼자이언트로 상대 계획을 늦춘다.",
+   "source": "cup-gauntlet-2026-q2",
+   "cards": ["Ozymandias", "WilsonFisk", "NegasonicTeenageWarhead", "Supergiant", "Cosmo", "ShadowKing", "Debrii", "Askanison", "IronPatriot", "Rhino", "Nightcrawler", "HydraBob"]
+  },
+  {
+   "id": "cup-gauntlet-2026-q3-1",
+   "name": "3파워 세레브로 카멜레온",
+   "archetype": "세레브로",
+   "summary": "파워 3 카드를 모아 세레브로로 강화하고 카멜레온, 바스티온으로 효과를 복사한다.",
+   "source": "cup-gauntlet-2026-q3",
+   "cards": ["Bast", "Cerebro", "Cosmo", "LukeCage", "MBaku", "Mystique", "Nightcrawler", "ScarletWitch", "Sentinel", "Makkari", "Bastion", "Chameleon"]
+  },
+  {
+   "id": "cup-gauntlet-2026-q4-1",
+   "name": "이동 리빙 트리뷰널",
+   "archetype": "이동",
+   "summary": "휴먼 토치와 멀티플맨을 옮겨 키우고 리빙 트리뷰널로 힘을 모든 구역에 나눈다.",
+   "source": "cup-gauntlet-2026-q4",
+   "cards": ["DoctorStrange", "HumanTorch", "Magik", "MultipleMan", "LivingTribunal", "GhostSpider", "Hercules", "SymbioteSpiderMan", "MadameWeb", "Arana", "PeniParker", "Sparky"]
+  },
+  {
+   "id": "cup-gauntlet-2026-world-1",
+   "name": "짱돌 (좀비 미스터 판타스틱)",
+   "archetype": "지속",
+   "summary": "데브리와 라이노, 샌드스톰으로 돌을 깔고 패트리어트로 한꺼번에 강화한다.",
+   "source": "cup-gauntlet-2026-world",
+   "cards": ["Debrii", "Patriot", "Rhino", "ShadowKing", "Mockingbird", "LunaSnow", "Prodigy", "Herbie", "ZombieMisterFantastic", "Sandstorm", "Ozymandias", "SeleneHorseman"]
+  },
+  {
+   "id": "cup-snowball-2026-12-1",
+   "name": "탕노스 테크 (케이블, 아이스맨)",
+   "archetype": "탕노스·타노스",
+   "summary": "아이스맨과 케이블, 테크노 오가닉 바이러스로 방해하고 탕노스로 마무리한다.",
+   "source": "cup-snowball-2026-12",
+   "cards": ["Cable", "Iceman", "Quinjet", "ShadowKing", "MobiusMMobius", "NicoMinoru", "Martyr", "HydraBob", "IronPatriot", "Stardust", "TechnoOrganicVirus", "ThanosFracturedFrontier"]
+  },
+  {
+   "id": "cup-snowball-2026-12-2",
+   "name": "온슬로트 리빙 트리뷰널 (하워드 더 덕)",
+   "archetype": "지속",
+   "summary": "웨이브와 세라로 비용을 맞춰 온슬로트, 아이언맨의 힘을 리빙 트리뷰널로 나눈다.",
+   "source": "cup-snowball-2026-12",
+   "cards": ["IronMan", "Jubilee", "Magik", "Mystique", "Onslaught", "Sera", "SuperSkrull", "Wave", "IronLad", "HowardTheDuck", "LivingTribunal", "RavonnaRenslayer"]
+  },
   {
    "id": "dc-667491-1",
    "name": "샤나 위니 닥터 둠 둠스데이",

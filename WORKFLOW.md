@@ -4,7 +4,7 @@
 
 ## 현재 상태
 
-- 공개 버전: V.345 (2026-12-30). [사이트](https://snapguide-kr.pages.dev/) · [옛 주소](https://lilpan-create.github.io/marvelsnap-guide/) · [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)
+- 공개 버전: V.346 (2026-12-30). [사이트](https://snapguide-kr.pages.dev/) · [옛 주소](https://lilpan-create.github.io/marvelsnap-guide/) · [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)
 - 디자인: B 코믹 패널. 규격은 [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md).
 - 공개 카드 자료: 524장(SnapComplete 2026-12-23, 사이클롭스 둠스데이만 2026-12-30, 2026-12-29 사용 허가). 이름·비용·파워·출시일과 직접 정리한 분류만 넣는다. 카드 그림, 효과 원문, 덱 티어, 개인 자료는 넣지 않는다.
 
@@ -37,7 +37,8 @@
 | V.231 카드 도감 | 5/6 | 일부 완료 | 실제 휴대폰 확인이 남음. |
 | 카드 자료 공개 허가 | 3/6 | 일부 완료 | SnapComplete 기본 카드 자료는 2026-12-29 운영자 수신 회신으로 사이트·GitHub 사용 허가 확인(출처 링크 필수). DotGG(Marvel Snap Zone), 공식 크리에이터팀의 답장 대기. Snap.Fan은 메일이 반송되어 X로 문의해야 함. |
 | 디시 글 미반영 자료 정리 | 4/6 | 일부 완료 | 2026년 글 목록 전체 확인, 공략 12편 요약과 미등록 후보를 [문서](docs/DC-POSTS-BACKLOG.md)로 정리. 후보 본문, 이미지·영상 글 4건, 사이트 등록이 남음. |
-| V.345 덱 코드 붙여넣기 | 4/6 | 일부 완료 | `parseDeckCode()`(js/deck.js)와 `setupPaste()`(js/deck-paste.js). 두 덱 화면이 함께 씀(PR #62). 실제 휴대폰의 붙여넣기 확인이 남음. |
+| V.346 대회 우승 덱 | 4/6 | 일부 완료 | 2026년 대회 우승 덱 6개(PR #63). 출처의 `shelf`가 `champion`. 코드 원문을 확인하지 못한 대회 4개와 코드가 없는 대회 5개가 남음. |
+| V.345 덱 코드 붙여넣기 | 5/6 | 일부 완료 | PR #62 병합, 배포, 공개 버전 확인 완료. 실제 휴대폰의 붙여넣기 확인이 남음. |
 | V.344 OTA 전체 카드 | 5/6 | 일부 완료 | PR #59, #60 병합, 배포 완료. 실제 휴대폰 확인이 남음. |
 | V.343 덱 검색 | 5/6 | 배포 완료 | PR #58 병합, 배포 완료. `searchDecks()`(js/collection.js). 보유 카드, 아키타입, 검색어를 함께 적용. 실제 휴대폰 확인이 남음. |
 | V.342 아키타입 분류 | 5/6 | 배포 완료 | PR #57 병합, 배포 완료. 덱마다 `archetype` 하나, 티어표 덱은 `tier`(rank, week). 순서는 `archetypes`. 주간 덱 메이커 백업 중 최근 2주만 등록하고 11장 이상 같으면 티어만 붙임. 10~11월 덱은 미등록. 운영자 분류 확인이 남음. |

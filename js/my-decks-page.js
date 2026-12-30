@@ -1,6 +1,6 @@
 import {parseCatalog,applySeries,selectCards} from './cards.js?v=dev';
 import {nameOf,sortDeck,synergyLinks,deckCode,deckHash} from './deck.js?v=dev';
-import {COLLECTION_KEY,seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,starterDecks,rootrecordDecks,searchDecks,latestWeek,nextCards,standIns} from './collection.js?v=dev';
+import {COLLECTION_KEY,seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,starterDecks,championDecks,rootrecordDecks,searchDecks,latestWeek,nextCards,standIns} from './collection.js?v=dev';
 import {setupPaste} from './deck-paste.js?v=dev';
 import {reveal,revealSummaries} from './disclosures.js?v=dev';
 revealSummaries();
@@ -70,10 +70,10 @@ async function copyCode(deck){
 }
 function deckRow({deck,missing,grouped=false},shelf='',level='h4'){
   const li=el('li','my-deck'),head=el('div','my-deck-head');
-  head.append(el(level,'my-deck-name',deck.name));if(deck.tier?.week===latestWeek(decks))head.append(el('span','my-tier','티어 '+deck.tier.rank));if(missing.length)head.append(el('span','my-gap',missing.length+'장 모자람'));
+  head.append(el(level,'my-deck-name',deck.name));if(deck.tier?.week===latestWeek(decks))head.append(el('span','my-tier','티어 '+deck.tier.rank));if(deck.source?.shelf==='champion'&&shelf!=='champion-')head.append(el('span','my-tier','대회 우승'));if(missing.length)head.append(el('span','my-gap',missing.length+'장 모자람'));
   li.append(head);
   if(deck.summary)li.append(el('p','my-deck-summary',deck.summary));
-  if(deck.source)li.append(el('p','my-help',(deck.archetype&&!grouped?deck.archetype+' · ':'')+deck.source.author.replace(/^루트레코드 \((.+)\)$/,'$1')+' · '+deck.source.date.replaceAll('-','.')+(deck.tier?' · '+Number(deck.tier.week.slice(5,7))+'월 '+Number(deck.tier.week.slice(8))+'일 티어표':'')));
+  if(deck.source)li.append(el('p','my-help',(deck.archetype&&!grouped?deck.archetype+' · ':'')+(deck.source.shelf==='champion'?deck.source.title+' · ':'')+deck.source.author.replace(/^루트레코드 \((.+)\)$/,'$1')+' · '+deck.source.date.replaceAll('-','.')+(deck.tier?' · '+Number(deck.tier.week.slice(5,7))+'월 '+Number(deck.tier.week.slice(8))+'일 티어표':'')));
   if(missing.length&&missing.length<=4){
     const gone=el('ul','my-missing');gone.setAttribute('aria-label','없는 카드');
     gone.append(...sortDeck(missing,cards).map(c=>{const item=el('li');item.append(el('span','my-cost',c.cost??''),el('span','',nameOf(c)));return item;}));
@@ -124,13 +124,13 @@ function renderDecks(){
     const shelf=({key,title,decks:rows})=>{
       const box=el('details','my-far my-shelf'),list=el('ul','my-decks-list');box.dataset.key=key;box.open=opened.has(key);if(key==='starter')box.id='starter-decks';
       // Two hundred decks are too many to draw at once; each group fills when opened.
-      const fill=()=>{if(!list.children.length)list.append(...rows.map(deck=>deckRow({deck,missing:[],grouped:key!=='starter'},key==='starter'?'starter-':'','h3')));};
+      const flat=key==='starter'||key==='champion',fill=()=>{if(!list.children.length)list.append(...rows.map(deck=>deckRow({deck,missing:[],grouped:!flat},flat?key+'-':'','h3')));};
       const sum=el('summary','',title+' ');sum.append(el('span','my-kind-count',rows.length+'개'));
       // Filled before it opens, so the unfold has its full height.
       sum.addEventListener('click',fill);box.append(sum,list);if(box.open)fill();return box;
     };
     $('my-kind-box').hidden=true;
-    $('my-list').replaceChildren(shelf({key:'starter',title:'4·5풀 카드 없는 덱',decks:starterDecks(decks)}),el('h3','','아키타입별'),...deckShelves(decks,kinds).map(shelf));
+    $('my-list').replaceChildren(shelf({key:'starter',title:'4·5풀 카드 없는 덱',decks:starterDecks(decks)}),shelf({key:'champion',title:'대회 우승 덱',decks:championDecks(decks)}),el('h3','','아키타입별'),...deckShelves(decks,kinds).map(shelf));
     return;
   }
   $('my-results-title').textContent='만들 수 있는 덱';
