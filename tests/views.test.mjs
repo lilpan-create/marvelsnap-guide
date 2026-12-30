@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {claim} from '../js/views.js';
+import {bySeen,claim,countGuide} from '../js/views.js';
 const source=readFileSync(new URL('../functions/api/views.js',import.meta.url),'utf8');
 const {onRequestGet,onRequestPost,koreaDay}=await import('data:text/javascript,'+encodeURIComponent(source));
 const site='https://snapguide-kr.pages.dev';
@@ -42,3 +42,8 @@ test('a browser counts an item once per Korean day',()=>{
   assert.equal(claim('guide:dc-1',storage,'2026-12-30'),true);assert.equal(claim('visit',storage,'2026-12-31'),true);
   assert.equal(claim('visit',null),false);assert.equal(koreaDay(Date.parse('2026-12-30T15:00:00Z')),'2026-12-31');
 });
+test('most opened guides come first, once each, and ties keep their order',()=>{
+  const items=['a','b','c','b','d'].map(id=>({id}));
+  assert.deepEqual(bySeen(items,{c:5,d:1}).map(x=>x.id),['c','d','a','b']);
+});
+test('away from the main address nothing is counted',async()=>{assert.equal(await countGuide('dc-1'),false);});
