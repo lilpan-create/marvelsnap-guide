@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {parseCatalog,applySeries} from '../js/cards.js';
 import {synergyLinks,deckCode,parseDeckCode} from '../js/deck.js';
-import {seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,championDecks,starterDecks,rootrecordDecks,searchDecks,nextCards,standIns} from '../js/collection.js';
+import {seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,championDecks,starterDecks,lowDecks,rootrecordDecks,searchDecks,nextCards,standIns} from '../js/collection.js';
 const read=p=>JSON.parse(readFileSync(new URL('../data/'+p,import.meta.url),'utf8'));
 const cards=applySeries(parseCatalog(read('cards.json'),{published:true}),read('card-series.json')).cards,data=read('deck-lists.json'),decks=parseDeckLists(data,cards);
 const upTo=n=>new Set(cards.filter(c=>seriesOf(c)&&seriesOf(c)<=n).map(c=>c.id));
@@ -95,4 +95,10 @@ test('a tier label only sits on the exact twelve cards of that week',()=>{
  const key=list=>[...list].sort().join(),weeks=new Map(read('tier-weeks.json').weeks.map(w=>[w.week,w.decks]));
  for(const d of decks)if(d.tier)assert.equal(weeks.get(d.tier.week)?.find(x=>key(x.cards)===key(d.cards))?.rank,d.tier.rank,d.name);
  const newest=[...weeks.keys()].sort().at(-1);assert.equal(decks.filter(d=>d.tier?.week===newest).length,weeks.get(newest).length);
+});
+
+test('low-collection decks sit in two shelves, and the first leans on series 1',()=>{
+ const one=lowDecks(decks,1),two=lowDecks(decks,2),first=id=>seriesOf(cards.find(c=>c.id===id))==='1';
+ assert.ok(one.length&&two.length);for(const d of [...one,...two])assert.equal(d.source.author,'lilpan');
+ const share=list=>list.flatMap(d=>d.cards).filter(first).length/list.flatMap(d=>d.cards).length;assert.ok(share(one)>.7&&share(one)>share(two));
 });

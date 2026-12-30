@@ -77,6 +77,8 @@ export function searchDecks(decks,query,cards){
   return decks.map(d=>[rank(d),d]).filter(([r])=>r<3).sort((a,b)=>a[0]-b[0]).map(([,d])=>d);
 }
 export const starterDecks=decks=>decks.filter(d=>d.source.shelf==='starter');
+// Decks for a small collection, grouped by the series most of their cards come from.
+export const lowDecks=(decks,series)=>decks.filter(d=>d.source.shelf==='low'+series);
 export const championDecks=decks=>decks.filter(d=>d.source.shelf==='champion').sort((a,b)=>b.source.date.localeCompare(a.source.date));
 export const rootrecordDecks=decks=>decks.filter(d=>d.source.id.startsWith('rsl-')).sort((a,b)=>b.source.date.localeCompare(a.source.date));
 

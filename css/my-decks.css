@@ -84,3 +84,6 @@
 .kind-panel { grid-column:1 / -1; min-width:0; padding:.2rem .7rem .7rem; border:2px solid var(--comic-line); border-radius:6px; background:var(--comic-paper); }
 .my-decks .kind-panel h3 { margin:.5rem 0; }
 .my-decks .kind-close { width:100%; margin-top:.7rem; }
+
+/* The two low-collection shelves lead the list, so a thin yellow edge marks them. */
+.my-decks .my-shelf[data-key^="low"] > summary { box-shadow:inset 6px 0 0 var(--comic-yellow); padding-inline-start:20px; }
