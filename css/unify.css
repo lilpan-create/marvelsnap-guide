@@ -30,7 +30,7 @@
 
 /* Buttons that repeat on every row, or that few visitors need, stay quiet. */
 .guide-shell #main.book-page .book-actions .book-import-button { color:var(--comic-ink); background:var(--comic-surface); border-color:var(--comic-line); }
-.guide-shell #main.my-decks .my-all { color:var(--comic-ink); background:var(--comic-surface); }
+.guide-shell #main.my-decks :is(.my-all,.my-open) { color:var(--comic-ink); background:var(--comic-surface); }
 .guide-shell #main #page-guides[data-summary="hidden"] #starter .bookmark-toggle:not([aria-pressed="true"]) { background-color:transparent; border-color:transparent; }
 
 /* Links inside pages use the text color, not the browser-like blue. */

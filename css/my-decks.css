@@ -24,7 +24,7 @@
 .my-deck { padding:.75rem 0; border-top:2px solid var(--comic-line); }
 .my-deck > p { margin:.25rem 0 0; font-size:.92rem; line-height:1.5; word-break:keep-all; }
 .my-deck-head { display:flex; align-items:center; justify-content:space-between; gap:.6rem; }
-.my-decks h4 { margin:0; min-width:0; color:var(--comic-ink); font-size:1.08rem; line-height:1.35; font-weight:700; word-break:keep-all; overflow-wrap:anywhere; }
+.my-decks .my-deck-name { margin:0; min-width:0; color:var(--comic-ink); font-size:1.08rem; line-height:1.35; font-weight:700; word-break:keep-all; overflow-wrap:anywhere; }
 .my-gap { flex:none; padding:.15rem .5rem; font-size:.82rem; font-weight:700; border:2px solid var(--comic-line); border-radius:4px; }
 .my-decks .my-far > summary { display:flex; width:fit-content; align-items:center; margin-top:.5rem; }
 .my-far { margin-top:1rem; }

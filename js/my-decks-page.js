@@ -64,11 +64,11 @@ async function copyCode(deck){
   }
 }
 const names=ids=>sortDeck(ids,cards).map(nameOf).join(', ');
-function deckRow({deck,missing},shelf=''){
+function deckRow({deck,missing},shelf='',level='h4'){
   const li=el('li','my-deck'),head=el('div','my-deck-head');
-  head.append(el('h4','',deck.name));if(missing.length)head.append(el('span','my-gap',missing.length+'장 모자람'));
+  head.append(el(level,'my-deck-name',deck.name));if(missing.length)head.append(el('span','my-gap',missing.length+'장 모자람'));
   li.append(head);
-  if(shelf)li.append(el('p','my-help',deck.source.author.replace(/^루트레코드 \((.+)\)$/,'$1')+' · '+deck.source.date.replaceAll('-','.')));
+  li.append(el('p','my-help',deck.source.author.replace(/^루트레코드 \((.+)\)$/,'$1')+' · '+deck.source.date.replaceAll('-','.')));
   if(missing.length&&missing.length<=4){
     li.append(el('p','','없는 카드: '+names(missing)));
     const other=standIns(deck,owned,cards,links,Math.max(3,missing.length));
@@ -96,7 +96,7 @@ function deckRow({deck,missing},shelf=''){
 function renderDecks(){
   const gaps=deckGaps(decks,owned),ready=gaps.filter(g=>!g.missing.length),near=gaps.filter(g=>g.missing.length&&g.missing.length<=2),far=gaps.filter(g=>g.missing.length>2);
   const opened=new Set([...$('my-list').querySelectorAll('details[data-key][open]')].map(d=>d.dataset.key));
-  $('my-bar-label').textContent=owned.size?'바로 가능':'등록된 덱';$('my-bar-count').textContent=(owned.size?ready.length:decks.length)+'개';$('my-bar').hidden=!decks.length;
+  $('my-bar-count').textContent=ready.length+'개';$('my-bar').hidden=!owned.size;
   const next=nextCards(gaps);$('my-next').hidden=!owned.size||!next.length;
   $('my-next-list').replaceChildren(...next.map(({id,decks:list})=>{
     const c=byId.get(id),li=el('li'),body=el('div','deck-row-body'),cost=el('span','deck-cost',c.cost??''),add=button('deck-toggle','있음',()=>toggle(id));
@@ -108,7 +108,7 @@ function renderDecks(){
     $('my-summary').textContent='모두 '+decks.length+'개입니다. 가진 카드를 고르면 만들 수 있는 덱부터 보여줍니다.';
     $('my-list').replaceChildren(...deckShelves(decks).filter(s=>s.key!=='rsl').map(({key,title,decks:rows})=>{
       const box=el('details','my-far'),list=el('ul','my-decks-list');box.dataset.key=key;box.open=opened.has(key);
-      list.append(...rows.map(deck=>deckRow({deck,missing:[]})));box.append(el('summary','',title+' '+rows.length+'개'),list);return box;
+      list.append(...rows.map(deck=>deckRow({deck,missing:[]},'','h3')));box.append(el('summary','',title+' '+rows.length+'개'),list);return box;
     }));
     return;
   }
@@ -116,7 +116,7 @@ function renderDecks(){
   $('my-summary').textContent='등록된 덱 '+decks.length+'개 중 바로 가능 '+ready.length+'개, 1~2장 모자람 '+near.length+'개';
   const group=(key,title,rows)=>{
     if(!rows.length)return [];
-    const list=el('ul','my-decks-list');list.append(...rows.map(deckRow));
+    const list=el('ul','my-decks-list');list.append(...rows.map(row=>deckRow(row)));
     if(key!=='far'){return [el('h3','',title),list];}
     const box=el('details','my-far');box.dataset.key=key;box.open=opened.has(key);box.append(el('summary','',title+' '+rows.length+'개'),list);return [box];
   };
@@ -125,7 +125,7 @@ function renderDecks(){
 function renderShelf(){
   const rows=deckShelves(decks).find(s=>s.key==='rsl')?.decks??[];
   $('rsl').hidden=!rows.length;$('rsl-count').textContent=rows.length+'개';
-  $('rsl-list').replaceChildren(...rows.map(deck=>deckRow({deck,missing:owned.size?deck.cards.filter(id=>!owned.has(id)):[]},'rsl-')));
+  $('rsl-list').replaceChildren(...rows.map(deck=>deckRow({deck,missing:owned.size?deck.cards.filter(id=>!owned.has(id)):[]},'rsl-','h3')));
 }
 function showShelf(){if(location.hash==='#rsl'&&!$('rsl').hidden){$('rsl-box').open=true;$('rsl').scrollIntoView({block:'start'});$('rsl').focus({preventScroll:true});}}
 function render(){renderCards();renderDecks();renderShelf();}
