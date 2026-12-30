@@ -4,7 +4,7 @@
 
 ## 현재 상태
 
-- 공개 버전: V.361 (2026-12-31). [사이트](https://snapguide-kr.pages.dev/) · [옛 주소](https://lilpan-create.github.io/marvelsnap-guide/) · [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)
+- 공개 버전: V.362 (2026-12-31). [사이트](https://snapguide-kr.pages.dev/) · [옛 주소](https://lilpan-create.github.io/marvelsnap-guide/) · [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)
 - 디자인: B 코믹 패널. 규격은 [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md).
 - 공개 카드 자료: 524장(SnapComplete 2026-12-23, 사이클롭스 둠스데이만 2026-12-30, 2026-12-29 사용 허가). 이름·비용·파워·출시일과 직접 정리한 분류만 넣는다. 카드 그림, 효과 원문, 덱 티어, 개인 자료는 넣지 않는다.
 
@@ -29,7 +29,8 @@
 
 | 작업 | 진행도 | 상태 | 남은 일 |
 |---|---:|---|---|
-| V.361 덱 찾기 아키타입 4열 카드 | 4/6 | 일부 완료 | 세로 목록을 그림 있는 4열 표로 바꾸고, 누르면 그 줄 아래에 덱이 펼쳐짐(PR #80). 실제 휴대폰 확인이 남음. |
+| V.362 2026 신규 카드 티어리스트와 티어 덱 바로잡기 | 4/6 | 일부 완료 | 디시 667566 글의 신규 카드 102장 평가를 주차별 티어 덱 페이지에 추가(`card-tiers.json`). 12월 27일 티어표 원문의 Gambit, Jubilee는 표기 오류로 보고 운영자 확인을 받아 GambitHorseman, JubileeSilverSurfer로 고침(PR #78). 실제 휴대폰 확인이 남음. |
+| V.361 덱 찾기 아키타입 4열 카드 | 5/6 | 일부 완료 | PR #80 병합, 배포 완료. 실제 휴대폰 확인이 남음. |
 | V.360 공략 누적 조회수와 많이 본 순 | 4/6 | 일부 완료 | 모든 공략에 전체 방문자 누적 조회를 표시하고 많이 본 순 정렬을 추가. 이 브라우저만 세던 열람 횟수 표시는 뺌. V.359 병합 때 남은 이 문서의 충돌 표시도 정리(PR #79). 실제 휴대폰 확인이 남음. |
 | V.359 냅계명 10선 빼기 | 5/6 | 일부 완료 | 운영자 요청(PR #77). 병합, 배포 완료. 공략 `dc-630869`를 목록에서 뺌(72개, 배치 73개). |
 | V.358 홈 공식 웹상점 칸과 바깥 링크 정리 | 4/6 | 일부 완료 | 시즌 배너 아래에 공식 웹상점 칸을 두고, 도구 탭의 바깥 링크를 외부 사이트와 통계 사이트로 나눔(PR #76). 기존 링크는 모두 유지. 실제 휴대폰 확인이 남음. |
