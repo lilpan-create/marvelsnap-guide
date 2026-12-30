@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="./css/unify.css?v=dev">
 <script type="module" src="./js/meta-page.js?v=dev"></script>
 <script type="module" src="./js/meta-evaluations-page.js?v=dev"></script>
+<script type="module" src="./js/tier-decks-page.js?v=dev"></script>
 <script type="module" src="./js/weekly-decks-page.js?v=dev"></script>
 <script type="module" src="./js/tool-theme.js?v=dev"></script>
 <script type="module" src="./js/views.js?v=dev"></script>
@@ -39,12 +40,16 @@
 <noscript><p>기록을 보려면 JavaScript를 활성화해 주세요.</p></noscript>
 <div id="meta-error" role="alert" class="meta-error" hidden></div>
 <section id="weekly-decks" class="meta-panel weekly-decks-panel" aria-labelledby="weekly-decks-title">
-<div class="meta-panel-head"><h2 id="weekly-decks-title" data-title-icon="cards">이번 주 티어 덱</h2><span class="meta-tag">원문 링크</span></div>
+<div class="meta-panel-head"><h2 id="weekly-decks-title" data-title-icon="cards">이번 주 티어 덱</h2><span class="meta-tag">주간 티어표</span></div>
+<p class="meta-muted" id="tier-decks-note" role="status">티어 덱을 불러오는 중입니다.</p>
+<div id="tier-decks"></div>
+<details class="weekly-archive"><summary>Marvel Snap Zone 주차별 티어 기록</summary>
 <div class="weekly-archive-controls" id="weekly-controls" hidden>
 <label for="weekly-report">리포트 주차</label><select id="weekly-report" aria-controls="weekly-content"></select>
 <p class="meta-muted" id="weekly-report-count" role="status"></p>
 </div>
 <div id="weekly-content" aria-busy="true"><p role="status">주간 덱 기록을 불러오는 중입니다.</p></div>
+</details>
 </section>
 <section class="meta-panel evaluation-panel" aria-labelledby="eval-title">
 <div class="meta-panel-head"><h2 id="eval-title" data-title-icon="stats">주간 메타 평가</h2><span class="meta-tag">작성자 평가</span></div>

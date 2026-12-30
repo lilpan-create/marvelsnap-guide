@@ -29,6 +29,10 @@ export function deckGaps(decks,owned){
 // Every registered deck by what it does, before any card is picked. Decks in
 // the current tier list lead their group; the rest follow, newest first.
 export const latestWeek=decks=>decks.reduce((week,d)=>d.tier?.week>week?d.tier.week:week,'');
+export function tierDecks(decks){
+  const week=latestWeek(decks),now=decks.filter(d=>week&&d.tier?.week===week);
+  return {week,tiers:[...new Set(now.map(d=>d.tier.rank))].sort((a,b)=>a-b).map(rank=>({rank,decks:now.filter(d=>d.tier.rank===rank)}))};
+}
 export function deckShelves(decks,archetypes=[]){
   const week=latestWeek(decks),rank=d=>d.tier?.week===week?d.tier.rank:9;
   const latest=list=>[...list].sort((a,b)=>rank(a)-rank(b)||b.source.date.localeCompare(a.source.date));
