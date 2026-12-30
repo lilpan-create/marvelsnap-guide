@@ -45,8 +45,6 @@
 
 .my-tier { flex:none; padding:.15rem .5rem; font-size:.85rem; font-weight:700; color:#111; background:var(--comic-yellow); border-radius:4px; }
 .my-deck-head .my-deck-name { margin-inline-end:auto; }
-.my-kind { display:grid; gap:.3rem; margin:.6rem 0; font-weight:600; }
-.my-kind select { min-height:44px; width:100%; }
 
 .my-decks .my-shelf { margin-top:.5rem; }
 .my-decks .my-shelf > summary { width:auto; justify-content:space-between; margin-top:0; }
@@ -82,6 +80,7 @@
 .kind-art { flex:none; width:clamp(18px,5.8vw,24px); aspect-ratio:1; border-radius:4px; background:#FFF9EC url("../assets/archetypes.webp?v=dev") calc(var(--at) * 100% / 17) 0 / 1800% 100% no-repeat; }
 :root:not([data-theme="light"]) .kind-art { filter:brightness(.82); }
 .kind-count { color:var(--comic-muted); font-size:clamp(.74rem,3.4vw,.85rem); font-weight:600; letter-spacing:-.02em; }
+.kind-tile.is-none:not([aria-expanded="true"]) .kind-name { color:var(--comic-muted); }
 .kind-panel { grid-column:1 / -1; min-width:0; padding:.2rem .7rem .7rem; border:2px solid var(--comic-line); border-radius:6px; background:var(--comic-paper); }
 .my-decks .kind-panel h3 { margin:.5rem 0; }
-.my-decks .kind-close { width:100%; }
+.my-decks .kind-close { width:100%; margin-top:.7rem; }

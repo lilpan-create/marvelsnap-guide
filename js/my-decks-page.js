@@ -1,6 +1,6 @@
 import {parseCatalog,applySeries,selectCards} from './cards.js?v=dev';
 import {nameOf,sortDeck,synergyLinks,deckCode,deckHash} from './deck.js?v=dev';
-import {COLLECTION_KEY,seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,starterDecks,championDecks,rootrecordDecks,searchDecks,latestWeek,weekDecks,nextCards,standIns} from './collection.js?v=dev';
+import {COLLECTION_KEY,seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,starterDecks,championDecks,rootrecordDecks,searchDecks,latestWeek,weekDecks,weekShelves,WEEK_KIND,nextCards,standIns} from './collection.js?v=dev';
 import {setupPaste} from './deck-paste.js?v=dev';
 import {archetypeGrid} from './archetype-grid.js?v=dev';
 import {reveal,revealSummaries} from './disclosures.js?v=dev';
@@ -8,7 +8,7 @@ revealSummaries();
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node;};
 const button=(cls,txt,run)=>{const b=el('button',cls,txt);b.type='button';b.addEventListener('click',run);return b;};
-let cards=[],byId=new Map(),links=new Map(),decks=[],kinds=[],kind='',openKind='',asked='',owned=new Set(),pasted=null,bySeries=new Map(),timer=0;
+let cards=[],byId=new Map(),links=new Map(),decks=[],kinds=[],openKind='',asked='',owned=new Set(),pasted=null,bySeries=new Map(),timer=0;
 const shown=new Set();
 // A deck this many cards short is still worth finding.
 const NEAR=3;
@@ -106,8 +106,6 @@ function deckRow({deck,missing,grouped=false},shelf='',level='h4'){
   actions.append(view,open);if(deck.cards.length===12)actions.append(code);li.append(actions,box);return li;
 }
 function renderDecks(){
-  $('my-kind-box').hidden=false;
-  const gaps=deckGaps(searchDecks(decks,asked,cards).filter(d=>!owned.size||!kind||d.archetype===kind),owned),ready=gaps.filter(g=>!g.missing.length),near=gaps.filter(g=>g.missing.length&&g.missing.length<=NEAR),far=gaps.filter(g=>g.missing.length>NEAR);
   const opened=new Set([...$('my-list').querySelectorAll('details[data-key][open]')].map(d=>d.dataset.key));
   $('my-bar-count').textContent=deckGaps(decks,owned).filter(g=>!g.missing.length).length+'개';$('my-bar').hidden=!owned.size;
   const next=nextCards(deckGaps(decks,owned));$('my-next').hidden=!owned.size||!next.length;
@@ -117,35 +115,50 @@ function renderDecks(){
     body.append(el('strong','',nameOf(c)),el('small','','시리즈 '+seriesOf(c)),el('p','',list.map(d=>d.name).join(', ')+' 완성'));li.append(cost,body,add);return li;
   }));
   if(!owned.size&&asked){
-    const rows=searchDecks(deckShelves(decks,kinds).flatMap(s=>s.decks),asked,cards),list=el('ul','my-decks-list');$('my-kind-box').hidden=true;
+    const rows=searchDecks(deckShelves(decks,kinds).flatMap(s=>s.decks),asked,cards),list=el('ul','my-decks-list');
     $('my-results-title').textContent='등록된 덱';$('my-summary').textContent=rows.length?'찾은 덱 '+rows.length+'개':'맞는 덱이 없습니다. 카드나 덱 이름을 바꿔 보세요.';
     list.append(...rows.map(deck=>deckRow({deck,missing:[]},'','h3')));$('my-list').replaceChildren(list);return;
   }
+  const name=title=>title.replace(/ 덱$/,'');
   if(!owned.size){
     $('my-results-title').textContent='등록된 덱';
     $('my-summary').textContent='모두 '+decks.length+'개입니다. 가진 카드를 고르면 만들 수 있는 덱부터 보여줍니다.';
-    const shelf=({key,title,decks:rows})=>{
+    const shelf=({key,title,decks:rows},level='h3')=>{
       const box=el('details','my-far my-shelf'),list=el('ul','my-decks-list');box.dataset.key=key;box.open=opened.has(key);if(key==='starter')box.id='starter-decks';
       // Two hundred decks are too many to draw at once; each group fills when opened.
-      const fill=()=>{if(!list.children.length)list.append(...rows.map(deck=>deckRow({deck,missing:[]},key+'-','h3')));};
+      const fill=()=>{if(!list.children.length)list.append(...rows.map(deck=>deckRow({deck,missing:[]},key+'-',level)));};
       const sum=el('summary','',title+' ');sum.append(el('span','my-kind-count',rows.length+'개'));
       // Filled before it opens, so the unfold has its full height.
       sum.addEventListener('click',fill);box.append(sum,list);if(box.open)fill();return box;
     };
-    $('my-kind-box').hidden=true;
+    const tiles=deckShelves(decks,kinds).map(s=>({...s,count:s.decks.length,heading:name(s.title)+' 덱 '+s.decks.length+'개'}));
+    const fill=({key,decks:rows})=>{
+      if(key===WEEK_KIND)return weekShelves(rows).map(week=>shelf(week,'h4'));
+      const list=el('ul','my-decks-list');list.append(...rows.map(deck=>deckRow({deck,missing:[],grouped:true})));return [list];
+    };
     $('my-list').replaceChildren(shelf({key:'starter',title:'4·5풀 카드 없는 덱',decks:starterDecks(decks)}),shelf({key:'champion',title:'대회 우승 덱',decks:championDecks(decks)}),el('h3','','아키타입별'),
-      archetypeGrid(deckShelves(decks,kinds),deck=>deckRow({deck,missing:[],grouped:true},'','h4'),openKind,key=>{openKind=key;}));
+      archetypeGrid(tiles,fill,openKind,key=>{openKind=key;}));
     return;
   }
   $('my-results-title').textContent='만들 수 있는 덱';
-  $('my-summary').textContent=(asked?'찾은 덱 ':kind?kind+' 덱 ':'등록된 덱 ')+gaps.length+'개 중 바로 가능 '+ready.length+'개, 1~3장 모자람 '+near.length+'개';
-  const group=(key,title,rows)=>{
-    if(!rows.length)return [];
-    const list=el('ul','my-decks-list');list.append(...rows.map(row=>deckRow(row)));
-    if(key!=='far'){return [el('h3','',title),list];}
-    const box=el('details','my-far');box.dataset.key=key;box.open=opened.has(key)||asked!==''&&!ready.length&&!near.length;box.append(el('summary','',title+' '+rows.length+'개'),list);return [box];
+  const split=rows=>{const gaps=deckGaps(rows,owned);return {all:gaps.length,ready:gaps.filter(g=>!g.missing.length),near:gaps.filter(g=>g.missing.length&&g.missing.length<=NEAR),far:gaps.filter(g=>g.missing.length>NEAR)};};
+  // Ready decks first, then those a few cards short; the rest stay folded.
+  const groups=({ready,near,far},kind='')=>{
+    const group=(key,title,rows)=>{
+      if(!rows.length)return [];
+      const list=el('ul','my-decks-list');list.append(...rows.map(row=>deckRow({...row,grouped:kind!==''})));
+      if(key!=='far')return [el('h3','',title),list];
+      const box=el('details','my-far');box.dataset.key=key+kind;box.open=opened.has(key+kind)||(asked!==''||kind!=='')&&!ready.length&&!near.length;box.append(el('summary','',title+' '+rows.length+'개'),list);return [box];
+    };
+    return [...group('ready','바로 가능',ready),...group('near','1~3장 모자람',near),...group('far','4장 이상 모자란 덱',far)];
   };
-  $('my-list').replaceChildren(...group('ready','바로 가능',ready),...group('near','1~3장 모자람',near),...group('far','4장 이상 모자란 덱',far));
+  const found=split(searchDecks(decks,asked,cards));
+  $('my-summary').textContent=(asked?'찾은 덱 ':'등록된 덱 ')+found.all+'개 중 바로 가능 '+found.ready.length+'개, 1~3장 모자람 '+found.near.length+'개';
+  if(asked){$('my-list').replaceChildren(...groups(found));return;}
+  const tiles=deckShelves(decks,kinds).map(s=>{const own=split(s.decks);return {...s,own,count:own.ready.length,heading:name(s.title)+' 덱 '+own.all+'개',label:name(s.title)+' 바로 가능한 덱 '+own.ready.length+'개'};});
+  // An open archetype takes the place of the full list, so no deck shows twice.
+  const rest=el('div'),grid=archetypeGrid(tiles,({key,own})=>groups(own,key),openKind,key=>{openKind=key;rest.replaceChildren(...(key?[]:groups(found)));});
+  $('my-list').replaceChildren(el('h3','','아키타입별 바로 가능한 덱'),grid,rest);
 }
 function renderShelf(){
   const rows=rootrecordDecks(decks);
@@ -171,9 +184,7 @@ function setup(){
   for(const c of cards){const key=seriesOf(c);if(!key)continue;if(!bySeries.has(key))bySeries.set(key,[]);bySeries.get(key).push(c);}
   bySeries=new Map([...bySeries].sort((a,b)=>a[0]-b[0]).map(([k,list])=>[k,sortDeck(list.map(c=>c.id),cards)]));
   setupSeries();$('my-query').addEventListener('input',search);
-  const all=el('option','','전체');all.value='';$('my-kind').append(all,...kinds.map(k=>{const o=el('option','',k);o.value=k;return o;}));
   $('my-deck-query').addEventListener('input',e=>{asked=e.target.value.trim();renderDecks();});
-  $('my-kind').addEventListener('change',e=>{kind=e.target.value;renderDecks();});
   setupPaste(()=>cards,usePasted);
   const fold=$('my-card-fold'),options=$('my-card-options');
   const setCardFold=closed=>{options.hidden=closed;fold.setAttribute('aria-expanded',String(!closed));fold.textContent=closed?'펼치기':'접기';};

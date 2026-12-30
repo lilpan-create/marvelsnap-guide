@@ -175,18 +175,11 @@ test('preview display is optional and independent of detail disclosure',()=>{
 test('data tools separate local tool destinations from external service links without changing destinations', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const local = html.match(/<ul class="shortcuts tool-destinations">([\s\S]*?)<\/ul>/)?.[1];
-  const external = html.match(/<ul class="shortcuts service-destinations">([\s\S]*?)<\/ul>/)?.[1];
-  assert.ok(local && external);
+  assert.ok(local);
   assert.deepEqual([...local.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
     ['./my-decks.html?v=dev', './deck.html?v=dev', './cards.html?v=dev', './modes.html?v=dev', './meta.html?v=dev', './currency.html?v=dev']);
   assert.equal([...local.matchAll(/<small>[^<]+<\/small>/g)].length, 6);
-  assert.deepEqual([...external.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
-    ['https://shop.marvelsnap.com/ko-KR', 'https://marvelsnap.com/infiniteleaderboard/']);
-  const statistics=html.slice(html.indexOf('<section id="external"'),html.indexOf('<section id="feedback"'));
-  assert.match(statistics,/href="https:\/\/snapcomplete\.com\/leaderboard\/global\/alliances"/);
-  assert.doesNotMatch(external,/snapcomplete\.com/);
   assert.match(html, /id="external-sites"/);
-  assert.match(html, /id="tool-shortcuts"/);
   assert.match(html, /id="external-links"/);
   assert.match(html, /aria-controls="external-body"/);
   // The statistics section follows directly, so no jump link sits between them.
@@ -228,7 +221,7 @@ test('V.210 guide titles use exactly the approved eight icon types and stable gu
  assert.equal(scheduleTitleIcon('신규 카드'),'cards');
  assert.equal(scheduleTitleIcon('구역'),'calendar');
  assert.equal(scheduleTitleIcon('밸런스 조정 (OTA)'),'calendar');
- assert.equal(serviceTitleIcon('tool-shortcuts','https://snapcomplete.com/play/decks'),'stats');
+ assert.equal(serviceTitleIcon('external-links','https://snapcomplete.com/play/decks'),'stats');
  assert.equal(serviceTitleIcon('external-sites','https://snap.fan/cards/'),'cards');
  assert.equal(serviceTitleIcon('external-links','https://snapcomplete.com/'),'tools');
 });
@@ -283,33 +276,32 @@ test('recovery action is conditional and neither category recovery nor query edi
 test('V.223 directory uses nine unified cards with icons and explicit destination arrows', () => {
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
   const directory=html.slice(html.indexOf('<div id="page-tools"'),html.indexOf('<section id="feedback"'));
-  assert.equal([...directory.matchAll(/class="ui-card directory-card"/g)].length,9);
-  assert.equal([...directory.matchAll(/class="directory-icon"/g)].length,9);
+  assert.equal([...directory.matchAll(/class="ui-card directory-card"/g)].length,6);
+  assert.equal([...directory.matchAll(/class="directory-icon"/g)].length,6);
   assert.equal([...directory.matchAll(/class="directory-arrow" aria-hidden="true">›/g)].length,6);
-  assert.equal([...directory.matchAll(/class="directory-arrow" aria-hidden="true">↗/g)].length,3);
   assert.match(directory,/data-fold-key="external"[^>]*aria-controls="external-body"/);
-  assert.match(directory,/id="tool-shortcuts"/);
   assert.match(directory,/id="external-links"/);
 });
 test('V.223 dynamic external references remain separated from local tool navigation',()=>{
  const ext=JSON.parse(readFileSync(new URL('../data/external-links.json',import.meta.url),'utf8'));
- assert.deepEqual(ext.links.map(x=>x.url),['https://snapcomplete.com/','https://marvelsnapzone.com/','https://snap.untapped.gg/']);
- assert.deepEqual(ext.shortcuts.map(x=>x.url),['https://snap.untapped.gg/ko/cards','https://snapcomplete.com/play/decks']);
- assert.deepEqual(ext.externalSites.map(x=>x.url),['https://snap.fan/','https://snap.fan/cards/']);
- assert.ok([...ext.links,...ext.shortcuts,...ext.externalSites].every(x=>x.title.endsWith('↗')));
- assert.equal(new Set([...ext.links,...ext.shortcuts,...ext.externalSites].map(x=>x.url)).size,7);
+ assert.deepEqual(ext.links.map(x=>x.url),['https://snapcomplete.com/','https://snapcomplete.com/play/decks','https://snapcomplete.com/leaderboard/global/alliances','https://marvelsnapzone.com/','https://snap.untapped.gg/','https://snap.untapped.gg/ko/cards']);
+ assert.deepEqual(ext.externalSites.map(x=>x.url),['https://shop.marvelsnap.com/ko-KR','https://marvelsnap.com/infiniteleaderboard/','https://snap.fan/','https://snap.fan/cards/']);
+ // Two to a row: an even number leaves no hole.
+ for(const list of [ext.links,ext.externalSites])assert.equal(list.length%2,0);
+ assert.ok([...ext.links,...ext.externalSites].every(x=>x.title.endsWith('↗')));
+ assert.equal(new Set([...ext.links,...ext.externalSites].map(x=>x.url)).size,10);
 });
 test('B comic tools directory uses scoped panel, semantic colors and responsive rules',()=>{
  const source=readFileSync(new URL('../css/site.css',import.meta.url),'utf8');
  const css=source.split('/* V.dev B — data & tools directory only.')[1].split('/* V.225')[0];
  assert.ok(css);
  assert.match(css,/#page-tools #tools-title \{ margin-block:0; padding-top:8px; \}/);
- assert.match(css,/#page-tools \.service-destinations a\.directory-card \{[\s\S]*?background:var\(--comic-surface\); color:var\(--comic-ink\)/);
+ assert.match(css,/#page-tools \.tool-destinations a\.directory-card \{[\s\S]*?background:var\(--comic-surface\); color:var\(--comic-ink\)/);
  assert.match(css,/border:var\(--comic-panel-border\); border-inline-start:6px solid var\(--tone-accent\)/);
  assert.match(css,/#page-tools \.directory-icon \{[\s\S]*?background:var\(--category\); color:var\(--comic-white\)/);
  assert.match(css,/#page-tools \.directory-more \{[\s\S]*?min-height:44px;[\s\S]*?background:var\(--comic-yellow\)/);
  assert.match(css,/#page-tools \.tool-destinations \{ grid-template-columns:minmax\(0,1fr\); \}/);
- assert.match(css,/#page-tools #external-links \{ grid-template-columns:repeat\(auto-fit,minmax\(min\(100%,10rem\),1fr\)\); \}/);
+ assert.match(css,/#page-tools #external-links, #page-tools #external-sites \{\s*display:grid; gap:8px; grid-template-columns:repeat\(2,/);
  assert.match(source,/\.guide-shell:has\(#page-tools:not\(\[hidden\]\)\)/);
  assert.doesNotMatch(css,/text-overflow|line-clamp|overflow:\s*hidden/);
 });
@@ -370,9 +362,9 @@ test('supplementary links load into the correct category and each list reports a
  const stats=html.slice(html.indexOf('<section id="external"'),html.indexOf('<section id="feedback"'));
  assert.match(external,/>외부 사이트<\/h2>/);
  assert.match(external,/id="external-sites"/);
- assert.doesNotMatch(external,/id="(?:external-links|tool-shortcuts)"/);
+ assert.doesNotMatch(external,/id="external-links"/);
  assert.match(stats,/>통계 사이트<\/h2>/);
- assert.match(stats,/id="external-links"/); assert.match(stats,/id="tool-shortcuts"/);
+ assert.match(stats,/id="external-links"/);
  assert.doesNotMatch(stats,/id="external-sites"/);
  const data=JSON.parse(readFileSync(new URL('../data/external-links.json',import.meta.url),'utf8'));
  const source=readFileSync(new URL('../js/app.js',import.meta.url),'utf8');
@@ -382,7 +374,7 @@ test('supplementary links load into the correct category and each list reports a
    const loadData=async name=>{if(name==='external-links'){if(fail)throw Error('offline');return data;}return {};};
    const context={loadData,showLinks:(id,links)=>lists.set(id,links),byId:id=>({replaceChildren:(message)=>lists.set(id,message)}),make:(tag,text)=>text,showSeason:()=>{},showUpdates:()=>{},showWeeklySummary:()=>{},showTierNews:()=>{},supplementaryFailure:()=>{}};
    await runInNewContext(fn+'\nloadSupplementary()',context);
-   for(const [id,key] of [['external-links','links'],['tool-shortcuts','shortcuts'],['external-sites','externalSites']]){
+   for(const [id,key] of [['external-links','links'],['external-sites','externalSites']]){
      assert.equal(lists.get(id),fail?'링크를 불러오지 못했습니다.':data[key]);
    }
  }
