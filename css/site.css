@@ -2080,3 +2080,14 @@ body { line-height: 1.6; }
   .season-today .today-modes { justify-self:start; }
 }
 @media(max-width:359px) { #page-season #season .calendar-filter[data-tone]::before { display:none; } }
+
+/* Old address: where the site moved. */
+.move-notice { width:min(100% - 2rem,72rem); box-sizing:border-box; margin:12px auto 0; padding:10px 12px; display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; color:var(--comic-black); background:var(--comic-yellow); border:3px solid var(--comic-black); border-radius:6px; }
+.move-notice p { flex:1 1 15rem; margin:0; font-size:15px; font-weight:750; line-height:1.45; overflow-wrap:anywhere; word-break:keep-all; }
+:root .guide-shell .move-notice a { min-height:44px; display:inline-flex; align-items:center; color:var(--comic-black); font-size:15px; font-weight:800; }
+.move-notice a:focus-visible { outline:3px solid var(--comic-blue); outline-offset:2px; }
+.move-box p { margin:0; line-height:1.6; word-break:keep-all; }
+.move-box ul { margin:.7rem 0 0; padding-inline-start:1.2rem; line-height:1.8; font-weight:700; }
+.move-box > :is(button,a) { margin-top:.9rem; }
+:root .guide-shell .move-box > a:not([hidden]) { display:flex; width:fit-content; min-height:44px; align-items:center; color:var(--comic-ink); font-weight:750; }
+.deck-page .move-box > #move-run { background:var(--comic-red); color:#fff; }

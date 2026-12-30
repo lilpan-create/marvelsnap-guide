@@ -16,8 +16,7 @@ test('weekly evaluation naming is generic while legacy author schema stays compa
  const page=readFileSync(new URL('../meta.html',import.meta.url),'utf8');
  const app=readFileSync(new URL('../js/meta-evaluations-page.js',import.meta.url),'utf8');
  assert.match(page,/id="eval-title" data-title-icon="stats">주간 메타 평가</);
- // The site address in the share tags is not an author label.
- assert.doesNotMatch(page.replaceAll('https://lilpan-create.github.io/',''),/lilpan/i);
+ assert.doesNotMatch(page,/lilpan/i);
  assert.doesNotMatch(app,/lilpan/i);
  assert.match(app,/meta-evaluations-/);
  assert.deepEqual(validateEvaluations({schemaVersion:1,author:'lilpan',records:[record()]},now),[]);
