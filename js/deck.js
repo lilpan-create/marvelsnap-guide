@@ -74,9 +74,17 @@ export function longDeckCode(ids,name=''){
   const text=JSON.stringify({Name:cleanName(name)||'Deck',Cards:ids.map(CardDefId=>({CardDefId}))});
   return btoa(String.fromCharCode(...new TextEncoder().encode(text)));
 }
+// People paste a bare code, the game's export, a share link or a whole post.
 export function parseDeckCode(value,cards){
+  const text=String(value??'').slice(0,20000),link=/#deck=[\w.-]+/.exec(text),shared=link&&readDeckHash(link[0],cards);
+  if(shared?.length)return {ids:shared,missing:Math.max(0,link[0].slice(6).split('.').length-shared.length)};
+  const lines=text.split('\n').map(v=>v.trim()).filter(v=>v&&!v.startsWith('#')).join('');
+  let first;
+  for(const code of [lines,...text.match(/[A-Za-z0-9+/]{16,}={0,2}/g)??[]])try{return readCode(code,cards);}catch(err){first??=err;}
+  throw first;
+}
+function readCode(code,cards){
   const fail=()=>Error('덱 코드를 읽지 못했습니다. 게임에서 복사한 내용을 그대로 붙여넣어 주세요.');
-  const code=String(value??'').split('\n').map(v=>v.trim()).filter(v=>v&&!v.startsWith('#')).join('');
   if(!code||code.length>5000)throw fail();
   let raw;try{raw=atob(code);}catch{throw fail();}
   let names;

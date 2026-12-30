@@ -59,3 +59,4 @@
 :is(.my-missing,.my-list-cards .is-missing) .my-cost { color:#FFF; background:#5F6368; }
 .my-list-cards .is-missing span:nth-child(2) { font-weight:500; text-decoration:none; }
 .my-list-cards .is-missing small { color:var(--comic-ink); background:transparent; border:1px solid var(--comic-line); }
+.my-decks .my-list-cards li > span:not(.my-cost) { min-width:0; overflow-wrap:anywhere; }

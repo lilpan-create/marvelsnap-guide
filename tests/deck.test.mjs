@@ -99,3 +99,9 @@ test('the long code for other sites round trips, Korean deck names included',()=
  assert.equal(JSON.parse(Buffer.from(code,'base64').toString('utf8')).Name,'타노스 덱');
  assert.throws(()=>longDeckCode(twelve.slice(1)));
 });
+test('a pasted code is found inside a post, a share link or the game export',()=>{
+ const code=deckCode(twelve),long=longDeckCode(twelve,'덱');
+ for(const text of ['인피 달성 덱입니다\n'+code+'\n추천 부탁','덱코드: '+code,'# (1) Ant Man\n'+long+'\n#','https://snapguide-kr.pages.dev/deck.html?v=1'+deckHash(twelve)+' 이거 써보세요'])assert.deepEqual(parseDeckCode(text,cards),{ids:twelve,missing:0},text.slice(0,20));
+ for(const bad of ['그냥 글입니다','https://snapguide-kr.pages.dev/deck.html','AAAAAAAAAAAAAAAAAAAAAAAA'])assert.throws(()=>parseDeckCode(bad,cards),/덱 코드를 읽지 못했습니다/);
+ for(const page of ['deck.html','my-decks.html'])assert.match(read(page),/id="deck-paste"[\s\S]*id="deck-code-input"[\s\S]*id="deck-code-load"/);
+});
