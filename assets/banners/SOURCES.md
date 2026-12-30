@@ -24,3 +24,7 @@ Create an original high-resolution ultra-wide (about 3:1) website hero illustrat
 - 파일: `link-preview.jpg`(1200 × 630). 모든 화면의 `og:image`에 쓴다. 정사각형으로 잘려도 제목이 보이도록 가운데에 모았다.
 - 출처: PR #15의 `comic-home-banner-wide.png`에서 카드 세 장만 잘라 쓰고, 배경과 글자는 새로 그렸다. 글꼴은 Noto Sans CJK KR(SIL OFL).
 - 이전 `social-share.jpg`는 이미 공유된 링크와 되돌릴 때를 위해 남겨 둔다.
+
+## 아키타입 그림 (`assets/archetypes.webp`)
+
+운영자가 GPT로 만든 그림 시안(2026-12-31) 16종과 같은 그림체로 새로 그린 이동, 세레브로 2종을 한 장으로 묶음. 게임 카드 그림이나 캐릭터는 쓰지 않음.
