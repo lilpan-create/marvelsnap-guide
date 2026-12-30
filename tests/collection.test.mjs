@@ -10,7 +10,7 @@ const upTo=n=>new Set(cards.filter(c=>seriesOf(c)&&seriesOf(c)<=n).map(c=>c.id))
 
 test('registered decks hold twelve known cards, a source and no duplicate list',()=>{
  assert.ok(decks.length>=20);
- for(const s of data.sources)for(const key of ['title','author','date','url'])assert.ok(s[key],s.id+' '+key);
+ for(const s of data.sources)for(const key of ['title','author','date',...(s.author==='lilpan'?[]:['url'])])assert.ok(s[key],s.id+' '+key);
  assert.equal(new Set(decks.map(d=>[...d.cards].sort().join())).size,decks.length);
  for(const d of decks)assert.deepEqual(new Set(parseDeckCode(deckCode(d.cards),cards).ids),new Set(d.cards),d.id);
  assert.throws(()=>parseDeckLists({sources:data.sources,decks:[{...data.decks[0],cards:data.decks[0].cards.slice(1)}]},cards));

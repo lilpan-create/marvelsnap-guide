@@ -105,3 +105,8 @@ test('a pasted code is found inside a post, a share link or the game export',()=
  for(const bad of ['그냥 글입니다','https://snapguide-kr.pages.dev/deck.html','AAAAAAAAAAAAAAAAAAAAAAAA'])assert.throws(()=>parseDeckCode(bad,cards),/덱 코드를 읽지 못했습니다/);
  for(const page of ['deck.html','my-decks.html'])assert.match(read(page),/id="deck-paste"[\s\S]*id="deck-code-input"[\s\S]*id="deck-code-load"/);
 });
+
+test('a game export whose line breaks were copied as \\n text still opens',()=>{
+  const all=JSON.parse(readFileSync(new URL('../data/cards.json',import.meta.url),'utf8')).cards,ids=all.slice(0,12).map(c=>c.id);
+  assert.deepEqual(new Set(parseDeckCode('# (1) A\\n#\\n'+deckCode(ids)+'\\n#\\n# 붙여넣으세요.',all).ids),new Set(ids));
+});

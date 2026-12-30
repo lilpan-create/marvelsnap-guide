@@ -962,7 +962,8 @@
    "author": "이한겨울",
    "date": "2026-11-25",
    "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=661956"
-  }
+  },
+  {"id": "lilpan-2026-12-30", "title": "lilpan 덱", "author": "lilpan", "date": "2026-12-30"}
  ],
  "decks": [
   {
@@ -2786,6 +2787,134 @@
    "summary": "자부로 4비용 카드를 앞당기고 랜슬롯과 아서 펜드래곤, 전쟁의 기사 울버린으로 힘을 만든다.",
    "source": "dc-661956",
    "cards": ["Zabu", "Surge", "MrFantasticFirstSteps", "WolverineHorseman", "JubileeSilverSurfer", "ArthurPendragon", "Lancelot", "CaptainBritain", "ScarletWitch", "JeffTheBabyDolphin", "ShangChi", "IronLad"]
+  },
+  {
+   "id": "lilpan-2026-12-30-2",
+   "name": "데스 부서진 프론티어 (엔젤)",
+   "archetype": "파괴",
+   "summary": "카니지와 베놈으로 파괴하고 파이어헤어와 미저리로 출현 효과를 다시 쓴다.",
+   "source": "lilpan-2026-12-30",
+   "cards": ["NicoMinoru", "RocketRaccoon", "SilverSable", "Angel", "Carnage", "Firehair", "GambitAndShangChi", "Venom", "ZombieVenom", "Misery", "DeathFracturedFrontier", "JaneFoster"]
+  },
+  {
+   "id": "lilpan-2026-12-30-3",
+   "name": "기근의 기사 스톰 서퍼 호프",
+   "archetype": "서퍼",
+   "summary": "호프 서머스로 에너지를 늘려 3비용 카드를 깔고 실버 서퍼로 한꺼번에 강화한다.",
+   "source": "lilpan-2026-12-30",
+   "cards": ["Agony", "GambitAndShangChi", "StormHorseman", "Rogue", "LunaSnow", "Brood", "Venus", "ShadowKing", "SilverSurfer", "JaneFosterFracturedFrontier", "Copycat", "HopeSummers"]
+  },
+  {
+   "id": "lilpan-2026-12-30-4",
+   "name": "옐레나 턴종 (서지)",
+   "archetype": "버프",
+   "summary": "테나와 옐레나, 하복으로 매 턴 파워를 쌓고 새로운 출발 인비저블 우먼으로 반복한다.",
+   "source": "lilpan-2026-12-30",
+   "cards": ["Sunspot", "RavonnaRenslayer", "BruceBanner", "Surge", "AdamWarlock", "YelenaBelovaDoomsday", "Thena", "Havok", "Venus", "InvisibleWomanFirstSteps", "Jocasta", "Prodigy"]
+  },
+  {
+   "id": "lilpan-2026-12-30-7",
+   "name": "스펙트럼 타노스 바이러스",
+   "archetype": "탕노스·타노스",
+   "summary": "퀸젯으로 스톤을 싸게 내고 바이러스에 감염된 지속 카드를 스펙트럼으로 강화한다.",
+   "source": "lilpan-2026-12-30",
+   "cards": ["Arana", "Agent13", "Quinjet", "Cable", "TechnoOrganicVirus", "LunaSnow", "MobiusMMobius", "MrFantasticFirstSteps", "ShadowKing", "Copycat", "Spectrum", "Thanos"]
+  },
+  {
+   "id": "lilpan-2026-12-30-8",
+   "name": "아서 펜드래곤 슈페리어 아이언맨",
+   "archetype": "빅덱·4코",
+   "summary": "자부와 서지로 4비용 카드를 앞당기고 랜슬롯과 전쟁의 기사 울버린으로 힘을 키운다.",
+   "source": "lilpan-2026-12-30",
+   "cards": ["SpiderManBrandNewDay", "Zabu", "Surge", "JeffTheBabyDolphin", "CaptainBritain", "Cosmo", "Lancelot", "JubileeSilverSurfer", "ArthurPendragon", "IronLad", "WolverineHorseman", "SuperiorIronMan"]
+  },
+  {
+   "id": "lilpan-2026-12-30-9",
+   "name": "좀비 데스 부서진 프론티어",
+   "archetype": "파괴",
+   "summary": "좀비 무리를 쌓으며 파괴하고 데스 부서진 프론티어로 되살려 좀비 자이언트맨과 마무리한다.",
+   "source": "lilpan-2026-12-30",
+   "cards": ["NicoMinoru", "TheHunger", "ZombieNova", "ZombieMisterFantastic", "Carnage", "Firehair", "Magik", "Venom", "PsylockeFracturedFrontier", "ZombieVenom", "DeathFracturedFrontier", "ZombieGiantMan"]
+  },
+  {
+   "id": "lilpan-2026-12-30-10",
+   "name": "스틱 세바스찬 쇼 탕노스",
+   "archetype": "버프",
+   "summary": "서지와 장엄한 날갯짓으로 세바스찬 쇼를 키우고 스틱으로 다음 카드에 파워를 옮긴다.",
+   "source": "lilpan-2026-12-30",
+   "cards": ["DeafeningChord", "Agent13", "MajesticWingbeat", "MrSinister", "Surge", "JeffTheBabyDolphin", "MrFantasticFirstSteps", "SebastianShaw", "MotherAskani", "Stick", "SuperiorIronMan", "ThanosFracturedFrontier"]
+  },
+  {
+   "id": "lilpan-2026-12-30-11",
+   "name": "아레스 사스콰치 탕노스",
+   "archetype": "탕노스·타노스",
+   "summary": "에이트리 왕과 저비용 카드로 손을 채우고 사스콰치와 스카를 싸게 낸다.",
+   "source": "lilpan-2026-12-30",
+   "cards": ["Martyr", "KingEitri", "LukeCage", "ShadowlandsDaredevil", "Surge", "TechnoOrganicVirus", "Starbrand", "Cosmo", "Ares", "ThanosFracturedFrontier", "Sasquatch", "Skaar"]
+  },
+  {
+   "id": "lilpan-2026-12-30-12",
+   "name": "사스콰치 바이러스 컨트롤",
+   "archetype": "컨트롤·방해",
+   "summary": "바이러스와 화살 등 싼 카드를 여러 장 낸 뒤 사스콰치를 싸게 내고 윌슨 피스크로 잇는다.",
+   "source": "lilpan-2026-12-30",
+   "cards": ["KingEitri", "HydraBob", "ShadowlandsDaredevil", "ScarletWitch", "TechnoOrganicVirus", "KateBishop", "ShadowKing", "Starbrand", "WilsonFisk", "Sasquatch", "Skaar", "MonstroOctopus"]
+  },
+  {
+   "id": "lilpan-2026-12-30-13",
+   "name": "템포 이동 탕노스 (하이드라 밥)",
+   "archetype": "이동",
+   "summary": "크레이븐과 메리 제인, 하이드라 스톰퍼를 이동으로 키우고 탕노스로 마무리한다.",
+   "source": "lilpan-2026-12-30",
+   "cards": ["Batroc", "SpiderManBrandNewDay", "HydraBob", "SamWilson", "Silk", "Kraven", "MaryJane", "Venus", "JaneFosterFracturedFrontier", "Cosmo", "HydraStomper", "ThanosFracturedFrontier"]
+  },
+  {
+   "id": "lilpan-2026-12-30-14",
+   "name": "시니스터 식스 코스모",
+   "archetype": "파괴",
+   "summary": "와스프와 옐로재킷으로 여섯 장을 빨리 채우고 패스트볼과 아다만티움주입으로 마무리한다.",
+   "source": "lilpan-2026-12-30",
+   "cards": ["Yellowjacket", "Wasp", "Martyr", "SpiderManBrandNewDay", "Echo", "AdamWarlock", "FastballSpecial", "Venom", "Cosmo", "Crystal", "AdamantiumInfusion", "SinisterSix"]
+  },
+  {
+   "id": "lilpan-2026-12-30-15",
+   "name": "아리솀 프로페서 X 바이러스",
+   "archetype": "아리솀",
+   "summary": "스타더스트와 프로페서 X로 구역을 잠그고 모킹버드와 타노스로 힘을 보탠다.",
+   "source": "lilpan-2026-12-30",
+   "cards": ["Domino", "Valentina", "Cable", "TechnoOrganicVirus", "Stardust", "IronLad", "RogueScionOfDivision", "Legion", "ProfessorX", "Mockingbird", "Thanos", "Arishem"]
+  },
+  {
+   "id": "lilpan-2026-12-30-16",
+   "name": "이스카 매직 턴종",
+   "archetype": "버프",
+   "summary": "테나, 하복, 이스카의 턴 종료 효과를 새로운 출발 인비저블 우먼과 조카스타로 반복한다.",
+   "source": "lilpan-2026-12-30",
+   "cards": ["Sunspot", "RavonnaRenslayer", "BruceBanner", "AdamWarlock", "Thena", "Havok", "Magik", "Venus", "InvisibleWomanFirstSteps", "Jocasta", "Prodigy", "Isca"]
+  },
+  {
+   "id": "lilpan-2026-12-30-18",
+   "name": "로난 다크호크 알리오스",
+   "archetype": "컨트롤·방해",
+   "summary": "코르그와 마스터 몰드로 로난과 다크호크를 키우고 알리오스로 상대 마지막 카드를 지운다.",
+   "source": "lilpan-2026-12-30",
+   "cards": ["BlackCat", "Korg", "HydraBob", "Lizard", "MasterMold", "Terrax", "Cosmo", "NegasonicTeenageWarhead", "Supergiant", "Darkhawk", "Ronan", "Alioth"]
+  },
+  {
+   "id": "lilpan-2026-12-30-19",
+   "name": "이동 리빙 트리뷰널 (존)",
+   "archetype": "이동",
+   "summary": "휴먼 토치를 여러 번 옮겨 키우고 리빙 트리뷰널로 힘을 세 구역에 나눈다.",
+   "source": "lilpan-2026-12-30",
+   "cards": ["GhostSpider", "Arana", "IronFist", "Agony", "DoctorStrange", "Magus", "Sparky", "Xorn", "Hulkbuster", "Hercules", "HumanTorch", "LivingTribunal"]
+  },
+  {
+   "id": "lilpan-2026-12-30-20",
+   "name": "3파워 세레브로 (프리가)",
+   "archetype": "세레브로",
+   "summary": "바스트와 발키리로 파워를 3에 맞추고 세레브로와 미스틱으로 강화한다.",
+   "source": "lilpan-2026-12-30",
+   "cards": ["Nightcrawler", "Bast", "SpiderHam", "GrandMaster", "Sentinel", "ScarletWitch", "MobiusMMobius", "Mystique", "Cerebro", "Cosmo", "Frigga", "Valkyrie"]
   }
  ]
 }
