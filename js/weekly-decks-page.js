@@ -1,4 +1,6 @@
 import {validateWeekly,sortedReports,compareWeekly} from './weekly-decks.js?v=dev';
+import {parseCatalog} from './cards.js?v=dev';
+import {deckRow as cardRow} from './deck-row.js?v=dev';
 import {withTitleIcon} from './title-icons.js?v=dev';
 
 const $=id=>document.getElementById(id);
@@ -7,11 +9,12 @@ const el=(tag,text='',cls='')=>{const e=document.createElement(tag);e.textConten
 const dateText=d=>d.replaceAll('-','.');
 const modes={ranked:'랭크',conquest:'정복전',other:'기타'};
 const href=(label,url)=>{const a=el('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;};
-let reports=[];
-function deckRow(d,change){
-  const li=el('li');li.dataset.archetypeId=d.archetypeId;
-  const a=href(d.name,d.url);
-  li.append(a);
+let reports=[],cards=[],lists={};
+// A deck with its cards on file opens here; the rest still go to the source.
+function deckRow(d,change,report){
+  const ids=lists[report.id]?.[d.archetypeId],li=ids?cardRow({name:d.name,cards:ids},cards):el('li');
+  li.dataset.archetypeId=d.archetypeId;
+  if(!ids)li.append(href(d.name+' ↗',d.url));
   if(change?.type==='changed'){
     const delta=el('small','Tier '+change.from+' → '+change.to,'weekly-change');
     delta.dataset.change=change.from>change.to?'rise':'fall';li.append(delta);
@@ -35,11 +38,11 @@ function render(){
     const decks=report.decks.filter(d=>d.tier===tier);
     const group=el('details','','weekly-tier');group.dataset.tier=String(tier);group.open=true;
     const summary=el('summary','Tier '+tier+' ');summary.append(el('span',decks.length+'개','weekly-count'));
-    const list=el('ul');list.append(...decks.map(d=>deckRow(d,cmp.changes.get(d.archetypeId))));
+    const list=el('ul');list.append(...decks.map(d=>deckRow(d,cmp.changes.get(d.archetypeId),report)));
     group.append(summary,list);grid.append(group);
   }
   article.append(grid);
-  article.append(el('p','원문 티어 기준입니다. 카드 구성과 덱 코드는 개별 덱 링크에서 확인하세요(새 탭).','meta-muted weekly-note'));
+  article.append(el('p','원문 티어 기준입니다. 덱을 누르면 카드 12장이 펼쳐집니다. ↗ 표시가 있는 덱은 원문으로 이동합니다.','meta-muted weekly-note'));
   const comparison=el('p',cmp.previous?'직전 주차 '+dateText(cmp.previous.date)+' 비교 · 출처 티어 변화':'비교할 직전 주차 기록이 없습니다.','meta-muted weekly-comparison');
   comparison.id='weekly-comparison';article.append(comparison);
   if(cmp.previous){
@@ -51,7 +54,7 @@ function render(){
     const prior=el('details','','weekly-previous-only weekly-tier');
     prior.append(el('summary','직전 기록에만 포함 · '+cmp.previousOnly.length+'개'));
     const list=el('ul');
-    list.append(...cmp.previousOnly.map(d=>{const row=deckRow(d);row.append(el('small','직전 Tier '+d.tier,'weekly-change'));return row;}));
+    list.append(...cmp.previousOnly.map(d=>{const row=deckRow(d,null,cmp.previous);row.append(el('small','직전 Tier '+d.tier,'weekly-change'));return row;}));
     prior.append(list);article.append(prior);
   }
   content.replaceChildren(article);
@@ -62,6 +65,11 @@ try{
   const res=await fetch(url);if(!res.ok)throw Error('HTTP '+res.status);
   const data=await res.json();if(validateWeekly(data).length)throw Error('자료 형식 오류');
   reports=sortedReports(data.reports);
+  // Without the card lists the page still works as a list of links.
+  try{
+    const [a,b]=await Promise.all(['cards','weekly-cards'].map(n=>{const u=new URL('../data/'+n+'.json',import.meta.url);u.search=url.search;return fetch(u).then(r=>r.json());}));
+    cards=parseCatalog(a,{published:true}).cards;lists=b.reports??{};
+  }catch{lists={};}
   if(reports.length){
     select.replaceChildren(...reports.map(r=>new Option(dateText(r.date)+' · '+r.season+' · '+r.sourceName+' / '+modes[r.mode],r.id)));
     $('weekly-controls').hidden=false;select.addEventListener('change',render);render();

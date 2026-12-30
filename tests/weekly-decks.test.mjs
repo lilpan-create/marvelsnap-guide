@@ -126,3 +126,12 @@ test('second-week source references use actual title date, and 8-day gap does no
  assert.equal(compareWeekly(prior,archive.reports).previous,null);
  assert.equal(compareWeekly(older,archive.reports).previous,null);
 });
+
+test('stored weekly card lists name real decks and hold twelve known cards',()=>{
+ const lists=JSON.parse(read('data/weekly-cards.json')).reports,known=new Set(JSON.parse(read('data/cards.json')).cards.map(c=>c.id));
+ for(const [id,decks] of Object.entries(lists)){
+  const names=new Set(archive.reports.find(r=>r.id===id).decks.map(d=>d.archetypeId));
+  for(const [deck,ids] of Object.entries(decks)){assert.ok(names.has(deck),deck);assert.equal(new Set(ids).size,12,deck);assert.ok(ids.every(c=>known.has(c)),deck);}
+ }
+ assert.deepEqual(Object.values(lists).map(v=>Object.keys(v).length),[20,15,18]);
+});

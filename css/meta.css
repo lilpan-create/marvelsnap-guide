@@ -173,6 +173,7 @@
 .meta-page .tier-deck > summary { display:flex; align-items:center; gap:4px 10px; min-height:48px; padding:6px 2px; border:0; background:none; }
 .meta-page .tier-deck[open] > summary { background:none; color:var(--comic-ink); }
 .meta-page .tier-deck > summary::after { content:""; flex:none; width:8px; height:8px; margin:0 6px 4px 2px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); }
+.meta-page .tier-deck > summary > strong:last-child { margin-inline-end:auto; }
 .meta-page .tier-deck[open] > summary::after { margin-bottom:-4px; transform:rotate(225deg); }
 .meta-page .tier-deck > summary strong { min-width:0; font-size:16px; font-weight:700; word-break:keep-all; overflow-wrap:anywhere; }
 .meta-page .tier-deck > summary small { flex:none; margin-inline-start:auto; font-size:13px; color:var(--comic-muted); }
@@ -208,7 +209,7 @@
 }
 .meta-page .weekly-tier-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; gap:12px; margin-top:12px; }
 .meta-page .weekly-tier { min-width:0; background:var(--comic-paper); border:2px solid var(--comic-line); border-radius:4px; }
-.meta-page .weekly-tier summary {
+.meta-page .weekly-tier > summary {
   padding:8px 10px; border:0; border-radius:2px;
   font:700 var(--meta-small-title)/1.2 var(--comic-title);
 }
@@ -220,14 +221,14 @@
   color:inherit; font:500 13px/1.35 Pretendard,"Noto Sans KR",sans-serif;
   font-variant-numeric:tabular-nums; margin-inline-start:4px;
 }
-.meta-page .weekly-tier ul { list-style:none; padding:0 10px 4px; margin:0; }
-.meta-page .weekly-tier li { border-top:1px solid var(--comic-line); }
-.meta-page .weekly-tier li:first-child { border-top:0; }
-.meta-page .weekly-tier li a {
+.meta-page .weekly-tier > ul { list-style:none; padding:0 10px 4px; margin:0; }
+.meta-page .weekly-tier > ul > li { border-top:1px solid var(--comic-line); }
+.meta-page .weekly-tier > ul > li:first-child { border-top:0; }
+.meta-page .weekly-tier li > a {
   display:flex; align-items:center; gap:5px; min-height:44px; padding:6px 1px;
   color:inherit; font-weight:500; text-decoration:none; word-break:keep-all; overflow-wrap:anywhere;
 }
-.meta-page .weekly-tier li a:hover, .meta-page .weekly-tier li a:focus-visible { text-decoration:underline; }
+.meta-page .weekly-tier li > a:hover, .meta-page .weekly-tier li > a:focus-visible { text-decoration:underline; }
 .meta-page .weekly-tier li:has(.weekly-change) a { padding-bottom:2px; }
 .meta-page .weekly-change { display:block; font-size:13px; padding:1px 1px 7px; color:var(--comic-muted); overflow-wrap:anywhere; }
 .meta-page .weekly-change[data-change="rise"], .meta-page .weekly-change[data-change="fall"] { font-weight:600; }
