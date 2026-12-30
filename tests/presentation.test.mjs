@@ -102,19 +102,19 @@ test('search context preserves Korean word boundaries on narrow screens',()=>{
 
 const placementMap=new Map(catalog.guides.map(g=>[g.id,catalog.placements.filter(p=>p.id===g.id)]));
 const filter=(q,selected='')=>filterGuideResults(catalog,placementMap,names,q,selected);
-test('filter counts retain 43 placements and the seven category totals when cleared',()=>{
+test('filter counts retain 43 placements and the eight category totals when cleared',()=>{
   const {shown,counts}=filter('');
   assert.deepEqual(shown,catalog.placements);
-  assert.deepEqual([...counts.entries()],[['',43],['beginner',6],['economy',6],['tools',3],['strategy',13],['updates',4],['modes',9],['lore',2]]);
-  assert.equal(filter('','modes').shown.length,9);
+  assert.deepEqual([...counts.entries()],[['',43],['beginner',6],['economy',6],['tools',3],['strategy',7],['archetype',7],['updates',4],['modes',8],['lore',2]]);
+  assert.equal(filter('','modes').shown.length,8);
 });
 test('search counts and results agree, independently of selected category',()=>{
-  const all=filter('T.F.F'), strategy=filter('T.F.F','strategy'), modes=filter('T.F.F','modes');
+  const all=filter('T.F.F'), archetype=filter('T.F.F','archetype'), modes=filter('T.F.F','modes');
   assert.deepEqual(all.shown.map(x=>x.id),['dc-663005']);
-  assert.deepEqual(strategy.shown.map(x=>x.id),['dc-663005']);
+  assert.deepEqual(archetype.shown.map(x=>x.id),['dc-663005']);
   assert.equal(modes.shown.length,0);
-  assert.deepEqual([...all.counts],[['',1],['strategy',1]]);
-  assert.deepEqual([...strategy.counts],[...all.counts]);
+  assert.deepEqual([...all.counts],[['',1],['archetype',1]]);
+  assert.deepEqual([...archetype.counts],[...all.counts]);
   assert.deepEqual([...modes.counts],[...all.counts]);
 });
 test('a guide in two categories remains one global search result and one in each category',()=>{
@@ -259,7 +259,7 @@ test('search recovery preserves the query and distinguishes category misses from
   const miss=filter('실재하지않는카드명XYZ','strategy');
   assert.deepEqual(searchRecovery('실재하지않는카드명XYZ','strategy',0,miss.counts.get('')),{action:'edit',count:'전체 분류에 검색 결과가 없습니다.',label:'검색어 수정'});
   assert.equal(searchRecovery('XYZ','',0,0).action,'edit');
-  assert.equal(searchRecovery('T.F.F','strategy',1,1),null);
+  assert.equal(searchRecovery('T.F.F','archetype',1,1),null);
   assert.equal(searchRecovery('  ','',35,35),null);
 });
 test('recovery action is conditional and neither category recovery nor query editing clears input',()=>{

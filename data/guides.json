@@ -453,7 +453,7 @@
       "description": "메타덱별 운영법 및 시리즈 모음",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=663005",
       "categories": [
-        "strategy"
+        "archetype"
       ],
       "tags": [],
       "image": null,
@@ -977,7 +977,7 @@
       "description": "시니스터 식스 운영과 마무리",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=646982",
       "categories": [
-        "strategy"
+        "archetype"
       ],
       "tags": [],
       "image": null,
@@ -1005,7 +1005,7 @@
       "description": "하이 에볼루셔너리 덱 갈래와 운영",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=646482",
       "categories": [
-        "strategy"
+        "archetype"
       ],
       "tags": [],
       "image": null,
@@ -1033,7 +1033,7 @@
       "description": "세레브로 파워별 구성",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=634649",
       "categories": [
-        "strategy"
+        "archetype"
       ],
       "tags": [],
       "image": null,
@@ -1061,7 +1061,7 @@
       "description": "좀비 덱 필수 조합과 갈래",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629250",
       "categories": [
-        "strategy"
+        "archetype"
       ],
       "tags": [],
       "image": null,
@@ -1089,7 +1089,7 @@
       "description": "미스터 네거티브 덱 다섯 갈래",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=625105",
       "categories": [
-        "strategy"
+        "archetype"
       ],
       "tags": [],
       "image": null,
@@ -1117,7 +1117,7 @@
       "description": "위칸 덱 에너지 활용과 구성",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=623202",
       "categories": [
-        "strategy"
+        "archetype"
       ],
       "tags": [],
       "image": null,
@@ -1141,29 +1141,33 @@
     },
     {
       "id": "naver-224533052597",
-      "title": "RSL 소개",
-      "description": "루트레코드의 RSL 안내",
+      "title": "RSL 덱 소개",
+      "description": "루트레코드의 SafetyBlade 덱 소개",
       "url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224533052597",
       "categories": [
-        "modes"
+        "strategy"
       ],
       "tags": [],
       "image": null,
-      "publishedAt": null,
+      "publishedAt": "2026-12-27",
       "updatedAt": null,
       "verifiedAt": null,
       "status": "user-provided",
-      "freshness": "reference-index",
-      "freshnessNote": "운영자가 2026-12-30에 전달한 링크. 본문은 자동으로 확인하지 못했으므로 일정과 참여 방법은 원문에서 확인.",
+      "freshness": "historical",
+      "freshnessNote": "2026-12-27 덱 소개. 카드 구성은 원문 이미지와 대조함. 패치 이후 성적은 미검증.",
       "display": {
-        "title": "RSL 소개 (루트레코드)",
-        "description": "루트레코드님이 블로그에 쓴 RSL 안내 글입니다. 일정과 참여 방법은 원문에서 확인하세요.",
-        "context": "네이버 블로그 · 루트레코드",
-        "preview": "RSL 안내 글로 이동"
+        "title": "RSL 덱 소개 (루트레코드)",
+        "description": "루트레코드님이 SafetyBlade의 짱룡 핸드 덱을 소개한 글입니다. 닥터 둠 둠스데이와 미스터 판타스틱 & 비스트를 함께 씁니다.",
+        "context": "2026.12.27 게시 · 네이버 블로그",
+        "preview": "SafetyBlade 짱룡 핸드 덱"
       },
       "aliases": [
         "RSL",
-        "루트레코드"
+        "루트레코드",
+        "SafetyBlade",
+        "짱룡",
+        "데빌 다이노소어",
+        "닥터 둠 둠스데이"
       ]
     }
   ],
@@ -1274,18 +1278,18 @@
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644254"
     },
     {
+      "id": "naver-224533052597",
+      "category": "strategy",
+      "title": "RSL 덱 소개",
+      "description": "루트레코드의 SafetyBlade 덱 소개",
+      "url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224533052597"
+    },
+    {
       "id": "dc-659445",
       "category": "strategy",
       "title": "주간덱 알아보기 (탈출미학)",
       "description": "주간 메타덱·평균 큐브·덱 코드 (10/28~11/2)",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=659445&exception_mode=recommend&search_head=30&page=1"
-    },
-    {
-      "id": "dc-663005",
-      "category": "strategy",
-      "title": "메타덱을 알아보자 - 유기농탕노스편",
-      "description": "메타덱별 운영법 및 시리즈 모음",
-      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=663005"
     },
     {
       "id": "dc-643774",
@@ -1323,43 +1327,50 @@
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667230"
     },
     {
+      "id": "dc-663005",
+      "category": "archetype",
+      "title": "메타덱을 알아보자 - 유기농탕노스편",
+      "description": "메타덱별 운영법 및 시리즈 모음",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=663005"
+    },
+    {
       "id": "dc-646982",
-      "category": "strategy",
+      "category": "archetype",
       "title": "모르면 당하는 시니스터 공략",
       "description": "시니스터 식스 운영과 마무리",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=646982"
     },
     {
       "id": "dc-646482",
-      "category": "strategy",
+      "category": "archetype",
       "title": "◻ 하에볼 파헤치기 ◻",
       "description": "하이 에볼루셔너리 덱 갈래와 운영",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=646482"
     },
     {
       "id": "dc-634649",
-      "category": "strategy",
+      "category": "archetype",
       "title": "◻ 세레 파헤치기 ◻",
       "description": "세레브로 파워별 구성",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=634649"
     },
     {
       "id": "dc-629250",
-      "category": "strategy",
+      "category": "archetype",
       "title": "◻ 좀비 파헤치기 ◻",
       "description": "좀비 덱 필수 조합과 갈래",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629250"
     },
     {
       "id": "dc-625105",
-      "category": "strategy",
+      "category": "archetype",
       "title": "◻ 네거 파헤치기 ◻",
       "description": "미스터 네거티브 덱 다섯 갈래",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=625105"
     },
     {
       "id": "dc-623202",
-      "category": "strategy",
+      "category": "archetype",
       "title": "◻ 위칸 파헤치기 ◻",
       "description": "위칸 덱 에너지 활용과 구성",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=623202"
@@ -1391,13 +1402,6 @@
       "title": "12월 카드 평가 결산",
       "description": "신규 카드별 평가 점수·갤러리 투표 결과",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=663001"
-    },
-    {
-      "id": "naver-224533052597",
-      "category": "modes",
-      "title": "RSL 소개",
-      "description": "루트레코드의 RSL 안내",
-      "url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224533052597"
     },
     {
       "id": "helpshift-705",

@@ -12,8 +12,8 @@ const css = read('css/site.css');
 const home = read('index.html');
 const currency = read('currency.html');
 
-test('semantic CSS tokens match all seven authoritative category base colors',()=>{
-  assert.equal(categories.length,7);
+test('semantic CSS tokens match all eight authoritative category base colors',()=>{
+  assert.equal(categories.length,8);
   for(const {id,color} of categories) {
     assert.match(css,new RegExp('--tone-'+id+': '+color+';','i'));
     assert.ok(css.includes('[data-tone="'+id+'"] { --category: var(--tone-'+id+'); }'));
@@ -50,7 +50,7 @@ const mix = (a,b,p) => a.map((v,i)=>v*p+b[i]*(1-p));
 const luminance = c => c.map(v=>v/255<=.04045?v/255/12.92:((v/255+.055)/1.055)**2.4)
   .reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
 const contrast = (a,b) => (Math.max(luminance(a),luminance(b))+.05)/(Math.min(luminance(a),luminance(b))+.05);
-test('all seven category tints meet the chosen 4.5:1 text and 3:1 accent contrast thresholds',()=>{
+test('all eight category tints meet the chosen 4.5:1 text and 3:1 accent contrast thresholds',()=>{
   const modes = [
     {theme:'dark',panel:'#24334b',raised:'#3a4a63',fg:'#edf2ff',muted:'#c6d1e7',base:'#fff',mixBase:'#ffffff',accent:50,ink:37,surface:25,hover:33,label:24,card:7},
     {theme:'light',panel:'#ffffff',raised:'#e3ebf6',fg:'#20283b',muted:'#45556c',base:'#000',mixBase:'#000000',accent:83,ink:72,surface:12,hover:18,label:15,card:5}

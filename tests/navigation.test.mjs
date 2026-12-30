@@ -5,7 +5,7 @@ import { pageRoute } from '../js/navigation.js';
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 test('all legacy share links and new navigation map to the intended view', () => {
   for (const hash of ['', '#home', '#updates', '#feedback']) assert.equal(pageRoute(hash),'home');
-  for (const hash of ['#guides','#guides=beginner','#guides=economy','#guides=tools','#guides=strategy','#guides=updates','#guides=modes','#guides=lore','#personal','#starter']) assert.equal(pageRoute(hash),'guides');
+  for (const hash of ['#guides','#guides=beginner','#guides=economy','#guides=tools','#guides=strategy','#guides=archetype','#guides=updates','#guides=modes','#guides=lore','#personal','#starter']) assert.equal(pageRoute(hash),'guides');
   for (const hash of ['#season','#season=2027-01-03']) assert.equal(pageRoute(hash),'season');
   for (const hash of ['#tools','#external']) assert.equal(pageRoute(hash),'tools');
 });
