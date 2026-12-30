@@ -66,3 +66,16 @@
 #page-guides[data-summary="hidden"] #results .card { row-gap:0; padding-block:2px; }
 #page-guides:not([data-summary="hidden"]) .guide-group .group-heading { margin-bottom:10px; }
 #page-guides:not([data-summary="hidden"]) .guide-group { margin-bottom:20px; }
+
+/* Home menu: one color per tool. Name and icon still tell them apart. */
+.home-menu [data-menu="find"] { --menu-bg:#183958; --menu-icon:#82CAFF; --menu-ink:#E6F4FF; --menu-edge:#82CAFF; }
+.home-menu [data-menu="build"] { --menu-bg:#3A2C59; --menu-icon:#C8B1FF; --menu-ink:#F2EAFF; --menu-edge:#C8B1FF; }
+.home-menu [data-menu="cards"] { --menu-bg:#163D32; --menu-icon:#83E7B6; --menu-ink:#E5FFF0; --menu-edge:#83E7B6; }
+.home-menu [data-menu="start"] { --menu-bg:#4A2E1B; --menu-icon:#FFC28A; --menu-ink:#FFF0D8; --menu-edge:#FFC28A; }
+:root[data-theme="light"] .home-menu [data-menu="find"] { --menu-bg:#CCE8FF; --menu-icon:#0758A0; --menu-ink:#152E46; --menu-edge:#111; }
+:root[data-theme="light"] .home-menu [data-menu="build"] { --menu-bg:#E5D9FF; --menu-icon:#6033B4; --menu-ink:#36234C; --menu-edge:#111; }
+:root[data-theme="light"] .home-menu [data-menu="cards"] { --menu-bg:#CDF3DF; --menu-icon:#08754B; --menu-ink:#153B2D; --menu-edge:#111; }
+:root[data-theme="light"] .home-menu [data-menu="start"] { --menu-bg:#FFE1B7; --menu-icon:#A64B0B; --menu-ink:#482811; --menu-edge:#111; }
+:root .guide-shell #page-home .home-menu a[data-menu] { color:var(--menu-ink); background:var(--menu-bg); border-color:var(--menu-edge); box-shadow:4px 4px 0 var(--menu-edge); }
+.home-menu [data-menu] .comic-icon { color:var(--menu-icon); }
+.home-menu [data-menu] small { color:inherit; }
