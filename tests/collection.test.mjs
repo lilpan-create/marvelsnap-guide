@@ -67,3 +67,15 @@ test('the newest tier list has every deck with its cards, best tier first',async
   assert.ok(tiers.every(t=>t.decks.length&&t.decks.every(d=>d.tier.week===week&&d.cards.length===12)));
   assert.deepEqual(tierDecks([]),{week:'',tiers:[]});
 });
+
+test('every past tier week holds named decks of twelve known cards',async()=>{
+ const {weekTiers}=await import('../js/collection.js'),file=read('tier-weeks.json'),known=new Set(cards.map(c=>c.id));
+ assert.equal(new Set(file.weeks.map(w=>w.week)).size,file.weeks.length);assert.ok(file.weeks.length>=13);
+ for(const w of file.weeks){
+  assert.match(w.week,/^\d{4}-\d\d-\d\d$/);assert.match(w.url,/^https:\/\/marvelsnapzone\.com\//);
+  for(const d of w.decks){assert.ok(d.name,w.week);assert.ok([0,1,2,3].includes(d.rank),d.name);assert.equal(new Set(d.cards).size,12,d.name);assert.ok(d.cards.every(c=>known.has(c)),d.name);assert.deepEqual(Object.keys(d),['name','rank','cards']);}
+  const tiers=weekTiers(w,decks);assert.equal(tiers.reduce((n,t)=>n+t.decks.length,0),w.decks.length);
+ }
+ // A trending deck has no rank and comes last.
+ assert.deepEqual(weekTiers({decks:[{name:'가',rank:0,cards:[]},{name:'나',rank:2,cards:[]}]}).map(t=>t.rank),[2,0]);
+});

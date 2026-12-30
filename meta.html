@@ -40,10 +40,14 @@
 <noscript><p>기록을 보려면 JavaScript를 활성화해 주세요.</p></noscript>
 <div id="meta-error" role="alert" class="meta-error" hidden></div>
 <section id="weekly-decks" class="meta-panel weekly-decks-panel" aria-labelledby="weekly-decks-title">
-<div class="meta-panel-head"><h2 id="weekly-decks-title" data-title-icon="cards">이번 주 티어 덱</h2><span class="meta-tag">주간 티어표</span></div>
+<div class="meta-panel-head"><h2 id="weekly-decks-title" data-title-icon="cards">주차별 티어 덱</h2><span class="meta-tag">주간 티어표</span></div>
+<div class="weekly-archive-controls" id="tier-controls" hidden>
+<label for="tier-week">주차</label><select id="tier-week" aria-controls="tier-decks"></select>
+</div>
 <p class="meta-muted" id="tier-decks-note" role="status">티어 덱을 불러오는 중입니다.</p>
 <div id="tier-decks"></div>
-<details class="weekly-archive"><summary>지난 주차 티어 덱 (Marvel Snap Zone)</summary>
+<p class="meta-muted" id="tier-source" hidden></p>
+<details class="weekly-archive"><summary>지난주와 달라진 덱 (Marvel Snap Zone)</summary>
 <div class="weekly-archive-controls" id="weekly-controls" hidden>
 <label for="weekly-report">리포트 주차</label><select id="weekly-report" aria-controls="weekly-content"></select>
 <p class="meta-muted" id="weekly-report-count" role="status"></p>
