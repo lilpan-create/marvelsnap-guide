@@ -95,6 +95,6 @@ test('main controls have six distinct existing section targets and preserve all 
   for(const m of matches) assert.equal([...html.matchAll(new RegExp('id="'+m[2]+'"','g'))].length,1);
   const catalog=JSON.parse(readFileSync(new URL('../data/guides.json',import.meta.url),'utf8'));
   const categories=JSON.parse(readFileSync(new URL('../data/categories.json',import.meta.url),'utf8'));
-  assert.deepEqual(categories.map(c=>catalog.placements.filter(i=>i.category===c.id).length),[6,6,4,13,4,8,2]);
+  assert.deepEqual(categories.map(c=>catalog.placements.filter(i=>i.category===c.id).length),[6,6,3,13,4,9,2]);
   assert.equal(catalog.guides.length,42); assert.equal(catalog.placements.length,43);
 });

@@ -105,8 +105,8 @@ const filter=(q,selected='')=>filterGuideResults(catalog,placementMap,names,q,se
 test('filter counts retain 43 placements and the seven category totals when cleared',()=>{
   const {shown,counts}=filter('');
   assert.deepEqual(shown,catalog.placements);
-  assert.deepEqual([...counts.entries()],[['',43],['beginner',6],['economy',6],['tools',4],['strategy',13],['updates',4],['modes',8],['lore',2]]);
-  assert.equal(filter('','modes').shown.length,8);
+  assert.deepEqual([...counts.entries()],[['',43],['beginner',6],['economy',6],['tools',3],['strategy',13],['updates',4],['modes',9],['lore',2]]);
+  assert.equal(filter('','modes').shown.length,9);
 });
 test('search counts and results agree, independently of selected category',()=>{
   const all=filter('T.F.F'), strategy=filter('T.F.F','strategy'), modes=filter('T.F.F','modes');

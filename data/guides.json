@@ -1145,7 +1145,7 @@
       "description": "루트레코드의 RSL 안내",
       "url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224533052597",
       "categories": [
-        "tools"
+        "modes"
       ],
       "tags": [],
       "image": null,
@@ -1274,13 +1274,6 @@
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644254"
     },
     {
-      "id": "naver-224533052597",
-      "category": "tools",
-      "title": "RSL 소개",
-      "description": "루트레코드의 RSL 안내",
-      "url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224533052597"
-    },
-    {
       "id": "dc-659445",
       "category": "strategy",
       "title": "주간덱 알아보기 (탈출미학)",
@@ -1398,6 +1391,13 @@
       "title": "12월 카드 평가 결산",
       "description": "신규 카드별 평가 점수·갤러리 투표 결과",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=663001"
+    },
+    {
+      "id": "naver-224533052597",
+      "category": "modes",
+      "title": "RSL 소개",
+      "description": "루트레코드의 RSL 안내",
+      "url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224533052597"
     },
     {
       "id": "helpshift-705",
