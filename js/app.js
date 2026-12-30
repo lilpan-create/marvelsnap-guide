@@ -1,3 +1,4 @@
+import { countGuide, readCounts, visited } from './views.js?v=dev';
 import { homeSeason, newsRows, latestWeekly, latestNotice, activeMainEvent, shortDate } from './home-summary.js?v=dev';
 import { categoryTitleIcon, guideTitleIcon, scheduleTitleIcon, serviceTitleIcon, withTitleIcon } from './title-icons.js?v=dev';
 import { pageRoute, seasonDateFromHash, tabRoute, turnDirection } from './navigation.js?v=dev';
@@ -158,6 +159,7 @@ function wireGuideLink(link, id) {
   const opened = event => {
     if (event.defaultPrevented || (event.type === 'auxclick' && event.button !== 1)) return;
     if (isGuideOpen(event)) {
+      countGuide(id);
       guideViews.record(id);
       syncGuideViewCounts();
     }
@@ -261,6 +263,10 @@ function card(item) {
   if (view.context) {
     context = make('p', view.context, 'guide-context');
     context.id = 'guide-context-' + serial;
+    const seen = make('span', '', 'guide-seen');
+    seen.dataset.seen = item.id;
+    context.append(seen);
+    showSeen(seen);
     descriptionIds.push(context.id);
   }
   if (view.description) {
@@ -292,6 +298,22 @@ function card(item) {
   if (detail) node.append(detail);
   if (descriptionIds.length) link.setAttribute('aria-describedby', descriptionIds.join(' '));
   return node;
+}
+
+// Counts from every visitor arrive after the list, or not at all.
+let publicCounts = null;
+const seenText = n => n.toLocaleString('ko-KR');
+function showSeen(node) {
+  const n = publicCounts?.guides?.[node.dataset.seen];
+  node.textContent = n ? ' · 조회 ' + seenText(n) : '';
+}
+async function showPublicCounts() {
+  await visited;
+  publicCounts = await readCounts();
+  if (!publicCounts) return;
+  document.querySelectorAll('[data-seen]').forEach(showSeen);
+  byId('site-visits').textContent = '방문 오늘 ' + seenText(publicCounts.today) + ' · 전체 ' + seenText(publicCounts.total);
+  byId('site-visits').hidden = false;
 }
 
 function categoryGroup(category, items) {
@@ -973,3 +995,4 @@ const guidesReady = initialize().catch(() => {
 Promise.all([supplementaryReady, guidesReady]).then(() => {
   if (initialHash === location.hash && initialHash) navigate();
 });
+showPublicCounts();
