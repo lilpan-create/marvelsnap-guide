@@ -20,6 +20,11 @@
     "color": "#A65E00"
   },
   {
+    "id": "archetype",
+    "name": "아키타입",
+    "color": "#626B14"
+  },
+  {
     "id": "updates",
     "name": "업데이트·신규 콘텐츠",
     "color": "#007D87"

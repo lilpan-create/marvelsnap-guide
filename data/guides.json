@@ -453,7 +453,7 @@
       "description": "메타덱별 운영법 및 시리즈 모음",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=663005",
       "categories": [
-        "strategy"
+        "archetype"
       ],
       "tags": [],
       "image": null,
@@ -977,7 +977,7 @@
       "description": "시니스터 식스 운영과 마무리",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=646982",
       "categories": [
-        "strategy"
+        "archetype"
       ],
       "tags": [],
       "image": null,
@@ -1005,7 +1005,7 @@
       "description": "하이 에볼루셔너리 덱 갈래와 운영",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=646482",
       "categories": [
-        "strategy"
+        "archetype"
       ],
       "tags": [],
       "image": null,
@@ -1033,7 +1033,7 @@
       "description": "세레브로 파워별 구성",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=634649",
       "categories": [
-        "strategy"
+        "archetype"
       ],
       "tags": [],
       "image": null,
@@ -1061,7 +1061,7 @@
       "description": "좀비 덱 필수 조합과 갈래",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629250",
       "categories": [
-        "strategy"
+        "archetype"
       ],
       "tags": [],
       "image": null,
@@ -1089,7 +1089,7 @@
       "description": "미스터 네거티브 덱 다섯 갈래",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=625105",
       "categories": [
-        "strategy"
+        "archetype"
       ],
       "tags": [],
       "image": null,
@@ -1117,7 +1117,7 @@
       "description": "위칸 덱 에너지 활용과 구성",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=623202",
       "categories": [
-        "strategy"
+        "archetype"
       ],
       "tags": [],
       "image": null,
@@ -1141,29 +1141,473 @@
     },
     {
       "id": "naver-224533052597",
-      "title": "RSL 소개",
-      "description": "루트레코드의 RSL 안내",
+      "title": "RSL 덱 소개",
+      "description": "루트레코드의 SafetyBlade 덱 소개",
       "url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224533052597",
       "categories": [
-        "modes"
+        "strategy"
       ],
       "tags": [],
       "image": null,
-      "publishedAt": null,
+      "publishedAt": "2026-12-27",
       "updatedAt": null,
       "verifiedAt": null,
       "status": "user-provided",
-      "freshness": "reference-index",
-      "freshnessNote": "운영자가 2026-12-30에 전달한 링크. 본문은 자동으로 확인하지 못했으므로 일정과 참여 방법은 원문에서 확인.",
+      "freshness": "historical",
+      "freshnessNote": "2026-12-27 덱 소개. 카드 구성은 원문 이미지와 대조함. 패치 이후 성적은 미검증.",
       "display": {
-        "title": "RSL 소개 (루트레코드)",
-        "description": "루트레코드님이 블로그에 쓴 RSL 안내 글입니다. 일정과 참여 방법은 원문에서 확인하세요.",
-        "context": "네이버 블로그 · 루트레코드",
-        "preview": "RSL 안내 글로 이동"
+        "title": "RSL 덱 소개 (루트레코드)",
+        "description": "루트레코드님이 SafetyBlade의 짱룡 핸드 덱을 소개한 글입니다. 닥터 둠 둠스데이와 미스터 판타스틱 & 비스트를 함께 씁니다.",
+        "context": "2026.12.27 게시 · 네이버 블로그",
+        "preview": "SafetyBlade 짱룡 핸드 덱"
       },
       "aliases": [
         "RSL",
-        "루트레코드"
+        "루트레코드",
+        "SafetyBlade",
+        "짱룡",
+        "데빌 다이노소어",
+        "닥터 둠 둠스데이"
+      ]
+    },
+    {
+      "id": "dc-666997",
+      "title": "메타덱을 알아보자 - 둠둠",
+      "description": "두 가지 구성과 대체 카드",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=666997",
+      "categories": [
+        "archetype"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-12-28T13:23:45+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-12-28 작성. 카드 수치와 메타 평가는 작성 당시 기준.",
+      "display": {
+        "title": "둠둠덱 운영 가이드",
+        "description": "닥터 둠 둠스데이를 쓰는 덱을 큰 카드 중심과 4비용 중심 두 가지로 나눠 주요 카드, 대체 카드, 운영법, 불리한 상대를 설명하는 공략.",
+        "context": "2026.12.28 게시 · 유직백수희망",
+        "preview": "두 가지 구성과 대체 카드"
+      },
+      "aliases": [
+        "둠둠",
+        "닥터 둠 둠스데이"
+      ]
+    },
+    {
+      "id": "dc-663656",
+      "title": "스냅컴플리트에 짱룡덱 통계 잡힌기념 운영법 추가",
+      "description": "5·6턴 계획과 초반 운영",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=663656",
+      "categories": [
+        "archetype"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-12-05T12:22:32+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-12-05 작성. 카드 수치와 메타 평가는 작성 당시 기준.",
+      "display": {
+        "title": "짱룡덱 운영법",
+        "description": "5턴 데빌 다이노소어와 6턴 닥터 둠을 중심으로 초반에 손을 채우는 방법과 주요 카드의 쓰임, 주의할 점을 설명하는 글.",
+        "context": "2026.12.05 게시 · 헌터킬러",
+        "preview": "5·6턴 계획과 초반 운영"
+      },
+      "aliases": [
+        "짱룡",
+        "데빌 다이노소어",
+        "스노우가드"
+      ]
+    },
+    {
+      "id": "dc-663103",
+      "title": "봇 양학이 재밌는 원조탄환 불스아이덱 공략",
+      "description": "버리기 운영과 카운터",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=663103",
+      "categories": [
+        "archetype"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-12-02T11:27:58+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-12-02 작성. 카드 수치와 메타 평가는 작성 당시 기준.",
+      "display": {
+        "title": "불스아이덱 공략",
+        "description": "불스아이와 모독으로 마지막 턴에 손을 버리는 덱의 핵심 카드, 턴별 운영법, 변형 덱과 카운터 카드를 설명하는 공략.",
+        "context": "2026.12.02 게시 · nickeywoo",
+        "preview": "버리기 운영과 카운터"
+      },
+      "aliases": [
+        "불스아이",
+        "버리기",
+        "모독"
+      ]
+    },
+    {
+      "id": "dc-662432",
+      "title": "♿️휠체어♿️ 타고 다니는 독자적 덱 구축 능력을 확보한 판토맥스덱 공략",
+      "description": "카드별 중요도와 턴별 운영",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=662432",
+      "categories": [
+        "archetype"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-11-28T14:22:29+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-11-28 작성. 카드 수치와 메타 평가는 작성 당시 기준.",
+      "display": {
+        "title": "팬토멕스덱 공략",
+        "description": "팬토멕스를 중심으로 한 덱의 핵심 카드와 카드별 중요도, 턴별 운영법, 상대 덱에 따라 넣을 카운터 카드를 정리한 공략.",
+        "context": "2026.11.28 게시 · nickeywoo",
+        "preview": "카드별 중요도와 턴별 운영"
+      },
+      "aliases": [
+        "팬토멕스",
+        "판토맥스"
+      ]
+    },
+    {
+      "id": "dc-662296",
+      "title": "쓰면 쓸수록 뇌가 좀비가 되는 좀비덱 공략",
+      "description": "세 갈래와 배치형 운영 순서",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=662296",
+      "categories": [
+        "archetype"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-11-27T18:42:22+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-11-27 작성. 카드 수치와 메타 평가는 작성 당시 기준.",
+      "display": {
+        "title": "좀비덱 공략",
+        "description": "좀비덱을 카드 배치형, 출현형, 파괴형으로 나누고 배치형을 중심으로 핵심 카드와 턴별 운영 순서, 카운터를 설명하는 공략.",
+        "context": "2026.11.27 게시 · nickeywoo",
+        "preview": "세 갈래와 배치형 운영 순서"
+      },
+      "aliases": [
+        "좀비",
+        "헝거",
+        "비너스"
+      ]
+    },
+    {
+      "id": "dc-662145",
+      "title": "(뉴비용)메타덱(아님)을 알아보자 - 서퍼덱편",
+      "description": "카드가 적을 때 짜는 서퍼덱",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=662145",
+      "categories": [
+        "archetype"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-11-26T17:15:10+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-11-26 작성. 카드 수치와 메타 평가는 작성 당시 기준.",
+      "display": {
+        "title": "뉴비용 실버 서퍼덱 가이드",
+        "description": "3비용 카드를 깔고 실버 서퍼의 효과를 여러 번 쓰는 덱을 카드가 적은 뉴비 기준으로 구성하고, 보조 카드와 카운터를 소개하는 글.",
+        "context": "2026.11.26 게시 · 유직백수희망",
+        "preview": "카드가 적을 때 짜는 서퍼덱"
+      },
+      "aliases": [
+        "서퍼",
+        "실버 서퍼",
+        "서퍼덱"
+      ]
+    },
+    {
+      "id": "dc-660724",
+      "title": "수정) 6등) 자작덱 4가지 버전 / 자세한 설명(난이도 하)",
+      "description": "네 가지 버전과 스톤 사용법",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=660724",
+      "categories": [
+        "archetype"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-11-14T20:10:38+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-11-14 작성. 카드 수치와 메타 평가는 작성 당시 기준.",
+      "display": {
+        "title": "위칸 시니스터 쌍노스 4가지 버전",
+        "description": "타노스와 시니스터 식스를 함께 쓰는 자작 덱 네 가지의 차이와 스톤 사용법, 시니스터를 내는 턴, 카드를 내는 우선순위를 설명하는 글.",
+        "context": "2026.11.14 게시 · 익명 이용자",
+        "preview": "네 가지 버전과 스톤 사용법"
+      },
+      "aliases": [
+        "쌍노스",
+        "시니스터 쌍노스",
+        "위칸 시니스터"
+      ]
+    },
+    {
+      "id": "dc-657393",
+      "title": "어떻게 이기는지 모르는덱 심화편!",
+      "description": "좀비 노바·데스 턴별 운영",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=657393",
+      "categories": [
+        "archetype"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-10-14T22:46:00+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-10-14 작성. 카드 수치와 메타 평가는 작성 당시 기준.",
+      "display": {
+        "title": "좀비 노바 파괴덱 심화",
+        "description": "좀비 노바와 파이어헤어, 데스를 함께 쓰는 파괴덱의 턴별 운영과 6~7턴 데스 활용을 상황별로 설명하는 공략.",
+        "context": "2026.10.14 게시 · 카다민",
+        "preview": "좀비 노바·데스 턴별 운영"
+      },
+      "aliases": [
+        "좀비 노바",
+        "파괴덱",
+        "파이어헤어"
+      ]
+    },
+    {
+      "id": "dc-649344",
+      "title": "16등 달성, 유기농 로키 탕노스 공략 (45게임 / 평큡 1.51)",
+      "description": "카드 역할과 세 경기 복기",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=649344",
+      "categories": [
+        "archetype"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-08-19T22:06:51+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-08-19 작성. 카드 수치와 메타 평가는 작성 당시 기준.",
+      "display": {
+        "title": "유기농 로키 탕노스 공략",
+        "description": "유기농 로키 탕노스 덱의 생성, 테크, 로키 카드 묶음이 맡는 역할을 정리하고 세 경기의 복기로 운영법을 보여주는 공략.",
+        "context": "2026.08.19 게시 · 탈출미학",
+        "preview": "카드 역할과 세 경기 복기"
+      },
+      "aliases": [
+        "유기농",
+        "로키",
+        "유기농 로키"
+      ]
+    },
+    {
+      "id": "dc-648069",
+      "title": "(장문, 사진 많음) 직접 플레이로 알아보는 시니스터 쌍노스 공략",
+      "description": "대전 기록으로 보는 턴별 선택",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=648069",
+      "categories": [
+        "archetype"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-08-08T10:17:43+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-08-08 작성. 카드 수치와 메타 평가는 작성 당시 기준.",
+      "display": {
+        "title": "시니스터 쌍노스 실전 공략",
+        "description": "시니스터 쌍노스 덱에 들어가는 카드의 역할을 하나씩 설명하고 실제 대전 기록으로 턴별 선택과 구역 배치의 이유를 보여주는 공략.",
+        "context": "2026.08.08 게시 · 아이아드",
+        "preview": "대전 기록으로 보는 턴별 선택"
+      },
+      "aliases": [
+        "쌍노스",
+        "시니스터 식스"
+      ]
+    },
+    {
+      "id": "dc-646033",
+      "title": "웡갬빗의 모든 것 - 카드 (사진 많음)",
+      "description": "핵심 카드 역할과 대체 카드",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=646033",
+      "categories": [
+        "archetype"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-07-22T14:17:48+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-07-22 작성. 카드 수치와 메타 평가는 작성 당시 기준.",
+      "display": {
+        "title": "웡갬빗 카드 가이드",
+        "description": "웡과 갬빗을 함께 쓰는 덱의 핵심 카드 역할을 설명하고 복사 카드, 보조 카드, 자유 카드의 장단점과 대체 카드를 정리한 1편.",
+        "context": "2026.07.22 게시 · AcePhers",
+        "preview": "핵심 카드 역할과 대체 카드"
+      },
+      "aliases": [
+        "웡갬빗",
+        "갬빗"
+      ]
+    },
+    {
+      "id": "dc-645328",
+      "title": "통수의 황제. 아리셈 운용법",
+      "description": "심리전과 아가모토 주문 시점",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=645328",
+      "categories": [
+        "archetype"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-07-13T22:53:01+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-07-13 작성. 카드 수치와 메타 평가는 작성 당시 기준.",
+      "display": {
+        "title": "아리솀 덱 운용법",
+        "description": "아리솀 덱에서 상대의 예상을 흔드는 방법과 갤럭투스를 준비하는 과정, 아가모토 주문을 쓰는 시점을 실제 경기 예시로 설명하는 공략.",
+        "context": "2026.07.13 게시 · 아이아드",
+        "preview": "심리전과 아가모토 주문 시점"
+      },
+      "aliases": [
+        "아리솀",
+        "아리셈",
+        "아가모토"
+      ]
+    },
+    {
+      "id": "dc-644908",
+      "title": "현재 메타에 맞는 아리솀 공략",
+      "description": "12장 채용 이유와 대체 카드",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644908",
+      "categories": [
+        "archetype"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-07-07T18:10:52+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-07-07 작성. 카드 수치와 메타 평가는 작성 당시 기준.",
+      "display": {
+        "title": "아리솀 카드 선택 가이드",
+        "description": "2026년 7월 메타에서 아리솀 덱을 쓰는 이유와 덱에 넣은 카드 12장의 채용 이유, 바꿔 넣을 카드를 설명하는 공략.",
+        "context": "2026.07.07 게시 · 익명 이용자",
+        "preview": "12장 채용 이유와 대체 카드"
+      },
+      "aliases": [
+        "아리솀",
+        "갓리솀"
+      ]
+    },
+    {
+      "id": "dc-629801",
+      "title": "헬라덱 많이 할만해져서 올리는 공략?",
+      "description": "헬라가 안 나올 때의 운영",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629801",
+      "categories": [
+        "archetype"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-01-24T17:36:22+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-01-24 작성. 카드 수치와 메타 평가는 작성 당시 기준.",
+      "display": {
+        "title": "헬라덱 공략",
+        "description": "헬라덱의 특징과 필수 카드, 헬라가 버려지거나 뽑히지 않을 때의 운영법, 스냅할 때와 주의점을 정리한 공략.",
+        "context": "2026.01.24 게시 · 익명 이용자",
+        "preview": "헬라가 안 나올 때의 운영"
+      },
+      "aliases": [
+        "헬라",
+        "헬라덱"
+      ]
+    },
+    {
+      "id": "dc-629385",
+      "title": "개허접 리빙 트리뷰널 공략",
+      "description": "파워 분배 방식과 덱 종류",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629385",
+      "categories": [
+        "archetype"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-01-19T22:35:28+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-01-19 작성. 카드 수치와 메타 평가는 작성 당시 기준.",
+      "display": {
+        "title": "리빙 트리뷰널 덱 공략",
+        "description": "리빙 트리뷰널이 파워를 나누는 방식을 설명하고 지속, 네거티브, 이동, 헬라 등 함께 쓰는 덱 종류와 추천 카드, 주의점을 다루는 공략.",
+        "context": "2026.01.19 게시 · 익명 이용자",
+        "preview": "파워 분배 방식과 덱 종류"
+      },
+      "aliases": [
+        "리빙 트리뷰널",
+        "리빙덱"
+      ]
+    },
+    {
+      "id": "dc-629332",
+      "title": "교수에 대한 (거의) 모든것 (덱 2개 추가됨)",
+      "description": "함께 쓰는 카드와 덱 예시",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629332",
+      "categories": [
+        "archetype"
+      ],
+      "tags": [],
+      "image": null,
+      "publishedAt": "2026-01-18T23:53:55+09:00",
+      "updatedAt": null,
+      "verifiedAt": "2026-12-30",
+      "status": "link-verified",
+      "freshness": "time-sensitive",
+      "freshnessNote": "2026-01-18 작성. 카드 수치와 메타 평가는 작성 당시 기준.",
+      "display": {
+        "title": "프로페서 X 활용 가이드",
+        "description": "프로페서 X의 특징과 함께 쓰는 카드, 상대하기 어려운 덱을 설명하고 실전용과 재미용 덱을 소개하는 글.",
+        "context": "2026.01.18 게시 · Lemonandlime",
+        "preview": "함께 쓰는 카드와 덱 예시"
+      },
+      "aliases": [
+        "프로페서 X",
+        "교수"
       ]
     }
   ],
@@ -1274,18 +1718,18 @@
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644254"
     },
     {
+      "id": "naver-224533052597",
+      "category": "strategy",
+      "title": "RSL 덱 소개",
+      "description": "루트레코드의 SafetyBlade 덱 소개",
+      "url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224533052597"
+    },
+    {
       "id": "dc-659445",
       "category": "strategy",
       "title": "주간덱 알아보기 (탈출미학)",
       "description": "주간 메타덱·평균 큐브·덱 코드 (10/28~11/2)",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=659445&exception_mode=recommend&search_head=30&page=1"
-    },
-    {
-      "id": "dc-663005",
-      "category": "strategy",
-      "title": "메타덱을 알아보자 - 유기농탕노스편",
-      "description": "메타덱별 운영법 및 시리즈 모음",
-      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=663005"
     },
     {
       "id": "dc-643774",
@@ -1323,43 +1767,162 @@
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667230"
     },
     {
+      "id": "dc-666997",
+      "category": "archetype",
+      "title": "메타덱을 알아보자 - 둠둠",
+      "description": "두 가지 구성과 대체 카드",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=666997"
+    },
+    {
+      "id": "dc-663656",
+      "category": "archetype",
+      "title": "스냅컴플리트에 짱룡덱 통계 잡힌기념 운영법 추가",
+      "description": "5·6턴 계획과 초반 운영",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=663656"
+    },
+    {
+      "id": "dc-663103",
+      "category": "archetype",
+      "title": "봇 양학이 재밌는 원조탄환 불스아이덱 공략",
+      "description": "버리기 운영과 카운터",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=663103"
+    },
+    {
+      "id": "dc-663005",
+      "category": "archetype",
+      "title": "메타덱을 알아보자 - 유기농탕노스편",
+      "description": "메타덱별 운영법 및 시리즈 모음",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=663005"
+    },
+    {
+      "id": "dc-662432",
+      "category": "archetype",
+      "title": "♿️휠체어♿️ 타고 다니는 독자적 덱 구축 능력을 확보한 판토맥스덱 공략",
+      "description": "카드별 중요도와 턴별 운영",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=662432"
+    },
+    {
+      "id": "dc-662296",
+      "category": "archetype",
+      "title": "쓰면 쓸수록 뇌가 좀비가 되는 좀비덱 공략",
+      "description": "세 갈래와 배치형 운영 순서",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=662296"
+    },
+    {
+      "id": "dc-662145",
+      "category": "archetype",
+      "title": "(뉴비용)메타덱(아님)을 알아보자 - 서퍼덱편",
+      "description": "카드가 적을 때 짜는 서퍼덱",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=662145"
+    },
+    {
+      "id": "dc-660724",
+      "category": "archetype",
+      "title": "수정) 6등) 자작덱 4가지 버전 / 자세한 설명(난이도 하)",
+      "description": "네 가지 버전과 스톤 사용법",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=660724"
+    },
+    {
+      "id": "dc-657393",
+      "category": "archetype",
+      "title": "어떻게 이기는지 모르는덱 심화편!",
+      "description": "좀비 노바·데스 턴별 운영",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=657393"
+    },
+    {
+      "id": "dc-649344",
+      "category": "archetype",
+      "title": "16등 달성, 유기농 로키 탕노스 공략 (45게임 / 평큡 1.51)",
+      "description": "카드 역할과 세 경기 복기",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=649344"
+    },
+    {
+      "id": "dc-648069",
+      "category": "archetype",
+      "title": "(장문, 사진 많음) 직접 플레이로 알아보는 시니스터 쌍노스 공략",
+      "description": "대전 기록으로 보는 턴별 선택",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=648069"
+    },
+    {
       "id": "dc-646982",
-      "category": "strategy",
+      "category": "archetype",
       "title": "모르면 당하는 시니스터 공략",
       "description": "시니스터 식스 운영과 마무리",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=646982"
     },
     {
       "id": "dc-646482",
-      "category": "strategy",
+      "category": "archetype",
       "title": "◻ 하에볼 파헤치기 ◻",
       "description": "하이 에볼루셔너리 덱 갈래와 운영",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=646482"
     },
     {
+      "id": "dc-646033",
+      "category": "archetype",
+      "title": "웡갬빗의 모든 것 - 카드 (사진 많음)",
+      "description": "핵심 카드 역할과 대체 카드",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=646033"
+    },
+    {
+      "id": "dc-645328",
+      "category": "archetype",
+      "title": "통수의 황제. 아리셈 운용법",
+      "description": "심리전과 아가모토 주문 시점",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=645328"
+    },
+    {
+      "id": "dc-644908",
+      "category": "archetype",
+      "title": "현재 메타에 맞는 아리솀 공략",
+      "description": "12장 채용 이유와 대체 카드",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644908"
+    },
+    {
       "id": "dc-634649",
-      "category": "strategy",
+      "category": "archetype",
       "title": "◻ 세레 파헤치기 ◻",
       "description": "세레브로 파워별 구성",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=634649"
     },
     {
+      "id": "dc-629801",
+      "category": "archetype",
+      "title": "헬라덱 많이 할만해져서 올리는 공략?",
+      "description": "헬라가 안 나올 때의 운영",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629801"
+    },
+    {
+      "id": "dc-629385",
+      "category": "archetype",
+      "title": "개허접 리빙 트리뷰널 공략",
+      "description": "파워 분배 방식과 덱 종류",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629385"
+    },
+    {
+      "id": "dc-629332",
+      "category": "archetype",
+      "title": "교수에 대한 (거의) 모든것 (덱 2개 추가됨)",
+      "description": "함께 쓰는 카드와 덱 예시",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629332"
+    },
+    {
       "id": "dc-629250",
-      "category": "strategy",
+      "category": "archetype",
       "title": "◻ 좀비 파헤치기 ◻",
       "description": "좀비 덱 필수 조합과 갈래",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=629250"
     },
     {
       "id": "dc-625105",
-      "category": "strategy",
+      "category": "archetype",
       "title": "◻ 네거 파헤치기 ◻",
       "description": "미스터 네거티브 덱 다섯 갈래",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=625105"
     },
     {
       "id": "dc-623202",
-      "category": "strategy",
+      "category": "archetype",
       "title": "◻ 위칸 파헤치기 ◻",
       "description": "위칸 덱 에너지 활용과 구성",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=623202"
@@ -1391,13 +1954,6 @@
       "title": "12월 카드 평가 결산",
       "description": "신규 카드별 평가 점수·갤러리 투표 결과",
       "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=663001"
-    },
-    {
-      "id": "naver-224533052597",
-      "category": "modes",
-      "title": "RSL 소개",
-      "description": "루트레코드의 RSL 안내",
-      "url": "https://m.blog.naver.com/PostView.naver?blogId=record_kr&logNo=224533052597"
     },
     {
       "id": "helpshift-705",

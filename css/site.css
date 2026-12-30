@@ -331,7 +331,7 @@
   .card-actions { gap: 0; }
 }
 
-/* Functional accents share the seven authoritative data/categories.json colors.
+/* Functional accents share the eight authoritative data/categories.json colors.
    Tests check these fallback tokens against the catalogue. Neutral content,
    focus, bookmark and error colors keep their own meaning. */
 :root {
@@ -339,6 +339,7 @@
   --tone-economy: #087A46;
   --tone-tools: #703AC4;
   --tone-strategy: #A65E00;
+  --tone-archetype: #626B14;
   --tone-updates: #007D87;
   --tone-modes: #A21F86;
   --tone-lore: #B32B30;
@@ -347,6 +348,7 @@
 [data-tone="economy"] { --category: var(--tone-economy); }
 [data-tone="tools"] { --category: var(--tone-tools); }
 [data-tone="strategy"] { --category: var(--tone-strategy); }
+[data-tone="archetype"] { --category: var(--tone-archetype); }
 [data-tone="updates"] { --category: var(--tone-updates); }
 [data-tone="modes"] { --category: var(--tone-modes); }
 [data-tone="lore"] { --category: var(--tone-lore); }

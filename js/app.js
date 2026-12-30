@@ -338,7 +338,7 @@ function render() {
   recoveryButton.dataset.action = recovery?.action || '';
   // Keep the announced result and the visible recovery action in sync.
   // Keep search results unique and filtered results flat, as before. The
-  // unfiltered catalogue exposes its existing seven contiguous categories.
+  // unfiltered catalogue exposes its existing contiguous categories.
   const grouped = !query && !selected;
   result.classList.toggle('grouped-results', grouped);
   if (grouped) {

@@ -10,9 +10,9 @@ const names=new Map(categories.map(c=>[c.id,c.name]));
 const search=q=>catalog.guides.filter(g=>matches(g,catalog.placements.filter(p=>p.id===g.id),names,q));
 
 test('42 guides have unique, nonempty display labels and temporal/source context',()=>{
-  assert.equal(catalog.guides.length,42);
-  assert.equal(catalog.placements.length,43);
-  assert.equal(new Set(catalog.guides.map(g=>g.display.title)).size,42);
+  assert.equal(catalog.guides.length,58);
+  assert.equal(catalog.placements.length,59);
+  assert.equal(new Set(catalog.guides.map(g=>g.display.title)).size,58);
   for(const g of catalog.guides) for(const key of ['title','description','context']) assert.ok(g.display[key].trim(),g.id+' '+key);
 });
 test('all placements use canonical display labels without changing original titles or links',()=>{
@@ -54,7 +54,7 @@ test('past and undated sources have explicit context without inventing publicati
 
 test('spacing and punctuation variations still find the same guide',()=>{
   for(const q of ['T.F.F','T F F','T-F-F','ＴＦＦ']) assert.deepEqual(search(q).map(g=>g.id),['dc-663005'],q);
-  assert.deepEqual(search('스냅 컴 플 리 트').map(g=>g.id),['dc-665878']);
+  assert.deepEqual(search('스냅 컴 플 리 트').map(g=>g.id),['dc-665878','dc-663656']);
   assert.ok(search('데드풀-식당').some(g=>g.id==='dc-637055'));
   assert.ok(search('시즌패스XP').some(g=>g.id==='dc-644309'));
   assert.ok(search('덱 짜는 법').some(g=>g.id==='dc-665234'));
@@ -102,19 +102,19 @@ test('search context preserves Korean word boundaries on narrow screens',()=>{
 
 const placementMap=new Map(catalog.guides.map(g=>[g.id,catalog.placements.filter(p=>p.id===g.id)]));
 const filter=(q,selected='')=>filterGuideResults(catalog,placementMap,names,q,selected);
-test('filter counts retain 43 placements and the seven category totals when cleared',()=>{
+test('filter counts retain 59 placements and the eight category totals when cleared',()=>{
   const {shown,counts}=filter('');
   assert.deepEqual(shown,catalog.placements);
-  assert.deepEqual([...counts.entries()],[['',43],['beginner',6],['economy',6],['tools',3],['strategy',13],['updates',4],['modes',9],['lore',2]]);
-  assert.equal(filter('','modes').shown.length,9);
+  assert.deepEqual([...counts.entries()],[['',59],['beginner',6],['economy',6],['tools',3],['strategy',7],['archetype',23],['updates',4],['modes',8],['lore',2]]);
+  assert.equal(filter('','modes').shown.length,8);
 });
 test('search counts and results agree, independently of selected category',()=>{
-  const all=filter('T.F.F'), strategy=filter('T.F.F','strategy'), modes=filter('T.F.F','modes');
+  const all=filter('T.F.F'), archetype=filter('T.F.F','archetype'), modes=filter('T.F.F','modes');
   assert.deepEqual(all.shown.map(x=>x.id),['dc-663005']);
-  assert.deepEqual(strategy.shown.map(x=>x.id),['dc-663005']);
+  assert.deepEqual(archetype.shown.map(x=>x.id),['dc-663005']);
   assert.equal(modes.shown.length,0);
-  assert.deepEqual([...all.counts],[['',1],['strategy',1]]);
-  assert.deepEqual([...strategy.counts],[...all.counts]);
+  assert.deepEqual([...all.counts],[['',1],['archetype',1]]);
+  assert.deepEqual([...archetype.counts],[...all.counts]);
   assert.deepEqual([...modes.counts],[...all.counts]);
 });
 test('a guide in two categories remains one global search result and one in each category',()=>{
@@ -127,7 +127,7 @@ test('empty search results and clearing restore correct counts',()=>{
   const r=filter('실재하지않는카드명XYZ','strategy');
   assert.deepEqual(r.shown,[]);
   assert.deepEqual([...r.counts],[['',0]]);
-  assert.equal(filter(' ').counts.get(''),43);
+  assert.equal(filter(' ').counts.get(''),59);
 });
 
 test('mobile guide filters use a two-column equal-row grid with full label/count and 48px hit area', () => {
@@ -158,7 +158,7 @@ test('all 42 original guides have bounded topic previews, including the shared p
    assert.ok(g.display.preview.length<=58,g.id);
    assert.equal(guideDisplay(g).preview,g.display.preview);
  }
- assert.equal(new Set(catalog.guides.map(g=>g.display.preview)).size,42);
+ assert.equal(new Set(catalog.guides.map(g=>g.display.preview)).size,58);
  assert.deepEqual(search('4·5풀 없이 구성한 덱').map(g=>g.id),['dc-644250']);
 });
 test('preview display is optional and independent of detail disclosure',()=>{
@@ -259,7 +259,7 @@ test('search recovery preserves the query and distinguishes category misses from
   const miss=filter('실재하지않는카드명XYZ','strategy');
   assert.deepEqual(searchRecovery('실재하지않는카드명XYZ','strategy',0,miss.counts.get('')),{action:'edit',count:'전체 분류에 검색 결과가 없습니다.',label:'검색어 수정'});
   assert.equal(searchRecovery('XYZ','',0,0).action,'edit');
-  assert.equal(searchRecovery('T.F.F','strategy',1,1),null);
+  assert.equal(searchRecovery('T.F.F','archetype',1,1),null);
   assert.equal(searchRecovery('  ','',35,35),null);
 });
 test('recovery action is conditional and neither category recovery nor query editing clears input',()=>{
