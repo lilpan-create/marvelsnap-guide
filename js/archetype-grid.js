@@ -9,11 +9,11 @@ const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.clas
 export function archetypeGrid(shelves,row,opened='',onOpen=()=>{}){
   const grid=el('div','kind-grid'),panel=el('div','kind-panel');panel.id='kind-panel';
   const tiles=shelves.map((shelf,i)=>{
-    const tile=el('button','kind-tile'),at=ART.indexOf(shelf.title),name=el('span','kind-name');tile.type='button';
+    const tile=el('button','kind-tile'),at=ART.indexOf(shelf.title),name=el('span','kind-name');tile.type='button';tile.append(name);
     if(at>=0){const art=el('span','kind-art');art.style.setProperty('--at',at);art.setAttribute('aria-hidden','true');tile.append(art);}else tile.classList.add('is-wide');
     // The one name too long for a narrow tile may break here.
-    const [head,tail]=shelf.title.split('에볼루');name.append(head);if(tail)name.append('에볼루',el('wbr'),tail);
-    tile.append(name,el('span','kind-count',shelf.decks.length+'개'));tile.setAttribute('aria-label',shelf.title+' 덱 '+shelf.decks.length+'개');
+    const [head,tail]=shelf.title.split('에볼루');name.append(head);if(tail){name.classList.add('is-long');name.append('에볼루',el('wbr'),tail);}
+    tile.append(el('span','kind-count',shelf.decks.length+'개'));tile.setAttribute('aria-label',shelf.title+' 덱 '+shelf.decks.length+'개');
     tile.addEventListener('click',()=>show(tile.getAttribute('aria-expanded')==='true'?-1:i,true));return tile;
   });
   function show(index,tapped){

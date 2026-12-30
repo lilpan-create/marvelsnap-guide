@@ -72,16 +72,16 @@
 
 /* Archetypes: four to a row, with the chosen one's decks under its row. */
 .kind-grid { overflow-anchor:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin-top:.5rem; }
-.my-decks .kind-tile { display:flex; flex-direction:column; min-width:0; padding:0 0 5px; overflow:hidden; text-align:center; touch-action:manipulation; }
+.my-decks .kind-tile { display:flex; flex-wrap:wrap; align-content:space-between; justify-content:center; align-items:center; gap:4px clamp(2px,1.2vw,6px); min-width:0; padding:7px 1px 6px; text-align:center; touch-action:manipulation; }
 .my-decks .kind-tile[aria-expanded="true"] { color:#111; background:var(--comic-yellow); }
 .kind-tile[aria-expanded="true"] .kind-count { color:#111; }
-.my-decks .kind-tile.is-wide { grid-column:span 2; justify-content:center; padding:5px; }
-.is-wide .kind-name { flex:none; font-size:1rem; }
-.kind-art { display:grid; place-items:center; padding:3px 0; background:#FFF9EC; border-bottom:2px solid var(--comic-line); }
-.kind-art::before { content:""; width:min(84%,56px); aspect-ratio:1; background:url("../assets/archetypes.webp?v=dev") calc(var(--at) * 100% / 17) 0 / 1800% 100% no-repeat; }
+.my-decks .kind-tile.is-wide { grid-column:span 2; align-content:center; }
+/* The name leads; the picture is only a small mark beside the count. */
+.kind-name { flex:0 0 100%; font-size:clamp(.8rem,4vw,1.1rem); font-weight:700; line-height:1.2; letter-spacing:-.04em; }
+.kind-name.is-long { font-size:clamp(.72rem,3.4vw,1rem); }
+.kind-art { flex:none; width:clamp(18px,5.8vw,24px); aspect-ratio:1; border-radius:4px; background:#FFF9EC url("../assets/archetypes.webp?v=dev") calc(var(--at) * 100% / 17) 0 / 1800% 100% no-repeat; }
 :root:not([data-theme="light"]) .kind-art { filter:brightness(.82); }
-.kind-name { display:grid; align-content:center; flex:1; padding:4px 1px 1px; font-size:clamp(.72rem,3.4vw,.95rem); font-weight:700; line-height:1.15; letter-spacing:-.03em; }
-.kind-count { color:var(--comic-muted); font-size:.8rem; font-weight:600; }
+.kind-count { color:var(--comic-muted); font-size:clamp(.74rem,3.4vw,.85rem); font-weight:600; letter-spacing:-.02em; }
 .kind-panel { grid-column:1 / -1; min-width:0; padding:.2rem .7rem .7rem; border:2px solid var(--comic-line); border-radius:6px; background:var(--comic-paper); }
 .my-decks .kind-panel h3 { margin:.5rem 0; }
 .my-decks .kind-close { width:100%; }
