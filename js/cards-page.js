@@ -1,3 +1,4 @@
+import { showDone } from './motion.js?v=dev';
 import {parseCatalog,applySeries,viewHash,readView,synergyRows,parseLocal,selectCards,facetOptions,TYPE_LABELS,displayValue,roleTitle,paginateCards} from './cards.js?v=dev';
 const $=id=>document.getElementById(id);
 const FACETS={energy:'에너지',powerGroup:'파워',type:'카드 유형',keywords:'키워드',abilities:'능력',acquisition:'시리즈'};
@@ -152,7 +153,7 @@ addEventListener('popstate',event=>{
 });
 async function share(){
   const url=new URL(address(viewHash(view())),location.href).href;
-  try{await navigator.clipboard.writeText(url);status('링크를 복사했습니다. 열면 같은 카드 목록이 나옵니다.');}
+  try{await navigator.clipboard.writeText(url);showDone($('book-share'));status('링크를 복사했습니다. 열면 같은 카드 목록이 나옵니다.');}
   catch{
     const field=el('input','book-link');field.readOnly=true;field.value=url;field.setAttribute('aria-label','복사할 링크');
     status('자동으로 복사하지 못했습니다. 아래 링크를 길게 눌러 복사해 주세요.');$('book-status').append(field);field.focus();field.select();

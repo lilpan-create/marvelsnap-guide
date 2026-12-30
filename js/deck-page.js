@@ -1,3 +1,4 @@
+import { showDone } from './motion.js?v=dev';
 import {parseCatalog,applySeries,selectCards,facetOptions,TYPE_LABELS} from './cards.js?v=dev';
 import {DECK_SIZE,DECK_LIMIT,DECK_KEY,nameOf,sortDeck,deckStats,synergyLinks,recommend,deckHash,readDeckHash,deckCode,longDeckCode,parseDeckCode,readDecks,cleanName} from './deck.js?v=dev';
 const $=id=>document.getElementById(id);
@@ -109,8 +110,8 @@ function press(event){
   const target=next.find(b=>b.dataset.card===id)??next[Math.min(index,next.length-1)];
   (target??$('deck-panel')).focus({preventScroll:true});
 }
-async function copy(text,done){
-  try{await navigator.clipboard.writeText(text);status(done);}
+async function copy(text,done,button){
+  try{await navigator.clipboard.writeText(text);showDone(button);status(done);}
   catch{
     const field=el('textarea','deck-copy');field.readOnly=true;field.value=text;field.rows=3;field.setAttribute('aria-label','복사할 내용');
     status('자동으로 복사하지 못했습니다. 아래 내용을 길게 눌러 복사해 주세요.');clearTimeout(timer);$('deck-status').append(field);field.focus();field.select();
@@ -131,9 +132,9 @@ function setup(){
   for(const id of ['deck-series','deck-type','deck-word'])$(id).addEventListener('change',()=>{shown=STEP;renderList();});
   $('deck-more').addEventListener('click',()=>{const first=shown;shown+=STEP;renderList();$('deck-list').children[first]?.querySelector('button').focus({preventScroll:true});});
   $('deck-clear').addEventListener('click',()=>{const before=deck;change([]);status('덱을 비웠습니다.','되돌리기',()=>{change(before);status('');});});
-  $('deck-link').addEventListener('click',()=>copy(new URL(location.pathname+deckHash(sortDeck(deck,cards).map(c=>c.id)),location.href).href,'공유 링크를 복사했습니다.'));
-  $('deck-code').addEventListener('click',()=>copy(deckCode(sortDeck(deck,cards).map(c=>c.id)),'덱 코드를 복사했습니다. 게임의 덱 편집 화면에서 붙여넣으세요.'));
-  $('deck-long').addEventListener('click',()=>copy(longDeckCode(sortDeck(deck,cards).map(c=>c.id),$('deck-name').value),'언탭용 덱 코드를 복사했습니다.'));
+  $('deck-link').addEventListener('click',()=>copy(new URL(location.pathname+deckHash(sortDeck(deck,cards).map(c=>c.id)),location.href).href,'공유 링크를 복사했습니다.',$('deck-link')));
+  $('deck-code').addEventListener('click',()=>copy(deckCode(sortDeck(deck,cards).map(c=>c.id)),'덱 코드를 복사했습니다. 게임의 덱 편집 화면에서 붙여넣으세요.',$('deck-code')));
+  $('deck-long').addEventListener('click',()=>copy(longDeckCode(sortDeck(deck,cards).map(c=>c.id),$('deck-name').value),'언탭용 덱 코드를 복사했습니다.',$('deck-long')));
   $('deck-save').addEventListener('submit',event=>{
     event.preventDefault();if(!deck.length)return;
     let n=1;while(decks.some(d=>d.name==='덱 '+n))n++;

@@ -1,3 +1,4 @@
+import { pop } from './motion.js?v=dev';
 import { homeSeason, newsRows, latestWeekly, latestNotice, activeMainEvent, shortDate } from './home-summary.js?v=dev';
 import { categoryTitleIcon, guideTitleIcon, scheduleTitleIcon, serviceTitleIcon, withTitleIcon } from './title-icons.js?v=dev';
 import { pageRoute, seasonDateFromHash, tabRoute, turnDirection } from './navigation.js?v=dev';
@@ -141,6 +142,7 @@ function bookmarkButton(id) {
     preferences = toggleBookmark(preferences, id);
     savePreferences();
     syncBookmarkButtons();
+    if (preferences.bookmarks.includes(id)) pop(button);
     // A rebuilt personal list may remove the focused entry; return focus to its heading.
     const panel = button.closest('.personal-panel');
     renderPersonal();

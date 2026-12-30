@@ -1,3 +1,4 @@
+import { showDone } from './motion.js?v=dev';
 import {parseCatalog,applySeries,selectCards} from './cards.js?v=dev';
 import {nameOf,sortDeck,synergyLinks,deckCode,deckHash} from './deck.js?v=dev';
 import {COLLECTION_KEY,seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,nextCards,standIns} from './collection.js?v=dev';
@@ -55,9 +56,9 @@ function search(){
   $('my-found').replaceChildren(...shown.map(chip));$('my-found').hidden=!shown.length;
   $('my-found-note').textContent=!query?'':!found.length?'맞는 카드가 없습니다. 다른 이름으로 찾아보세요.':found.length>shown.length?found.length+'장 중 '+shown.length+'장을 보여줍니다. 이름을 더 적어 보세요.':'';
 }
-async function copyCode(deck){
+async function copyCode(deck,button){
   const code=deckCode(sortDeck(deck.cards,cards).map(c=>c.id));
-  try{await navigator.clipboard.writeText(code);status(deck.name+' 덱 코드를 복사했습니다. 게임의 덱 편집 화면에서 붙여넣으세요.');}
+  try{await navigator.clipboard.writeText(code);showDone(button);status(deck.name+' 덱 코드를 복사했습니다. 게임의 덱 편집 화면에서 붙여넣으세요.');}
   catch{
     const field=el('textarea','deck-copy');field.readOnly=true;field.value=code;field.rows=3;field.setAttribute('aria-label','복사할 덱 코드');
     status('복사하지 못했습니다. 아래 코드를 길게 눌러 복사하세요.');clearTimeout(timer);$('deck-status').append(field);field.select();
@@ -90,7 +91,7 @@ function deckRow({deck,missing},shelf='',level='h4'){
   view.setAttribute('aria-expanded',String(!box.hidden));view.setAttribute('aria-controls',box.id);view.setAttribute('aria-label',deck.name+' 카드 12장 보기');
   const actions=el('div','my-actions'),open=el('a','my-open','덱 열기');
   open.href='./deck.html?v=dev'+deckHash(sortDeck(deck.cards,cards).map(c=>c.id));open.setAttribute('aria-label',deck.name+' 덱 만들기에서 열기');
-  const code=button('','코드 복사',()=>copyCode(deck));code.setAttribute('aria-label',deck.name+' 덱 코드 복사');
+  const code=button('','코드 복사',()=>copyCode(deck,code));code.setAttribute('aria-label',deck.name+' 덱 코드 복사');
   actions.append(view,open,code);li.append(actions,box);return li;
 }
 function renderDecks(){

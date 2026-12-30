@@ -94,7 +94,6 @@
   padding:6px 10px; white-space:normal; overflow-wrap:anywhere;
 }
 .meta-page button:not(:disabled):hover { text-decoration:underline; }
-.meta-page button:not(:disabled):active { background:var(--comic-yellow); color:var(--comic-black); border-color:var(--comic-black); }
 .meta-page button:disabled { opacity:.55; cursor:not-allowed; }
 .meta-page :is(#eval-save,#preview-apply,#eval-leave-stay) {
   background:var(--comic-yellow); color:var(--comic-black); border-color:var(--comic-black);

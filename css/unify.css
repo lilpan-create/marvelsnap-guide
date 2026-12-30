@@ -37,6 +37,31 @@
 .guide-shell #main :is(.mode-jumps a:not([data-live]),.tool-context-link), .guide-shell footer a { color:var(--comic-ink); }
 @media (max-width:26rem) { .guide-shell #main.book-page { width:calc(100% - 2rem); } }
 
+/* Press: boxes move 2px at once, text links dim. Yellow means selected, so a press never uses it. */
+.guide-shell #main a:active { opacity:.65; }
+.guide-shell #main :is(button:not(:disabled),summary,.guide-jumps a,.home-menu a,.mode-jumps a,.update-destinations a,#update-links a,.hero-calendar,.home-event,.ui-card,.directory-card,.directory-more,.weekly-jump,.my-open,.today-modes,.calc-mobile-detail):active { transform:translate(2px,2px); opacity:1; }
+@media (prefers-reduced-motion:reduce) {
+  .guide-shell #main :is(a,button:not(:disabled),summary):active { transform:none!important; opacity:.65; }
+}
+.guide-shell #main button[data-done] { color:#FFF; background:#17663A; border-color:#17663A; }
+
+/* Keep room for content that is still loading, so the footer and the panels below do not jump. */
+.guide-shell #main { min-height:100svh; }
+.guide-shell .section-toggle[hidden] { display:inline-block!important; visibility:hidden; }
+#page-home .season-hero .hero-week[hidden] { display:block!important; visibility:hidden; }
+#page-home .season-hero .hero-week[hidden]::before { content:"\00a0"; }
+#home-urgent-content:has(> p[data-loading]) { min-height:132px; }
+.mode-jumps[hidden]:has(+ .mode-list > [role="status"]) { display:grid!important; visibility:hidden; min-height:145px; }
+@media (min-width:48rem) { .mode-jumps[hidden]:has(+ .mode-list > [role="status"]) { min-height:44px; } }
+.update-panel:has([aria-busy="true"]) #update-date[hidden] { display:block!important; visibility:hidden; }
+.update-panel:has([aria-busy="true"]) #update-date[hidden]::before { content:"\00a0"; }
+@media (scripting:enabled) {
+  :is(#deck-body,#my-body,#resource-form)[hidden] ~ :not([role]),
+  #book-start[hidden] ~ #book-controls[hidden] ~ :is(#book-result-head,.book-credit,#book-import),
+  #load-status:not([hidden]) ~ :is(#guides,#discovery),
+  #update-content[aria-busy="true"] ~ * { visibility:hidden; }
+}
+
 /* Turning to another screen: a 24px slide over 200ms. The header and tabs stay put.
    Tab changes set data-turn (js/app.js). Between files, tool pages come from the right and the main page from the left;
    each file opts in with @view-transition in its own head, because this file can arrive after the first paint. */

@@ -88,7 +88,6 @@
   word-break:keep-all; overflow-wrap:anywhere;
 }
 .update-page #update-links a:hover { text-decoration:underline; }
-.update-page #update-links a:active { background:var(--comic-yellow); color:var(--comic-black); border-color:var(--comic-black); }
 /* The existing failure renderer emits a source-list item without an anchor.
    Empty histories and loading messages do not emit that item. */
 .update-page .update-panel:has(#update-links li):not(:has(#update-links a)) #update-content > p,

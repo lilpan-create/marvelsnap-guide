@@ -2106,8 +2106,6 @@ body { line-height: 1.6; }
 .season-today li > a { flex:none; }
 .season-today .today-modes { margin-top:6px; }
 @media(hover:hover) and (pointer:fine) { .season-today .today-event:hover strong { text-decoration:underline; } }
-.season-today .today-event:active { background:var(--comic-yellow);color:var(--comic-black); }
-.season-today .today-event:active small { color:inherit; }
 .season-today .today-event, #page-season :is(.calendar-day,.calendar-nav,.calendar-filter,.calendar-event-band) { touch-action:manipulation; }
 .season-today :is(small,.today-dday,.today-season), #page-season .schedule-date { font-variant-numeric:tabular-nums; }
 .season-today :is(button,a):focus-visible { outline:3px solid var(--comic-sky);outline-offset:-2px; }
