@@ -8,7 +8,7 @@ import { filterGuideResults, searchContext, searchRecovery } from './search.js?v
 import { kstStart, kstEnd, monthWeeks, calendarDay, calendarRange, weekBands, eventShades, koreaDate, monthShift, knownInstant, eventState, ddayLabel, timeLeft, activeEvents, sortByEventState, dayCount, eventStatus, upcomingEvents, seasonAt } from './calendar.js?v=dev';
 import { guideDisplay } from './presentation.js?v=dev';
 import { scheduleTone } from './tones.js?v=dev';
-import { createFoldState, bindFold, bindDescription } from './disclosures.js?v=dev';
+import { reveal, createFoldState, bindFold, bindDescription } from './disclosures.js?v=dev';
 import { STORAGE_KEY, readPreferences, writePreferences, toggleBookmark, recordRecent } from './preferences.js?v=dev';
 import { GUIDE_VIEW_PREFIX, createGuideViews, guideViewLabel, isGuideOpen } from './guide-views.js?v=dev';
 
@@ -48,6 +48,11 @@ function initializeFolds() {
     const panel = byId(button.getAttribute('aria-controls'));
     sectionFolds.set(key, bindFold(button, panel, foldState, key, button.dataset.foldTitle));
   }
+  document.addEventListener('click', event => {
+    const box = event.target.closest?.('summary')?.parentElement;
+    if (!box || box.open) return;
+    requestAnimationFrame(() => { if (box.open) for (const part of box.children) if (part.tagName !== 'SUMMARY') reveal(part); });
+  });
   // Same-hash clicks do not emit hashchange. Ensure they also reveal the target.
   document.addEventListener('click', event => {
     const link = event.target.closest?.('a[href^="#"]');
