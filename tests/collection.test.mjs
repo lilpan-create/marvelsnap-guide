@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {parseCatalog,applySeries} from '../js/cards.js';
 import {synergyLinks,deckCode,parseDeckCode} from '../js/deck.js';
-import {seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,starterDecks,rootrecordDecks,nextCards,standIns} from '../js/collection.js';
+import {seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,starterDecks,rootrecordDecks,searchDecks,nextCards,standIns} from '../js/collection.js';
 const read=p=>JSON.parse(readFileSync(new URL('../data/'+p,import.meta.url),'utf8'));
 const cards=applySeries(parseCatalog(read('cards.json'),{published:true}),read('card-series.json')).cards,data=read('deck-lists.json'),decks=parseDeckLists(data,cards);
 const upTo=n=>new Set(cards.filter(c=>seriesOf(c)&&seriesOf(c)<=n).map(c=>c.id));
@@ -45,4 +45,12 @@ test('every deck sits in exactly one archetype, current tiers first',()=>{
  assert.deepEqual(deckShelves([]),[]);assert.equal(rootrecordDecks(decks).length,54);
  // Beginners rely on this list, so a card of series 4 or 5 must never slip in.
  const low=upTo(3),starter=starterDecks(decks);assert.equal(starter.length,20);for(const d of starter)assert.ok(d.cards.every(id=>low.has(id)),d.id);
+});
+test('decks are found by name, card and archetype together',()=>{
+ const find=q=>searchDecks(decks,q,cards);
+ assert.equal(find('').length,decks.length);assert.equal(find('없는이름').length,0);
+ assert.ok(find('세라').length&&find('Sera').some(d=>d.cards.includes('Sera')));
+ const surfer=find('서퍼').map(d=>/서퍼/.test(d.name+d.archetype));assert.ok(surfer[0]);assert.deepEqual(surfer,[...surfer].sort((a,b)=>b-a));
+ const both=find('서퍼 브루드');assert.ok(both.length);for(const d of both)assert.ok(d.cards.includes('Brood')||d.summary.includes('브루드'));
+ assert.ok(find('닥터둠').every(d=>JSON.stringify(d).includes('Doom')||/닥터 ?둠/.test(d.summary+d.name)));
 });

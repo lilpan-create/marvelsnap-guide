@@ -1,12 +1,12 @@
 import {parseCatalog,applySeries,selectCards} from './cards.js?v=dev';
 import {nameOf,sortDeck,synergyLinks,deckCode,deckHash} from './deck.js?v=dev';
-import {COLLECTION_KEY,seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,starterDecks,rootrecordDecks,latestWeek,nextCards,standIns} from './collection.js?v=dev';
+import {COLLECTION_KEY,seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,starterDecks,rootrecordDecks,searchDecks,latestWeek,nextCards,standIns} from './collection.js?v=dev';
 import {reveal,revealSummaries} from './disclosures.js?v=dev';
 revealSummaries();
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node;};
 const button=(cls,txt,run)=>{const b=el('button',cls,txt);b.type='button';b.addEventListener('click',run);return b;};
-let cards=[],byId=new Map(),links=new Map(),decks=[],kinds=[],kind='',owned=new Set(),bySeries=new Map(),timer=0;
+let cards=[],byId=new Map(),links=new Map(),decks=[],kinds=[],kind='',asked='',only=false,owned=new Set(),bySeries=new Map(),timer=0;
 const shown=new Set();
 
 function status(message,action,run){
@@ -98,7 +98,7 @@ function deckRow({deck,missing,grouped=false},shelf='',level='h4'){
 }
 function renderDecks(){
   $('my-kind-box').hidden=false;
-  const gaps=deckGaps(owned.size&&kind?decks.filter(d=>d.archetype===kind):decks,owned),ready=gaps.filter(g=>!g.missing.length),near=gaps.filter(g=>g.missing.length&&g.missing.length<=2),far=gaps.filter(g=>g.missing.length>2);
+  const gaps=deckGaps(searchDecks(decks,asked,cards).filter(d=>!owned.size||!kind||d.archetype===kind),owned),ready=gaps.filter(g=>!g.missing.length),near=gaps.filter(g=>g.missing.length&&g.missing.length<=2),far=gaps.filter(g=>g.missing.length>2);
   const opened=new Set([...$('my-list').querySelectorAll('details[data-key][open]')].map(d=>d.dataset.key));
   $('my-bar-count').textContent=deckGaps(decks,owned).filter(g=>!g.missing.length).length+'개';$('my-bar').hidden=!owned.size;
   const next=nextCards(deckGaps(decks,owned));$('my-next').hidden=!owned.size||!next.length;
@@ -107,6 +107,12 @@ function renderDecks(){
     cost.setAttribute('aria-hidden','true');add.setAttribute('aria-label',nameOf(c)+' 있음으로 표시');
     body.append(el('strong','',nameOf(c)),el('small','','시리즈 '+seriesOf(c)),el('p','',list.map(d=>d.name).join(', ')+' 완성'));li.append(cost,body,add);return li;
   }));
+  $('my-only').disabled=!owned.size;$('my-only-box').hidden=!owned.size;
+  if(!owned.size&&asked){
+    const rows=searchDecks(deckShelves(decks,kinds).flatMap(s=>s.decks),asked,cards),list=el('ul','my-decks-list');$('my-kind-box').hidden=true;
+    $('my-results-title').textContent='등록된 덱';$('my-summary').textContent=rows.length?'찾은 덱 '+rows.length+'개':'맞는 덱이 없습니다. 카드나 덱 이름을 바꿔 보세요.';
+    list.append(...rows.map(deck=>deckRow({deck,missing:[]},'','h3')));$('my-list').replaceChildren(list);return;
+  }
   if(!owned.size){
     $('my-results-title').textContent='등록된 덱';
     $('my-summary').textContent='모두 '+decks.length+'개입니다. 가진 카드를 고르면 만들 수 있는 덱부터 보여줍니다.';
@@ -123,13 +129,17 @@ function renderDecks(){
     return;
   }
   $('my-results-title').textContent='만들 수 있는 덱';
-  $('my-summary').textContent=(kind?kind+' 덱 ':'등록된 덱 ')+gaps.length+'개 중 바로 가능 '+ready.length+'개, 1~2장 모자람 '+near.length+'개';
+  $('my-summary').textContent=(asked?'찾은 덱 ':kind?kind+' 덱 ':'등록된 덱 ')+gaps.length+'개 중 바로 가능 '+ready.length+'개, 1~2장 모자람 '+near.length+'개';
   const group=(key,title,rows)=>{
     if(!rows.length)return [];
     const list=el('ul','my-decks-list');list.append(...rows.map(row=>deckRow(row)));
     if(key!=='far'){return [el('h3','',title),list];}
     const box=el('details','my-far');box.dataset.key=key;box.open=opened.has(key);box.append(el('summary','',title+' '+rows.length+'개'),list);return [box];
   };
+  if(only){
+    $('my-summary').textContent=ready.length?'가진 카드로 바로 만들 수 있는 덱 '+ready.length+'개':'바로 만들 수 있는 덱이 없습니다. 위 버튼을 끄면 모자란 덱도 보입니다.';
+    $('my-list').replaceChildren(...group('ready','바로 가능',ready));return;
+  }
   $('my-list').replaceChildren(...group('ready','바로 가능',ready),...group('near','1~2장 모자람',near),...group('far','3장 이상 모자란 덱',far));
 }
 function renderShelf(){
@@ -144,6 +154,8 @@ function setup(){
   bySeries=new Map([...bySeries].sort((a,b)=>a[0]-b[0]).map(([k,list])=>[k,sortDeck(list.map(c=>c.id),cards)]));
   setupSeries();$('my-query').addEventListener('input',search);
   const all=el('option','','전체');all.value='';$('my-kind').append(all,...kinds.map(k=>{const o=el('option','',k);o.value=k;return o;}));
+  $('my-deck-query').addEventListener('input',e=>{asked=e.target.value.trim();renderDecks();});
+  $('my-only').addEventListener('click',()=>{only=!only;$('my-only').setAttribute('aria-pressed',String(only));renderDecks();});
   $('my-kind').addEventListener('change',e=>{kind=e.target.value;renderDecks();});
   $('my-clear').addEventListener('click',()=>change(new Set(),'내 카드를 비웠습니다.'));
   $('my-bar-open').addEventListener('click',()=>{$('my-results').focus({preventScroll:true});$('my-results').scrollIntoView({block:'start'});});
