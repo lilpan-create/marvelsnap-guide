@@ -43,6 +43,8 @@ test('home layout preserves core controls and five bottom destinations',()=>{
  assert.deepEqual([...home.matchAll(/<li><a href="([^"]+)"/g)].map(m=>m[1]),['./my-decks.html?v=dev','./deck.html?v=dev','./cards.html?v=dev','#guides=beginner']);
  assert.match(html,/class="header-search" href="#guides" aria-label="공략 검색"/);
  assert.match(app,/data-bottom-link/);assert.match(app,/loadData\('weekly-decks'\)/);
+ // The tier line on the home page comes from the list the tier page shows.
+ assert.match(app,/loadData\('deck-lists'\)\.then\(showTierNews\)/);
  assert.match(css,/\.mobile-tabs \{[\s\S]*?grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
  assert.match(css,/env\(safe-area-inset-bottom\)/);
 });
