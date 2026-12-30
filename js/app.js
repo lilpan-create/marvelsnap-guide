@@ -412,7 +412,7 @@ async function renderSiteSearch() {
     카드: c => ['./cards.html?v=dev#card=' + c.id, c.nameKo || c.nameEn, c.type === 'skill' ? c.cost + '비용 스킬' : c.cost + '비용 ' + c.power + '파워', c.effectSummary],
     덱: d => ['./deck.html?v=dev' + deckHash(sortDeck(d.cards, data.cards).map(c => c.id)), d.name, '카드 12장', ''],
     모드: m => ['./modes.html?v=dev#' + m.id, m.name, '모드 요약', ''],
-    일정: e => ['#season=' + (eventState(e) === 'active' ? koreaDate() : calendarRange(e)[0]), e.title, eventStatus(e).label, eventDate(e)],
+    일정: e => ['#season=' + (eventState(e) === 'active' ? koreaDate() : calendarRange(e)[0]), e.title, eventStatus(e).label, eventDate(e).split(' · ')[0]],
   };
   const groups = siteMatches(query, { ...data, events: seasonData?.events ?? [] }, { limit: Infinity });
   const signature = JSON.stringify(groups.map(({title,items})=>[title,items.map(item=>title==='일정' ? [item.id, ...href[title](item)] : item.id)]));

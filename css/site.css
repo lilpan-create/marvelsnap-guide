@@ -2143,6 +2143,7 @@ body { line-height: 1.6; }
 /* Audit: use the calendar's right-hand space for the next events on desktop. */
 #page-season #season .calendar-panel > .season-today { margin:0; min-width:0; }
 @media(min-width:768px) {
+  #page-season #season .calendar-panel { grid-template-rows:auto 1fr; }
   #page-season #season .calendar-grid-panel { grid-row:1 / span 2; }
   #page-season #season .calendar-day-panel { grid-column:2; }
   #page-season #season .calendar-panel > .season-today { grid-column:2; display:block; }
@@ -2151,6 +2152,7 @@ body { line-height: 1.6; }
   #page-season #season .calendar-header { grid-template-columns:44px minmax(0,1fr) 44px 44px; gap:2px; padding-inline:0; }
   #page-season #season .calendar-header .calendar-today { width:44px; font-size:13px; }
   #page-season #season .calendar-month { font-size:17px; white-space:nowrap; }
+  #page-season .calendar-event-band.band-compact { padding-inline:0; letter-spacing:-.1em; }
   #page-season .calendar-event-band.band-compact .band-short { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; min-width:0; }
   #page-home .urgent-item a { word-break:keep-all; overflow-wrap:anywhere; }
   #page-home .urgent-item { column-gap:5px; }

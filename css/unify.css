@@ -154,7 +154,6 @@
   border-inline-start:4px solid var(--comic-red); color:var(--comic-ink);
   background:var(--comic-surface); font-size:14px; line-height:1.45; word-break:keep-all;
 }
-#page-guides .card:has(.guide-freshness-warning) { display:flex; flex-direction:column; }
 #page-guides .guide-freshness-note { border-top:1px solid var(--comic-line); padding-top:.5rem; }
 /* Desktop categories wrap instead of requiring an undiscoverable horizontal scroll. */
 @media(min-width:768px) {

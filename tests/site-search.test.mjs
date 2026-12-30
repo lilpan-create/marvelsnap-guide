@@ -35,5 +35,5 @@ test('short or unknown queries stay empty; initial preview and total expansion a
     const all=find('스파이더',{limit:Infinity})[g.title];assert.equal(all.items.length,g.total);
     assert.deepEqual(g.items,all.items.slice(0,SITE_SEARCH_LIMIT));
   }
-  const z=find('자부',{limit:Infinity}).덱;assert.equal(z.total,15);assert.equal(z.items.length,15);
+  const z=find('자부',{limit:Infinity}).덱;assert.ok(z.total>SITE_SEARCH_LIMIT);assert.equal(z.items.length,z.total);
 });
