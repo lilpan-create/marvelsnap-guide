@@ -9,10 +9,10 @@
   --meta-rise:#15674b; --meta-fall:#a32239; --meta-alert:#a32239;
   --meta-alert-line:#a32239;
 }
-.meta-page .tool-context-link { margin-top:8px; color:var(--comic-ink); font-weight:750; }
+.meta-page .tool-context-link { margin-top:8px; color:var(--comic-ink); font-weight:600; }
 .meta-page .meta-heading { margin:8px 0 18px; padding:0; border:0; }
 .meta-page .meta-heading h1 {
-  margin:0 0 8px; color:var(--comic-ink); font:400 25px/1.2 var(--comic-title);
+  margin:0 0 8px; color:var(--comic-ink); font:700 25px/1.2 var(--comic-title);
   letter-spacing:-.02em; word-break:keep-all; overflow-wrap:anywhere;
 }
 .meta-page a {
@@ -23,7 +23,7 @@
 .meta-page .weekly-jump {
   padding:6px 10px; color:var(--comic-black); background:var(--comic-yellow);
   border:2px solid var(--comic-black); border-radius:4px; box-shadow:3px 3px 0 var(--comic-shadow);
-  font-size:14px; font-weight:750; text-decoration:none;
+  font-size:14px; font-weight:600; text-decoration:none;
 }
 .meta-page .meta-muted, .meta-page .meta-heading p { color:var(--comic-muted); line-height:1.55; }
 .meta-page .meta-panel {
@@ -33,7 +33,7 @@
 }
 .meta-page .meta-panel h2, .meta-page .meta-record h3,
 .meta-page .weekly-deck-week h3, .meta-page .eval-draft-tools h3, .meta-page #eval-leave-dialog h2 {
-  color:var(--comic-ink); font:400 var(--meta-small-title)/1.2 var(--comic-title);
+  color:var(--comic-ink); font:700 var(--meta-small-title)/1.2 var(--comic-title);
   margin:0 0 10px; word-break:keep-all; overflow-wrap:anywhere;
 }
 .meta-page .meta-panel-head {
@@ -43,7 +43,7 @@
 .meta-page .meta-panel-head h2 { margin:0; min-width:0; }
 .meta-page .meta-tag, .meta-page .eval-tier {
   background:var(--tone-surface); color:var(--tone-ink); border:2px solid var(--tone-accent);
-  border-radius:4px; padding:3px 7px; font-size:13px; font-weight:750; line-height:1.4;
+  border-radius:4px; padding:3px 7px; font-size:13px; font-weight:600; line-height:1.4;
   max-width:100%; word-break:keep-all; overflow-wrap:anywhere;
 }
 .meta-page .eval-intro { margin:10px 0 12px; }
@@ -60,7 +60,7 @@
 .meta-page .meta-filters { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
 .meta-page .eval-filters, .meta-page .eval-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 12px; }
 .meta-page :is(.eval-filters,.meta-filters,.eval-form,.eval-draft-tools) label {
-  display:grid; gap:5px; min-width:0; margin:0; font-size:14px; font-weight:700;
+  display:grid; gap:5px; min-width:0; margin:0; font-size:14px; font-weight:600;
   word-break:keep-all; overflow-wrap:anywhere;
 }
 .meta-page :is(input,select,textarea) {
@@ -90,7 +90,7 @@
 }
 .meta-page button {
   font:inherit; color:var(--comic-ink); background:var(--comic-paper); border:2px solid var(--comic-line);
-  border-radius:4px; font-size:14px; font-weight:750; min-height:44px; max-width:100%;
+  border-radius:4px; font-size:14px; font-weight:600; min-height:44px; max-width:100%;
   padding:6px 10px; white-space:normal; overflow-wrap:anywhere;
 }
 .meta-page button:not(:disabled):hover { text-decoration:underline; }
@@ -131,7 +131,7 @@
   border-bottom:1px solid var(--comic-line); padding-bottom:8px;
 }
 .meta-page .eval-record .eval-field { margin:0; line-height:1.65; white-space:pre-wrap; }
-.meta-page .eval-record .eval-field strong { font-size:14px; color:var(--comic-ink); font-weight:800; }
+.meta-page .eval-record .eval-field strong { font-size:14px; color:var(--comic-ink); font-weight:700; }
 .meta-page .eval-record :is(.eval-rationale,.eval-core,.eval-tech) strong { display:block; margin-bottom:3px; }
 .meta-page .eval-record :is(.eval-core,.eval-tech) { border-top:1px solid var(--comic-line); padding-top:8px; }
 .meta-page .eval-record .eval-attribution { font-size:.8rem; display:flex; align-items:center; gap:5px;
@@ -153,7 +153,7 @@
 .meta-page .meta-metric:first-child strong { color:var(--tone-ink); }
 .meta-page .meta-record details { margin-top:10px; border-top:1px solid var(--comic-line); padding-top:6px; }
 .meta-page summary {
-  cursor:pointer; min-height:44px; padding:8px; font-weight:750; line-height:1.45;
+  cursor:pointer; min-height:44px; padding:8px; font-weight:600; line-height:1.45;
   word-break:keep-all; overflow-wrap:anywhere;
   color:var(--comic-ink); background:var(--comic-surface);
   border:2px solid var(--comic-line); border-radius:4px;
@@ -174,11 +174,11 @@
 .meta-page .weekly-archive-controls {
   display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; margin:8px 0 14px;
 }
-.meta-page .weekly-archive-controls label { color:var(--comic-muted); font-size:14px; font-weight:700; }
+.meta-page .weekly-archive-controls label { color:var(--comic-muted); font-size:14px; font-weight:600; }
 .meta-page #weekly-report-count { grid-column:1/-1; margin:0; font-size:13px; }
 .meta-page .weekly-comparison {
   margin:10px 0 0; background:var(--comic-paper); border:2px solid var(--comic-line);
-  border-inline-start:5px solid var(--tone-accent); border-radius:4px; padding:10px; font-size:14px; font-weight:650;
+  border-inline-start:5px solid var(--tone-accent); border-radius:4px; padding:10px; font-size:14px; font-weight:500;
 }
 .meta-page .weekly-comparison:has(+ .weekly-comparison-count) { border-radius:4px 4px 0 0; border-bottom:0; padding-bottom:4px; }
 .meta-page .weekly-comparison-count {
@@ -190,14 +190,14 @@
 .meta-page .weekly-tier { min-width:0; background:var(--comic-paper); border:2px solid var(--comic-line); border-radius:4px; }
 .meta-page .weekly-tier summary {
   padding:8px 10px; border:0; border-radius:2px;
-  font:400 var(--meta-small-title)/1.2 var(--comic-title);
+  font:700 var(--meta-small-title)/1.2 var(--comic-title);
 }
 .meta-page .weekly-tier[open] > summary {
   border-bottom:2px solid var(--comic-line); border-radius:2px 2px 0 0;
   background:var(--comic-yellow); color:var(--comic-black);
 }
 .meta-page .weekly-count {
-  color:inherit; font:650 13px/1.35 Pretendard,"Noto Sans KR",sans-serif;
+  color:inherit; font:500 13px/1.35 Pretendard,"Noto Sans KR",sans-serif;
   font-variant-numeric:tabular-nums; margin-inline-start:4px;
 }
 .meta-page .weekly-tier ul { list-style:none; padding:0 10px 4px; margin:0; }
@@ -205,12 +205,12 @@
 .meta-page .weekly-tier li:first-child { border-top:0; }
 .meta-page .weekly-tier li a {
   display:flex; align-items:center; gap:5px; min-height:44px; padding:6px 1px;
-  color:inherit; font-weight:650; text-decoration:none; word-break:keep-all; overflow-wrap:anywhere;
+  color:inherit; font-weight:500; text-decoration:none; word-break:keep-all; overflow-wrap:anywhere;
 }
 .meta-page .weekly-tier li a:hover, .meta-page .weekly-tier li a:focus-visible { text-decoration:underline; }
 .meta-page .weekly-tier li:has(.weekly-change) a { padding-bottom:2px; }
 .meta-page .weekly-change { display:block; font-size:13px; padding:1px 1px 7px; color:var(--comic-muted); overflow-wrap:anywhere; }
-.meta-page .weekly-change[data-change="rise"], .meta-page .weekly-change[data-change="fall"] { font-weight:750; }
+.meta-page .weekly-change[data-change="rise"], .meta-page .weekly-change[data-change="fall"] { font-weight:600; }
 .meta-page .weekly-change[data-change="rise"] { color:var(--meta-rise); }
 .meta-page .weekly-change[data-change="fall"] { color:var(--meta-fall); }
 .meta-page .weekly-change[data-change="current-only"] { color:var(--tone-ink); }
@@ -224,7 +224,7 @@
 .meta-page .eval-editor:not([open]), .meta-page #meta-import:not([open]) { padding-bottom:0; }
 .meta-page .eval-editor > summary, .meta-page #meta-import > summary {
   margin-inline:-10px; border:0; border-radius:2px; padding:10px;
-  font:400 var(--meta-small-title)/1.2 var(--comic-title);
+  font:700 var(--meta-small-title)/1.2 var(--comic-title);
 }
 /* Match the ID-bearing base selector explicitly rather than relying on generic details[open]. */
 .meta-page .eval-editor[open] > summary, .meta-page #meta-import[open] > summary {
@@ -252,7 +252,7 @@
 }
 .meta-page .meta-references li { margin:0; padding:8px 10px; border-bottom:1px solid var(--comic-line); overflow-wrap:anywhere; }
 .meta-page .meta-references li:last-child { border-bottom:0; }
-.meta-page .meta-references a { font-weight:750; }
+.meta-page .meta-references a { font-weight:600; }
 .meta-page .meta-references small { display:block; color:var(--comic-muted); }
 .meta-page #eval-leave-dialog {
   box-sizing:border-box; width:min(calc(100% - 2rem),30rem); max-width:none;

@@ -5,7 +5,7 @@
 }
 .update-page .update-heading { margin:0 0 14px; border:0; padding:0; }
 .update-page .update-heading h1 {
-  margin:0 0 6px; color:var(--comic-ink); font:400 25px/1.2 var(--comic-title);
+  margin:0 0 6px; color:var(--comic-ink); font:700 25px/1.2 var(--comic-title);
   letter-spacing:-.02em;
 }
 .update-page .update-heading p { color:var(--comic-muted); line-height:1.6; overflow-wrap:anywhere; }
@@ -17,7 +17,7 @@
   text-decoration:none; word-break:keep-all; overflow-wrap:anywhere;
 }
 .update-page .update-destinations strong {
-  font:400 var(--update-small-title)/1.2 var(--comic-title); color:inherit;
+  font:700 var(--update-small-title)/1.2 var(--comic-title); color:inherit;
 }
 .update-page .update-destinations small { font-size:13px; color:inherit; line-height:1.4; }
 .update-page .update-destinations a:hover { text-decoration:underline; }
@@ -41,7 +41,7 @@
   padding-bottom:8px; margin-bottom:12px; border-bottom:2px solid var(--comic-line);
 }
 .update-page .update-panel h2 {
-  color:var(--comic-ink); font:400 var(--update-small-title)/1.2 var(--comic-title);
+  color:var(--comic-ink); font:700 var(--update-small-title)/1.2 var(--comic-title);
   word-break:keep-all; overflow-wrap:anywhere;
 }
 .update-page #update-count {
@@ -61,12 +61,12 @@
 }
 .update-page .schedule-row[data-tone] .schedule-kind {
   color:var(--comic-white); background:var(--comic-blue); border:1px solid var(--comic-line);
-  border-radius:3px; font-size:13px; font-weight:700; line-height:1.4; padding:2px 6px;
+  border-radius:3px; font-size:13px; font-weight:600; line-height:1.4; padding:2px 6px;
   margin:0 0 3px; max-width:100%; overflow-wrap:anywhere;
 }
 .update-page .schedule-title {
   display:flex; align-items:center; min-height:44px; min-width:0;
-  color:inherit; font-size:16px; line-height:1.45; font-weight:800;
+  color:inherit; font-size:16px; line-height:1.45; font-weight:700;
   text-decoration:none; word-break:keep-all; overflow-wrap:anywhere; padding:3px 0;
 }
 .update-page .schedule-title:hover { text-decoration:underline; }
@@ -84,7 +84,7 @@
 .update-page #update-links a {
   display:flex; align-items:center; min-height:44px; height:100%; width:100%;
   padding:8px 10px; border:2px solid var(--comic-line); border-radius:4px;
-  background:var(--comic-paper); color:var(--comic-ink); font-weight:650; text-decoration:none;
+  background:var(--comic-paper); color:var(--comic-ink); font-weight:500; text-decoration:none;
   word-break:keep-all; overflow-wrap:anywhere;
 }
 .update-page #update-links a:hover { text-decoration:underline; }
