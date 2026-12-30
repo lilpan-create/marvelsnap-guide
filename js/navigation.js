@@ -18,6 +18,6 @@ const TABS = ['home','season','guides','tools','personal'];
 export const tabRoute = hash => hash === '#personal' ? 'personal' : pageRoute(hash);
 // null: both hashes sit on the same screen, so there is nothing to turn.
 export function turnDirection(from, to) {
-  if (pageRoute(from) === pageRoute(to)) return null;
+  if (tabRoute(from) === tabRoute(to)) return null;
   return TABS.indexOf(tabRoute(to)) > TABS.indexOf(tabRoute(from)) ? 'next' : 'prev';
 }

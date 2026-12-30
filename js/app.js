@@ -1,5 +1,5 @@
 import { siteMatches } from './site-search.js?v=dev';
-import { sortDeck, deckHash } from './deck.js?v=dev';
+import { sortDeck, deckHash, deckCode, readDecks, nameOf, deckStats, DECK_KEY, DECK_LIMIT, DECK_SIZE } from './deck.js?v=dev';
 import { countGuide, readCounts, visited } from './views.js?v=dev';
 import { homeSeason, newsRows, latestWeekly, latestNotice, activeMainEvent, shortDate } from './home-summary.js?v=dev';
 import { categoryTitleIcon, guideTitleIcon, scheduleTitleIcon, serviceTitleIcon, withTitleIcon } from './title-icons.js?v=dev';
@@ -8,7 +8,7 @@ import { filterGuideResults, searchContext, searchRecovery } from './search.js?v
 import { kstStart, kstEnd, monthWeeks, calendarDay, calendarRange, weekBands, eventShades, koreaDate, monthShift, knownInstant, eventState, ddayLabel, timeLeft, activeEvents, sortByEventState, dayCount, eventStatus, upcomingEvents, seasonAt } from './calendar.js?v=dev';
 import { guideDisplay } from './presentation.js?v=dev';
 import { scheduleTone } from './tones.js?v=dev';
-import { revealSummaries, createFoldState, bindFold, bindDescription } from './disclosures.js?v=dev';
+import { reveal, revealSummaries, createFoldState, bindFold, bindDescription } from './disclosures.js?v=dev';
 import { STORAGE_KEY, readPreferences, writePreferences, toggleBookmark, recordRecent } from './preferences.js?v=dev';
 import { GUIDE_VIEW_PREFIX, createGuideViews, guideViewLabel, isGuideOpen } from './guide-views.js?v=dev';
 
@@ -205,6 +205,8 @@ function renderPersonal() {
 }
 
 function initializePreferences() {
+  // Coming back from the deck builder may restore this page as it was.
+  window.addEventListener('pageshow', event => { if (event.persisted && location.hash === '#personal') renderSavedDecks(); });
   setTheme();
   byId('theme-toggle').hidden = false;
   showStorageStatus();
@@ -219,6 +221,7 @@ function initializePreferences() {
     renderPersonal();
   });
   window.addEventListener('storage', event => {
+    if ((event.key === null || event.key === DECK_KEY) && location.hash === '#personal') renderSavedDecks();
     if (event.key === null || event.key?.startsWith(GUIDE_VIEW_PREFIX)) syncGuideViewCounts();
     if (event.key !== STORAGE_KEY && event.key !== null) return;
     const loaded = readPreferences();
@@ -325,11 +328,80 @@ async function loadSiteData() {
   const [cards, decks, modes] = await Promise.all(['cards', 'deck-lists', 'modes'].map(loadData));
   return { cards: cards.cards, decks: decks.decks, modes: modes.modes };
 }
+const getSiteData = () => siteData ??= loadSiteData().catch(() => { siteData = null; return {}; });
+
+// Decks saved in the deck builder. The names come from the same browser store.
+async function renderSavedDecks() {
+  let raw = null;
+  try { raw = localStorage.getItem(DECK_KEY); } catch {}
+  const list = byId('saved-decks-list'), empty = byId('saved-decks-empty');
+  let any = false;
+  try { any = JSON.parse(raw)?.decks?.length > 0; } catch {}
+  const { cards } = any ? await getSiteData() : { cards: [] };
+  if (!cards) { empty.hidden = false; empty.textContent = '저장한 덱을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'; return; }
+  const { decks } = readDecks(raw, cards);
+  byId('saved-deck-count').textContent = decks.length + '/' + DECK_LIMIT;
+  empty.hidden = decks.length > 0;
+  // The latest deck is the one most likely wanted.
+  list.replaceChildren(...decks.map((deck, index) => savedDeckRow(deck, index, cards, index === decks.length - 1)).reverse());
+}
+// The colour says what the deck is about: the word most of its cards share.
+const DECK_TONES = { 파괴:'destroy', 버리기:'discard', 이동:'move', 지속:'ongoing', 출현:'reveal', 활성화:'activate' };
+function savedDeckRow(deck, index, cards, isLatest) {
+  const sorted = sortDeck(deck.cards, cards), row = make('li', '', 'saved-deck');
+  const stats = deckStats(sorted.map(card => ({ ...card, keywords: card.keywords ?? [], abilities: card.abilities ?? [] })));
+  // Many decks lean on 출현 or 지속, so a rarer theme wins when four cards share it.
+  const themes = stats.words.filter(([word, n]) => DECK_TONES[word] && n >= 3);
+  const theme = themes.find(([word, n]) => !['출현', '지속'].includes(word) && n >= 4) ?? themes[0];
+  if (theme) row.dataset.theme = DECK_TONES[theme[0]];
+  const head = make('div', '', 'saved-deck-head'), body = make('div', '', 'saved-deck-body');
+  const actions = make('div', '', 'saved-deck-actions'), names = make('ul', '', 'saved-deck-cards');
+  head.append(make('strong', deck.name), make('span', sorted.length + '장'));
+  const info = make('div', '', 'saved-deck-info'), facts = make('div', '', 'saved-deck-facts'), curve = make('div', '', 'saved-deck-curve');
+  const average = make('p', '평균 에너지 '); average.append(make('b', stats.average === null ? '-' : stats.average.toFixed(1)));
+  const words = make('ul', '', 'saved-deck-words'); words.append(...stats.words.slice(0, 3).map(([word, n]) => make('li', word + ' ' + n)));
+  facts.append(average, words);
+  curve.setAttribute('role', 'img');
+  curve.setAttribute('aria-label', '에너지별 카드 수: ' + stats.curve.map((n, cost) => (cost === 6 ? '6 이상' : cost) + ' ' + n + '장').join(', '));
+  const top = Math.max(1, ...stats.curve);
+  curve.append(...stats.curve.map((n, cost) => {
+    const bar = make('span', ''), fill = make('i', '');
+    fill.style.height = n / top * 32 + 'px'; bar.append(fill, make('small', cost === 6 ? '6+' : String(cost)));
+    return bar;
+  }));
+  info.append(facts, curve);
+  for (const card of sorted) {
+    const item = make('li', ''), cost = make('span', String(card.cost ?? ''));
+    item.append(cost, make('b', nameOf(card))); names.append(item);
+  }
+  names.id = 'saved-deck-' + index; names.hidden = !isLatest;
+  const open = make('a', '덱 열기'), view = make('button', '카드 보기'), code = make('button', '코드 복사'), note = make('p', '', 'saved-deck-note');
+  open.href = './deck.html?v=dev#saved=' + encodeURIComponent(deck.name);
+  open.setAttribute('aria-label', deck.name + ' 덱 열기');
+  view.type = code.type = 'button';
+  view.setAttribute('aria-controls', names.id); view.setAttribute('aria-expanded', String(isLatest)); view.setAttribute('aria-label', deck.name + ' 카드 보기');
+  view.addEventListener('click', () => {
+    names.hidden = !names.hidden; view.setAttribute('aria-expanded', String(!names.hidden));
+    if (!names.hidden) reveal(names);
+  });
+  code.disabled = sorted.length !== DECK_SIZE; code.setAttribute('aria-label', deck.name + ' 덱 코드 복사');
+  note.setAttribute('role', 'status'); note.hidden = true;
+  code.addEventListener('click', async () => {
+    const text = deckCode(sorted.map(card => card.id));
+    note.hidden = false;
+    try { await navigator.clipboard.writeText(text); note.textContent = '복사했습니다. 게임의 덱 편집 화면에서 붙여넣으세요.'; }
+    catch { note.textContent = '복사하지 못했습니다. 길게 눌러 복사하세요: ' + text; }
+  });
+  actions.append(open, view, code);
+  body.append(info, names, actions, note);
+  row.append(head, body);
+  return row;
+}
+
 async function renderSiteSearch() {
   const box = byId('search-more'), query = search.value;
   if (!query.trim()) { box.hidden = true; box.replaceChildren(); return; }
-  siteData ??= loadSiteData().catch(() => { siteData = null; return {}; });
-  const data = await siteData;
+  const data = await getSiteData();
   if (search.value !== query) return;
   const href = {
     카드: c => ['./cards.html?v=dev#card=' + c.id, c.nameKo || c.nameEn, c.type === 'skill' ? c.cost + '비용 스킬' : c.cost + '비용 ' + c.power + '파워', c.effectSummary],
@@ -423,6 +495,9 @@ function showPage() {
     if (link.dataset.pageLink === (hash === '#personal' ? 'personal' : page)) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
+  // 내 저장 is a screen of its own, though it shares the guide data.
+  byId('page-guides').toggleAttribute('data-mine', hash === '#personal');
+  if (hash === '#personal') renderSavedDecks();
   shownHash = hash;
   const bottom = tabRoute(hash);
   for (const link of document.querySelectorAll('[data-bottom-link]')) {
@@ -432,7 +507,7 @@ function showPage() {
   byId('feedback').hidden = hash !== '#feedback';
   const key = hash.startsWith('#guides=') ? 'guides' : hash.slice(1);
   expandSection(key);
-  document.title = ({home:'시즌·홈',season:'시즌 캘린더',guides:'공략',tools:'데이터·도구'})[page] + ' | 마블스냅 통합 가이드';
+  document.title = (hash === '#personal' ? '내 저장' : ({home:'시즌·홈',season:'시즌 캘린더',guides:'공략',tools:'데이터·도구'})[page]) + ' | 마블스냅 통합 가이드';
 }
 
 function navigate() {

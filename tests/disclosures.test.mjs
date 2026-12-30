@@ -24,7 +24,7 @@ function preview() {
 }
 test('major section headings default to open; closing only hides the controlled body', () => {
   const state=createFoldState(), a=node(), b=node(), pa=node(), pb=node();
-  bindFold(a,pa,state,'personal','내 공략'); bindFold(b,pb,state,'season','시즌');
+  bindFold(a,pa,state,'personal','내 저장'); bindFold(b,pb,state,'season','시즌');
   assert.equal(pa.hidden,false); assert.equal(a.attrs['aria-expanded'],'true');
   a.emit('click'); assert.equal(pa.hidden,true); assert.equal(a.textContent,'펼치기');
   assert.equal(a.attrs['aria-expanded'],'false'); assert.equal(pb.hidden,false);
@@ -41,7 +41,7 @@ test('category collapse survives re-render; new category and major section remai
 });
 test('search or direct anchor can force a target section open without affecting other groups', () => {
   const state=createFoldState(), a=node(), p=node(), other=node(), body=node();
-  const controller=bindFold(a,p,state,'guides','전체 공략'); bindFold(other,body,state,'personal','내 공략');
+  const controller=bindFold(a,p,state,'guides','전체 공략'); bindFold(other,body,state,'personal','내 저장');
   a.emit('click'); other.emit('click'); controller.setClosed(false);
   assert.equal(p.hidden,false); assert.equal(a.attrs['aria-expanded'],'true'); assert.equal(body.hidden,true);
 });
@@ -87,11 +87,11 @@ test('Escape dismisses hover even when focus is elsewhere without changing other
   const a=preview(), b=preview(); a.card.emit('pointerenter',{pointerType:'mouse'}); b.button.emit('click');
   a.control.dismiss(); assert.equal(a.detail.hidden,true); assert.equal(b.detail.hidden,false);
 });
-test('main controls have five distinct existing section targets and preserve all category placement counts', () => {
+test('main controls have four distinct existing section targets and preserve all category placement counts', () => {
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
   const matches=[...html.matchAll(/data-fold-key="([^"]+)"[^>]*aria-controls="([^"]+)"/g)];
-  assert.equal(matches.length,5);
-  assert.deepEqual(matches.map(m=>m[1]),['season','guides','personal','external','feedback']);
+  assert.equal(matches.length,4);
+  assert.deepEqual(matches.map(m=>m[1]),['season','guides','external','feedback']);
   for(const m of matches) assert.equal([...html.matchAll(new RegExp('id="'+m[2]+'"','g'))].length,1);
   const catalog=JSON.parse(readFileSync(new URL('../data/guides.json',import.meta.url),'utf8'));
   const categories=JSON.parse(readFileSync(new URL('../data/categories.json',import.meta.url),'utf8'));

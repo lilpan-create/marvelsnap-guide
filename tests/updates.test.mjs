@@ -49,7 +49,7 @@ test('desktop preserves OTA/patch destinations; mobile uses the five-tab navigat
  const home=read('index.html');
  const menu=home.match(/<nav aria-label="주 메뉴" class="page-nav">([\s\S]*?)<\/nav>/)[1];
  const labels=[...menu.matchAll(/<a [^>]+>([^<]+)<\/a>/g)].map(x=>x[1]);
- assert.deepEqual(labels,['홈','캘린더','공략','도구','내 공략','OTA','패치노트']);
+ assert.deepEqual(labels,['홈','캘린더','공략','도구','내 저장','OTA','패치노트']);
  assert.match(read('css/site.css'),/\.bar \.page-nav \{ display:grid; grid-template-columns:repeat\(3,minmax\(0,1fr\)\); \}/);
 });
 

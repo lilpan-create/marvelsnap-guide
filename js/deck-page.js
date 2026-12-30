@@ -92,6 +92,7 @@ function renderList(){
   for(const b of $('deck-energy').children)b.setAttribute('aria-pressed',String(b.dataset.energy===energy));
 }
 function renderSaved(){
+  $('deck-saved-count').textContent=decks.length+'/'+DECK_LIMIT;$('deck-saved-jump').textContent='저장한 덱 '+decks.length+'/'+DECK_LIMIT+' ›';
   $('deck-saved-empty').hidden=decks.length>0;
   $('deck-saved-list').replaceChildren(...decks.map((d,i)=>{
     const li=el('li'),open=el('button','deck-saved-open'),off=el('button','','삭제');
@@ -144,7 +145,7 @@ function setup(){
     const item={name,cards:[...deck]};decks=same<0?[...decks,item]:decks.with(same,item);
     if(!store()){decks=old;return error('브라우저 저장 공간을 쓸 수 없어 저장하지 못했습니다.');}
     $('deck-name').value='';error('');renderSaved();
-    if(same<0)status('저장했습니다: '+name);
+    if(same<0)status('저장했습니다: '+name+' ('+decks.length+'/'+DECK_LIMIT+')','내 저장 보기',()=>{location.href='./?v=dev#personal';});
     else status('같은 이름의 덱을 새 내용으로 바꿨습니다: '+name,'되돌리기',()=>{decks=old;store();renderSaved();status('');});
   });
   $('deck-saved-list').addEventListener('click',event=>{
@@ -175,6 +176,13 @@ function setup(){
 }
 function showDeck(){$('deck-panel').focus({preventScroll:true});$('deck-panel').scrollIntoView({block:'start'});}
 function openShared(){
+  const saved=/^#saved=(.+)$/.exec(location.hash);
+  if(saved){
+    let name='';try{name=decodeURIComponent(saved[1]);}catch{}
+    const found=decks.find(d=>d.name===name);
+    if(!found){history.replaceState(null,'',location.pathname+location.search);return error('저장한 덱을 찾지 못했습니다.');}
+    return openDeck([...found.cards],'열었습니다: '+found.name);
+  }
   const ids=readDeckHash(location.hash,cards);if(ids===null)return;
   if(!ids.length)return error('공유 링크에서 카드를 찾지 못했습니다.');
   shared=true;deck=ids;render();

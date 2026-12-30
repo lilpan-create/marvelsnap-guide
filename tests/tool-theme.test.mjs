@@ -36,8 +36,8 @@ test('all tool pages share seven header destinations and five bottom tabs, categ
   const html=readFile(file+'.html');
   const header=html.match(/<nav aria-label="주 메뉴" class="page-nav">([\s\S]*?)<\/nav>/)[1];
   const tabs=html.match(/<nav class="mobile-tabs"[^>]*>([\s\S]*?)<\/nav>/)[1];
-  assert.deepEqual([...header.matchAll(/<a [^>]+>([^<]+)<\/a>/g)].map(m=>m[1]),['홈','캘린더','공략','도구','내 공략','OTA','패치노트']);
-  assert.deepEqual([...tabs.matchAll(/<span>([^<]+)<\/span>/g)].map(m=>m[1]),['홈','캘린더','공략','도구','내 공략']);
+  assert.deepEqual([...header.matchAll(/<a [^>]+>([^<]+)<\/a>/g)].map(m=>m[1]),['홈','캘린더','공략','도구','내 저장','OTA','패치노트']);
+  assert.deepEqual([...tabs.matchAll(/<span>([^<]+)<\/span>/g)].map(m=>m[1]),['홈','캘린더','공략','도구','내 저장']);
   assert.equal([...tabs.matchAll(/aria-current="location"/g)].length,1);
   assert.match(html,/class="guide-shell tool-shell"/);assert.match(html,/tool-theme\.js\?v=dev/);
   assert.match(html,/id="theme-toggle" hidden/);assert.match(html,/class="header-search" href="\.\/\?v=dev#guides"/);
