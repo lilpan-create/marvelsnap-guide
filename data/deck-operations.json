@@ -1,0 +1,2340 @@
+{
+  "schemaVersion": 1,
+  "observedDate": "2026-12-31",
+  "operations": [
+    {
+      "name": "쌍노스 카운터",
+      "cards": [
+        "MerlinOfAvalon",
+        "Mockingbird",
+        "Thanos",
+        "SirPercyBlackKnight",
+        "StrangeSupreme",
+        "Wong",
+        "ThanosFracturedFrontier",
+        "Cosmo",
+        "ScarletWitchQueenOfChaos",
+        "KingEitri",
+        "Stardust",
+        "GambitHorseman"
+      ],
+      "steps": [
+        "에이트리 왕으로 스톤을 모아 아발론의 멀린의 비용을 낮춘다.",
+        "웡으로 스톤과 주문의 효과를 반복한다.",
+        "생성형 덱 상대로 선공을 확보하고 스타더스트를 낸다.",
+        "스트레인지 슈프림으로 불필요한 기물을 정리한다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/667479",
+        "title": "인피테두리 등반 성공 (쌍노스&카운터믹스 덱)",
+        "author": "가장예쁜날",
+        "date": "2026-12-30"
+      },
+      "basis": "원문: 카드별 채용 이유와 초반 턴 운영 설명"
+    },
+    {
+      "name": "짱돌 (미스터 판타스틱 & 비스트)",
+      "cards": [
+        "BlueMarvel",
+        "Debrii",
+        "ElderDragonOfTheMoon",
+        "Herbie",
+        "Mockingbird",
+        "MoleMan",
+        "MrFantasticAndBeast",
+        "Ozymandias",
+        "Patriot",
+        "Rhino",
+        "Sandstorm",
+        "SquirrelGirl"
+      ],
+      "steps": [
+        "돌을 여러 구역에 생성한다.",
+        "미스터 판타스틱 & 비스트 둠스데이를 후열에 배치한다."
+      ],
+      "caution": "몰맨으로 지속 카드를 파괴하지 않도록 주의한다.",
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/667348",
+        "title": "그나마 쓸만한 미스터 비스트 덱 (돌덱)",
+        "author": "익명 이용자",
+        "date": "2026-12-29"
+      },
+      "basis": "12/30 원문 조사 기록: 돌 전개와 후열 배치 및 파괴 주의 설명"
+    },
+    {
+      "name": "클래식 파괴",
+      "cards": [
+        "X23",
+        "Venom",
+        "Tombstone",
+        "FastballSpecial",
+        "Carnage",
+        "Knull",
+        "Death",
+        "Deadpool",
+        "Wolverine",
+        "Deathlok",
+        "ArnimZola",
+        "NicoMinoru"
+      ],
+      "steps": [
+        "초반 데드풀을 파괴해 키운다.",
+        "베놈과 아르님졸라 또는 널과 데스로 마무리한다.",
+        "저비용 파괴 대상이 부족하면 4턴 엑스-23 파괴, 5턴 널, 6턴 아르님졸라를 노린다."
+      ],
+      "caution": "4턴에 엑스-23 파괴로 에너지를 확보해야 대체 콤보가 가능하다.",
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/667343",
+        "title": "랭크 파괴덱 잘돌아가네~ 덱리와 운영법 포함",
+        "author": "익명 이용자",
+        "date": "2026-12-29"
+      },
+      "basis": "원문: 데드풀 성장과 손패에 따른 대체 플랜 설명"
+    },
+    {
+      "name": "아리솀 갤럭투스",
+      "cards": [
+        "Agamotto",
+        "Arishem",
+        "ArnimZola",
+        "Blob",
+        "CalibanHorseman",
+        "DrDoomDoomsday",
+        "Galactus",
+        "Legion",
+        "Mockingbird",
+        "ShangChi",
+        "Thanos",
+        "Valentina"
+      ],
+      "steps": [
+        "초반 아가모토와 타노스를 활용한다.",
+        "후반에는 블롭 콤보나 갤럭투스로 마무리한다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/667099",
+        "title": "아리솀 잘 굴러감 써보셈",
+        "author": "익명 이용자",
+        "date": "2026-12-28"
+      },
+      "basis": "12/30 원문 조사 기록: 초반 전개와 후반 승리 수단 설명"
+    },
+    {
+      "name": "인비저블 우먼 온슬로트 리빙 트리뷰널",
+      "cards": [
+        "LivingTribunal",
+        "IronMan",
+        "Onslaught",
+        "Magik",
+        "Mystique",
+        "Sera",
+        "RavonnaRenslayer",
+        "SuperSkrull",
+        "IronLad",
+        "Jubilee",
+        "Wave",
+        "InvisibleWoman"
+      ],
+      "steps": [
+        "콤보를 펼칠 구역에 인비저블 우먼을 먼저 놓는다.",
+        "그 뒤에 콤보 카드를 내 공개를 늦춘다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/666870",
+        "title": "인비지 온슬리빙 덱도 공유",
+        "author": "익명 이용자",
+        "date": "2026-12-27"
+      },
+      "basis": "12/30 원문 조사 기록: 인비저블 우먼으로 콤보를 숨기는 구성 설명"
+    },
+    {
+      "name": "후공 테크",
+      "cards": [
+        "ScarletWitch",
+        "Stardust",
+        "Supergiant",
+        "Iceman",
+        "Gladiator",
+        "ShadowKing",
+        "Enchantress",
+        "BruceBanner",
+        "Elektra",
+        "Armor",
+        "Debrii",
+        "ShangChi"
+      ],
+      "steps": [
+        "아이스맨과 슈퍼자이언트로 상대 전개를 방해한다.",
+        "아머와 스타더스트로 파괴·생성을 차단한다.",
+        "후반 섀도우 킹, 인챈트리스, 샹치로 파워를 뒤집는다."
+      ],
+      "caution": "대응 카드가 잡히지 않고 상대 덱이 불리하면 탈출을 고려한다.",
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/666534",
+        "title": "복귀 냅붕이, 갤 덱 메이커 보고 만든거",
+        "author": "익명 이용자",
+        "date": "2026-12-25"
+      },
+      "basis": "원문: 상대 콤보 사례별 테크 활용 및 후공 운영 설명"
+    },
+    {
+      "name": "옐레나 턴종",
+      "cards": [
+        "Isca",
+        "Jocasta",
+        "Venus",
+        "Sunspot",
+        "HydraBob",
+        "AdamWarlock",
+        "Fantasticar",
+        "Havok",
+        "Thena",
+        "YelenaBelovaDoomsday",
+        "Prodigy",
+        "InvisibleWomanFirstSteps"
+      ],
+      "steps": [
+        "하이드라 밥과 아담워록을 활용해 드로우를 노린다.",
+        "인비저블우먼FS와 조카스타로 턴 종료 효과를 활용한다.",
+        "판타스티카 또는 프로디지를 활용한다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/665994",
+        "title": "아직도 자네 인피 못갔는가? 그럼 이덱을 써보시오",
+        "author": "아구몬",
+        "date": "2026-12-23"
+      },
+      "basis": "12/30 원문 조사 기록: 드로우 수단과 턴 종료 연계 설명"
+    },
+    {
+      "name": "로난 다크호크 스트라이프",
+      "cards": [
+        "MasterMold",
+        "Korg",
+        "Rockslide",
+        "IronLad",
+        "Darkhawk",
+        "GrandMaster",
+        "Ronan",
+        "DrDoomDoomsday",
+        "Stryfe",
+        "Cosmo",
+        "CaptainBritain",
+        "Iceman"
+      ],
+      "steps": [
+        "코르그와 마스터 몰드를 내고 그랜드 마스터로 효과를 반복한다.",
+        "록슬라이드와 스트라이프를 활용한다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/665540",
+        "title": "이!번!주!도! 다크호크 한접시",
+        "author": "코드입력안해도됨",
+        "date": "2026-12-20"
+      },
+      "basis": "12/30 원문 조사 기록: 그랜드 마스터 반복 및 스트라이프 운용 설명"
+    },
+    {
+      "name": "문스톤 헬리캐리어",
+      "cards": [
+        "Helicarrier",
+        "GhostRider",
+        "VictoriaHand",
+        "Quinjet",
+        "Moonstone",
+        "LadySif",
+        "SwordMaster",
+        "Infinaut",
+        "TheCollector",
+        "KateBishop",
+        "MariaHill",
+        "Gambit"
+      ],
+      "steps": [
+        "퀸젯과 빅토리아 핸드의 효과를 문스톤으로 강화한다.",
+        "고스트 라이더로 버린 헬리캐리어 또는 인피너트를 되살린다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/665502",
+        "title": "84큐브먹은 문스톤 헬리캐리어덱",
+        "author": "헌터킬러",
+        "date": "2026-12-19"
+      },
+      "basis": "12/30 원문 조사 기록: 문스톤 지속 연계와 고스트 라이더 부활 설명"
+    },
+    {
+      "name": "프로페서 X 이동 컨트롤",
+      "cards": [
+        "Armor",
+        "Cosmo",
+        "Daredevil",
+        "Destroyer",
+        "DoomWitch",
+        "JeffTheBabyLandShark",
+        "NegasonicTeenageWarhead",
+        "Nightcrawler",
+        "ProfessorX",
+        "ProfessorXDoomsday",
+        "ScarletWitchQueenOfChaos",
+        "SpiderManBrandNewDay"
+      ],
+      "steps": [
+        "프로페서 X로 구역을 잠그고 이동 카드로 배치를 조절한다.",
+        "네가소닉 틴에이지 워헤드와 디스트로이어로 다른 구역을 견제한다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/665422",
+        "title": "참신한 둠교수 퀘스트용 덱",
+        "author": "sunday",
+        "date": "2026-12-19"
+      },
+      "basis": "12/30 원문 조사 기록: 구역 잠금과 이동 및 견제 수단 설명"
+    },
+    {
+      "name": "네이머 바다 친구들",
+      "cards": [
+        "IncursionEvent",
+        "Orka",
+        "Namor",
+        "GreenGoblin",
+        "Agony",
+        "Namora",
+        "Hobgoblin",
+        "MrFantastic",
+        "DoomWitch",
+        "CaptainBritain",
+        "Hulkbuster",
+        "Onslaught"
+      ],
+      "steps": [
+        "그린 고블린과 홉고블린으로 상대 구역을 방해한다.",
+        "오르카와 네이머로 두 구역을 노린다.",
+        "미스터 판타스틱과 둠 위치로 다른 구역의 파워를 지원한다.",
+        "인커전 이벤트로 구역을 바꾸는 선택지를 활용한다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/665185",
+        "title": "네이머 12공? 바로 '바다동물친구들'",
+        "author": "헌터킬러",
+        "date": "2026-12-18"
+      },
+      "basis": "원문: 바다 친구들 기본 플랜과 인커전 이벤트 활용 설명"
+    },
+    {
+      "name": "키티 쇼우 라오 턴종",
+      "cards": [
+        "AdamWarlock",
+        "Havok",
+        "InvisibleWomanFirstSteps",
+        "Isca",
+        "Jocasta",
+        "KittyPryde",
+        "Prodigy",
+        "ShouLao",
+        "SpiderManBrandNewDay",
+        "Thena",
+        "Venus",
+        "YelenaBelovaDoomsday"
+      ],
+      "steps": [
+        "키티 프라이드를 반복 사용해 두 장 플레이 조건을 맞춘다.",
+        "5턴 키티 프라이드와 이스카를 낸다.",
+        "6턴 죽지 않는 자 쇼우 라오로 이스카를 강화한다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/664929",
+        "title": "스냅 좃밥 유저의 꿀덱 4개 추천(장문)",
+        "author": "sunday",
+        "date": "2026-12-17"
+      },
+      "basis": "원문: 첫 번째 턴 종료 덱의 키티·이스카·쇼우 라오 플랜"
+    },
+    {
+      "name": "님로드 블랙팬서 갤럭투스",
+      "cards": [
+        "AdamantiumInfusion",
+        "ArnimZola",
+        "BlackPanther",
+        "Carnage",
+        "FastballSpecial",
+        "Galactus",
+        "KidOmega",
+        "Magik",
+        "Nimrod",
+        "Shuri",
+        "SymbioteSpiderMan",
+        "Venom"
+      ],
+      "steps": [
+        "키드 오메가가 잡히면 슈리와 님로드 콤보를 검토한다.",
+        "대체 플랜은 심비오트스파이더맨, 블랙팬서, 아르님졸라 순서로 노린다."
+      ],
+      "caution": "상대 스타더스트와 섀도우 킹을 의식한다.",
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/664929",
+        "title": "스냅 좃밥 유저의 꿀덱 4개 추천(장문)",
+        "author": "sunday",
+        "date": "2026-12-17"
+      },
+      "basis": "원문: 두 번째 덱의 님로드 빌드와 손패별 대체 콤보"
+    },
+    {
+      "name": "좀비 갤럭티 슈피리어 스파이더맨",
+      "cards": [
+        "AdamWarlock",
+        "DeafeningChord",
+        "Echo",
+        "Magik",
+        "MajesticWingbeat",
+        "MrFantasticFirstSteps",
+        "Shuri",
+        "SpiderManBrandNewDay",
+        "SuperiorSpiderMan",
+        "Surge",
+        "Wong",
+        "ZombieGalacti"
+      ],
+      "steps": [
+        "장엄한 날갯짓으로 비용을 낮추고 미스터 판타스틱 - 새로운 출발과 슈페리어 스파이더맨을 활용한다.",
+        "에코를 이용해 상대 코스모의 방해를 줄인다.",
+        "비용 조건이 맞으면 6턴 좀비 갤럭티를 노린다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/664929",
+        "title": "스냅 좃밥 유저의 꿀덱 4개 추천(장문)",
+        "author": "sunday",
+        "date": "2026-12-17"
+      },
+      "basis": "원문: 세 번째 덱의 비용 감소, 코스모 대응 및 6턴 플랜"
+    },
+    {
+      "name": "시니스터 쌍노스 위칸 (호아킨)",
+      "cards": [
+        "AdamantiumInfusion",
+        "FastballSpecial",
+        "GrandMaster",
+        "JoaquinTorres",
+        "KingEitri",
+        "MariaHill",
+        "MerlinOfAvalon",
+        "SinisterSix",
+        "StrangeSupreme",
+        "Thanos",
+        "ThanosFracturedFrontier",
+        "Wiccan"
+      ],
+      "steps": [
+        "가벼운 카드부터 내 위칸의 조건을 맞춘다.",
+        "시니스터 식스의 합체를 준비한다.",
+        "호아킨 토레스 팔콘 II와 그랜드 마스터로 타임 스톤 또는 위칸을 연계한다."
+      ],
+      "caution": "출현 카드로 연계할 구역을 막지 않도록 배치한다.",
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/664929",
+        "title": "스냅 좃밥 유저의 꿀덱 4개 추천(장문)",
+        "author": "sunday",
+        "date": "2026-12-17"
+      },
+      "basis": "원문: 네 번째 덱의 위칸·시니스터 식스 및 출현 반복 설명"
+    },
+    {
+      "name": "시니스터 식스 갤럭투스 (리저드)",
+      "cards": [
+        "Martyr",
+        "AdamWarlock",
+        "FastballSpecial",
+        "Lizard",
+        "LunaSnow",
+        "Crystal",
+        "Wave",
+        "AdamantiumInfusion",
+        "SinisterSix",
+        "Galactus",
+        "Wasp",
+        "Yellowjacket"
+      ],
+      "steps": [
+        "1~3턴에 두 구역의 파워를 확보한다.",
+        "4~5턴에 선공이라면 갤럭투스를 노린다.",
+        "갤럭투스가 어렵다면 마지막 턴 시니스터 식스 합체를 준비한다.",
+        "패스트볼스페셜과 아다만티움주입으로 마무리한다."
+      ],
+      "caution": "선공일 때 섀도우 킹, 후공일 때 코스모를 고려한다.",
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/664800",
+        "title": "인피달성) 시니스터갤럭",
+        "author": "익명 이용자",
+        "date": "2026-12-16"
+      },
+      "basis": "원문: 갤럭투스 플랜과 실패 시 시니스터 식스 대체 플랜"
+    },
+    {
+      "name": "에어 워커 스트라이프 도르마무",
+      "cards": [
+        "AstralProjection",
+        "Stryfe",
+        "AirWalker",
+        "ArnimZola",
+        "Quicksilver",
+        "Knull",
+        "Dormammu",
+        "FastballSpecial",
+        "Carnage",
+        "Angel",
+        "SpiderManBrandNewDay",
+        "AdamWarlock"
+      ],
+      "steps": [
+        "에어워커를 파괴해 의식 진행과 스트라이프 확보를 노린다.",
+        "스트라이프로 아르님졸라의 효과를 활용해 도르마무를 복제한다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/664710",
+        "title": "ㅋㅋㅋ에어워커 스트라이프 아르님졸라 도르마무덱",
+        "author": "전유물싫어싫어영애님",
+        "date": "2026-12-15"
+      },
+      "basis": "12/30 원문 조사 기록: 에어워커 파괴와 스트라이프·졸라 복제 설명"
+    },
+    {
+      "name": "타노스 도르마무",
+      "cards": [
+        "Thanos",
+        "Carnage",
+        "FastballSpecial",
+        "ArnimZola",
+        "AirWalker",
+        "Stryfe",
+        "Angel",
+        "Knull",
+        "Dormammu",
+        "Venom",
+        "WadeWilson",
+        "Tombstone"
+      ],
+      "steps": [
+        "타노스의 스톤으로 도르마무 의식을 진행한다.",
+        "웨이드 윌슨과 파괴 카드를 활용해 콤보 접근을 보완한다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/664710",
+        "title": "ㅋㅋㅋ에어워커 스트라이프 아르님졸라 도르마무덱",
+        "author": "전유물싫어싫어영애님",
+        "date": "2026-12-15"
+      },
+      "basis": "12/30 원문 조사 기록: 타노스 버전의 재료 활용과 콤보 접근 설명"
+    },
+    {
+      "name": "정복전 쌍노스",
+      "cards": [
+        "ThanosFracturedFrontier",
+        "Thanos",
+        "Cosmo",
+        "JaneFosterFracturedFrontier",
+        "Phastos",
+        "Stardust",
+        "StrangeSupreme",
+        "Lockheed",
+        "ScarletWitchQueenOfChaos",
+        "MerlinOfAvalon",
+        "RedGuardian",
+        "Leech"
+      ],
+      "steps": [
+        "파스토스로 스톤을 강화해 선공 확보를 돕는다.",
+        "비용이 낮아진 스톤을 록히드에 활용한다.",
+        "레드 가디언과 스타더스트로 상대를 견제한다.",
+        "스트레인지 슈프림으로 스톤이 차지한 공간을 정리한다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/664698",
+        "title": "열심히 최적화해본 정복전용 쌍타노스덱 올려봄",
+        "author": "헌터킬러",
+        "date": "2026-12-15"
+      },
+      "basis": "원문: 정복전 카드 채용 이유와 스톤 배치 설명"
+    },
+    {
+      "name": "로난 다크호크 (자부, 서지)",
+      "cards": [
+        "MasterMold",
+        "Korg",
+        "Zabu",
+        "Surge",
+        "Rockslide",
+        "IronLad",
+        "Darkhawk",
+        "GrandMaster",
+        "Ronan",
+        "DrDoomDoomsday",
+        "Stardust",
+        "Stryfe"
+      ],
+      "steps": [
+        "림보가 있는 판에서 비용이 감소한 5비용 지속 카드를 전개한다.",
+        "이후 스트라이프와 닥터 둠 둠스데이를 연계한다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/664385",
+        "title": "이번주는 스트라이프 로난호크",
+        "author": "코드입력안해도됨",
+        "date": "2026-12-11"
+      },
+      "basis": "12/30 원문 조사 기록: 림보에서의 비용 감소 및 후속 콤보 설명"
+    },
+    {
+      "name": "이스카 쇼우 라오 턴종",
+      "cards": [
+        "AgentVenom",
+        "Angela",
+        "InvisibleWomanFirstSteps",
+        "Isca",
+        "JeffTheBabyDolphin",
+        "KittyPryde",
+        "Nightcrawler",
+        "ShouLao",
+        "SpiderManBrandNewDay",
+        "Thena",
+        "Venus",
+        "YelenaBelovaDoomsday"
+      ],
+      "steps": [
+        "5턴에 이스카를 내고 파워를 준비한다.",
+        "6턴에 죽지 않는 자 쇼우 라오로 이스카를 강화한다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/664298",
+        "title": "존나 재밌는 덱 두 개 주움",
+        "author": "익명 이용자",
+        "date": "2026-12-10"
+      },
+      "basis": "원문: 두 번째 덱의 마지막 두 턴 활용 설명"
+    },
+    {
+      "name": "안티 폴라 매그니토 빅덱",
+      "cards": [
+        "AntiPolarMagneto",
+        "ArthurPendragon",
+        "Crystal",
+        "DragonLord",
+        "IronLad",
+        "Jubilee",
+        "Lancelot",
+        "MonstroOctopus",
+        "Mordred",
+        "RogueScionOfDivision",
+        "SirPercyBlackKnight",
+        "SuperSkrull"
+      ],
+      "steps": [
+        "크리스탈과 주빌리로 덱의 카드에 접근한다.",
+        "몬스트로로 남은 카드를 계산해 안티 폴라 매그니토 또는 로그 분열의 후예를 노린다.",
+        "한 구역에 파워를 집중해야 하면 드래곤 로드로 마무리한다."
+      ],
+      "caution": "안티 폴라 매그니토와 연계할 구역은 한 칸 이상 남겨 둔다.",
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/663919",
+        "title": "내 안티매그 덱 한번 공유해봄",
+        "author": "lilpan",
+        "date": "2026-12-07"
+      },
+      "basis": "원문: 드로우와 몬스트로 계산, 후반 카드 선택 설명"
+    },
+    {
+      "name": "스타로드 빅덱 (핀 팡 품)",
+      "cards": [
+        "GrandMaster",
+        "PsylockeFracturedFrontier",
+        "LunaSnow",
+        "Jubilee",
+        "AbsorbingMan",
+        "DragonLord",
+        "StarlordMasterOfTheSun",
+        "ArnimZola",
+        "Odin",
+        "FinFangFoom",
+        "SirPercyBlackKnight",
+        "BlackPanther"
+      ],
+      "steps": [
+        "상대 스타더스트가 덱 속 카드 전개를 막는 상황인지 확인한다.",
+        "태양의 주인 스타로드의 에너지 효과를 반복한다.",
+        "그랜드 마스터, 업소빙맨, 오딘으로 반복을 보조한다.",
+        "확보한 에너지로 핀 팡 품 등을 손에서 직접 낸다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/663911",
+        "author": "이한겨울",
+        "date": "2026-12-07",
+        "title": "8700점 → 9000점 데스 FF덱 + 지금 메타에 관한 고찰"
+      },
+      "basis": "원문: 스타더스트 대응용 스타로드 빅덱의 대체 승리선 설명"
+    },
+    {
+      "name": "로난 다크호크 (갬빗 & 샹치)",
+      "cards": [
+        "DrDoomDoomsday",
+        "Darkhawk",
+        "Ronan",
+        "IronLad",
+        "Rockslide",
+        "CassandraNova",
+        "GambitAndShangChi",
+        "MasterMold",
+        "Iceman",
+        "Korg",
+        "SpiderHam",
+        "Terrax"
+      ],
+      "steps": [
+        "초반 코르그와 마스터 몰드로 상대를 방해한다.",
+        "초반에 낸 카드에 따라 다크호크와 집행관 로난 중 하나를 낸다.",
+        "6턴 닥터 둠 둠스데이로 마무리한다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/663897",
+        "title": "둠스데이 언리쉬드 시즌 인피 후기",
+        "author": "rlawlsgh2",
+        "date": "2026-12-07"
+      },
+      "basis": "원문: 벽덱의 전개 순서와 선택 기준 설명"
+    },
+    {
+      "name": "닥터 둠 둠스데이 테크",
+      "cards": [
+        "CaptainBritain",
+        "Zabu",
+        "ArthurPendragon",
+        "ScarletWitch",
+        "SuperSkrull",
+        "ShangChi",
+        "DrDoomDoomsday",
+        "SirPercyBlackKnight",
+        "Klaw",
+        "Mordred",
+        "ShadowKing",
+        "NegasonicTeenageWarhead"
+      ],
+      "steps": [
+        "선후공을 조절해 샹치, 섀도우 킹, 클로를 활용한다.",
+        "후반 닥터 둠 둠스데이로 필요한 효과를 재활용한다.",
+        "림보 대응 시 스칼렛 위치 효과를 반복해 턴을 줄인다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/663872",
+        "title": "인피) 둠",
+        "author": "익명 이용자",
+        "date": "2026-12-06"
+      },
+      "basis": "원문: 테크 효과 재사용 및 림보 대응 경험 설명"
+    },
+    {
+      "name": "고블린 갤럭투스",
+      "cards": [
+        "Hobgoblin",
+        "GreenGoblin",
+        "Galactus",
+        "Wave",
+        "Knull",
+        "Electro",
+        "Destroyer",
+        "Death",
+        "Daredevil",
+        "Alioth",
+        "Selene",
+        "Martyr"
+      ],
+      "steps": [
+        "갤럭투스를 내기 전에 선공을 확보한다.",
+        "선공이 준비된 상태에서 갤럭투스를 낸다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/663767",
+        "title": "인피완. 갤럭투스.",
+        "author": "얼음눈",
+        "date": "2026-12-06"
+      },
+      "basis": "원문: 갤럭투스를 낼 때 선공을 확보한다는 운영 설명"
+    },
+    {
+      "name": "짱룡 닥터 둠 둠스데이",
+      "cards": [
+        "DevilDinosaur",
+        "DrDoomDoomsday",
+        "Snowguard",
+        "TheCollector",
+        "Agent13",
+        "MadThinker",
+        "Valentina",
+        "IronPatriot",
+        "Cosmo",
+        "KateBishop",
+        "AgentCoulson",
+        "Stardust"
+      ],
+      "steps": [
+        "생성 카드로 손패를 채우고 데빌 다이노소어를 전개한다.",
+        "닥터 둠 둠스데이로 지속·출현 효과를 복제해 두 구역을 보강한다.",
+        "스노우가드와 코스모로 상대 좀비 갤럭티에 대응한다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/663376",
+        "title": "'짱룡덱'으로 인피니티 (승률72%62판 105큐브)",
+        "author": "헌터킬러",
+        "date": "2026-12-03"
+      },
+      "basis": "12/30 원문 조사 기록: 닥터 둠의 복제 대상 및 스노우가드·코스모 대응 설명"
+    },
+    {
+      "name": "퍼시 경 4코 닥터 둠 둠스데이",
+      "cards": [
+        "SirPercyBlackKnight",
+        "ArthurPendragon",
+        "Lancelot",
+        "ShangChi",
+        "MotherAskani",
+        "MrFantasticFirstSteps",
+        "Surge",
+        "CaptainBritain",
+        "ScarletWitch",
+        "Zabu",
+        "DrDoomDoomsday",
+        "SuperSkrull"
+      ],
+      "steps": [
+        "구역 상황에 따라 스칼렛 위치를 사용한다.",
+        "상대 파워와 지속 효과에 맞춰 샹치와 슈퍼 스크럴을 활용한다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/663317",
+        "title": "인피 숙제 끝",
+        "author": "익명 이용자",
+        "date": "2026-12-03"
+      },
+      "basis": "원문: 인피 후기에서 세 테크 카드의 상황별 활용 설명"
+    },
+    {
+      "name": "닥터 둠 둠스데이 파괴",
+      "cards": [
+        "BuckyBarnes",
+        "Carnage",
+        "Wolverine",
+        "Angel",
+        "Venom",
+        "DrDoomDoomsday",
+        "Knull",
+        "Deadpool",
+        "Nova",
+        "ShangChi",
+        "Sabretooth",
+        "LunaSnow"
+      ],
+      "steps": [
+        "1~2턴에 파괴 대상 카드를 한 구역에 모은다.",
+        "3턴 루나스노우, 4턴 카니지와 베놈을 순서대로 사용한다.",
+        "5턴 널을 베놈과 다른 구역에 낸다.",
+        "6턴 닥터 둠 둠스데이로 마무리한다."
+      ],
+      "caution": "루나스노우와 핵심 복제 대상을 한 구역에 두지 않도록 한다.",
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/663074",
+        "title": "뉴 닥터둠 사용 파괴덱 (약간 부족함)",
+        "author": "Jameslee",
+        "date": "2026-12-02"
+      },
+      "basis": "원문: 파괴 덱의 이상적인 턴 순서 및 복제 대상 주의 설명"
+    },
+    {
+      "name": "메리 제인과 두 개의 방패",
+      "cards": [
+        "HydraStomper",
+        "Mystique",
+        "Batroc",
+        "SamWilson",
+        "Kraven",
+        "GrandMaster",
+        "Silk",
+        "MaryJane",
+        "Venus",
+        "SilverSurferFirstSteps",
+        "SpiderManBrandNewDay",
+        "ScarletWitchQueenOfChaos"
+      ],
+      "steps": [
+        "샘 윌슨 캡틴 아메리카를 낸 뒤 방패를 추가 생성한다.",
+        "미스틱, 실버 서퍼 - 새로운 출발, 그랜드 마스터로 방패를 늘린다.",
+        "메리 제인과 비너스로 강화한다.",
+        "마지막 턴 하이드라 스톰퍼와 미스틱을 연계한다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/664906",
+        "title": "예능)대회 픽률 워스트10 메리제인과 2개의방패",
+        "author": "헌터킬러",
+        "date": "2026-12-17"
+      },
+      "basis": "원문: 두 개의 방패를 이용한 이동 누적 및 마무리 설명"
+    },
+    {
+      "name": "빅덱",
+      "cards": [
+        "PsylockeFracturedFrontier",
+        "AbsorbingMan",
+        "StarlordMasterOfTheSun",
+        "ArnimZola",
+        "Odin",
+        "SirPercyBlackKnight",
+        "BlackPanther",
+        "LunaSnow",
+        "SymbioteSpiderMan",
+        "ManSpider",
+        "JimHammond",
+        "Alioth"
+      ],
+      "steps": [
+        "3턴 루나스노우, 4턴 심비오트스파이더맨을 낸다.",
+        "5턴 태양의 주인 스타로드로 에너지를 확보한다.",
+        "맨스파이더, 업소빙맨, 아르님졸라 콤보를 노린다.",
+        "대체 조합으로 심비오트스파이더맨, 블랙팬서, 아르님졸라를 사용한다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=664886",
+        "author": "이한겨울",
+        "date": "2026-12-16",
+        "title": "9000점 → 9300점 빅덱 / 메타에 관한 짧은 소견"
+      },
+      "basis": "원문: 빅덱 공략의 마나 확보와 두 가지 마무리 설명"
+    },
+    {
+      "name": "데스 부서진 프론티어 (미저리)",
+      "cards": [
+        "NicoMinoru",
+        "Firehair",
+        "DeathFracturedFrontier",
+        "ZombieNova",
+        "Venom",
+        "ZombieVenom",
+        "GambitAndShangChi",
+        "JaneFoster",
+        "SilverSable",
+        "RocketRaccoon",
+        "Carnage",
+        "Misery"
+      ],
+      "steps": [
+        "1~2턴에는 카드를 나눠 내 전열 자리를 확보한다.",
+        "3턴 갬빗샹치둠스데이를 낸다.",
+        "미저리 또는 파이어헤어로 효과를 반복하고 제인포스터를 활용한다.",
+        "마지막 턴 데스FF와 베놈 등으로 마무리한다."
+      ],
+      "caution": "초반 전열이 막히지 않도록 배치한다.",
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/663911",
+        "author": "이한겨울",
+        "date": "2026-12-07",
+        "title": "8700점 → 9000점 데스 FF덱 + 지금 메타에 관한 고찰"
+      },
+      "basis": "원문: 데스 FF 덱 첫 번째 변형의 전열 배치 및 반복 콤보"
+    },
+    {
+      "name": "데스 부서진 프론티어 (인챈트리스)",
+      "cards": [
+        "NicoMinoru",
+        "Firehair",
+        "DeathFracturedFrontier",
+        "ZombieNova",
+        "Venom",
+        "ZombieVenom",
+        "GambitAndShangChi",
+        "JaneFoster",
+        "SilverSable",
+        "RocketRaccoon",
+        "Carnage",
+        "Enchantress"
+      ],
+      "steps": [
+        "1~2턴은 구역을 나눠 갬빗샹치둠스데이 자리를 남긴다.",
+        "파이어헤어와 파괴 카드로 출현 효과를 반복한다.",
+        "제인포스터를 거쳐 데스FF로 마무리한다.",
+        "인챈트리스로 상대 지속 효과를 견제한다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/663911",
+        "author": "이한겨울",
+        "date": "2026-12-07",
+        "title": "8700점 → 9000점 데스 FF덱 + 지금 메타에 관한 고찰"
+      },
+      "basis": "원문: 데스 FF 덱 인챈트리스 변형의 전개와 대응 설명"
+    },
+    {
+      "name": "로난 다크호크",
+      "cards": [
+        "MasterMold",
+        "Korg",
+        "Zabu",
+        "Surge",
+        "Rockslide",
+        "IronLad",
+        "DrDoomDoomsday",
+        "Ronan",
+        "Darkhawk",
+        "Misery",
+        "Jubilee",
+        "GrandMaster"
+      ],
+      "steps": [
+        "마스터 몰드를 내고 그랜드 마스터로 효과를 반복한다.",
+        "미저리로 추가 발동을 노린다."
+      ],
+      "caution": "출현 반복이 가능한 배치를 의식한다.",
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/663651",
+        "title": "싸패용 DDD 로난호크",
+        "author": "코드입력안해도됨",
+        "date": "2026-12-05"
+      },
+      "basis": "12/30 원문 조사 기록: 몰드 반복과 배치 유의점 설명"
+    },
+    {
+      "name": "디컨 프로스트 이동",
+      "cards": [
+        "SilverSable",
+        "VampireKillmonger",
+        "RocketAndGroot",
+        "CassandraNova",
+        "VampireDeaconFrost",
+        "VampireEnchantress",
+        "AntiPolarMagneto",
+        "IronLad",
+        "SpiderManBrandNewDay",
+        "JeffTheBabyDolphin",
+        "ZombieBlade",
+        "Lancelot"
+      ],
+      "steps": [
+        "저비용 카드를 내 초반 선공을 잡는다.",
+        "마지막 턴 이동으로 두 구역의 파워를 확보한다.",
+        "지속 덱에는 뱀파이어 인챈트리스나 뱀파이어 디컨 프로스트를 활용한다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/663530",
+        "title": "디콘이동덱 인피달성",
+        "author": "시모",
+        "date": "2026-12-04"
+      },
+      "basis": "원문: 초반 우선권, 마지막 턴 이동 및 지속 대응 설명"
+    },
+    {
+      "name": "짱돌 (닥터 둠 둠스데이)",
+      "cards": [
+        "Sandstorm",
+        "Herbie",
+        "Rhino",
+        "Debrii",
+        "SeleneHorseman",
+        "Ozymandias",
+        "Patriot",
+        "BlackSwan",
+        "Iceman",
+        "ScarletWitchQueenOfChaos",
+        "DrDoomDoomsday",
+        "ZombieMisterFantastic"
+      ],
+      "steps": [
+        "데브리와 오지만디아스의 효과를 복제한다.",
+        "블랙 스완으로 돌의 비용을 낮춰 활용한다.",
+        "허비의 선택 효과와 스칼렛 위치 혼돈의 여왕의 주문을 이용한다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/663168",
+        "title": "뉴둠덱 2개 낋여옴 (안티매그 x 다크호크 x)",
+        "author": "쿠드",
+        "date": "2026-12-02"
+      },
+      "basis": "12/30 원문 조사 기록: 돌 복제 및 비용 감소와 주문 활용 설명"
+    },
+    {
+      "name": "위칸 시니스터 쌍노스",
+      "cards": [
+        "SinisterSix",
+        "Thanos",
+        "ThanosFracturedFrontier",
+        "Wiccan",
+        "Cosmo",
+        "JoaquinTorres",
+        "StrangeSupreme",
+        "AdamWarlock",
+        "KingEitri",
+        "MerlinOfAvalon",
+        "JaneFosterFracturedFrontier",
+        "SpiderManBrandNewDay"
+      ],
+      "steps": [
+        "초반 에이트리 왕과 드로우 스톤을 먼저 확보한다.",
+        "위칸 조건을 맞추고 아발론의 멀린으로 비용을 보완한다.",
+        "시니스터 식스 또는 스트레인지 슈프림으로 기물을 정리해 한 구역을 확보한다."
+      ],
+      "caution": "스톤 드로우가 잘 풀리지 않으면 성급하게 스냅하지 않는다.",
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=660724",
+        "author": "익명 이용자",
+        "date": "2026-11-14",
+        "title": "수정) 6등) 자작덱 4가지 버전 / 자세한 설명(난이도 하)"
+      },
+      "basis": "원문: 첫 번째 버전의 스톤 전개, 위칸 조건 및 구역 압축 설명"
+    },
+    {
+      "name": "위칸 시니스터 쌍노스 (코스믹 고스트 라이더, 제인 포스터)",
+      "cards": [
+        "CosmicGhostRider",
+        "Cosmo",
+        "GrandMaster",
+        "JaneFosterFracturedFrontier",
+        "JoaquinTorres",
+        "KingEitri",
+        "MerlinOfAvalon",
+        "SinisterSix",
+        "StrangeSupreme",
+        "Thanos",
+        "ThanosFracturedFrontier",
+        "Wiccan"
+      ],
+      "steps": [
+        "드로우 스톤을 확보하고 아발론의 멀린으로 비용을 보완한다.",
+        "위칸의 에너지와 타노스 부서진 프론티어의 드로우 연계를 활용한다.",
+        "시니스터 식스 또는 스트레인지 슈프림으로 구역을 압축한다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=660724",
+        "author": "익명 이용자",
+        "date": "2026-11-14",
+        "title": "수정) 6등) 자작덱 4가지 버전 / 자세한 설명(난이도 하)"
+      },
+      "basis": "원문: 코스믹 고스트 라이더·제인 포스터 버전 운영 설명"
+    },
+    {
+      "name": "위칸 시니스터 쌍노스 (레드 울프)",
+      "cards": [
+        "AdamWarlock",
+        "Cosmo",
+        "GrandMaster",
+        "JoaquinTorres",
+        "KingEitri",
+        "MerlinOfAvalon",
+        "RedWolfFracturedFrontier",
+        "SinisterSix",
+        "SpiderManBrandNewDay",
+        "StrangeSupreme",
+        "Thanos",
+        "ThanosFracturedFrontier"
+      ],
+      "steps": [
+        "초반 드로우 스톤을 먼저 확보한다.",
+        "아발론의 멀린으로 비용을 보완한다.",
+        "시니스터 식스나 스트레인지 슈프림으로 공간을 정리한다."
+      ],
+      "caution": "이 버전에는 위칸이 없으므로 발동을 전제로 하지 않는다.",
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=660724",
+        "author": "익명 이용자",
+        "date": "2026-11-14",
+        "title": "수정) 6등) 자작덱 4가지 버전 / 자세한 설명(난이도 하)"
+      },
+      "basis": "원문: 레드 울프 변형의 공통 스톤·공간 관리 설명"
+    },
+    {
+      "name": "위칸 시니스터 쌍노스 (사일록)",
+      "cards": [
+        "CosmicGhostRider",
+        "Cosmo",
+        "GrandMaster",
+        "JoaquinTorres",
+        "KingEitri",
+        "MerlinOfAvalon",
+        "PsylockeFracturedFrontier",
+        "SinisterSix",
+        "StrangeSupreme",
+        "Thanos",
+        "ThanosFracturedFrontier",
+        "Wiccan"
+      ],
+      "steps": [
+        "드로우 스톤을 우선 확보한다.",
+        "위칸 조건을 맞추고 아발론의 멀린으로 비용을 보완한다.",
+        "시니스터 식스 또는 스트레인지 슈프림으로 한 구역을 확보한다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=660724",
+        "author": "익명 이용자",
+        "date": "2026-11-14",
+        "title": "수정) 6등) 자작덱 4가지 버전 / 자세한 설명(난이도 하)"
+      },
+      "basis": "원문: 사일록 변형의 스톤, 위칸, 공간 관리 설명"
+    },
+    {
+      "name": "짱룡",
+      "cards": [
+        "Quinjet",
+        "Agent13",
+        "MariaHill",
+        "Snowguard",
+        "Cable",
+        "Mirage",
+        "TheCollector",
+        "Cosmo",
+        "MobiusMMobius",
+        "Mystique",
+        "AgentCoulson",
+        "DevilDinosaur"
+      ],
+      "steps": [
+        "생성 효과를 가진 카드로 손패를 채운다.",
+        "후반 데빌 다이노소어를 내 손패에 비례한 파워를 활용한다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644217",
+        "author": "냥꾼유저",
+        "date": "2026-06-29",
+        "title": "4, 5풀 없는 복귀/뉴비 추천 덱 - 1"
+      },
+      "basis": "원문: 첫 번째 저풀 덱의 손패 생성과 데빌 다이노소어 설명"
+    },
+    {
+      "name": "출현",
+      "cards": [
+        "RocketRaccoon",
+        "Iceman",
+        "Medusa",
+        "ScarletWitch",
+        "Ironheart",
+        "Crystal",
+        "Wong",
+        "WhiteTiger",
+        "BlackPanther",
+        "ArnimZola",
+        "DrDoom",
+        "Odin"
+      ],
+      "steps": [
+        "웡을 먼저 내 출현 콤보를 준비한다.",
+        "블랙팬서와 아르님졸라를 연계해 두 구역을 노린다.",
+        "대체 조합으로 화이트 타이거와 오딘을 활용한다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644217",
+        "author": "냥꾼유저",
+        "date": "2026-06-29",
+        "title": "4, 5풀 없는 복귀/뉴비 추천 덱 - 1"
+      },
+      "basis": "원문: 출현 덱의 두 가지 콤보 설명"
+    },
+    {
+      "name": "이동",
+      "cards": [
+        "Heimdall",
+        "MilesMorales",
+        "HumanTorch",
+        "Hercules",
+        "MultipleMan",
+        "Kraven",
+        "Cloak",
+        "DoctorStrange",
+        "GhostSpider",
+        "Vulture",
+        "IronFist",
+        "Hulkbuster"
+      ],
+      "steps": [
+        "멀티플맨 또는 휴먼 토치에 헐크버스터를 합친다.",
+        "강화된 기물을 이동시켜 파워를 늘린다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644217",
+        "author": "냥꾼유저",
+        "date": "2026-06-29",
+        "title": "4, 5풀 없는 복귀/뉴비 추천 덱 - 1"
+      },
+      "basis": "원문: 이동 덱의 헐크버스터 대상 및 이동 활용 설명"
+    },
+    {
+      "name": "버리기",
+      "cards": [
+        "Swarm",
+        "Blade",
+        "BlackCat",
+        "Morbius",
+        "ColleenWing",
+        "MoonKnight",
+        "Gambit",
+        "LadySif",
+        "Dracula",
+        "Apocalypse",
+        "Modok",
+        "Wong"
+      ],
+      "steps": [
+        "드라큘라로 파워를 확보하는 플랜을 노린다.",
+        "또는 갬빗으로 상대 카드를 파괴하는 플랜을 사용한다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644217",
+        "author": "냥꾼유저",
+        "date": "2026-06-29",
+        "title": "4, 5풀 없는 복귀/뉴비 추천 덱 - 1"
+      },
+      "basis": "원문: 버리기 덱의 두 가지 승리 수단 설명"
+    },
+    {
+      "name": "지속",
+      "cards": [
+        "Warpath",
+        "OmegaRed",
+        "Spectrum",
+        "IronMan",
+        "Klaw",
+        "Lizard",
+        "Armor",
+        "CaptainAmerica",
+        "Cosmo",
+        "AntMan",
+        "HowardTheDuck",
+        "Destroyer"
+      ],
+      "steps": [
+        "워패스를 활용하도록 한 구역을 비워 둔다.",
+        "클로를 내 인접 구역에도 파워를 보탠다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644217",
+        "author": "냥꾼유저",
+        "date": "2026-06-29",
+        "title": "4, 5풀 없는 복귀/뉴비 추천 덱 - 1"
+      },
+      "basis": "원문: 지속 덱의 빈 구역과 클로 배치 설명"
+    },
+    {
+      "name": "파괴",
+      "cards": [
+        "Death",
+        "ArnimZola",
+        "Knull",
+        "Deadpool",
+        "Nova",
+        "Wolverine",
+        "Carnage",
+        "Venom",
+        "BuckyBarnes",
+        "Deathlok",
+        "Killmonger",
+        "Hulkbuster"
+      ],
+      "steps": [
+        "데드풀에 헐크버스터를 합쳐 파워를 높인다.",
+        "강화된 데드풀을 반복 파괴한다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644217",
+        "author": "냥꾼유저",
+        "date": "2026-06-29",
+        "title": "4, 5풀 없는 복귀/뉴비 추천 덱 - 1"
+      },
+      "basis": "원문: 파괴 덱의 데드풀 강화와 파괴 성장 설명"
+    },
+    {
+      "name": "서퍼",
+      "cards": [
+        "SilverSurfer",
+        "Wolfsbane",
+        "Killmonger",
+        "Brood",
+        "Storm",
+        "Groot",
+        "Polaris",
+        "Crystal",
+        "Nova",
+        "Goose",
+        "Debrii",
+        "Sera"
+      ],
+      "steps": [
+        "초중반 3비용 카드를 전개한다.",
+        "5턴 세라로 비용을 낮춘다.",
+        "마지막 턴 3비용 카드 두 장과 실버 서퍼를 함께 낸다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644217",
+        "author": "냥꾼유저",
+        "date": "2026-06-29",
+        "title": "4, 5풀 없는 복귀/뉴비 추천 덱 - 1"
+      },
+      "basis": "원문: 서퍼 덱의 5턴 세라와 마지막 턴 전개 설명"
+    },
+    {
+      "name": "네거티브",
+      "cards": [
+        "Zabu",
+        "Psylocke",
+        "Magik",
+        "Ironheart",
+        "Mystique",
+        "MrNegative",
+        "Wong",
+        "JaneFoster",
+        "IronMan",
+        "Knull",
+        "ArnimZola",
+        "BlackPanther"
+      ],
+      "steps": [
+        "비용 감소 카드로 미스터 네거티브를 앞당겨 낸다.",
+        "제인포스터로 비용이 뒤집힌 카드를 확보한다.",
+        "미스터 네거티브가 잡히지 않으면 웡, 블랙팬서, 아르님졸라를 연계한다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644217",
+        "author": "냥꾼유저",
+        "date": "2026-06-29",
+        "title": "4, 5풀 없는 복귀/뉴비 추천 덱 - 1"
+      },
+      "basis": "원문: 네거티브 덱의 비용 감소와 대체 콤보 설명"
+    },
+    {
+      "name": "또또롱가이",
+      "cards": [
+        "Sauron",
+        "Zero",
+        "Angela",
+        "Bishop",
+        "Lizard",
+        "StrongGuy",
+        "Dracula",
+        "TyphoidMary",
+        "RedSkull",
+        "Infinaut",
+        "Blade",
+        "BlackCat"
+      ],
+      "steps": [
+        "사우론 또는 제로로 단점 있는 카드의 효과를 제거한다.",
+        "리저드, 타이포이드 메리, 레드 스컬을 활용한다.",
+        "손패를 비워 드라큘라가 인피너트를 버리게 한다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644219",
+        "author": "냥꾼유저",
+        "date": "2026-06-29",
+        "title": "4, 5풀 없는 복귀/뉴비 추천 덱 - 2"
+      },
+      "basis": "원문: 또또롱가이 덱의 효과 제거와 버리기 마무리 설명"
+    },
+    {
+      "name": "미라클",
+      "cards": [
+        "Bishop",
+        "Beast",
+        "Cable",
+        "Angela",
+        "Mirage",
+        "Falcon",
+        "Snowguard",
+        "Iceman",
+        "Hood",
+        "KittyPryde",
+        "Quinjet",
+        "TheCollector"
+      ],
+      "steps": [
+        "1비용 카드를 여러 장 전개한다.",
+        "팔콘과 비스트로 카드를 회수한다.",
+        "회수한 저비용 카드를 다시 전개한다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644219",
+        "author": "냥꾼유저",
+        "date": "2026-06-29",
+        "title": "4, 5풀 없는 복귀/뉴비 추천 덱 - 2"
+      },
+      "basis": "원문: 미라클 덱의 저비용 카드 전개·회수 설명"
+    },
+    {
+      "name": "C3 세레브로 네거티브 서퍼",
+      "cards": [
+        "IronMan",
+        "Sera",
+        "MrNegative",
+        "Cerebro",
+        "Mystique",
+        "Storm",
+        "SilverSurfer",
+        "Brood",
+        "Magik",
+        "LukeCage",
+        "Bast",
+        "MrFantastic"
+      ],
+      "steps": [
+        "바스트와 미스터 네거티브로 카드 파워를 조정한다.",
+        "실버 서퍼로 파워를 맞춘다.",
+        "세레브로로 같은 파워의 기물을 강화한다."
+      ],
+      "caution": "원문의 기준 파워와 현재 카드 수치가 달라질 수 있다.",
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644219",
+        "author": "냥꾼유저",
+        "date": "2026-06-29",
+        "title": "4, 5풀 없는 복귀/뉴비 추천 덱 - 2"
+      },
+      "basis": "원문: 세레브로 네거티브 서퍼의 파워 조정 설명"
+    },
+    {
+      "name": "슈리 님로드",
+      "cards": [
+        "Shuri",
+        "Nimrod",
+        "ArnimZola",
+        "Destroyer",
+        "Deathlok",
+        "Venom",
+        "Wolverine",
+        "Carnage",
+        "BuckyBarnes",
+        "Nova",
+        "AmericaChavez",
+        "Elektra"
+      ],
+      "steps": [
+        "슈리를 내고 다음 카드의 강화를 준비한다.",
+        "님로드에 강화를 적용해 파괴 연계를 노린다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/644250",
+        "author": "냥꾼유저",
+        "date": "2026-06-29",
+        "title": "4, 5풀 없는 복귀/뉴비 추천 덱 - 3"
+      },
+      "basis": "원문: 슈리와 님로드 연계 설명"
+    },
+    {
+      "name": "C5 세레브로",
+      "cards": [
+        "Juggernaut",
+        "Sera",
+        "DrDoom",
+        "Polaris",
+        "Mystique",
+        "Cerebro",
+        "Silk",
+        "Rhino",
+        "Mysterio",
+        "Titania",
+        "Martyr",
+        "RocketRaccoon"
+      ],
+      "steps": [
+        "로켓라쿤의 출현 조건을 맞춘다.",
+        "기준 파워를 맞춘 카드에 세레브로의 효과를 적용한다."
+      ],
+      "caution": "현재 카드 파워가 원문 기준과 같은지 확인한다.",
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/644250",
+        "author": "냥꾼유저",
+        "date": "2026-06-29",
+        "title": "4, 5풀 없는 복귀/뉴비 추천 덱 - 3"
+      },
+      "basis": "원문: 5파워 세레브로에서 로켓라쿤의 출현 조건 설명"
+    },
+    {
+      "name": "팬토멕스",
+      "cards": [
+        "Hood",
+        "Blade",
+        "WildChild",
+        "BuckyBarnes",
+        "Carnage",
+        "Marrow",
+        "MobiusMMobius",
+        "Gambit",
+        "Killmonger",
+        "ShadowKing",
+        "ZombieCaptainMarvel",
+        "Fantomex"
+      ],
+      "steps": [
+        "킬몽거로 구역 공간을 확보한다.",
+        "좀비 캡틴 마블로 한 구역을 압박한다.",
+        "마지막 턴 갬빗과 다른 3비용 카드를 연계한다."
+      ],
+      "caution": "상대 고파워 덱을 이길 타이밍이 없으면 탈출을 고려한다.",
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=643467",
+        "author": "익명 이용자",
+        "date": "2026-06-19",
+        "title": "판토맥스덱 2개 해봄"
+      },
+      "basis": "원문: 별도 디시 글에서 동일 12장 덱의 킬몽거·마지막 턴 운영 설명"
+    },
+    {
+      "name": "조카스타 팬토멕스",
+      "cards": [
+        "Fantomex",
+        "KarimaShapandar",
+        "AirWalker",
+        "Gambit",
+        "Jocasta",
+        "Prodigy",
+        "ShadowKing",
+        "FastballSpecial",
+        "KidOmega",
+        "Marrow",
+        "WildChild",
+        "Blade"
+      ],
+      "steps": [
+        "키드 오메가로 에어워커를 파괴해 필요한 4비용 카드를 찾는다.",
+        "패스트볼스페셜로 상대 파워를 줄인다.",
+        "팬토멕스 콤보로 마무리를 노린다."
+      ],
+      "caution": "손패가 꼬이면 무리하게 스냅하지 않는다.",
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=643467",
+        "author": "익명 이용자",
+        "date": "2026-06-19",
+        "title": "판토맥스덱 2개 해봄"
+      },
+      "basis": "원문: 두 번째 팬토멕스 덱의 접근·파워 감소 설명"
+    },
+    {
+      "name": "슈자 버리기",
+      "cards": [
+        "MoonGirl",
+        "Supergiant",
+        "Modok",
+        "Morbius",
+        "Marrow",
+        "Wolverine",
+        "Miek",
+        "ProximaMidnight",
+        "TheCollector",
+        "Daken",
+        "Scorn",
+        "Blink"
+      ],
+      "steps": [
+        "슈퍼자이언트로 5턴 모독을 숨겨 종료 시 발동시킨다.",
+        "대체 플랜은 블링크를 숨겨 마지막 턴 문 걸을 모독으로 교체한다."
+      ],
+      "caution": "상대 스타더스트의 견제를 의식한다.",
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644190",
+        "author": "섬넷",
+        "date": "2026-06-29",
+        "title": "버리기 아키타입 정리"
+      },
+      "basis": "원문: 버리기 아키타입의 슈퍼자이언트 콤보 설명"
+    },
+    {
+      "name": "좀비 버리기",
+      "cards": [
+        "ZombiePowerMan",
+        "ColonelAmerica",
+        "Scorn",
+        "Morbius",
+        "Khonshu",
+        "Apocalypse",
+        "ProximaMidnight",
+        "Blade",
+        "Modok",
+        "CorvusGlaive",
+        "Swarm",
+        "WeaponH"
+      ],
+      "steps": [
+        "좀비 파워맨과 대령 아메리카 연계를 준비한다.",
+        "손패 왼쪽 카드의 순서를 고려해 버리기를 진행한다."
+      ],
+      "caution": "왼쪽 카드를 버리는 순서가 꼬일 수 있다.",
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644190",
+        "author": "섬넷",
+        "date": "2026-06-29",
+        "title": "버리기 아키타입 정리"
+      },
+      "basis": "원문: 좀비 버리기 조합과 손패 순서 제약 설명"
+    },
+    {
+      "name": "문걸 모독",
+      "cards": [
+        "Miek",
+        "SpiderHam",
+        "Morbius",
+        "Marrow",
+        "Wolverine",
+        "InvisibleWoman",
+        "Daken",
+        "MoonGirl",
+        "ProximaMidnight",
+        "Supergiant",
+        "Modok",
+        "Blink"
+      ],
+      "steps": [
+        "4턴까지 인비저블 우먼 또는 슈퍼자이언트를 준비한다.",
+        "5턴 모독을 숨겨 둔다.",
+        "마지막 턴 문 걸로 매로우와 울버린을 복제한다.",
+        "5턴 블링크를 활용하는 대체 플랜도 고려한다."
+      ],
+      "caution": "콤보 카드가 준비되지 않으면 탈출을 고려한다.",
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=644912",
+        "author": "평범한닉네임",
+        "date": "2026-07-07",
+        "title": "인피달성(문걸모독)"
+      },
+      "basis": "원문: 문걸 모독의 턴별 은닉·복제 및 대체 플랜 설명"
+    },
+    {
+      "name": "카멜레온 서퍼",
+      "cards": [
+        "SebastianShaw",
+        "Brood",
+        "SilverSurfer",
+        "Forge",
+        "RedGuardian",
+        "Venus",
+        "Sera",
+        "Nova",
+        "Makkari",
+        "Killmonger",
+        "Chameleon",
+        "Gambit"
+      ],
+      "steps": [
+        "2턴 포지로 브루드 또는 세바스찬 쇼를 강화한다.",
+        "5턴 세라로 비용을 낮춘다.",
+        "마지막 턴 실버 서퍼와 카멜레온을 한 구역에 낸다."
+      ],
+      "caution": "노바와 킬몽거를 함께 쓸 때는 노바를 먼저 낸다.",
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=649662",
+        "author": "법플",
+        "date": "2026-08-22",
+        "title": "요즘 내가 자주쓰는 서퍼덱"
+      },
+      "basis": "원문: 서퍼 덱의 2·5·마지막 턴 플랜과 노바 순서 설명"
+    },
+    {
+      "name": "위칸 쌍노스 오로라",
+      "cards": [
+        "Venus",
+        "MarvelBoy",
+        "Thanos",
+        "Wiccan",
+        "JaneFosterFracturedFrontier",
+        "JubileeSilverSurfer",
+        "Aurora",
+        "KingEitri",
+        "SpiderManBrandNewDay",
+        "StrangeSupreme",
+        "ThanosFracturedFrontier",
+        "ShangChiMasterOfTheRings"
+      ],
+      "steps": [
+        "초반 비용 곡선을 맞춰 위칸을 발동시킨다.",
+        "비너스 등 강화 카드와 실버서퍼 주빌리로 파워를 보충한다.",
+        "6턴 오로라 또는 타노스로 마무리한다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=649683",
+        "author": "엘빈이당",
+        "date": "2026-08-22",
+        "title": "요즘 재밌게 굴리는 위칸 탕노스덱"
+      },
+      "basis": "원문: 위칸 조건과 탕노스 불발 시 전개·마무리 설명"
+    },
+    {
+      "name": "웡 네거티브",
+      "cards": [
+        "JaneFoster",
+        "MrNegative",
+        "IronMan",
+        "Wong",
+        "Psylocke",
+        "RavonnaRenslayer",
+        "ShadowKing",
+        "Mystique",
+        "Taskmaster",
+        "Sage",
+        "Gorr",
+        "Magik"
+      ],
+      "steps": [
+        "2턴 사일록 또는 라보나 렌슬레이어를 낸다.",
+        "3턴 미스터 네거티브를 노리고 제인포스터로 저비용 카드를 확보한다.",
+        "림보가 안전하면 7턴, 지워질 위험이 있으면 6턴에 전개한다."
+      ],
+      "caution": "미스터 네거티브가 너무 늦게 나온다면 탈출을 고려한다.",
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=651265",
+        "author": "누누구구",
+        "date": "2026-08-30",
+        "title": "걍 네거티브"
+      },
+      "basis": "원문: 네거티브 덱의 초반 조건과 림보 상황별 전개 설명"
+    },
+    {
+      "name": "마더 아스카니 좀비",
+      "cards": [
+        "AbsorbingMan",
+        "JeffTheBabyDolphin",
+        "KittyPryde",
+        "MajesticWingbeat",
+        "MotherAskani",
+        "SpiderManBrandNewDay",
+        "TheHunger",
+        "Venus",
+        "ZombieGiantMan",
+        "ZombieMisterFantastic",
+        "ZombieScarletWitch",
+        "ZombieSentry"
+      ],
+      "steps": [
+        "좀비 스칼렛 위치와 비너스로 좀비 토큰을 강화한다.",
+        "5턴 좀비 자이언트맨, 6턴 업소빙맨으로 이어간다.",
+        "마더 아스카니와 장엄한 날갯짓으로 복제·비용 감소를 보완한다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=651460",
+        "author": "익명 이용자",
+        "date": "2026-08-31",
+        "title": "좀비덱 구성하기 + 공략"
+      },
+      "basis": "원문: 마더 아스카니 좀비의 토큰 강화와 후반 콤보 설명"
+    },
+    {
+      "name": "탕노스 좀비",
+      "cards": [
+        "AbsorbingMan",
+        "Crystal",
+        "JaneFosterFracturedFrontier",
+        "KittyPryde",
+        "Surge",
+        "ThanosFracturedFrontier",
+        "TheHunger",
+        "Venus",
+        "ZombieGiantMan",
+        "ZombieMisterFantastic",
+        "ZombieScarletWitch",
+        "ZombieSentry"
+      ],
+      "steps": [
+        "좀비 스칼렛 위치와 비너스로 좀비 토큰을 강화한다.",
+        "5턴 좀비 자이언트맨, 6턴 업소빙맨을 기본으로 노린다.",
+        "조건이 맞으면 5턴 타노스 부서진 프론티어, 6턴 좀비 자이언트맨을 낸다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=651460",
+        "author": "익명 이용자",
+        "date": "2026-08-31",
+        "title": "좀비덱 구성하기 + 공략"
+      },
+      "basis": "원문: 탕노스 버전의 기본 및 대체 5~6턴 구성 설명"
+    },
+    {
+      "name": "유기농 탕노스",
+      "cards": [
+        "AdamWarlock",
+        "HydraBob",
+        "Juggernaut",
+        "KingEitri",
+        "Martyr",
+        "RedHulkFracturedFrontier",
+        "ShadowlandsDaredevil",
+        "Skaar",
+        "Starbrand",
+        "Tarantula",
+        "TechnoOrganicVirus",
+        "ThanosFracturedFrontier"
+      ],
+      "steps": [
+        "초반 에이트리 왕, 하이드라 밥, 마터를 전개한다.",
+        "테크노 오가닉 바이러스가 있으면 마터 또는 스타브랜드를 활용한다.",
+        "4턴까지 저비용 카드를 정리한다.",
+        "5턴 타노스 부서진 프론티어 또는 테크노 오가닉 바이러스를 활용한다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=651481",
+        "author": "익명 이용자",
+        "date": "2026-08-31",
+        "title": "드디어 8000점 찍었다....... (덱 여러개 첨부)"
+      },
+      "basis": "원문: 유기농 탕노스 덱의 초반 전개·바이러스 사용 설명"
+    },
+    {
+      "name": "아이언 패트리어트 탕노스",
+      "cards": [
+        "AmericaChavez",
+        "BlackCat",
+        "HydraBob",
+        "IronPatriot",
+        "JaneFosterFracturedFrontier",
+        "JeffTheBabyDolphin",
+        "MarvelBoy",
+        "NicoMinoru",
+        "SpiderManBrandNewDay",
+        "Surge",
+        "ThanosFracturedFrontier",
+        "Venus"
+      ],
+      "steps": [
+        "1턴에는 오른쪽 구역에 카드를 내 아이언 패트리어트를 준비한다.",
+        "3턴에는 타노스 부서진 프론티어와 연계할 카드나 생성 고비용 카드를 빈 구역에 낸다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=651481",
+        "author": "익명 이용자",
+        "date": "2026-08-31",
+        "title": "드디어 8000점 찍었다....... (덱 여러개 첨부)"
+      },
+      "basis": "원문: 아이언 패트리어트 탕노스의 초반 구역 배치 설명"
+    },
+    {
+      "name": "시니스터 좀비 졸라",
+      "cards": [
+        "ArnimZola",
+        "JeffTheBabyDolphin",
+        "KittyPryde",
+        "SinisterSix",
+        "SpiderManBrandNewDay",
+        "Surge",
+        "TheHunger",
+        "Venus",
+        "ZombieGiantMan",
+        "ZombieMisterFantastic",
+        "ZombieScarletWitch",
+        "ZombieSentry"
+      ],
+      "steps": [
+        "초반 카드를 오른쪽 구역에 집중해 공간을 남긴다.",
+        "5턴 좀비 무리가 없는 빈 구역에 좀비 자이언트맨을 낸다.",
+        "6턴 아르님졸라로 복제한다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=651481",
+        "author": "익명 이용자",
+        "date": "2026-08-31",
+        "title": "드디어 8000점 찍었다....... (덱 여러개 첨부)"
+      },
+      "basis": "원문: 시니스터 좀비 졸라의 초기 배치와 5~6턴 콤보 설명"
+    },
+    {
+      "name": "헬카우 오로라 탕노스",
+      "cards": [
+        "Aurora",
+        "AwesomeAndy",
+        "HellcowFracturedFrontier",
+        "HydraBob",
+        "Iceman",
+        "Isca",
+        "LukeCage",
+        "RedHulkFracturedFrontier",
+        "SamWilson",
+        "SpiderHam",
+        "ThanosFracturedFrontier",
+        "Venus"
+      ],
+      "steps": [
+        "상대 구역 상태를 보고 헬카우 부서진 프론티어를 사용한다.",
+        "그 이후 루크 케이지를 내는 순서를 고려한다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=651481",
+        "author": "익명 이용자",
+        "date": "2026-08-31",
+        "title": "드디어 8000점 찍었다....... (덱 여러개 첨부)"
+      },
+      "basis": "원문: 헬카우와 루크 케이지 사용 순서 설명"
+    },
+    {
+      "name": "시니스터 쌍노스",
+      "cards": [
+        "Cosmo",
+        "GambitHorseman",
+        "IronPatriot",
+        "KingEitri",
+        "MariaHill",
+        "Mockingbird",
+        "PsylockeFracturedFrontier",
+        "Sasquatch",
+        "SinisterSix",
+        "Thanos",
+        "ThanosFracturedFrontier",
+        "Valentina"
+      ],
+      "steps": [
+        "합체 대상으로 지정된 저비용 카드는 왼쪽·중앙에 배치한다.",
+        "지정된 고비용 카드가 있으면 오른쪽에 배치한다.",
+        "타노스 부서진 프론티어를 이어서 활용한다."
+      ],
+      "caution": "합체 시 사라지면 손해인 효과는 먼저 발동시킨다.",
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=651481",
+        "author": "익명 이용자",
+        "date": "2026-08-31",
+        "title": "드디어 8000점 찍었다....... (덱 여러개 첨부)"
+      },
+      "basis": "원문: 시니스터 식스 지정 카드 배치와 순서 설명"
+    },
+    {
+      "name": "좀비 모건 피닉스",
+      "cards": [
+        "TheHunger",
+        "NicoMinoru",
+        "ZombieNova",
+        "Carnage",
+        "Angel",
+        "Venom",
+        "ZombieVenom",
+        "MorganLeFay",
+        "Tombstone",
+        "ZombieMisterFantastic",
+        "ThePhoenixForce",
+        "Iceman"
+      ],
+      "steps": [
+        "좀비 토큰을 만들어 좀비베놈으로 파괴한다.",
+        "5턴 모건 르 페이로 파괴된 카드를 손에 돌려받는다.",
+        "마지막 턴 토큰을 전개해 파괴 효과로 강화한다.",
+        "모건 르 페이가 없으면 피닉스 포스로 토큰을 되살린다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/658721",
+        "author": "이한겨울",
+        "date": "2026-10-27",
+        "title": "9200점 좀비 모건 피닉스 덱 (수정함)"
+      },
+      "basis": "원문: 좀비 모건 피닉스의 토큰 증식 및 대체 부활 설명"
+    },
+    {
+      "name": "인비저블 우먼 테크",
+      "cards": [
+        "GrandMaster",
+        "WildChild",
+        "InvisibleWoman",
+        "Killmonger",
+        "ShadowKing",
+        "MobiusMMobius",
+        "Stardust",
+        "Malekith",
+        "Gambit",
+        "LunaSnow",
+        "Rhino",
+        "Maximus"
+      ],
+      "steps": [
+        "라이노와 루나스노우를 중앙에 놓고 좌우를 남긴다.",
+        "인비저블 우먼을 한쪽에 놓고 섀도우 킹 또는 갬빗을 숨긴다.",
+        "그랜드 마스터와 연계하고 상대에 맞춰 킬몽거 또는 스타더스트를 활용한다."
+      ],
+      "source": {
+        "url": "https://m.dcinside.com/board/marvelsnap/657797",
+        "author": "이한겨울",
+        "date": "2026-10-18",
+        "title": "9000점 인비저블 우먼 테크 덱"
+      },
+      "basis": "원문: 인비저블 우먼 테크의 좌우 배치와 숨긴 출현 효과 설명"
+    },
+    {
+      "name": "아서 펜드래곤 미드레인지",
+      "cards": [
+        "Zabu",
+        "Surge",
+        "MrFantasticFirstSteps",
+        "WolverineHorseman",
+        "JubileeSilverSurfer",
+        "ArthurPendragon",
+        "Lancelot",
+        "CaptainBritain",
+        "ScarletWitch",
+        "JeffTheBabyDolphin",
+        "ShangChi",
+        "IronLad"
+      ],
+      "steps": [
+        "상대가 매직으로 림보를 만들어 7턴을 준비하는지 본다.",
+        "스칼렛 위치로 림보를 제거해 6턴에 끝나는 승부를 노린다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=661956",
+        "author": "이한겨울",
+        "date": "2026-11-25",
+        "title": "9300점 강화된 아서 펜드래건 덱"
+      },
+      "basis": "원문: 아이언 래드 포함 버전에서 확인한 림보 대응 설명"
+    },
+    {
+      "name": "인피니티 울트론 아가모토",
+      "cards": [
+        "Agamotto",
+        "KingEitri",
+        "Quinjet",
+        "Namorita",
+        "AdamWarlock",
+        "InfinityUltron",
+        "Wong",
+        "SpiderManBrandNewDay",
+        "ThanosFracturedFrontier",
+        "ScarletWitchQueenOfChaos",
+        "PsylockeFracturedFrontier",
+        "MerlinOfAvalon"
+      ],
+      "steps": [
+        "나모리타를 배치하고 에이트리 왕과 아담워록으로 드로우한다.",
+        "비용이 낮아진 인피니티 울트론을 일찍 낸다.",
+        "아가모토의 환영으로 복제하고 스톤을 활용한다."
+      ],
+      "caution": "인피니티 울트론을 제때 뽑지 못하면 콤보가 어렵다.",
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=664880",
+        "title": "예능)인피니티 울트론과 아가모토를 같이쓰는로망덱",
+        "author": "헌터킬러",
+        "date": "2026-12-16"
+      },
+      "basis": "원문: 울트론 비용 감소와 환영 복제 목표 설명"
+    },
+    {
+      "name": "문스톤 닥터 둠 지속",
+      "cards": [
+        "Zabu",
+        "Surge",
+        "Jubilee",
+        "ArthurPendragon",
+        "IronLad",
+        "Moonstone",
+        "IronMan",
+        "RavonnaRenslayer",
+        "Gorr",
+        "Sage",
+        "Mystique",
+        "DrDoomDoomsday"
+      ],
+      "steps": [
+        "1턴 자부, 2턴 라보나 렌슬레이어로 비용을 낮춘다.",
+        "3턴 문스톤, 4턴 아서 펜드래곤으로 전개한다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=663961",
+        "title": "문스톤을 이용한 닥둠지속덱",
+        "author": "익명 이용자",
+        "date": "2026-12-07"
+      },
+      "basis": "원문: 작성자가 제시한 이상적인 턴 순서 설명"
+    },
+    {
+      "name": "하스스톤 아리솀",
+      "cards": [
+        "Arishem",
+        "Legion",
+        "Valentina",
+        "Blob",
+        "Mockingbird",
+        "Cable",
+        "Galactus",
+        "Thanos",
+        "Agamotto",
+        "CosmicGhostRider",
+        "ArnimZola",
+        "Kang"
+      ],
+      "steps": [
+        "두 구역에만 기물을 내고 한 구역을 비워 둔다.",
+        "아가모토의 주문을 활용해 갤럭투스를 노린다.",
+        "또는 5턴 블롭, 6턴 아르님졸라로 마무리한다.",
+        "상황에 따라 리전·환영을 대체 플랜으로 고려한다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=661125",
+        "title": "30장 넘는 하스스톤 아리솀 (인피 1천등대 라이트유저)",
+        "author": "익명 이용자",
+        "date": "2026-11-19"
+      },
+      "basis": "원문: 빈 구역을 이용한 갤럭투스 및 블롭 졸라 운영 설명"
+    },
+    {
+      "name": "디컨 안티 폴라 매그니토",
+      "cards": [
+        "SilverSable",
+        "VampireEnchantress",
+        "VampireDeaconFrost",
+        "Laufey",
+        "VampireAmericaChavez",
+        "CassandraNova",
+        "AntiPolarMagneto",
+        "DragonLord",
+        "ZombieBlade",
+        "IronLad",
+        "Jubilee",
+        "EnSabahNur"
+      ],
+      "steps": [
+        "코스트에 맞춰 기물을 전개하면서 뱀파이어 디컨 프로스트 확보를 우선한다.",
+        "주빌리와 아이언 래드로 뱀파이어 디컨 프로스트 접근을 보완한다.",
+        "주빌리나 드래곤 로드를 상대 기물이 있는 구역에 배치한다."
+      ],
+      "caution": "빈 상대 구역에 소환하면 흡혈 효과가 손해를 볼 수 있다.",
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=660126",
+        "title": "인피완) 디콘 안티매그에 주빌리 드래곤로드 넣은 덱",
+        "author": "익명 이용자",
+        "date": "2026-11-10"
+      },
+      "basis": "원문: 디컨의 중요성과 주빌리·드래곤 로드 배치 주의 설명"
+    },
+    {
+      "name": "기근 셀레네 컨트롤",
+      "cards": [
+        "Juggernaut",
+        "Cosmo",
+        "Debrii",
+        "Patriot",
+        "Armor",
+        "Rhino",
+        "Sandstorm",
+        "Nightcrawler",
+        "SquirrelGirl",
+        "Ozymandias",
+        "SeleneHorseman",
+        "Legion"
+      ],
+      "steps": [
+        "테크 카드로 상대 플랜을 막는다.",
+        "여러 구역의 파워가 필요하면 오지만디아스를 활용한다.",
+        "한 구역에 집중할 때는 기근의 기사 셀레네를 활용한다."
+      ],
+      "caution": "스쿼럴걸 전개가 없다면 샌드스톰을 서둘러 내지 않는다.",
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=640908",
+        "title": "뉴셀레네 덱 2종",
+        "author": "lilpan",
+        "date": "2026-05-27"
+      },
+      "basis": "원문: 첫 번째 셀레네 덱의 구역별 마무리와 샌드스톰 타이밍 설명"
+    },
+    {
+      "name": "기근 셀레네 패트리어트",
+      "cards": [
+        "Ultron",
+        "BlueMarvel",
+        "Valkyrie",
+        "EnSabahNur",
+        "SeleneHorseman",
+        "MobiusMMobius",
+        "Patriot",
+        "Pixie",
+        "AntMan",
+        "Hood",
+        "SquirrelGirl",
+        "Wasp"
+      ],
+      "steps": [
+        "발키리로 파워를 조정한 뒤 기근의 기사 셀레네로 이득을 노린다.",
+        "패트리어트, 블루 마블, 울트론을 한 구역에 모은다.",
+        "기근의 기사 셀레네는 드론이 생성될 구역에 둔다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=640908",
+        "title": "뉴셀레네 덱 2종",
+        "author": "lilpan",
+        "date": "2026-05-27"
+      },
+      "basis": "원문: 두 번째 셀레네 덱의 발키리 연계와 울트론 배치 설명"
+    },
+    {
+      "name": "웡 갬빗",
+      "cards": [
+        "Gambit",
+        "Magik",
+        "Scorn",
+        "Wong",
+        "AdamWarlock",
+        "Sera",
+        "Onslaught",
+        "Crystal",
+        "Odin",
+        "Mystique",
+        "Psylocke",
+        "Chameleon"
+      ],
+      "steps": [
+        "매직과 드로우 카드로 7턴과 콤보 카드를 확보한다.",
+        "5턴 세라, 6턴 같은 구역에 온슬로트를 내고 사일록도 낸다.",
+        "7턴 빈 구역에 웡, 이어서 미스틱 또는 카멜레온을 낸다.",
+        "이어서 갬빗, 오딘을 순서대로 낸다."
+      ],
+      "caution": "콤보 구역과 핵심 카드가 확보되지 않으면 탈출을 고려한다.",
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=645210",
+        "title": "인피달성) 웡을 7턴에 내도 12발을 쏠 수 있다? (웡갬빗) ※장문주의",
+        "author": "AcePhers",
+        "date": "2026-07-11"
+      },
+      "basis": "원문: 웡을 마지막 턴까지 숨기는 운영과 콤보 순서 설명"
+    },
+    {
+      "name": "둠 위치 지속",
+      "cards": [
+        "AntMan",
+        "JJonahJameson",
+        "RavonnaRenslayer",
+        "SamWilson",
+        "MrFantastic",
+        "Mystique",
+        "Wave",
+        "DoomWitch",
+        "Moonstone",
+        "MsMarvel",
+        "Sera",
+        "Onslaught"
+      ],
+      "steps": [
+        "중앙뿐 아니라 좌우 구역 중에서도 콤보 구역을 선택한다.",
+        "그곳에 온슬로트, 둠 위치, 미스틱, 문스톤을 집중한다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=663751",
+        "title": "둠 위치 지속덱",
+        "author": "익명 이용자",
+        "date": "2026-12-05"
+      },
+      "basis": "원문: 둠 위치 지속 콤보를 배치할 구역 설명"
+    },
+    {
+      "name": "패스트볼 시니스터",
+      "cards": [
+        "AdamWarlock",
+        "AdamantiumInfusion",
+        "Crystal",
+        "FastballSpecial",
+        "Lizard",
+        "Martyr",
+        "Shanna",
+        "SinisterSix",
+        "Titania",
+        "Venom",
+        "Wasp",
+        "Yellowjacket"
+      ],
+      "steps": [
+        "마터나 리저드로 유리한 구역을 만들고 아담워록을 낸다.",
+        "타이타니아를 이용해 드로우 조건을 보조하고 크리스탈로 카드에 접근한다.",
+        "시니스터 식스, 패스트볼스페셜, 아다만티움주입 조합으로 마무리한다."
+      ],
+      "caution": "상대 루크 케이지 유무를 의식한다.",
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=647825",
+        "title": "시니스터로 인피달성",
+        "author": "익명 이용자",
+        "date": "2026-08-06"
+      },
+      "basis": "원문: 아담워록 배치와 드로우 및 시니스터 콤보 설명"
+    }
+  ]
+}
