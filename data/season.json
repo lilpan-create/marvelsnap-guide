@@ -429,5 +429,202 @@
     "draft",
     "winterverse",
     "twitch"
-  ]
+  ],
+  "next": {
+    "title": "2027년 1월 · Doomsday: Reckoning",
+    "startsAt": "2027-01-06T04:00:00+09:00",
+    "verifiedAt": "2026-12-30",
+    "links": [
+      {
+        "title": "언탭 1월 시즌 일정 (공식 발표 전)",
+        "url": "https://snap.untapped.gg/en/schedule/seasons/2027-01"
+      },
+      {
+        "title": "SnapComplete 1월 시즌 일정 (공식 발표 전)",
+        "url": "https://snapcomplete.com/schedule/seasons/2027-01"
+      }
+    ],
+    "passCards": [
+      {
+        "title": "Thor Doomsday",
+        "kind": "프리미엄 패스 (예상)"
+      },
+      {
+        "title": "Steve Rogers Doomsday",
+        "kind": "슈퍼 프리미엄 패스 (예상)"
+      }
+    ],
+    "mainEventIds": [
+      "overdrive",
+      "sanctum",
+      "draft-0118"
+    ],
+    "events": [
+      {
+        "id": "release-antman",
+        "kind": "신규 카드",
+        "title": "Ant Man Doomsday",
+        "startDate": "2027-01-05",
+        "note": "이벤트 패스 · 공식 발표 전 예상",
+        "url": "https://snap.untapped.gg/en/schedule/seasons/2027-01",
+        "startsAt": "2027-01-06T04:00:00+09:00",
+        "timeBasis": "weekly-reset",
+        "timeSource": "https://snap.untapped.gg/en/schedule",
+        "forecast": true
+      },
+      {
+        "id": "release-samwilson",
+        "kind": "신규 카드",
+        "title": "Sam Wilson & Nightcrawler Doomsday",
+        "startDate": "2027-01-05",
+        "note": "5풀 · 공식 발표 전 예상",
+        "url": "https://snap.untapped.gg/en/schedule/seasons/2027-01",
+        "startsAt": "2027-01-06T04:00:00+09:00",
+        "timeBasis": "weekly-reset",
+        "timeSource": "https://snap.untapped.gg/en/schedule",
+        "forecast": true
+      },
+      {
+        "id": "overdrive",
+        "kind": "게임 모드",
+        "title": "폭주 오버드라이브",
+        "startDate": "2027-01-05",
+        "note": "공식 발표 전 예상",
+        "url": "https://snapcomplete.com/schedule/seasons/2027-01",
+        "startsAt": "2027-01-06T04:00:00+09:00",
+        "timeBasis": "server-reset",
+        "timeSource": "https://snap.untapped.gg/en/schedule",
+        "timeNote": "공식 발표 전 자료입니다. 날짜와 내용이 바뀔 수 있습니다. 종료일은 자료마다 달라 넣지 않았습니다.",
+        "mode": "overdrive",
+        "forecast": true
+      },
+      {
+        "id": "release-mbaku",
+        "kind": "신규 카드",
+        "title": "M'Baku & The Thing Doomsday",
+        "startDate": "2027-01-12",
+        "note": "5풀 · 공식 발표 전 예상",
+        "url": "https://snap.untapped.gg/en/schedule/seasons/2027-01",
+        "startsAt": "2027-01-13T04:00:00+09:00",
+        "timeBasis": "weekly-reset",
+        "timeSource": "https://snap.untapped.gg/en/schedule",
+        "forecast": true
+      },
+      {
+        "id": "sanctum",
+        "kind": "게임 모드",
+        "title": "생텀 결전",
+        "startDate": "2027-01-14",
+        "endDate": "2027-01-18",
+        "note": "공식 발표 전 예상",
+        "url": "https://snapcomplete.com/schedule/seasons/2027-01",
+        "startsAt": "2027-01-15T04:00:00+09:00",
+        "endsAt": "2027-01-19T04:00:00+09:00",
+        "timeBasis": "server-reset",
+        "timeSource": "https://snap.untapped.gg/en/schedule",
+        "timeNote": "공식 발표 전 자료입니다. 날짜와 내용이 바뀔 수 있습니다. 시작일을 1월 13일로 적은 자료도 있습니다.",
+        "mode": "sanctum",
+        "forecast": true
+      },
+      {
+        "id": "ota-2027-01-14",
+        "kind": "밸런스 조정 (OTA)",
+        "title": "OTA 밸런스 조정",
+        "startDate": "2027-01-14",
+        "note": "공식 발표 전 예상",
+        "url": "https://snapcomplete.com/schedule/seasons/2027-01",
+        "startsAt": "2027-01-15T07:00:00+09:00",
+        "timeBasis": "ota-schedule",
+        "timeSource": "https://marvelsnapzone.com/update-schedule/",
+        "timeNote": "공식 발표 전 자료입니다. 날짜와 내용이 바뀔 수 있습니다.",
+        "forecast": true
+      },
+      {
+        "id": "release-ghost",
+        "kind": "신규 카드",
+        "title": "Ghost Doomsday",
+        "startDate": "2027-01-18",
+        "note": "이벤트 패스 · 공식 발표 전 예상",
+        "url": "https://snap.untapped.gg/en/schedule/seasons/2027-01",
+        "startsAt": "2027-01-19T04:00:00+09:00",
+        "timeBasis": "weekly-reset",
+        "timeSource": "https://snap.untapped.gg/en/schedule",
+        "forecast": true
+      },
+      {
+        "id": "draft-0118",
+        "kind": "게임 모드",
+        "title": "드래프트",
+        "startDate": "2027-01-18",
+        "note": "공식 발표 전 예상",
+        "url": "https://snapcomplete.com/schedule/seasons/2027-01",
+        "startsAt": "2027-01-19T04:00:00+09:00",
+        "timeBasis": "server-reset",
+        "timeSource": "https://snap.untapped.gg/en/schedule",
+        "timeNote": "공식 발표 전 자료입니다. 날짜와 내용이 바뀔 수 있습니다. 종료일은 자료마다 달라 넣지 않았습니다.",
+        "mode": "draft",
+        "forecast": true
+      },
+      {
+        "id": "release-bucky",
+        "kind": "신규 카드",
+        "title": "Bucky Barnes Doomsday",
+        "startDate": "2027-01-19",
+        "note": "5풀 · 공식 발표 전 예상",
+        "url": "https://snap.untapped.gg/en/schedule/seasons/2027-01",
+        "startsAt": "2027-01-20T04:00:00+09:00",
+        "timeBasis": "weekly-reset",
+        "timeSource": "https://snap.untapped.gg/en/schedule",
+        "forecast": true
+      },
+      {
+        "id": "release-walker",
+        "kind": "신규 카드",
+        "title": "John Walker Doomsday",
+        "startDate": "2027-01-19",
+        "note": "5풀 · 공식 발표 전 예상",
+        "url": "https://snap.untapped.gg/en/schedule/seasons/2027-01",
+        "startsAt": "2027-01-20T04:00:00+09:00",
+        "timeBasis": "weekly-reset",
+        "timeSource": "https://snap.untapped.gg/en/schedule",
+        "forecast": true
+      },
+      {
+        "id": "release-panther",
+        "kind": "신규 카드",
+        "title": "Black Panther Doomsday",
+        "startDate": "2027-01-26",
+        "note": "5풀 · 공식 발표 전 예상",
+        "url": "https://snap.untapped.gg/en/schedule/seasons/2027-01",
+        "startsAt": "2027-01-27T04:00:00+09:00",
+        "timeBasis": "weekly-reset",
+        "timeSource": "https://snap.untapped.gg/en/schedule",
+        "forecast": true
+      },
+      {
+        "id": "ota-2027-01-28",
+        "kind": "밸런스 조정 (OTA)",
+        "title": "OTA 밸런스 조정",
+        "startDate": "2027-01-28",
+        "note": "공식 발표 전 예상",
+        "url": "https://snapcomplete.com/schedule/seasons/2027-01",
+        "startsAt": "2027-01-29T07:00:00+09:00",
+        "timeBasis": "ota-schedule",
+        "timeSource": "https://marvelsnapzone.com/update-schedule/",
+        "timeNote": "공식 발표 전 자료입니다. 날짜와 내용이 바뀔 수 있습니다.",
+        "forecast": true
+      },
+      {
+        "id": "season-end-0202",
+        "kind": "시즌",
+        "title": "Doomsday: Reckoning 시즌 종료",
+        "startDate": "2027-02-02",
+        "url": "https://snap.untapped.gg/en/schedule/seasons/2027-01",
+        "endsAt": "2027-02-03T04:00:00+09:00",
+        "timeBasis": "server-reset",
+        "timeSource": "https://snap.untapped.gg/en/schedule",
+        "timeNote": "공식 시즌 공지 전이라 언탭과 마블스냅존 시즌 일정표의 날짜(2월 2일)를 한국 시간으로 환산했습니다."
+      }
+    ]
+  }
 }

@@ -2,7 +2,7 @@ import { homeSeason, newsRows, latestWeekly, latestNotice, activeMainEvent, shor
 import { categoryTitleIcon, guideTitleIcon, scheduleTitleIcon, serviceTitleIcon, withTitleIcon } from './title-icons.js?v=dev';
 import { pageRoute, seasonDateFromHash, tabRoute, turnDirection } from './navigation.js?v=dev';
 import { filterGuideResults, searchContext, searchRecovery } from './search.js?v=dev';
-import { monthWeeks, calendarDay, calendarRange, weekBands, eventShades, koreaDate, monthShift, knownInstant, eventState, ddayLabel, eventProgress, activeEvents, sortByEventState, dayCount, eventStatus, upcomingEvents } from './calendar.js?v=dev';
+import { monthWeeks, calendarDay, calendarRange, weekBands, eventShades, koreaDate, monthShift, knownInstant, eventState, ddayLabel, eventProgress, activeEvents, sortByEventState, dayCount, eventStatus, upcomingEvents, seasonAt } from './calendar.js?v=dev';
 import { guideDisplay } from './presentation.js?v=dev';
 import { scheduleTone } from './tones.js?v=dev';
 import { createFoldState, bindFold, bindDescription } from './disclosures.js?v=dev';
@@ -22,6 +22,7 @@ previewToggle.addEventListener('change', syncPreviewVisibility);
 syncPreviewVisibility();
 let catalog;
 let seasonData = null;
+let seasonSource = null;
 let calendarController = null;
 const news = {updates: [], weekly: [], guides: []};
 let boundaryTimer = null;
@@ -723,7 +724,7 @@ function renderSeasonToday(now=Date.now()) {
       const active=eventState(item,now)==='active';
       const at=item.startsAt??item.endsAt;
       const when=active?koreaTime(item.endsAt).slice(5)+'까지':at?koreaTime(at).slice(5)+(item.startsAt?' 시작':' 종료'):sourceDate(item.startDate).slice(5);
-      button.append(make('strong',item.title),make('small',when));
+      button.append(make('strong',item.title),make('small',when+(item.forecast?' · 예상':'')));
       if(active)button.append(make('span',ddayLabel(item,now),'today-dday'));
       button.addEventListener('click',()=>calendarController?.showEvent(item));
       li.append(button);
@@ -741,6 +742,11 @@ function renderSeasonToday(now=Date.now()) {
 }
 function refreshSeasonClock() {
   if(!seasonData)return;
+  if(seasonAt(seasonSource).title!==seasonData.title) {
+    byId('hero-week').hidden=true;
+    showSeason(seasonSource);
+    return;
+  }
   renderUrgent(); renderSeasonToday();
   if(calendarController)calendarController.refresh();
   // Refresh the older disclosure lists in place, preserving their open state
@@ -771,8 +777,10 @@ function scheduleNextBoundary() {
     .filter(time=>time!==null&&time>now).sort((a,b)=>a-b)[0];
   if(boundary!==undefined)boundaryTimer=setTimeout(refreshSeasonClock,Math.min(2147483647,boundary-now+5));
 }
-function showSeason(data) {
-  seasonData=data;
+function showSeason(source) {
+  seasonSource=source;
+  const data=seasonData=seasonAt(source);
+  showLinks('season-links',data.links??[]);
   const summary=homeSeason(data);
   byId('hero-season').textContent=summary.label;
   const title=byId('home-title');
@@ -785,6 +793,7 @@ function showSeason(data) {
   const target = byId('season-content');
   target.replaceChildren(make('h2', data.title || '시즌 자료 없음', 'schedule-heading'),
     make('p', '일정 확인일 ' + (data.verifiedAt?sourceDate(data.verifiedAt):'미확인') + (data.timingVerifiedAt ? ' · 시각 근거 확인일 '+sourceDate(data.timingVerifiedAt) : '') + ' · KST', 'schedule-meta'));
+  if (data.upcoming) target.append(make('p', '다음 시즌: ' + data.upcoming.title.replace(/^[^·]*·\s*/,'') + ' · ' + koreaTime(data.upcoming.startsAt).slice(5) + ' 시작 예상', 'schedule-meta'));
   const cards = make('ul', '', 'season-cards');
   for (const item of data.passCards ?? []) cards.append(withTitleIcon(make('li', item.kind + ': ' + item.title),'cards'));
   for (const item of data.otherCards ?? []) cards.append(withTitleIcon(make('li', item.title + ' · ' + item.note),'cards'));

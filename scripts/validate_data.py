@@ -265,6 +265,20 @@ class Validator:
             self.date(data["timingVerifiedAt"], path + ".timingVerifiedAt")
         self.links(data.get("links"), path + ".links")
         ids = set()
+        self.season_events(data, path, rows, ids)
+        self.counts["events"] = len(rows)
+        # The next season waits in the same file until its own start.
+        if "next" in data:
+            q = path + ".next"
+            later = self.obj(data["next"], q)
+            later_rows = self.array(later.get("events"), q + ".events")
+            self.string(later.get("title"), q + ".title")
+            self.timestamp(later.get("startsAt"), q + ".startsAt", kst=True)
+            self.date(later.get("verifiedAt", MISSING), q + ".verifiedAt")
+            self.links(later.get("links"), q + ".links")
+            self.season_events(later, q, later_rows, ids)
+
+    def season_events(self, data, path, rows, ids):
         for i, row in enumerate(rows):
             p = f"{path}.events[{i}]"
             row = self.obj(row, p)
@@ -291,6 +305,8 @@ class Validator:
                 self.url(row.get("timeSource"), p + ".timeSource")
             if "timeNote" in row:
                 self.string(row["timeNote"], p + ".timeNote")
+            if "forecast" in row and row["forecast"] is not True:
+                self.error(p + ".forecast", "must be true or absent")
         main_ids = set()
         for i, value in enumerate(self.array(data.get("mainEventIds", []), path + ".mainEventIds")):
             q = f"{path}.mainEventIds[{i}]"
@@ -305,7 +321,6 @@ class Validator:
                     row = self.obj(row, p)
                     for field in fields:
                         self.string(row.get(field), p + "." + field)
-        self.counts["events"] = len(rows)
 
     def updates(self, value):
         path = "data/updates.json"
