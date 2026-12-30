@@ -4,7 +4,7 @@
 
 ## 현재 상태
 
-- 공개 버전: V.355 (2026-12-30). [사이트](https://snapguide-kr.pages.dev/) · [옛 주소](https://lilpan-create.github.io/marvelsnap-guide/) · [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)
+- 공개 버전: V.356 (2026-12-30). [사이트](https://snapguide-kr.pages.dev/) · [옛 주소](https://lilpan-create.github.io/marvelsnap-guide/) · [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)
 - 디자인: B 코믹 패널. 규격은 [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md).
 - 공개 카드 자료: 524장(SnapComplete 2026-12-23, 사이클롭스 둠스데이만 2026-12-30, 2026-12-29 사용 허가). 이름·비용·파워·출시일과 직접 정리한 분류만 넣는다. 카드 그림, 효과 원문, 덱 티어, 개인 자료는 넣지 않는다.
 
@@ -29,7 +29,8 @@
 
 | 작업 | 진행도 | 상태 | 남은 일 |
 |---|---:|---|---|
-| V.355 주차별 티어 덱 13주 | 4/6 | 일부 완료 | `data/tier-weeks.json`과 `weekTiers()`(PR #73). 새 주차는 이 파일과 `deck-lists.json`의 `tier`에 함께 추가. 주간 덱 메이커 자체는 공개하지 않음(운영자 결정). 실제 휴대폰 확인이 남음. |
+| V.356 도구 탭 티어 덱 바로 가기 | 4/6 | 일부 완료 | 비공개인 주간 덱 메이커 링크를 도구 탭과 덱 출처에서 뺌(PR #74). 주차별 메타 기록 칸은 주차별 티어 덱으로 이름을 바꿈. |
+| V.355 주차별 티어 덱 13주 | 5/6 | 일부 완료 | PR #73 병합, 배포, 공개 버전 확인 완료. 새 주차는 이 파일과 `deck-lists.json`의 `tier`에 함께 추가. 실제 휴대폰 확인이 남음. |
 | V.354 덱 코드 부분 복원 허용 | 5/6 | 일부 완료 | PR #71, #72 병합, 배포, 공개 버전 확인 완료. 덱 찾기에서 같은 경고가 두 번 나오는 것 정리가 남음. |
 | V.353 덱 코드 불완전 복원 방지 | 5/6 | 일부 완료 | 제보 코드의 공개 V.350 12/12장 복원 확인, 12월 원본·변환 각 175개, 공개 도감 524장 및 덱 테스트 17개 통과. PR #70 병합·배포·공개 동작 확인 완료. 실제 iOS 확인이 남음. 부분 입력 차단은 V.354에서 운영자 후속 요청에 따라 변경. |
 | V.304 상세 페이지 B 코믹 패널 통일 | 5/6 | 일부 완료 | PR #9, #10, #11, #13 병합, 배포, 공개 버전 확인 완료. 실제 휴대폰 확인이 남음. |
