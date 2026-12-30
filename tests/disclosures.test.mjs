@@ -107,7 +107,7 @@ test('guide categories start closed and remember what was opened',()=>{
 });
 
 test('only a tap that opens plays the reveal; closing, first paint and forced opening do not', () => {
-  const before=globalThis.matchMedia;globalThis.matchMedia=()=>({matches:false});
+  const before=globalThis.matchMedia;globalThis.matchMedia=()=>({matches:true});
   let plays=0;const state=createFoldState(), a=node(), p=node();p.animate=()=>{plays++;};
   const control=bindFold(a,p,state,'guides','전체 공략');assert.equal(plays,0);
   a.emit('click');assert.equal(plays,0);a.emit('click');assert.equal(plays,1);

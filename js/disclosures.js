@@ -1,10 +1,21 @@
-// What a tap opens settles in from just above. Closing, page load, search and
-// the calendar's own refresh stay instant.
+// What a tap opens unrolls and pushes the rest of the page down. Closing, page
+// load, search and the calendar's own refresh stay instant.
 export function reveal(element) {
   if (!element?.animate) return;
-  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  element.animate([{ opacity:0, transform:still ? 'none' : 'translateY(-8px)' }, { opacity:1, transform:'none' }],
-    { duration:200, easing:'cubic-bezier(.23,1,.32,1)' });
+  const timing = { duration:380, easing:'cubic-bezier(.32,.72,0,1)' };
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { element.animate([{ opacity:0 }, { opacity:1 }], timing); return; }
+  // Past one screen nobody sees the height grow, so long lists stop there.
+  const height = Math.min(element.offsetHeight, innerHeight) + 'px', shut = { height:'0px', paddingTop:'0px', paddingBottom:'0px', opacity:0, overflow:'clip', boxSizing:'border-box' };
+  const { paddingTop, paddingBottom } = getComputedStyle(element);
+  element.animate([shut, { height, paddingTop, paddingBottom, opacity:1, overflow:'clip', boxSizing:'border-box' }], timing);
+}
+// The same for every <details> on the page.
+export function revealSummaries() {
+  document.addEventListener('click', event => {
+    const box = event.target.closest?.('summary')?.parentElement;
+    if (!box || box.open) return;
+    requestAnimationFrame(() => { if (box.open) for (const part of box.children) if (part.tagName !== 'SUMMARY') reveal(part); });
+  });
 }
 
 // Folding state is scoped to the current page. Rendering a category again
