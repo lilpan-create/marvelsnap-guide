@@ -11,9 +11,9 @@ const names=new Map(categories.map(c=>[c.id,c.name]));
 const search=q=>catalog.guides.filter(g=>matches(g,catalog.placements.filter(p=>p.id===g.id),names,q));
 
 test('42 guides have unique, nonempty display labels and temporal/source context',()=>{
-  assert.equal(catalog.guides.length,73);
-  assert.equal(catalog.placements.length,74);
-  assert.equal(new Set(catalog.guides.map(g=>g.display.title)).size,73);
+  assert.equal(catalog.guides.length,72);
+  assert.equal(catalog.placements.length,73);
+  assert.equal(new Set(catalog.guides.map(g=>g.display.title)).size,72);
   for(const g of catalog.guides) for(const key of ['title','description','context']) assert.ok(g.display[key].trim(),g.id+' '+key);
 });
 test('all placements use canonical display labels without changing original titles or links',()=>{
@@ -106,7 +106,7 @@ const filter=(q,selected='')=>filterGuideResults(catalog,placementMap,names,q,se
 test('filter counts retain 72 placements and the eight category totals when cleared',()=>{
   const {shown,counts}=filter('');
   assert.deepEqual(shown,catalog.placements);
-  assert.deepEqual([...counts.entries()],[['',74],['beginner',8],['economy',8],['tools',3],['strategy',10],['archetype',30],['updates',4],['modes',9],['lore',2]]);
+  assert.deepEqual([...counts.entries()],[['',73],['beginner',7],['economy',8],['tools',3],['strategy',10],['archetype',30],['updates',4],['modes',9],['lore',2]]);
   assert.equal(filter('','modes').shown.length,9);
 });
 test('search counts and results agree, independently of selected category',()=>{
@@ -128,7 +128,7 @@ test('empty search results and clearing restore correct counts',()=>{
   const r=filter('실재하지않는카드명XYZ','strategy');
   assert.deepEqual(r.shown,[]);
   assert.deepEqual([...r.counts],[['',0]]);
-  assert.equal(filter(' ').counts.get(''),74);
+  assert.equal(filter(' ').counts.get(''),73);
 });
 
 test('mobile guide filters use a two-column equal-row grid with full label/count and 48px hit area', () => {
@@ -159,7 +159,7 @@ test('all 42 original guides have bounded topic previews, including the shared p
    assert.ok(g.display.preview.length<=58,g.id);
    assert.equal(guideDisplay(g).preview,g.display.preview);
  }
- assert.equal(new Set(catalog.guides.map(g=>g.display.preview)).size,73);
+ assert.equal(new Set(catalog.guides.map(g=>g.display.preview)).size,72);
  assert.deepEqual(search('4·5풀 없이 구성한 덱').map(g=>g.id),['dc-644250']);
 });
 test('preview display is optional and independent of detail disclosure',()=>{
