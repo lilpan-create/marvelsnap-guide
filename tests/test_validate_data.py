@@ -45,7 +45,8 @@ class ValidationTests(unittest.TestCase):
                                      "kind": "OTA", "note": "내용", "url": url}],
                         "links": [{"title": "패치", "url": url}]},
             "external-links": {"links": [{"title": "통계", "url": url}],
-                               "shortcuts": [{"title": "도감", "url": url}]},
+                               "shortcuts": [{"title": "도감", "url": url}],
+                               "externalSites": [{"title": "외부", "url": url}]},
         }
         (self.root / "data").mkdir()
         for name, data in docs.items():
@@ -171,6 +172,10 @@ class ValidationTests(unittest.TestCase):
 
     def test_credentials_https_url(self):
         self.modify("external-links", lambda d: d["links"][0].update(url="https://user:pass@example.com/"))
+        self.assert_error("expected absolute HTTPS URL")
+
+    def test_external_sites_reject_non_https(self):
+        self.modify("external-links", lambda d: d["externalSites"][0].update(url="http://example.com/"))
         self.assert_error("expected absolute HTTPS URL")
 
     def test_unknown_update_type(self):

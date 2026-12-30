@@ -44,6 +44,11 @@
 <a class="home-event comic-burst" id="home-event" href="#season" hidden><span id="home-event-name"></span><strong id="home-event-date" class="comic-number"></strong></a>
 <picture class="hero-art"><img id="hero-image" src="./assets/banners/comic-home-compact.jpg" alt="" width="560" height="420" fetchpriority="high"></picture>
 </section>
+<a class="home-webshop" href="https://shop.marvelsnap.com/ko-KR" data-tone="economy">
+<svg class="webshop-gift" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8H8.5a2.5 2.5 0 1 1 2.5-2.5L12 8Zm0 0h3.5A2.5 2.5 0 1 0 13 5.5L12 8Z"/></svg>
+<span class="webshop-copy"><strong>무료 보상 받기</strong><small>공식 웹상점</small></span>
+<span class="webshop-arrow" aria-hidden="true">↗</span>
+</a>
 <nav class="home-menu" aria-label="주요 기능"><ul>
 <li><a href="./my-decks.html?v=dev" data-tone="strategy" data-menu="find"><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h9v13H4zM13 7l6 2-3 10-3-1"/><path d="m6.5 10.5 1.5 1.5 3-3.5"/></svg><strong>덱 찾기</strong><small>내 카드로 되는 덱</small></a></li>
 <li><a href="./deck.html?v=dev" data-tone="strategy" data-menu="build"><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="3" width="13" height="18" rx="2"/><path d="M4 5 2 18l3 1M11 7h5m-5 4h5m-5 4h3"/></svg><strong>덱 만들기</strong><small>덱 코드까지</small></a></li>
@@ -95,19 +100,23 @@
 <li><a href="./meta.html?v=dev" data-tone="strategy" class="ui-card directory-card"><span class="directory-icon"><span class="a-icon icon-cards" aria-hidden="true"></span></span><span class="directory-copy"><strong>주차별 티어 덱</strong><small>10월부터 주차별 덱, 카드 12장과 메타 평가</small></span><span class="directory-arrow" aria-hidden="true">›</span></a></li>
 <li><a href="./currency.html?v=dev" data-tone="economy" class="ui-card directory-card"><span class="directory-icon"><span class="a-icon icon-coin" aria-hidden="true"></span></span><span class="directory-copy"><strong>재화 계산기</strong><small>수입·지출 계획과 예상 잔액 계산</small></span><span class="directory-arrow" aria-hidden="true">›</span></a></li>
 </ul></div>
-<div class="tools-group" aria-labelledby="service-tools-title">
-<h2 id="service-tools-title" class="directory-heading"><span class="a-icon icon-cards" aria-hidden="true"></span>외부 서비스</h2>
+<div class="tool-links" data-tone="tools" aria-labelledby="service-tools-title">
+<h2 id="service-tools-title" class="directory-heading"><span class="a-icon icon-cards" aria-hidden="true"></span>외부 사이트</h2>
 <ul class="shortcuts service-destinations">
 <li><a href="https://shop.marvelsnap.com/ko-KR" data-tone="economy" class="ui-card directory-card"><span class="directory-icon"><span class="a-icon icon-coin" aria-hidden="true"></span></span><span class="directory-copy"><strong>공식 웹상점</strong></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
 <li><a href="https://marvelsnap.com/infiniteleaderboard/" data-tone="modes" class="ui-card directory-card"><span class="directory-icon"><span class="a-icon icon-chart" aria-hidden="true"></span></span><span class="directory-copy"><strong>글로벌 랭킹</strong><small>공식 인피니트 순위와 스냅 포인트</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
-<li><a href="https://snapcomplete.com/leaderboard/global/alliances" data-tone="modes" class="ui-card directory-card"><span class="directory-icon"><span class="a-icon icon-chart" aria-hidden="true"></span></span><span class="directory-copy"><strong>얼라이언스 랭킹</strong><small>SnapComplete에 등록된 얼라의 주간 순위</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
-</ul></div>
-<div class="tool-links" data-tone="tools">
-<h3 class="directory-heading"><span class="a-icon icon-chart" aria-hidden="true"></span>외부 카드 도감·덱 통계</h3>
-<ul class="shortcuts" id="tool-shortcuts"></ul>
-<a href="#external" class="directory-more">외부 사이트 전체 보기 <span aria-hidden="true">›</span></a>
+</ul>
+<ul class="shortcuts" id="external-sites"></ul>
+<a href="#external" class="directory-more">통계 사이트 전체 보기 <span aria-hidden="true">›</span></a>
 </div></section>
-<section id="external" data-tone="tools"><div class="section-heading"><h2 class="directory-heading"><span class="a-icon icon-chart" aria-hidden="true"></span>외부 통계 사이트</h2><button class="section-toggle" type="button" data-fold-key="external" data-fold-title="외부 통계 사이트" aria-controls="external-body" aria-expanded="true" hidden>접기</button></div><div id="external-body"><ul class="shortcuts" id="external-links"></ul></div></section>
+<section id="external" data-tone="tools"><div class="section-heading"><h2 class="directory-heading"><span class="a-icon icon-chart" aria-hidden="true"></span>통계 사이트</h2><button class="section-toggle" type="button" data-fold-key="external" data-fold-title="통계 사이트" aria-controls="external-body" aria-expanded="true" hidden>접기</button></div>
+<div id="external-body">
+<ul class="shortcuts" id="external-links"></ul>
+<ul class="shortcuts" id="tool-shortcuts"></ul>
+<ul class="shortcuts service-destinations">
+<li><a href="https://snapcomplete.com/leaderboard/global/alliances" data-tone="modes" class="ui-card directory-card"><span class="directory-icon"><span class="a-icon icon-chart" aria-hidden="true"></span></span><span class="directory-copy"><strong>얼라이언스 랭킹</strong><small>SnapComplete에 등록된 얼라의 주간 순위</small></span><span class="directory-arrow" aria-hidden="true">↗</span></a></li>
+</ul>
+</div></section>
 </div>
 <section id="feedback" hidden><div class="section-heading"><h2 data-title-icon="tools">링크 추가 및 수정 제보</h2><button class="section-toggle" type="button" data-fold-key="feedback" data-fold-title="링크 추가 및 수정 제보" aria-controls="feedback-body" aria-expanded="true" hidden>접기</button></div><div id="feedback-body"><a href="https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&amp;no=666672"><span data-title-icon="tools">갤러리 제보 글 ↗</span></a></div></section>
 <noscript><p>검색과 목록을 표시하려면 JavaScript가 필요합니다. <a href="https://m.dcinside.com/board/marvelsnap/666675">디시 가이드 모음 보기</a></p></noscript>

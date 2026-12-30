@@ -1037,11 +1037,15 @@ function loadSupplementary() {
     ['season-links','season'],[null,'updates'],['external-links','external-links']
   ].map(([id,file])=>loadData(file).then(data=>{
     if(id)showLinks(id,data.links??[]);
-    if(data.shortcuts)showLinks('tool-shortcuts',data.shortcuts);
+    if(file==='external-links') {
+      showLinks('tool-shortcuts',data.shortcuts??[]);
+      showLinks('external-sites',data.externalSites??[]);
+    }
     if(file==='season')showSeason(data);
     if(file==='updates')showUpdates(data);
   }).catch(()=>{
     if(id)byId(id).replaceChildren(make('li','링크를 불러오지 못했습니다.'));
+    if(file==='external-links')for(const list of ['tool-shortcuts','external-sites'])byId(list).replaceChildren(make('li','링크를 불러오지 못했습니다.'));
     supplementaryFailure(file);
   })).concat(loadData('weekly-decks').catch(()=>null)))
     .then(results=>{
