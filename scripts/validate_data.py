@@ -294,6 +294,9 @@ class Validator:
             end = self.date(row["endDate"], p + ".endDate") if "endDate" in row else None
             if start and end and end < start:
                 self.error(p + ".endDate", "before startDate")
+            shown = [self.date(row[key], p + "." + key) for key in ("kstStartDate", "kstEndDate") if key in row]
+            if len(shown) == 2 and all(shown) and shown[1] < shown[0]:
+                self.error(p + ".kstEndDate", "before kstStartDate")
             times = {key: self.timestamp(row[key], p + "." + key, kst=True)
                      for key in ("startsAt", "endsAt") if key in row}
             if times.get("startsAt") and times.get("endsAt") and times["endsAt"] < times["startsAt"]:

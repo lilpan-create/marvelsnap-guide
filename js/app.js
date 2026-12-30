@@ -5,7 +5,7 @@ import { homeSeason, newsRows, latestWeekly, latestNotice, activeMainEvent, shor
 import { categoryTitleIcon, guideTitleIcon, scheduleTitleIcon, serviceTitleIcon, withTitleIcon } from './title-icons.js?v=dev';
 import { pageRoute, seasonDateFromHash, tabRoute, turnDirection } from './navigation.js?v=dev';
 import { filterGuideResults, searchContext, searchRecovery } from './search.js?v=dev';
-import { monthWeeks, calendarDay, calendarRange, weekBands, eventShades, koreaDate, monthShift, knownInstant, eventState, ddayLabel, timeLeft, activeEvents, sortByEventState, dayCount, eventStatus, upcomingEvents, seasonAt } from './calendar.js?v=dev';
+import { kstStart, kstEnd, monthWeeks, calendarDay, calendarRange, weekBands, eventShades, koreaDate, monthShift, knownInstant, eventState, ddayLabel, timeLeft, activeEvents, sortByEventState, dayCount, eventStatus, upcomingEvents, seasonAt } from './calendar.js?v=dev';
 import { guideDisplay } from './presentation.js?v=dev';
 import { scheduleTone } from './tones.js?v=dev';
 import { createFoldState, bindFold, bindDescription } from './disclosures.js?v=dev';
@@ -492,10 +492,10 @@ function koreaTime(value) {
 
 function eventDate(item) {
   if (item.startsAt || item.endsAt) {
-    const basis = ({'server-reset':' · 공지 리셋 기준','weekly-reset':' · 주간 교체 기준','reported-utc':' · UTC 기록 환산','ota-schedule':' · 업데이트 일정표 기준'})[item.timeBasis] ?? '';
+    const basis = ({'server-reset':' · 공지 리셋 기준','weekly-reset':' · 주간 교체 기준','reported-utc':' · 외부 기록 기준','ota-schedule':' · 업데이트 일정표 기준'})[item.timeBasis] ?? '';
     return [item.startsAt, item.endsAt].filter(Boolean).map(value => koreaTime(value) + (item.timeBasis === 'ota-schedule' ? '경' : '')).join(' ~ ') + ' (KST)' + basis + (item.endDate && (!item.startsAt || !item.endsAt) ? ' · 일부 시각 미확인' : '');
   }
-  return [item.startDate, item.endDate].filter(Boolean).map(sourceDate).join(' ~ ') + ' · 원문 날짜 (한국 시각 미확인)';
+  return [kstStart(item), kstEnd(item)].filter(Boolean).map(sourceDate).join(' ~ ') + ' (한국 날짜 · 시각 미확인)';
 }
 
 function eventLinks(item) {
@@ -751,7 +751,7 @@ function seasonCalendar(events, verifiedAt, mainIds=[]) {
   const calendarHint = make('p', '날짜·띠 선택: 상세 보기 · KST · 점선: 시각 미확인', 'calendar-hint');
   const calendarHelp = make('details', '', 'calendar-help');
   calendarHelp.append(make('summary', '일정 표시 및 시각 기준'),
-    make('p', '날짜 또는 이벤트 띠를 선택하세요. 한국 표준시(KST). 시각 미확인 일정은 원문 날짜로, 해당 메인 이벤트는 점선 띠로 표시합니다. 등록 일정은 실제 운영 상태가 아닙니다. 리셋/주간 교체 환산 및 시각 미확인 일정은 구분합니다.', 'schedule-meta'));
+    make('p', '날짜 또는 이벤트 띠를 선택하세요. 한국 표준시(KST). 모든 날짜는 한국 날짜이고, 시각을 모르는 메인 이벤트는 점선 띠로 표시합니다. 등록 일정은 실제 운영 상태가 아닙니다. 리셋/주간 교체 환산 및 시각 미확인 일정은 구분합니다.', 'schedule-meta'));
   calendarGrid.append(header, typeFilters, calendarHint, weekdays, grid, calendarHelp);
   const detailPanel = make('div', '', 'calendar-day-panel');
   detailPanel.append(detailHeading, detail);
@@ -812,7 +812,7 @@ function renderSeasonToday(now=Date.now()) {
       button.setAttribute('aria-controls','calendar-detail');
       const active=eventState(item,now)==='active';
       const at=item.startsAt??item.endsAt;
-      const when=active?koreaTime(item.endsAt).slice(5)+'까지':at?koreaTime(at).slice(5)+(item.startsAt?' 시작':' 종료'):sourceDate(item.startDate).slice(5);
+      const when=active?koreaTime(item.endsAt).slice(5)+'까지':at?koreaTime(at).slice(5)+(item.startsAt?' 시작':' 종료'):sourceDate(kstStart(item)).slice(5);
       button.append(make('strong',item.title),make('small',when+(item.forecast?' · 예상':'')));
       if(active)button.append(make('span',timeLeft(item,now).label,'today-dday'));
       button.addEventListener('click',()=>calendarController?.showEvent(item));
@@ -885,7 +885,7 @@ function showSeason(source) {
   const cards = make('ul', '', 'season-cards');
   for (const item of data.passCards ?? []) cards.append(withTitleIcon(make('li', item.kind + ': ' + item.title),'cards'));
   for (const item of data.otherCards ?? []) cards.append(withTitleIcon(make('li', item.title + ' · ' + item.note),'cards'));
-  const sorted = [...(data.events??[])].sort((a, b) => a.startDate.localeCompare(b.startDate));
+  const sorted = [...(data.events??[])].sort((a, b) => kstStart(a).localeCompare(kstStart(b)));
   const today=make('section','','season-today');
   today.id='season-today';
   today.setAttribute('aria-label','다음 일정');

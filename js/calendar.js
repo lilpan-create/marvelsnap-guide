@@ -2,11 +2,15 @@ import { scheduleTone } from './tones.js?v=dev';
 
 // Only explicit KST timestamps change a published date. A single timestamp
 // marks its own boundary day, not an inferred period using another time basis.
+// startDate and endDate keep the date of the source. What a reader sees comes
+// from here: the KST timestamp, or the KST date when no time was published.
+export const kstStart = item => item.startsAt?.slice(0, 10) ?? item.kstStartDate ?? item.startDate;
+export const kstEnd = item => item.endsAt?.slice(0, 10) ?? item.kstEndDate ?? item.endDate;
 export function calendarRange(item) {
   const start = item.startsAt?.slice(0, 10);
   const end = item.endsAt?.slice(0, 10);
   if (start || end) return [start ?? end, end ?? start];
-  return [item.startDate, item.endDate ?? item.startDate];
+  return [kstStart(item), kstEnd(item) ?? kstStart(item)];
 }
 
 export function eventsOnDay(events, day, tone = '') {
@@ -126,8 +130,8 @@ export function knownInstant(value) {
 export function eventState(item, now=Date.now()) {
   const start=knownInstant(item.startsAt), end=knownInstant(item.endsAt);
   const today=koreaDate(new Date(now));
-  const first=start!==null?koreaDate(new Date(start)):item.startDate;
-  const last=end!==null?koreaDate(new Date(end)):(item.endDate??(start!==null?koreaDate(new Date(start)):item.startDate));
+  const first=start!==null?koreaDate(new Date(start)):kstStart(item);
+  const last=end!==null?koreaDate(new Date(end)):(kstEnd(item)??(start!==null?koreaDate(new Date(start)):kstStart(item)));
   if (end!==null && now>=end) return 'ended';
   if (start!==null && now<start) return 'upcoming';
   // A date from before the official notice never says that something is on.
@@ -190,7 +194,7 @@ export function eventStatus(item, now=Date.now()) {
   }
   if (state==='ended') return {state,label:'종료'};
   if (dday) return {state,label:dday};
-  if (item.startDate<today && item.endDate>today) return {state,label:'기간 중 · 시각 미확인'};
+  if (kstStart(item)<today && kstEnd(item)>today) return {state,label:'기간 중 · 시각 미확인'};
   return {state,label:'시각 미확인'};
 }
 export function upcomingEvents(events, now=Date.now(), limit=3) {

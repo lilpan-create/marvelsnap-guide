@@ -33,7 +33,7 @@ try {
   const sources = updateSourceLinks(data, type);
   byId('update-count').textContent = items.length + '건';
   if (data.verifiedAt) {
-    byId('update-date').textContent = '확인일 ' + data.verifiedAt.replaceAll('-', '.') + ' · 공식 공지 날짜 기준';
+    byId('update-date').textContent = '확인일 ' + data.verifiedAt.replaceAll('-', '.') + ' · 한국 날짜 기준';
     byId('update-date').hidden = false;
   }
   const list = make('ul', '', 'schedule-list');
