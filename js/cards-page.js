@@ -1,4 +1,5 @@
 import {parseCatalog,applySeries,viewHash,readView,synergyRows,parseLocal,selectCards,facetOptions,TYPE_LABELS,displayValue,roleTitle,paginateCards,parseArt} from './cards.js?v=dev';
+import {loadDecks,deckFold} from './card-decks.js?v=dev';
 import {revealSummaries} from './disclosures.js?v=dev';
 revealSummaries();
 const $=id=>document.getElementById(id);
@@ -11,7 +12,7 @@ const SAVED_KEY='marvelsnap-guide:v1:card-catalog';
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node;};
 const maxSize=8*1024*1024;
 let published={cards:[]},active=published,local=false,page=1;
-let art=new Map(),requestId=0,saved=false,focusId='',starting=true;
+let art=new Map(),decks=[],requestId=0,saved=false,focusId='',starting=true;
 $('book-filter-panel').open = !matchMedia('(max-width: 600px)').matches;
 function error(message){$('book-error').textContent=message;$('book-error').hidden=!message;}
 function status(message){$('book-status').textContent=message;$('book-status').hidden=!message;}
@@ -113,7 +114,11 @@ function renderCard(c){
     const details=el('details','book-detail');details.append(el('summary','','전략 정보'));const dl=el('dl');
     for(const [k,v] of info){const part=el('div');part.append(el('dt','',k),k==='시너지'?synergyText(v):k==='카운터'?counterText(v):el('dd','',v));dl.append(part);}details.append(dl);card.append(details);
   }
-  return card;
+  addDecks(card,c);return card;
+}
+function addDecks(node,c){
+  if(local||!decks.length||node.querySelector('.card-decks'))return;
+  const fold=deckFold(c,decks,published.cards);if(fold)node.append(fold);
 }
 function render(){
   const filters={query:$('book-query').value,sort:$('book-sort').value,facets:chosen};
@@ -159,7 +164,7 @@ function applyView(next){
 }
 // Keeps the place in the list, so the back button returns to it.
 function openCard(id){
-  const list=$('book-list'),opened=[...list.querySelectorAll('details[open]')].map(d=>d.closest('article').dataset.cardId);
+  const list=$('book-list'),opened=[...list.querySelectorAll('.book-detail[open]')].map(d=>[d.closest('article').dataset.cardId,d.classList.contains('card-decks')]);
   const depth=history.state?.depth??0;
   history.replaceState({depth,page,y:scrollY,opened},'',address(location.hash));
   history.pushState({depth:depth+1},'',address(viewHash({card:id})));
@@ -173,7 +178,10 @@ addEventListener('popstate',event=>{
   const next=readView(location.hash,active.cards);if(!next&&location.hash)return;
   applyView(next);page=event.state?.page??1;render();
   if(focusId){showFocus();if(event.state?.y!=null)scrollTo(0,event.state.y);return;}
-  for(const id of event.state?.opened??[])$('book-list').querySelector('[data-card-id="'+CSS.escape(id)+'"] details')?.setAttribute('open','');
+  for(const [id,isDecks] of event.state?.opened??[]){
+    const box=$('book-list').querySelector('[data-card-id="'+CSS.escape(id)+'"] > .book-detail'+(isDecks?'.card-decks':':not(.card-decks)'));
+    if(box){box.fill?.();box.open=true;}
+  }
   if(event.state?.y!=null)scrollTo(0,event.state.y);
 });
 async function share(){
@@ -271,3 +279,9 @@ try{
   if(!local)activate(published,false);
 }catch(err){if(!local){activate({cards:[]},false);error('기본 카드 자료를 열 수 없습니다. 개인 파일은 불러올 수 있습니다.');}}
 starting=false;if(active.cards.length)writeHash();
+// Decks arrive after the cards, so the catalog itself never waits for them.
+try{
+  decks=await loadDecks(published.cards);
+  const byId=new Map(published.cards.map(c=>[c.id,c]));
+  for(const node of $('book-list').children)if(byId.has(node.dataset.cardId))addDecks(node,byId.get(node.dataset.cardId));
+}catch{}
