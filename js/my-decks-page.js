@@ -2,13 +2,14 @@ import {parseCatalog,applySeries,selectCards} from './cards.js?v=dev';
 import {nameOf,sortDeck,synergyLinks,deckCode,deckHash} from './deck.js?v=dev';
 import {COLLECTION_KEY,seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,starterDecks,lowDecks,championDecks,rootrecordDecks,searchDecks,latestWeek,weekDecks,weekShelves,WEEK_KIND,nextCards,standIns} from './collection.js?v=dev';
 import {setupPaste} from './deck-paste.js?v=dev';
+import {parseGuides,deckKey,guideBox} from './deck-guide.js?v=dev';
 import {archetypeGrid} from './archetype-grid.js?v=dev';
 import {reveal,revealSummaries} from './disclosures.js?v=dev';
 revealSummaries();
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node;};
 const button=(cls,txt,run)=>{const b=el('button',cls,txt);b.type='button';b.addEventListener('click',run);return b;};
-let cards=[],byId=new Map(),links=new Map(),decks=[],kinds=[],openKind='',asked='',owned=new Set(),pasted=null,bySeries=new Map(),timer=0;
+let cards=[],byId=new Map(),links=new Map(),decks=[],kinds=[],openKind='',asked='',owned=new Set(),pasted=null,bySeries=new Map(),timer=0,guides=new Map();
 const shown=new Set();
 // A deck this many cards short is still worth finding.
 const NEAR=3;
@@ -105,7 +106,9 @@ function deckRow({deck,missing,grouped=false},shelf='',level='h4'){
   const actions=el('div','my-actions'),open=el('a','my-open','덱 열기');
   open.href='./deck.html?v=dev'+deckHash(sortDeck(deck.cards,cards).map(c=>c.id));open.setAttribute('aria-label',deck.name+' 덱 만들기에서 열기');
   const code=button('','코드 복사',()=>copyCode(deck));code.setAttribute('aria-label',deck.name+' 덱 코드 복사');
-  actions.append(view,open);if(deck.cards.length===12)actions.append(code);li.append(actions,box);return li;
+  actions.append(view,open);if(deck.cards.length===12)actions.append(code);li.append(actions,box);
+  const guide=guides.get(deckKey(deck.cards));if(guide)actions.before(guideBox(deck.name,guide));
+  return li;
 }
 function renderDecks(){
   const opened=new Set([...$('my-list').querySelectorAll('details[data-key][open]')].map(d=>d.dataset.key));
@@ -202,8 +205,9 @@ try{
   const [a,b,c]=await Promise.all(['cards','card-series','deck-lists'].map(n=>fetch('./data/'+n+'.json?v=dev')));
   if(!a.ok||!b.ok||!c.ok)throw Error();
   cards=applySeries(parseCatalog(await a.json(),{published:true}),await b.json()).cards;byId=new Map(cards.map(x=>[x.id,x]));
-  // The finder still works when only the past weeks fail to load.
-  const past=await fetch('./data/tier-weeks.json?v=dev').then(r=>r.ok?r.json():null).catch(()=>null);
+  // The finder still works when only the past weeks or the write-ups fail to load.
+  const [past,how]=await Promise.all(['tier-weeks','deck-operations'].map(n=>fetch('./data/'+n+'.json?v=dev').then(r=>r.ok?r.json():null).catch(()=>null)));
+  guides=parseGuides(how);
   const lists=await c.json();decks=parseDeckLists(lists,cards);decks.push(...weekDecks(past,decks,cards));kinds=deckShelves(decks,lists.archetypes).map(s=>s.key);links=synergyLinks(cards);
   let raw=null;try{raw=localStorage.getItem(COLLECTION_KEY);}catch{}
   owned=readCollection(raw,cards);setup();render();$('my-body').hidden=false;showShelf();addEventListener('hashchange',showShelf);
