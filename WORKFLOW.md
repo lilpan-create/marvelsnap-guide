@@ -4,7 +4,7 @@
 
 ## 현재 상태
 
-- 공개 버전: V.370 (2026-12-31). [사이트](https://snapguide-kr.pages.dev/) · [옛 주소](https://lilpan-create.github.io/marvelsnap-guide/) · [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)
+- 공개 버전: V.371 (2026-12-31). [사이트](https://snapguide-kr.pages.dev/) · [옛 주소](https://lilpan-create.github.io/marvelsnap-guide/) · [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)
 - 디자인: B 코믹 패널. 규격은 [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md).
 - 공개 카드 자료: 524장(SnapComplete 2026-12-23, 사이클롭스 둠스데이만 2026-12-30, 2026-12-29 사용 허가). 이름·비용·파워·출시일과 직접 정리한 분류만 넣는다. 효과 원문, 덱 티어, 개인 자료는 넣지 않는다. 카드 그림은 운영자가 정한 카드만 조건을 지켜 넣는다. 허락 범위와 조건은 [허락 기록](docs/PERMISSIONS.md)을 먼저 본다.
 
@@ -29,7 +29,8 @@
 
 | 작업 | 진행도 | 상태 | 남은 일 |
 |---|---:|---|---|
-| V.370 내 카드 패널 배경색 | 4/6 | 일부 완료 | 덱 찾기의 내 카드 패널 배경을 연두색으로 구분(PR #90). 390·320·1280px 낮/밤 화면 확인. 다음: 와스프·옐로재킷 그림(파일 필요), 갤러리 최신 덱 PR 검수. |
+| V.371 와스프·옐로재킷 카드 그림 | 4/6 | 일부 완료 | 운영자가 제공한 와스프·옐로재킷 작은 그림을 도감에 추가, 그림마다 SnapComplete 카드 페이지 링크(PR #91). Second Dinner 답장 대기: 거절하면 data/card-art.json에서 빼고 파일 삭제. 다음: 갤러리 최신 덱 PR 검수. |
+| V.370 내 카드 패널 배경색 | 5/6 | 일부 완료 | PR #90 병합, 배포, 공개 버전 확인 완료. |
 | V.369 카드 시너지 연결 추가 | 5/6 | 일부 완료 | PR #89 병합, 배포, 공개 버전 확인 완료. |
 | V.368 덱 운영법 | 5/6 | 일부 완료 | PR #88 병합, 배포, 공개 버전 확인 완료. |
 | V.367 카드 시너지 오류 수정 | 5/6 | 일부 완료 | PR #87 병합, 배포, 공개 버전 확인 완료. |
