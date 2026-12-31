@@ -18,10 +18,10 @@ test('every listed card is known, and its picture is small and present',()=>{
 test('a missing or broken list shows no pictures',()=>{
   for(const bad of [null,{},{cards:{}},{cards:['Nobody']}])assert.equal(parseArt(bad,cards).size,0);
 });
-test('all approved zero-, one-, two-, three- and six-plus-cost cards have pictures',()=>{
+test('all approved zero-, one-, two-, three-, four- and six-plus-cost cards have pictures',()=>{
   // SnapComplete supplied data still marks CyclopsDoomsday as unreleased.
   const withheld=new Set(['CyclopsDoomsday']);
-  const approved=cards.filter(c=>(c.cost<=3||c.cost>=6)&&!withheld.has(c.id)).map(c=>c.id).sort();
+  const approved=cards.filter(c=>(c.cost<=4||c.cost>=6)&&!withheld.has(c.id)).map(c=>c.id).sort();
   assert.deepEqual([...data.cards].sort(),approved);
   assert.equal(art.size,new Set(data.cards).size);
 });
