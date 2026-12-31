@@ -241,7 +241,6 @@
 .book-focus { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem .8rem; margin:.5rem 0; scroll-margin-block-start:calc(var(--ui-header-height) + .75rem + env(safe-area-inset-top)); }
 .book-focus p { margin:0; font-weight:600; }
 .book-tools { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.4rem; }
-.book-page .book-link { display:block; width:100%; min-height:44px; margin-top:.5rem; padding:0 .6rem; font:inherit; color:#111; background:#fff; border:2px solid #111; border-radius:6px; }
 
 .book-page .book-counter { white-space:normal; }
 .book-counter p { display:flex; align-items:center; gap:.5rem; margin:.35rem 0 .5rem; }
@@ -312,3 +311,10 @@
 .book-tools:not(:has(> :not([hidden]))) { display:none; }
 .book-filter-name { white-space:nowrap; }
 @media(max-width:22.5rem) { .book-filter-hint { font-size:.8rem; } .book-sort-button small { font-size:.78rem; } .book-page #facet-acquisition .book-chip { padding:0; white-space:nowrap; } #facet-acquisition .book-chip small { margin-inline-start:.15rem; font-size:.75rem; } }
+
+/* Cards in one row end at the same line, with the strategy fold at the bottom. While a card is open its neighbours keep their own height. */
+.book-page .book-list { align-items:stretch; }
+.book-page .book-list:has(.book-detail[open]) { align-items:start; }
+.book-page .book-card { grid-template-rows:auto auto auto 1fr auto; padding-bottom:.3rem; }
+.book-page .book-card > .book-detail { grid-row:5; align-self:end; margin-bottom:0; }
+.book-page .book-card > :is(.book-tags,.book-series,.book-effect) { align-self:start; }
