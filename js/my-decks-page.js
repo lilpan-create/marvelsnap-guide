@@ -1,3 +1,4 @@
+import {decksWith} from './card-decks.js?v=dev';
 import {parseCatalog,applySeries,selectCards} from './cards.js?v=dev';
 import {nameOf,sortDeck,synergyLinks,deckCode,deckHash} from './deck.js?v=dev';
 import {COLLECTION_KEY,seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,starterDecks,lowDecks,championDecks,rootrecordDecks,searchDecks,latestWeek,weekDecks,weekShelves,WEEK_KIND,nextCards,standIns} from './collection.js?v=dev';
@@ -10,7 +11,7 @@ revealSummaries();
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node;};
 const button=(cls,txt,run)=>{const b=el('button',cls,txt);b.type='button';b.addEventListener('click',run);return b;};
-let cards=[],byId=new Map(),links=new Map(),decks=[],kinds=[],openKind='',asked='',owned=new Set(),pasted=null,bySeries=new Map(),timer=0,guides=new Map(),replacements=new Map();
+let cards=[],byId=new Map(),links=new Map(),decks=[],kinds=[],openKind='',asked='',only='',owned=new Set(),pasted=null,bySeries=new Map(),timer=0,guides=new Map(),replacements=new Map();
 const shown=new Set();
 // A deck this many cards short is still worth finding.
 const NEAR=3;
@@ -112,6 +113,8 @@ function deckRow({deck,missing,grouped=false},shelf='',level='h4'){
   const guide=guides.get(deckKey(deck.cards));if(guide)actions.before(guideBox(deck.name,guide));
   return li;
 }
+// A link from the card catalog shows exactly that card's decks; typing starts an ordinary search.
+const hits=()=>only?decksWith(decks,only):searchDecks(decks,asked,cards);
 function renderDecks(){
   const opened=new Set([...$('my-list').querySelectorAll('details[data-key][open]')].map(d=>d.dataset.key));
   $('my-bar-count').textContent=deckGaps(decks,owned).filter(g=>!g.missing.length).length+'개';$('my-bar').hidden=!owned.size;
@@ -122,8 +125,8 @@ function renderDecks(){
     body.append(el('strong','',nameOf(c)),el('small','','시리즈 '+seriesOf(c)),el('p','',list.map(d=>d.name).join(', ')+' 완성'));li.append(cost,body,add);return li;
   }));
   if(!owned.size&&asked){
-    const rows=searchDecks(deckShelves(decks,kinds).flatMap(s=>s.decks),asked,cards),list=el('ul','my-decks-list');
-    $('my-results-title').textContent='등록된 덱';$('my-summary').textContent=rows.length?'찾은 덱 '+rows.length+'개':'맞는 덱이 없습니다. 카드나 덱 이름을 바꿔 보세요.';
+    const rows=only?hits():searchDecks(deckShelves(decks,kinds).flatMap(s=>s.decks),asked,cards),list=el('ul','my-decks-list');
+    $('my-results-title').textContent='등록된 덱';$('my-summary').textContent=rows.length?(only?asked+' 카드가 든 덱 ':'찾은 덱 ')+rows.length+'개':'맞는 덱이 없습니다. 카드나 덱 이름을 바꿔 보세요.';
     list.append(...rows.map(deck=>deckRow({deck,missing:[]},'','h3')));$('my-list').replaceChildren(list);return;
   }
   const name=title=>title.replace(/ 덱$/,'');
@@ -159,8 +162,8 @@ function renderDecks(){
     };
     return [...group('ready','바로 가능',ready),...group('near','1~3장 모자람',near),...group('far','4장 이상 모자란 덱',far)];
   };
-  const found=split(searchDecks(decks,asked,cards));
-  $('my-summary').textContent=(asked?'찾은 덱 ':'등록된 덱 ')+found.all+'개 중 바로 가능 '+found.ready.length+'개, 1~3장 모자람 '+found.near.length+'개';
+  const found=split(hits());
+  $('my-summary').textContent=(only?asked+' 카드가 든 덱 ':asked?'찾은 덱 ':'등록된 덱 ')+found.all+'개 중 바로 가능 '+found.ready.length+'개, 1~3장 모자람 '+found.near.length+'개';
   if(asked){$('my-list').replaceChildren(...groups(found));return;}
   const tiles=deckShelves(decks,kinds).map(s=>{const own=split(s.decks);return {...s,own,count:own.ready.length,heading:name(s.title)+' 덱 '+own.all+'개',label:name(s.title)+' 바로 가능한 덱 '+own.ready.length+'개'};});
   // An open archetype takes the place of the full list, so no deck shows twice.
@@ -171,6 +174,11 @@ function renderShelf(){
   const rows=rootrecordDecks(decks);
   $('rsl').hidden=!rows.length;$('rsl-count').textContent=rows.length+'개';
   $('rsl-list').replaceChildren(...rows.map(deck=>deckRow({deck,missing:owned.size?deck.cards.filter(id=>!owned.has(id)):[]},'rsl-','h3')));
+}
+function showCard(){
+  const id=new URLSearchParams(location.hash.slice(1)).get('card'),card=byId.get(id);if(!card)return;
+  only=id;asked=nameOf(card);$('my-deck-query').value=asked;renderDecks();
+  $('my-results').scrollIntoView({block:'start'});$('my-results').focus({preventScroll:true});
 }
 function showShelf(){if(location.hash==='#rsl'&&!$('rsl').hidden){$('rsl-box').open=true;$('rsl').scrollIntoView({block:'start'});$('rsl').focus({preventScroll:true});}}
 function renderPasted(){
@@ -191,7 +199,7 @@ function setup(){
   for(const c of cards){const key=seriesOf(c);if(!key)continue;if(!bySeries.has(key))bySeries.set(key,[]);bySeries.get(key).push(c);}
   bySeries=new Map([...bySeries].sort((a,b)=>a[0]-b[0]).map(([k,list])=>[k,sortDeck(list.map(c=>c.id),cards)]));
   setupSeries();$('my-query').addEventListener('input',search);
-  $('my-deck-query').addEventListener('input',e=>{asked=e.target.value.trim();renderDecks();});
+  $('my-deck-query').addEventListener('input',e=>{asked=e.target.value.trim();only='';renderDecks();});
   setupPaste(()=>cards,usePasted);
   const fold=$('my-card-fold'),options=$('my-card-options');
   const setCardFold=closed=>{options.hidden=closed;fold.setAttribute('aria-expanded',String(!closed));fold.textContent=closed?'펼치기':'접기';};
@@ -212,5 +220,5 @@ try{
   guides=parseGuides(how);replacements=parseReplacements(swaps,cards);
   const lists=await c.json();decks=parseDeckLists(lists,cards);decks.push(...weekDecks(past,decks,cards));kinds=deckShelves(decks,lists.archetypes).map(s=>s.key);links=synergyLinks(cards);
   let raw=null;try{raw=localStorage.getItem(COLLECTION_KEY);}catch{}
-  owned=readCollection(raw,cards);setup();render();$('my-body').hidden=false;showShelf();addEventListener('hashchange',showShelf);
+  owned=readCollection(raw,cards);setup();render();$('my-body').hidden=false;showShelf();showCard();addEventListener('hashchange',()=>{showShelf();showCard();});
 }catch{$('deck-error').textContent='덱 자료를 열 수 없습니다. 잠시 뒤 새로고침해 주세요.';$('deck-error').hidden=false;}

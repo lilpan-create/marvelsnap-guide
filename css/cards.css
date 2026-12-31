@@ -312,9 +312,18 @@
 .book-filter-name { white-space:nowrap; }
 @media(max-width:22.5rem) { .book-filter-hint { font-size:.8rem; } .book-sort-button small { font-size:.78rem; } .book-page #facet-acquisition .book-chip { padding:0; white-space:nowrap; } #facet-acquisition .book-chip small { margin-inline-start:.15rem; font-size:.75rem; } }
 
+/* Decks that hold the card. */
+.book-page .card-decks-note { margin:0 0 .3rem; font-size:.86rem; line-height:1.5; color:var(--muted); word-break:keep-all; }
+.card-decks .tier-deck > summary { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1px 10px; }
+.card-decks .tier-deck > summary > :is(strong,small) { grid-column:1; margin-inline:0; }
+.card-decks .tier-deck > summary::after { grid-column:2; grid-row:1 / 3; }
+.card-decks .tier-cards .is-this { padding:2px 4px; margin:-2px -4px; border-radius:4px; background:var(--comic-yellow); color:#111; font-weight:700; }
+.book-page .card-decks-all { display:flex; align-items:center; justify-content:center; min-height:44px; margin:.4rem 0 .8rem; border:2px solid var(--comic-line); border-radius:6px; color:var(--comic-ink); background:var(--comic-surface); font-weight:600; text-decoration:none; }
+.card-decks .book-synergy small { margin-inline-start:.35em; font-weight:500; opacity:.8; }
 /* Cards in one row end at the same line, with the strategy fold at the bottom. While a card is open its neighbours keep their own height. */
 .book-page .book-list { align-items:stretch; }
 .book-page .book-list:has(.book-detail[open]) { align-items:start; }
-.book-page .book-card { grid-template-rows:auto auto auto 1fr auto; padding-bottom:.3rem; }
+.book-page .book-card { grid-template-rows:auto auto auto 1fr auto auto; padding-bottom:.3rem; }
 .book-page .book-card > .book-detail { grid-row:5; align-self:end; margin-bottom:0; }
+.book-page .book-card > .book-detail.card-decks { grid-row:6; }
 .book-page .book-card > :is(.book-tags,.book-series,.book-effect) { align-self:start; }
