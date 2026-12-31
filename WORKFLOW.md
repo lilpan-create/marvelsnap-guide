@@ -4,7 +4,7 @@
 
 ## 현재 상태
 
-- 공개 버전: V.375 (2026-12-31). [사이트](https://snapguide-kr.pages.dev/) · [옛 주소](https://lilpan-create.github.io/marvelsnap-guide/) · [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)
+- 공개 버전: V.376 (2026-12-31, 배포 상태는 아래 기록 참조). [사이트](https://snapguide-kr.pages.dev/) · [옛 주소](https://lilpan-create.github.io/marvelsnap-guide/) · [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)
 - 디자인: B 코믹 패널. 규격은 [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md).
 - 공개 카드 자료: 524장(SnapComplete 2026-12-23, 사이클롭스 둠스데이만 2026-12-30, 2026-12-29 사용 허가). 이름·비용·파워·출시일과 직접 정리한 분류만 넣는다. 효과 원문, 덱 티어, 개인 자료는 넣지 않는다. 카드 그림은 운영자가 정한 카드만 조건을 지켜 넣는다. 허락 범위와 조건은 [허락 기록](docs/PERMISSIONS.md)을 먼저 본다.
 
@@ -29,6 +29,7 @@
 
 | 작업 | 진행도 | 상태 | 남은 일 |
 |---|---:|---|---|
+| V.376 2비용 카드 그림 | 3/6 | 일부 완료 | PR #98에서 130장 추가, 기존 254장 보존. 자동 테스트 294개 통과, PC·모바일 실제 렌더링 미검증. 배포 및 공개 확인 결과는 PR과 배포 기록에서 확인. |
 | V.375 3비용 카드 그림 | 4/6 | 일부 완료 | PR #97에서 신규 그림 132장 추가, 기존 122장 보존. 운영자 배포 승인 및 SnapComplete 조건부 그림 사용 허락 확인. 자동 테스트 294개 통과. 배포 및 공개 확인 결과는 PR에 기록. |
 | V.374 1비용·6비용 이상 카드 그림 | 4/6 | 일부 완료 | PR #92에서 신규 그림 120장, 기존 2장 보존. SnapComplete의 조건부 이미지 허락 및 운영자 배포 승인 확인. PC 및 320px·390px 미리보기, 자동 테스트 294개 통과. 실제 기기 검증과 배포·공개 확인 결과는 PR에 기록. |
 | V.373 대체 카드 표시 | 4/6 | 일부 완료 | 기존 덱 설명에 실제로 바꿔 쓴 카드 11건 표시(PR #95, data/deck-replacements.json). 덱 이름 3개를 운영자가 정함: 이스카 턴종, 온슬 리빙, 안티매그 4코. 다음: 보류 시너지 4개 근거 확인, PR #92는 V.374 카드 그림 항목에서 관리. |
