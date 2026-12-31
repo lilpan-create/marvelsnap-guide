@@ -1,4 +1,4 @@
-import {parseCatalog,applySeries,viewHash,readView,synergyRows,parseLocal,selectCards,facetOptions,TYPE_LABELS,displayValue,roleTitle,paginateCards} from './cards.js?v=dev';
+import {parseCatalog,applySeries,viewHash,readView,synergyRows,parseLocal,selectCards,facetOptions,TYPE_LABELS,displayValue,roleTitle,paginateCards,parseArt} from './cards.js?v=dev';
 import {revealSummaries} from './disclosures.js?v=dev';
 revealSummaries();
 const $=id=>document.getElementById(id);
@@ -11,7 +11,7 @@ const SAVED_KEY='marvelsnap-guide:v1:card-catalog';
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node;};
 const maxSize=8*1024*1024;
 let published={cards:[]},active=published,local=false,page=1;
-let requestId=0,saved=false,focusId='',starting=true;
+let art=new Map(),requestId=0,saved=false,focusId='',starting=true;
 $('book-filter-panel').open = !matchMedia('(max-width: 600px)').matches;
 function error(message){$('book-error').textContent=message;$('book-error').hidden=!message;}
 function status(message){$('book-status').textContent=message;$('book-status').hidden=!message;}
@@ -76,12 +76,19 @@ function counterText(value){
   }
   return dd;
 }
+function artLink(c,{file,page}){
+  const a=el('a','book-art'),img=el('img');
+  a.href=page;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',(c.nameKo||c.nameEn)+' 카드 페이지, SnapComplete 새 창');
+  img.src='./'+file+'?v=dev';img.alt='';img.width=192;img.height=252;img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>a.remove());
+  a.append(img,el('span','','SnapComplete ↗'));return a;
+}
 function renderCard(c){
   const card=el('article','book-card');card.dataset.cardId=c.id;if(c.type)card.dataset.type=c.type;
   const heading=el('div','book-card-title');
   const names=el('div','book-name');names.append(el('h2','',c.nameKo||c.nameEn));
   if(c.nameKo&&c.nameEn)names.append(el('p','book-en',c.nameEn));
   heading.append(stat('에너지',c.cost,'book-cost'),names,c.type==='skill'?el('strong','book-skill-mark',TYPE_LABELS.skill):stat('파워',c.power,'book-power'));
+  if(!local&&art.has(c.id))card.append(artLink(c,art.get(c.id)));
   card.append(heading);if(c.effectSummary)card.append(el('p','book-effect',c.effectSummary));
   else if(!local)card.append(el('p','book-effect book-unverified','효과 요약 미등록'));
   const origin=[...(c.acquisition.length?c.acquisition:[c.series]),c.releasedDate&&c.releasedDate.replaceAll('-','.')+' 출시'].filter(Boolean);
@@ -243,6 +250,7 @@ try{
   published=parseCatalog(await res.json(),{published:true});
   // Without the series file the rest of the catalog still works.
   try{const extra=await fetch('./data/card-series.json?v=dev');if(extra.ok)published=applySeries(published,await extra.json());}catch{}
+  try{const pics=await fetch('./data/card-art.json?v=dev');if(pics.ok)art=parseArt(await pics.json());}catch{}
   if(!local)activate(published,false);
 }catch(err){if(!local){activate({cards:[]},false);error('기본 카드 자료를 열 수 없습니다. 개인 파일은 불러올 수 있습니다.');}}
 starting=false;if(active.cards.length)writeHash();

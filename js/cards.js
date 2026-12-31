@@ -157,3 +157,9 @@ export function synergyRows(text,cards){
     return {reason:line.slice(0,at),names:line.slice(at+2).split(', ').map(name=>({name,id:ids.get(name)??''}))};
   });
 }
+
+// Small card pictures, each tied to its page on SnapComplete. A card without
+// both a local file and a page link shows no picture.
+export function parseArt(data){
+  return new Map(Object.entries(data?.cards??{}).filter(([,v])=>/^assets\/cards\/[a-z0-9-]+\.webp$/.test(v?.file)&&/^https:\/\/snapcomplete\.com\/cards\/[a-z0-9-]+$/.test(v?.page)));
+}
