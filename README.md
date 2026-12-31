@@ -36,7 +36,7 @@ Actions 실행 요약 및 30일 보존되는 `guide-link-check` 아티팩트(JSO
 
 `python scripts/validate_data.py`로 JSON 5개(공략, 분류, 시즌, 패치, 외부 링크)와 홈 HTML의 공략·분류 참조 및 원문/제보 링크 일관성을 확인합니다. 실패하면 파일 및 필드 위치와 오류를 출력하고 종료 코드 1을 반환합니다. `python -m unittest discover -s tests -p test_validate_data.py -v`로 정상·오류 픽스처 검증을 실행할 수 있습니다.
 
-[Pages 워크플로](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)는 자동·수동 배포 모두 읽기 전용 검증 작업(`validate`)의 성공을 선행 조건(`deploy.needs`)으로 요구합니다. 실패 시 배포 작업을 진행하지 않으며 기존 공개 버전과 저장소 데이터는 검증 스크립트가 변경하지 않습니다. 오류 수정 후 새 커밋 또는 수동 실행으로 다시 확인합니다.
+[Pages 워크플로](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)는 PR과 main 푸시마다 검증만 하고, 옛 주소(GitHub Pages)는 매주 월요일 05:20 KST나 수동 실행 때만 배포합니다. 대표 주소는 Cloudflare Pages가 main 푸시마다 따로 배포합니다. 옛 주소의 배포는 예약·수동 모두 읽기 전용 검증 작업(`validate`)의 성공을 선행 조건(`deploy.needs`)으로 요구합니다. 실패 시 배포 작업을 진행하지 않으며 기존 공개 버전과 저장소 데이터는 검증 스크립트가 변경하지 않습니다. 오류 수정 후 새 커밋 또는 수동 실행으로 다시 확인합니다.
 
 검사 항목은 JSON 구문·중복 키, 타입·필수 필드, 고유 ID 및 중복 URL·배치, 공략/분류의 양방향 참조, 배치 URL 일치, HTTPS 링크 형식, 날짜·시각 형식/일정 역전, HTML 바로가기 참조입니다. 복수 분류 배치, 분류별 제목 차이, 확인되지 않은 게시·수정일(null), 명시된 KST(+09:00) 시각과 공식 출처 날짜 차이, 일정·패치의 의도된 빈 배열은 허용합니다. 현재 개수에 고정하지 않으며 구문상 유효하나 누락된 원문, 인게임 최신성, HTTP 응답 및 수집 결과의 완전성까지 확인하는 것은 아닙니다. 자동 수집 시 기존 데이터 비교 및 실패 보존은 별도로 설계해야 합니다.
 
@@ -74,7 +74,7 @@ Actions 실행 요약 및 30일 보존되는 `guide-link-check` 아티팩트(JSO
 
 ## GitHub Pages
 
-공개 GitHub 저장소에 푸시하고 Settings → Pages에서 GitHub Actions를 소스로 지정합니다. 기본 브랜치가 main이면 다음 푸시에서 검증 통과 후 배포하며, Actions에서 수동으로도 실행할 수 있습니다. 배포 후 프로젝트 주소에서 검색, 분류, 모바일 화면, 외부 링크를 확인합니다.
+공개 GitHub 저장소에 푸시하고 Settings → Pages에서 GitHub Actions를 소스로 지정합니다. 매주 월요일에 검증 통과 후 배포하며, Actions에서 수동으로도 실행할 수 있습니다. 배포 후 프로젝트 주소에서 검색, 분류, 모바일 화면, 외부 링크를 확인합니다.
 
 ## 출처
 
