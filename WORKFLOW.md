@@ -4,7 +4,7 @@
 
 ## 현재 상태
 
-- 공개 버전: V.368 (2026-12-31). [사이트](https://snapguide-kr.pages.dev/) · [옛 주소](https://lilpan-create.github.io/marvelsnap-guide/) · [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)
+- 공개 버전: V.369 (2026-12-31). [사이트](https://snapguide-kr.pages.dev/) · [옛 주소](https://lilpan-create.github.io/marvelsnap-guide/) · [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)
 - 디자인: B 코믹 패널. 규격은 [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md).
 - 공개 카드 자료: 524장(SnapComplete 2026-12-23, 사이클롭스 둠스데이만 2026-12-30, 2026-12-29 사용 허가). 이름·비용·파워·출시일과 직접 정리한 분류만 넣는다. 효과 원문, 덱 티어, 개인 자료는 넣지 않는다. 카드 그림은 운영자가 정한 카드만 조건을 지켜 넣는다. 허락 범위와 조건은 [허락 기록](docs/PERMISSIONS.md)을 먼저 본다.
 
@@ -29,7 +29,8 @@
 
 | 작업 | 진행도 | 상태 | 남은 일 |
 |---|---:|---|---|
-| V.368 덱 운영법 | 4/6 | 일부 완료 | 덱 찾기와 티어 덱에 운영법 펼치기 추가(PR #88, 자료는 PR #85를 이어받음). 80개 중 42개는 원문을 다시 읽어 대조, 38개는 카드 효과와만 대조. 남은 일: 신규 시너지 연결 후보 57개 검토 뒤 PR #86 닫기. |
+| V.369 카드 시너지 연결 추가 | 4/6 | 일부 완료 | 시너지 연결 51개 추가, 자료 사용 허락 기록(docs/PERMISSIONS.md) 추가(PR #89). 보류 5개: 뱀파이어 킬몽거–니콜라스 스크래치/스칼렛 위치 혼돈의 여왕, 갤럭타–브루드, 실버 서퍼 새로운 출발–블랙팬서/아이언하트. PR #86은 참고를 마쳐 병합하지 않고 닫음. |
+| V.368 덱 운영법 | 5/6 | 일부 완료 | PR #88 병합, 배포, 공개 버전 확인 완료. |
 | V.367 카드 시너지 오류 수정 | 5/6 | 일부 완료 | PR #87 병합, 배포, 공개 버전 확인 완료. |
 | V.366 저컬렙 덱 묶음 | 5/6 | 일부 완료 | PR #84 병합, 배포, 공개 버전 확인 완료. |
 | V.365 단점 카드 연계와 도르마무·비스트 정리 | 5/6 | 일부 완료 | PR #83 병합, 배포, 공개 버전 확인 완료. |
