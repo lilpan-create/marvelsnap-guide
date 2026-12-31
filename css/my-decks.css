@@ -1,4 +1,7 @@
 /* Decks from owned cards — builds on deck.css, scoped to this page. */
+/* Distinguish the ownership panel without changing the shared controls. */
+.my-decks #my-cards { background:#25301F; }
+:root[data-theme="light"] .my-decks #my-cards { background:#F1F8E7; }
 .my-decks .my-number { font:800 1.2rem/1 var(--comic-num); font-variant-numeric:tabular-nums; }
 .my-decks .my-help { margin:.2rem 0 0; font-size:.88rem; line-height:1.55; color:var(--comic-muted); word-break:keep-all; overflow-wrap:anywhere; }
 .my-decks .my-help a { display:inline-flex; align-items:center; min-height:44px; margin-inline-end:.3rem; color:var(--comic-ink); font-weight:600; }
