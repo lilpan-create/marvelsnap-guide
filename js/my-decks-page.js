@@ -3,13 +3,14 @@ import {nameOf,sortDeck,synergyLinks,deckCode,deckHash} from './deck.js?v=dev';
 import {COLLECTION_KEY,seriesOf,readCollection,writeCollection,parseDeckLists,deckGaps,deckShelves,starterDecks,lowDecks,championDecks,rootrecordDecks,searchDecks,latestWeek,weekDecks,weekShelves,WEEK_KIND,nextCards,standIns} from './collection.js?v=dev';
 import {setupPaste} from './deck-paste.js?v=dev';
 import {parseGuides,deckKey,guideBox} from './deck-guide.js?v=dev';
+import {parseReplacements,replacementLines} from './deck-replacements.js?v=dev';
 import {archetypeGrid} from './archetype-grid.js?v=dev';
 import {reveal,revealSummaries} from './disclosures.js?v=dev';
 revealSummaries();
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node;};
 const button=(cls,txt,run)=>{const b=el('button',cls,txt);b.type='button';b.addEventListener('click',run);return b;};
-let cards=[],byId=new Map(),links=new Map(),decks=[],kinds=[],openKind='',asked='',owned=new Set(),pasted=null,bySeries=new Map(),timer=0,guides=new Map();
+let cards=[],byId=new Map(),links=new Map(),decks=[],kinds=[],openKind='',asked='',owned=new Set(),pasted=null,bySeries=new Map(),timer=0,guides=new Map(),replacements=new Map();
 const shown=new Set();
 // A deck this many cards short is still worth finding.
 const NEAR=3;
@@ -76,6 +77,7 @@ function deckRow({deck,missing,grouped=false},shelf='',level='h4'){
   li.append(head);
   if(deck.warning){const p=el('p','my-deck-warning',deck.warning);p.setAttribute('role','alert');li.append(p);}
   if(deck.summary)li.append(el('p','my-deck-summary',deck.summary));
+  li.append(...replacementLines(deck.name,replacements.get(deckKey(deck.cards)),cards,'my-deck-summary'));
   if(deck.source)li.append(el('p','my-help',deck.source.shelf==='week'?deck.source.title+' · '+deck.source.author:(deck.archetype&&!grouped?deck.archetype+' · ':'')+(deck.source.shelf==='champion'?deck.source.title+' · ':'')+deck.source.author.replace(/^루트레코드 \((.+)\)$/,'$1')+' · '+deck.source.date.replaceAll('-','.')+(deck.tier?' · '+Number(deck.tier.week.slice(5,7))+'월 '+Number(deck.tier.week.slice(8))+'일 티어표':'')));
   // A low-collection deck may still hold cards from codes or attendance, so name the rare ones.
   if(deck.source?.shelf?.startsWith('low')){const rare=sortDeck(deck.cards,cards).filter(c=>seriesOf(c)>3);if(rare.length)li.append(el('p','my-help','4·5풀 카드 '+rare.length+'장: '+rare.map(nameOf).join(', ')));}
@@ -205,9 +207,9 @@ try{
   const [a,b,c]=await Promise.all(['cards','card-series','deck-lists'].map(n=>fetch('./data/'+n+'.json?v=dev')));
   if(!a.ok||!b.ok||!c.ok)throw Error();
   cards=applySeries(parseCatalog(await a.json(),{published:true}),await b.json()).cards;byId=new Map(cards.map(x=>[x.id,x]));
-  // The finder still works when only the past weeks or the write-ups fail to load.
-  const [past,how]=await Promise.all(['tier-weeks','deck-operations'].map(n=>fetch('./data/'+n+'.json?v=dev').then(r=>r.ok?r.json():null).catch(()=>null)));
-  guides=parseGuides(how);
+  // The finder still works when the past weeks, write-ups or replacements fail to load.
+  const [past,how,swaps]=await Promise.all(['tier-weeks','deck-operations','deck-replacements'].map(n=>fetch('./data/'+n+'.json?v=dev').then(r=>r.ok?r.json():null).catch(()=>null)));
+  guides=parseGuides(how);replacements=parseReplacements(swaps,cards);
   const lists=await c.json();decks=parseDeckLists(lists,cards);decks.push(...weekDecks(past,decks,cards));kinds=deckShelves(decks,lists.archetypes).map(s=>s.key);links=synergyLinks(cards);
   let raw=null;try{raw=localStorage.getItem(COLLECTION_KEY);}catch{}
   owned=readCollection(raw,cards);setup();render();$('my-body').hidden=false;showShelf();addEventListener('hashchange',showShelf);
