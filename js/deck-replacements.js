@@ -24,9 +24,9 @@ export function replacementLines(name,notes,cards,cls){
   if(!notes?.length)return [];
   const names=new Map(cards.map(c=>[c.id,nameOf(c)])),label=ids=>ids.map(id=>names.get(id)).join(' · ');
   return notes.map(item=>{
-    const p=document.createElement('p'),a=document.createElement('a');
-    p.className=cls;
-    p.textContent='대체 카드'+(item.out.length>1?' (2장 함께)':'')+': '+label(item.out)+' → '+label(item.in)+' ';
+    const p=document.createElement('p'),a=document.createElement('a'),head=document.createElement('strong');
+    p.className=cls+' deck-swap';head.textContent='대체 카드'+(item.out.length>1?' (2장 함께)':'')+': ';
+    p.append(head,label(item.out)+' → '+label(item.in)+' ');
     a.textContent='원문 ↗';a.href=item.source.url;a.target='_blank';a.rel='noopener noreferrer';
     a.setAttribute('aria-label',name+' 대체 카드 원문, 새 창');
     p.append(a);

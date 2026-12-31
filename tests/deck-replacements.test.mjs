@@ -45,15 +45,15 @@ test('finder and tier rows show grouped swaps and keep the original card list an
       const found=existing.find(d=>d.name===r.name&&deckKey(d.cards)===deckKey(r.cards));
       const notes=map.get(deckKey(found.cards));
       const finder=replacementLines(found.name,notes,cards,'my-deck-summary')[0];
-      assert.equal(finder.className,'my-deck-summary');
+      assert.equal(finder.className,'my-deck-summary deck-swap');
       assert.equal(finder.textContent,'대체 카드'+(r.out.length===2?' (2장 함께)':'')+': '+label(r.out)+' → '+label(r.in)+' 원문 ↗');
-      assert.equal(finder.children[0].href,r.source.url);
-      assert.equal(finder.children[0].rel,'noopener noreferrer');
+      assert.equal(finder.children.at(-1).href,r.source.url);
+      assert.equal(finder.children.at(-1).rel,'noopener noreferrer');
       const row=deckRow({...found,summary:'기존 설명'},cards,false,null,notes),box=row.children[0];
       assert.equal(box.children.find(c=>c.className==='tier-summary').textContent,'기존 설명');
-      const tier=box.children.find(c=>c.className==='tier-summary'&&c.textContent.startsWith('대체 카드'));
+      const tier=box.children.find(c=>c.className==='tier-summary deck-swap');
       assert.equal(tier.textContent,finder.textContent);
-      assert.equal(tier.children[0].href,r.source.url);
+      assert.equal(tier.children.at(-1).href,r.source.url);
       assert.equal(box.children.find(c=>c.className==='tier-cards').children.length,12);
       assert.equal(deckKey(found.cards),deckKey(r.cards));
     }
