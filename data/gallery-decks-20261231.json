@@ -1,0 +1,716 @@
+{
+  "schemaVersion": 1,
+  "observedDate": "2026-12-31",
+  "newDecks": [
+    {
+      "name": "둠스데이 다이노 생성",
+      "archetype": "손패·생성",
+      "summary": "퀸젯과 생성 카드로 손패를 늘리고 콜렉터와 데빌 다이노소어의 파워를 확보한다.",
+      "cards": [
+        "Quinjet",
+        "Snowguard",
+        "MariaHill",
+        "MrFantasticAndBeast",
+        "TheCollector",
+        "Valentina",
+        "Cosmo",
+        "InvisibleWomanAndNamor",
+        "AgentCoulson",
+        "Stardust",
+        "DevilDinosaur",
+        "DrDoomDoomsday"
+      ],
+      "steps": [],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667623",
+        "title": "강력한 덱 소개",
+        "author": "익명 이용자",
+        "date": "2026-12-31"
+      },
+      "readFrom": "image",
+      "closest": {
+        "name": "짱룡 닥터 둠 둠스데이",
+        "shared": 8
+      }
+    },
+    {
+      "name": "모이라 웨폰 X 파괴",
+      "archetype": "파괴",
+      "summary": "엑스-23과 웨폰 X 울버린을 파괴하고 베놈과 데스로 파워를 확보한다.",
+      "cards": [
+        "X23",
+        "MoiraX",
+        "NicoMinoru",
+        "SquirrelGirl",
+        "BuckyBarnes",
+        "Carnage",
+        "WeaponXWolverine",
+        "Killmonger",
+        "Muse",
+        "Venom",
+        "ZombieVenom",
+        "Death"
+      ],
+      "steps": [],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667623",
+        "title": "강력한 덱 소개",
+        "author": "익명 이용자",
+        "date": "2026-12-31"
+      },
+      "readFrom": "image",
+      "closest": {
+        "name": "뮤즈 도르마무",
+        "shared": 8
+      }
+    },
+    {
+      "name": "로키 빅토리아 핸드",
+      "archetype": "손패·생성",
+      "summary": "로키와 생성 카드에 빅토리아 핸드와 문걸을 조합한다.",
+      "cards": [
+        "MajesticWingbeat",
+        "Quinjet",
+        "Loki",
+        "NicoMinoru",
+        "GrandMaster",
+        "LinLie",
+        "VictoriaHand",
+        "Frigga",
+        "ShadowKing",
+        "MotherAskani",
+        "MoonGirl",
+        "GambitHorseman"
+      ],
+      "steps": [],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667623",
+        "title": "강력한 덱 소개",
+        "author": "익명 이용자",
+        "date": "2026-12-31"
+      },
+      "readFrom": "image",
+      "closest": {
+        "name": "뉴갬빗 생성",
+        "shared": 9
+      }
+    },
+    {
+      "name": "패트리어트 둠스데이 돌덱",
+      "archetype": "컨트롤·방해",
+      "summary": "데브리로 구역을 채우고 패트리어트와 미스틱으로 무능력 카드의 파워를 보강한다.",
+      "cards": [
+        "KnightsVow",
+        "ZombieMisterFantastic",
+        "Rhino",
+        "Mystique",
+        "Patriot",
+        "MoleMan",
+        "ShadowKing",
+        "Debrii",
+        "SuperSkrull",
+        "Ozymandias",
+        "DrDoomDoomsday",
+        "Mockingbird"
+      ],
+      "steps": [],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667525",
+        "title": "돌덱 존나 재밌당",
+        "author": "익명 이용자",
+        "date": "2026-12-30"
+      },
+      "readFrom": "image",
+      "closest": {
+        "name": "짱돌 (좀비 미스터 판타스틱)",
+        "shared": 7
+      }
+    },
+    {
+      "name": "니콜라스 스크래치 스킬 스콜피온",
+      "archetype": "출현 콤보",
+      "summary": "스킬 생성 카드와 니콜라스 스크래치를 조합하고 뱀파이어 킬몽거와 스콜피온을 활용해 파워 우위를 확보한다.",
+      "cards": [
+        "Quinjet",
+        "KingEitri",
+        "MerlinOfAvalon",
+        "NicholasScratch",
+        "VampireKillmonger",
+        "CyclopsDoomsday",
+        "Merlin",
+        "Lockheed",
+        "ScarletWitchQueenOfChaos",
+        "HopeSummers",
+        "Agamotto",
+        "ScorpionBrandNewDay"
+      ],
+      "steps": [],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667513",
+        "title": "ナカ 신카덱",
+        "author": "익명 이용자",
+        "date": "2026-12-30"
+      },
+      "readFrom": "image",
+      "closest": {
+        "name": "인피니티 울트론 아가모토",
+        "shared": 5
+      }
+    },
+    {
+      "name": "사이클롭스 둠스데이 저비용",
+      "archetype": "버프",
+      "summary": "저비용 카드와 안젤라, 콜렉터를 조합하고 사이클롭스 둠스데이와 프로페서 X 둠스데이를 활용한다.",
+      "cards": [
+        "KittyPryde",
+        "JimHammond",
+        "CyclopsDoomsday",
+        "PunisherWarMachine",
+        "Angela",
+        "LadyBullseye",
+        "TheCollector",
+        "Rogue",
+        "ScarletWitchQueenOfChaos",
+        "HopeSummers",
+        "ProfessorXDoomsday",
+        "LunaSnow"
+      ],
+      "steps": [],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667502",
+        "title": "くまちゃ 정복전 인피티켓 덱(신카드사용)",
+        "author": "익명 이용자",
+        "date": "2026-12-30"
+      },
+      "readFrom": "image",
+      "closest": {
+        "name": "미라클",
+        "shared": 3
+      }
+    },
+    {
+      "name": "니콜라스 스크래치 정크 세르시",
+      "archetype": "컨트롤·방해",
+      "summary": "스킬과 출현 카드로 니콜라스 스크래치와 웨어울프를 키우고 센트리의 부정적 카드를 바이퍼나 세르시로 처리한다.",
+      "cards": [
+        "Hood",
+        "NicholasScratch",
+        "VampireKillmonger",
+        "Merlin",
+        "MasterMold",
+        "ZombieBlade",
+        "TheInversion",
+        "ScarletWitchQueenOfChaos",
+        "WerewolfByNight",
+        "Viper",
+        "Sentry",
+        "Sersi"
+      ],
+      "steps": [],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667500",
+        "title": "인피티켓덱 rob",
+        "author": "익명 이용자",
+        "date": "2026-12-30"
+      },
+      "readFrom": "image",
+      "closest": {
+        "name": "클로그",
+        "shared": 6
+      }
+    },
+    {
+      "name": "아리솀 테크 생성",
+      "archetype": "아리솀",
+      "summary": "아리솀의 생성 카드와 퀸젯을 활용하고 코스모와 섀도우 킹 등 테크 카드로 상대를 견제한다.",
+      "cards": [
+        "DeafeningChord",
+        "Quinjet",
+        "MerlinOfAvalon",
+        "IronPatriot",
+        "Valentina",
+        "Cosmo",
+        "ShadowKing",
+        "ShangChi",
+        "Legion",
+        "Enchantress",
+        "Mockingbird",
+        "Arishem"
+      ],
+      "steps": [],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667369",
+        "title": "치타인줄 알았던 시고르자브종 인피달성",
+        "author": "연어먹는고등어",
+        "date": "2026-12-30"
+      },
+      "readFrom": "image",
+      "closest": {
+        "name": "아리솀 테크",
+        "shared": 8
+      }
+    },
+    {
+      "name": "레이디 불스아이 스콜피온 지속",
+      "archetype": "컨트롤·방해",
+      "summary": "레이디 불스아이와 해즈맷을 스콜피온 브랜드 뉴 데이의 파워 감소 효과와 조합한다.",
+      "cards": [
+        "AdamWarlock",
+        "LadyBullseye",
+        "Mystique",
+        "Magik",
+        "Hazmat",
+        "HellcowFracturedFrontier",
+        "Prodigy",
+        "SuperiorSpiderMan",
+        "LunaSnow",
+        "Sera",
+        "ScorpionBrandNewDay",
+        "Onslaught"
+      ],
+      "steps": [
+        "아담 워록으로 드로우를 확보한다.",
+        "2턴 아담 워록, 3턴 슈피리어 스파이더맨으로 4턴 세라를 낼 수 있도록 한다.",
+        "스콜피온 미러전이나 슈퍼 스크럴이 스콜피온을 복사한 상황에서는 해즈맷 대신 레이디 불스아이를 사용한다."
+      ],
+      "caution": "매직으로 만든 구역이 바뀌면 운영이 어긋날 수 있다.",
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667050",
+        "title": "아까 레이디불스아이 사용감 어쩌구 했던 놈임",
+        "author": "익명 이용자",
+        "date": "2026-12-28"
+      },
+      "readFrom": "image",
+      "closest": {
+        "name": "스콜피온 하즈맷 세라",
+        "shared": 8
+      }
+    },
+    {
+      "name": "위니 탕노스 방해",
+      "archetype": "탕노스·타노스",
+      "summary": "저비용 방해 카드와 생성 카드를 활용하며 테크노 오가닉 바이러스와 탕노스로 파워를 확보한다.",
+      "cards": [
+        "Quinjet",
+        "SpiderHam",
+        "Iceman",
+        "MariaHill",
+        "Yondu",
+        "TechnoOrganicVirus",
+        "ScarletWitch",
+        "Valentina",
+        "Cable",
+        "ShadowKing",
+        "Stardust",
+        "ThanosFracturedFrontier"
+      ],
+      "steps": [
+        "스파이더햄, 아이스맨, 욘두, 케이블로 상대 손패와 덱을 방해한다.",
+        "스칼렛 위치, 섀도우 킹, 스타더스트로 상대의 구역 계획을 방해한다.",
+        "마리아 힐과 발렌티나로 카드를 생성하고 바이러스와 탕노스로 파워를 확보한다."
+      ],
+      "caution": "상대 방해에 실패하거나 바이러스를 확보하지 못하면 후퇴를 고려한다.",
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=666557",
+        "title": "먼가 요즘은 위니탕노스가 재밋내",
+        "author": "Evan.",
+        "date": "2026-12-26"
+      },
+      "readFrom": "image",
+      "closest": {
+        "name": "탕노스 방해",
+        "shared": 8
+      }
+    },
+    {
+      "name": "초보자 울트론 카자르",
+      "archetype": "지속",
+      "summary": "저비용 카드와 카자르, 울트론으로 구역을 채우거나 아이언맨과 온슬로트로 한 구역의 파워를 강화한다.",
+      "cards": [
+        "AntMan",
+        "Hawkeye",
+        "Elektra",
+        "Nightcrawler",
+        "Armor",
+        "Bishop",
+        "Wolfsbane",
+        "JessicaJones",
+        "KaZar",
+        "IronMan",
+        "Ultron",
+        "Onslaught"
+      ],
+      "steps": [
+        "초반 1~3턴에 저비용 카드로 한 구역을 확보한다.",
+        "카자르와 울트론을 조합하거나 아이언맨과 온슬로트를 조합한다.",
+        "파괴 덱을 상대로 아머를 활용하고 후공이라면 막턴 엘렉트라로 데드풀 파괴를 시도한다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=666547",
+        "title": "마블스냅 3일차 인피니티 달성 + 덱리 공유",
+        "author": "ㅇ♡",
+        "date": "2026-12-26"
+      },
+      "readFrom": "image",
+      "closest": {
+        "name": "카자르 울트론",
+        "shared": 9
+      }
+    },
+    {
+      "name": "쌍노스 테크 (TEST3)",
+      "archetype": "탕노스·타노스",
+      "summary": "쌍노스와 여러 테크 카드로 상대 계획에 대응한다.",
+      "cards": [
+        "SpiderHam",
+        "Iceman",
+        "SpiderManBrandNewDay",
+        "ScarletWitch",
+        "Cable",
+        "MobiusMMobius",
+        "ScarletWitchQueenOfChaos",
+        "ShadowKing",
+        "Stardust",
+        "CosmicGhostRider",
+        "ThanosFracturedFrontier",
+        "Thanos"
+      ],
+      "steps": [],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=666536",
+        "title": "인피 달성함~",
+        "author": "쥐승현",
+        "date": "2026-12-25"
+      },
+      "readFrom": "image",
+      "closest": {
+        "name": "탕노스 테크 (케이블, 아이스맨)",
+        "shared": 6
+      }
+    },
+    {
+      "name": "킹핀 매그니토 이동 방해",
+      "archetype": "이동",
+      "summary": "킹핀을 상대 카드 이동 효과와 조합해 상대 파워와 배치를 방해한다.",
+      "cards": [
+        "Batroc",
+        "Kingpin",
+        "IncursionEvent",
+        "SamWilson",
+        "Kraven",
+        "Cosmo",
+        "Polaris",
+        "Juggernaut",
+        "CaptainMarvel",
+        "MilesMorales",
+        "ThanosFracturedFrontier",
+        "Magneto"
+      ],
+      "steps": [],
+      "caution": "작성자는 탕노스를 교체 가능한 카드로 설명한다.",
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=666501",
+        "title": "뉴비 인피달성 킹핀매그니토덱",
+        "author": "익명 이용자",
+        "date": "2026-12-25"
+      },
+      "readFrom": "image",
+      "closest": {
+        "name": "템포 이동 탕노스",
+        "shared": 5
+      }
+    }
+  ],
+  "variants": [
+    {
+      "name": "턴 종료 이스카 코스모",
+      "archetype": "버프",
+      "summary": "턴 종료 카드로 파워를 누적하고 이스카와 프로디지를 조합한다.",
+      "cards": [
+        "Sunspot",
+        "SpiderManBrandNewDay",
+        "AdamWarlock",
+        "Thena",
+        "Havok",
+        "YelenaBelovaDoomsday",
+        "Venus",
+        "Cosmo",
+        "InvisibleWomanFirstSteps",
+        "Jocasta",
+        "Prodigy",
+        "Isca"
+      ],
+      "steps": [
+        "특별한 상황이 아니면 3비용 카드는 비너스, 조카스타, 인비저블 우먼 새로운 출발 순으로 우선한다.",
+        "가능하면 프로디지를 조카스타 아래에 배치한다.",
+        "옐레나 벨로바 둠스데이 또는 스파이더맨 브랜드 뉴 데이의 버프를 이스카에 적용한다."
+      ],
+      "caution": "2턴에 하복을 내지 않으며, 코스모는 자유 교체 자리다.",
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667271",
+        "title": "요즘 메타 턴종덱 생각보다 좋다!",
+        "author": "익명 이용자",
+        "date": "2026-12-29"
+      },
+      "readFrom": "image",
+      "closest": {
+        "name": "옐레나 턴종",
+        "shared": 10
+      },
+      "diff": {
+        "in": [
+          "SpiderManBrandNewDay",
+          "Cosmo"
+        ],
+        "out": [
+          "HydraBob",
+          "Fantasticar"
+        ]
+      }
+    },
+    {
+      "name": "자부 온슬로트 리빙 트리뷰널",
+      "archetype": "지속",
+      "summary": "비용 감소와 아이언맨, 온슬로트, 리빙 트리뷰널의 지속 효과를 결합한다.",
+      "cards": [
+        "RavonnaRenslayer",
+        "Zabu",
+        "Mystique",
+        "Magik",
+        "Wave",
+        "Jubilee",
+        "SuperSkrull",
+        "IronLad",
+        "IronMan",
+        "Sera",
+        "Onslaught",
+        "LivingTribunal"
+      ],
+      "steps": [],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=666867",
+        "title": "아직 강력한 온슬 리빙덱",
+        "author": "익명 이용자",
+        "date": "2026-12-27"
+      },
+      "readFrom": "code",
+      "closest": {
+        "name": "온슬로트 리빙 트리뷰널 (하워드 더 덕)",
+        "shared": 11
+      },
+      "diff": {
+        "in": [
+          "Zabu"
+        ],
+        "out": [
+          "HowardTheDuck"
+        ]
+      }
+    },
+    {
+      "name": "둠스데이 빅덱 (TEST5)",
+      "archetype": "빅덱·4코",
+      "summary": "주빌리와 아서 펜드래곤을 고비용 카드 및 닥터 둠 둠스데이와 조합한다.",
+      "cards": [
+        "CaptainBritain",
+        "PsylockeFracturedFrontier",
+        "Jubilee",
+        "ArthurPendragon",
+        "IronMan",
+        "DragonLord",
+        "Legion",
+        "DrDoomDoomsday",
+        "SirPercyBlackKnight",
+        "GalactusFirstSteps",
+        "Skaar",
+        "MonstroOctopus"
+      ],
+      "steps": [],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=666536",
+        "title": "인피 달성함~",
+        "author": "쥐승현",
+        "date": "2026-12-25"
+      },
+      "readFrom": "image",
+      "closest": {
+        "name": "둠둠 램프 (리전)",
+        "shared": 11
+      },
+      "diff": {
+        "in": [
+          "Skaar"
+        ],
+        "out": [
+          "FinFangFoom"
+        ]
+      }
+    },
+    {
+      "name": "자부 브리튼 안티매그",
+      "archetype": "빅덱·4코",
+      "summary": "자부와 캡틴 브리튼을 활용해 4비용 카드 중심으로 파워를 전개한다.",
+      "cards": [
+        "Zabu",
+        "CaptainBritain",
+        "Mordred",
+        "Jubilee",
+        "ArthurPendragon",
+        "WolverineHorseman",
+        "EnSabahNur",
+        "CaptainMarvel",
+        "IronLad",
+        "Lancelot",
+        "AntiPolarMagneto",
+        "SirPercyBlackKnight"
+      ],
+      "steps": [
+        "자부와 캡틴 브리튼을 내고 비용이 감소한 4비용 카드를 전개한다."
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=666536",
+        "title": "인피 달성함~",
+        "author": "쥐승현",
+        "date": "2026-12-25"
+      },
+      "readFrom": "image",
+      "closest": {
+        "name": "안티매그 4코 (랜슬롯)",
+        "shared": 11
+      },
+      "diff": {
+        "in": [
+          "SirPercyBlackKnight"
+        ],
+        "out": [
+          "Surge"
+        ]
+      }
+    },
+    {
+      "name": "아리솀 갤럭투스 타노스",
+      "archetype": "아리솀",
+      "summary": "아리솀과 타노스의 생성 카드로 선택지를 늘리고 갤럭투스와 블롭으로 마무리한다.",
+      "cards": [
+        "Valentina",
+        "Cosmo",
+        "CalibanHorseman",
+        "ShangChi",
+        "Legion",
+        "Agamotto",
+        "ArnimZola",
+        "Blob",
+        "Galactus",
+        "DrDoomDoomsday",
+        "Thanos",
+        "Arishem"
+      ],
+      "steps": [
+        "초반 1~3턴에는 스톤과 발렌티나로 준비한다.",
+        "4턴에는 리전 또는 아가모토를 활용한다.",
+        "5턴에는 블롭이나 생성 카드, 갤럭투스를 상황에 맞춰 활용한다.",
+        "6턴에는 블롭과 졸라 또는 닥터 둠 둠스데이, 샹치나 코스모를 상황에 맞춰 활용한다."
+      ],
+      "caution": "코스모와 칼리반은 교체 가능한 테크 카드다.",
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=666444",
+        "title": "요즘 쓰는 아리솜",
+        "author": "익명 이용자",
+        "date": "2026-12-25"
+      },
+      "readFrom": "code",
+      "closest": {
+        "name": "아리솀 갤럭투스",
+        "shared": 11
+      },
+      "diff": {
+        "in": [
+          "Cosmo"
+        ],
+        "out": [
+          "Mockingbird"
+        ]
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667557",
+      "reason": "운영자 사전 확인: 망치 탕노스 (갬빗 & 샹치)와 카드 12장 동일. 재열람하지 않음."
+    },
+    {
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667209",
+      "reason": "운영자 사전 확인: 이미 등록된 게시글. 재열람하지 않음."
+    },
+    {
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667343",
+      "reason": "운영자 사전 확인: 이미 등록된 게시글. 재열람하지 않음."
+    },
+    {
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667348",
+      "reason": "운영자 사전 확인: 이미 등록된 게시글. 재열람하지 않음."
+    },
+    {
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667479",
+      "reason": "운영자 사전 확인: 이미 등록된 게시글. 재열람하지 않음."
+    },
+    {
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667491",
+      "reason": "운영자 사전 확인: 이미 등록된 게시글. 재열람하지 않음."
+    },
+    {
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667501",
+      "reason": "등록 덱 '웨어울프 이동 컨트롤'와 카드 12장 동일."
+    },
+    {
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=666550",
+      "reason": "등록 덱 '위칸 시니스터 쌍노스 (레드 울프)'와 카드 12장 동일."
+    },
+    {
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=666534",
+      "reason": "등록 덱 '후공 테크'와 카드 12장 동일."
+    },
+    {
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=665994",
+      "reason": "등록 덱 '옐레나 턴종'와 카드 12장 동일."
+    },
+    {
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=665540",
+      "reason": "등록 덱 '로난 다크호크 스트라이프'와 카드 12장 동일."
+    },
+    {
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667099",
+      "reason": "등록 덱 '아리솀 갤럭투스'와 카드 12장 동일."
+    }
+  ],
+  "held": [
+    {
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667355",
+      "reason": "샤나 위니 닥터 둠 둠스데이와 11장 동일. Mockingbird(모킹버드) 추가, CullObsidian(컬 옵시디언) 제외. 작성자는 3턴 샤나, 4턴 카자르, 5턴 블루 마블, 6턴 닥터 둠 둠스데이로 샤나와 블루 마블을 복사하는 운영을 설명한다. 카자르가 없으면 컬 옵시디언 또는 크로스본즈를 고려하되 샤나 복사를 위해 4비용 출현 카드는 피한다. 운영자 추가 승인 대기."
+    },
+    {
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667623",
+      "reason": "세 번째 첨부 덱(CRAIG): 우하단 카드의 이름이 댓글 표시로 가려져 정확한 카드 ID를 확정하지 못함. 추측하지 않고 보류."
+    },
+    {
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667062",
+      "reason": "외부 메타·복수 덱을 인용한 묶음 게시글. 개별 덱 12장 전부와 원출처 사용 범위를 확인하지 못해 보류. 이미지·통계 미수록."
+    },
+    {
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=666799",
+      "reason": "외부 메타·복수 덱을 인용한 묶음 게시글. 개별 덱 12장 전부와 원출처 사용 범위를 확인하지 못해 보류. 이미지·통계 미수록."
+    },
+    {
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=665806",
+      "reason": "외부 메타·복수 덱을 인용한 묶음 게시글. 개별 덱 12장 전부와 원출처 사용 범위를 확인하지 못해 보류. 이미지·통계 미수록."
+    },
+    {
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=665564",
+      "reason": "외부 메타·복수 덱을 인용한 묶음 게시글. 개별 덱 12장 전부와 원출처 사용 범위를 확인하지 못해 보류. 이미지·통계 미수록."
+    },
+    {
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=666870",
+      "reason": "원문 카드 목록은 인비저블 우먼 온슬로트 리빙 트리뷰널와 12장 동일하나 사이트의 덱 코드 해독 규칙으로 ?InvsblWmnD 토큰을 카드 ID로 변환할 수 없어 코드·목록 일치 검증 불가. 보류."
+    }
+  ]
+}
