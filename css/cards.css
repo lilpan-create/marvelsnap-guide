@@ -241,7 +241,6 @@
 .book-focus { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem .8rem; margin:.5rem 0; scroll-margin-block-start:calc(var(--ui-header-height) + .75rem + env(safe-area-inset-top)); }
 .book-focus p { margin:0; font-weight:600; }
 .book-tools { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.4rem; }
-.book-page .book-link { display:block; width:100%; min-height:44px; margin-top:.5rem; padding:0 .6rem; font:inherit; color:#111; background:#fff; border:2px solid #111; border-radius:6px; }
 
 .book-page .book-counter { white-space:normal; }
 .book-counter p { display:flex; align-items:center; gap:.5rem; margin:.35rem 0 .5rem; }
@@ -321,3 +320,10 @@
 .card-decks .tier-cards .is-this { padding:2px 4px; margin:-2px -4px; border-radius:4px; background:var(--comic-yellow); color:#111; font-weight:700; }
 .book-page .card-decks-all { display:flex; align-items:center; justify-content:center; min-height:44px; margin:.4rem 0 .8rem; border:2px solid var(--comic-line); border-radius:6px; color:var(--comic-ink); background:var(--comic-surface); font-weight:600; text-decoration:none; }
 .card-decks .book-synergy small { margin-inline-start:.35em; font-weight:500; opacity:.8; }
+/* Cards in one row end at the same line, with the strategy fold at the bottom. While a card is open its neighbours keep their own height. */
+.book-page .book-list { align-items:stretch; }
+.book-page .book-list:has(.book-detail[open]) { align-items:start; }
+.book-page .book-card { grid-template-rows:auto auto auto 1fr auto auto; padding-bottom:.3rem; }
+.book-page .book-card > .book-detail { grid-row:5; align-self:end; margin-bottom:0; }
+.book-page .book-card > .book-detail.card-decks { grid-row:6; }
+.book-page .book-card > :is(.book-tags,.book-series,.book-effect) { align-self:start; }

@@ -142,7 +142,6 @@ function render(){
     off.type='button';off.dataset.facet=k;off.dataset.value=v;off.setAttribute('aria-label',FACETS[k]+' '+facetLabel(k,v)+' 필터 빼기');li.append(off);return li;
   }));
   $('book-clear').hidden=!(filters.query||picked.length||chosen.type?.length);
-  $('book-share').hidden=!viewHash(view());
   showSort();
   if(!starting)writeHash();
   for(const suffix of ['', '-top']){
@@ -184,14 +183,6 @@ addEventListener('popstate',event=>{
   }
   if(event.state?.y!=null)scrollTo(0,event.state.y);
 });
-async function share(){
-  const url=new URL(address(viewHash(view())),location.href).href;
-  try{await navigator.clipboard.writeText(url);status('링크를 복사했습니다. 열면 같은 카드 목록이 나옵니다.');}
-  catch{
-    const field=el('input','book-link');field.readOnly=true;field.value=url;field.setAttribute('aria-label','복사할 링크');
-    status('자동으로 복사하지 못했습니다. 아래 링크를 길게 눌러 복사해 주세요.');$('book-status').append(field);field.focus();field.select();
-  }
-}
 function changePage(delta){
   const previous=page;
   page+=delta;render();
@@ -249,7 +240,6 @@ $('book-save').addEventListener('click',toggleSaved);
 $('book-controls').addEventListener('click',event=>{const chip=event.target.closest('[data-facet]');if(chip)toggleFacet(chip.dataset.facet,chip.dataset.value);});
 $('book-types').addEventListener('click',event=>{const button=event.target.closest('[data-type]');if(button){chosen={...chosen,type:button.dataset.type?[button.dataset.type]:[]};page=1;render();}});
 $('book-clear').addEventListener('click',()=>{clearFilters();render();$('book-query').focus({preventScroll:true});});
-$('book-share').addEventListener('click',share);
 $('book-all').addEventListener('click',()=>{
   if(history.state?.depth)return history.go(-history.state.depth);
   focusId='';clearFilters();render();$('book-result-head').focus({preventScroll:true});scrollTo(0,0);
