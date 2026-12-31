@@ -4,7 +4,7 @@
 
 ## 현재 상태
 
-- 공개 버전: V.380 (2026-12-31). [사이트](https://snapguide-kr.pages.dev/) · [옛 주소](https://lilpan-create.github.io/marvelsnap-guide/) · [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)
+- 공개 버전: V.381 (2027-01-01). [사이트](https://snapguide-kr.pages.dev/) · [옛 주소](https://lilpan-create.github.io/marvelsnap-guide/) · [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)
 - 디자인: B 코믹 패널. 규격은 [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md).
 - 공개 카드 자료: 524장(SnapComplete 2026-12-23, 사이클롭스 둠스데이만 2026-12-30, 2026-12-29 사용 허가). 이름·비용·파워·출시일과 직접 정리한 분류만 넣는다. 효과 원문, 덱 티어, 개인 자료는 넣지 않는다. 카드 그림은 운영자가 정한 카드만 조건을 지켜 넣는다. 허락 범위와 조건은 [허락 기록](docs/PERMISSIONS.md)을 먼저 본다.
 
@@ -29,6 +29,7 @@
 
 | 작업 | 진행도 | 상태 | 남은 일 |
 |---|---:|---|---|
+| V.381 새해 인사 팝업 | 4/6 | 일부 완료 | 1월 1~3일 KST, 홈 한정, 하루 1회 및 다시 보지 않기. PR #107 전체 자동 검증 및 PC·320px·390px 브라우저 미리보기, 닫기·ESC·새로고침 확인. 병합·배포 및 실제 휴대폰 확인은 PR 기록에서 확인. |
 | V.380 카드 크기 맞춤과 자동 검증 | 4/6 | 일부 완료 | 그림 523장을 같은 틀 크기로 맞추고 칸 높이 정리, 링크 복사 삭제(PR #105). 도르마무 의식 불발 주의(PR #106). PR마다 전체 검증, 옛 주소(GitHub Pages)는 월요일 05:20 KST나 수동 실행 때만 배포(PR #103). 배포 확인은 Cloudflare Pages 체크를 본다. |
 | V.379 카드 도감 추천 덱 | 5/6 | 일부 완료 | PR #104 병합, 배포 완료. |
 | V.378 카드 도감 필터·정렬 개선 | 4/6 | 일부 완료 | 카드 필터를 노란 버튼으로, 정렬을 에너지·파워·출시일·이름 버튼으로 바꿈(PR #102). 390·320·1280px 낮/밤 화면과 정렬 동작 확인. |
