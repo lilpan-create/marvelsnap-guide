@@ -4,7 +4,7 @@
 
 ## 현재 상태
 
-- 공개 버전: V.371 (2026-12-31). [사이트](https://snapguide-kr.pages.dev/) · [옛 주소](https://lilpan-create.github.io/marvelsnap-guide/) · [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)
+- 공개 버전: V.374 (2026-12-31). [사이트](https://snapguide-kr.pages.dev/) · [옛 주소](https://lilpan-create.github.io/marvelsnap-guide/) · [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)
 - 디자인: B 코믹 패널. 규격은 [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md).
 - 공개 카드 자료: 524장(SnapComplete 2026-12-23, 사이클롭스 둠스데이만 2026-12-30, 2026-12-29 사용 허가). 이름·비용·파워·출시일과 직접 정리한 분류만 넣는다. 효과 원문, 덱 티어, 개인 자료는 넣지 않는다. 카드 그림은 운영자가 정한 카드만 조건을 지켜 넣는다. 허락 범위와 조건은 [허락 기록](docs/PERMISSIONS.md)을 먼저 본다.
 
@@ -29,7 +29,10 @@
 
 | 작업 | 진행도 | 상태 | 남은 일 |
 |---|---:|---|---|
-| V.371 와스프·옐로재킷 카드 그림 | 4/6 | 일부 완료 | 운영자가 제공한 와스프·옐로재킷 작은 그림을 도감에 추가, 그림마다 SnapComplete 카드 페이지 링크(PR #91). Second Dinner 답장 대기: 거절하면 data/card-art.json에서 빼고 파일 삭제. 다음: 갤러리 최신 덱 PR 검수. |
+| V.374 1비용·6비용 이상 카드 그림 | 4/6 | 일부 완료 | PR #92에서 신규 그림 120장, 기존 2장 보존. SnapComplete의 조건부 이미지 허락 및 운영자 배포 승인 확인. PC 및 320px·390px 미리보기, 자동 테스트 294개 통과. 실제 기기 검증과 배포·공개 확인 결과는 PR에 기록. |
+| V.373 대체 카드 표시 | 4/6 | 일부 완료 | 기존 덱 설명에 실제로 바꿔 쓴 카드 11건 표시(PR #95, data/deck-replacements.json). 덱 이름 3개를 운영자가 정함: 이스카 턴종, 온슬 리빙, 안티매그 4코. 다음: 보류 시너지 4개 근거 확인, PR #92는 V.374 카드 그림 항목에서 관리. |
+| V.372 갤러리 최신 덱 13개 | 5/6 | 일부 완료 | PR #94 병합, 배포, 공개 버전 확인 완료. |
+| V.371 와스프·옐로재킷 카드 그림 | 5/6 | 일부 완료 | PR #91 병합, 배포, 공개 버전 확인 완료. |
 | V.370 내 카드 패널 배경색 | 5/6 | 일부 완료 | PR #90 병합, 배포, 공개 버전 확인 완료. |
 | V.369 카드 시너지 연결 추가 | 5/6 | 일부 완료 | PR #89 병합, 배포, 공개 버전 확인 완료. |
 | V.368 덱 운영법 | 5/6 | 일부 완료 | PR #88 병합, 배포, 공개 버전 확인 완료. |

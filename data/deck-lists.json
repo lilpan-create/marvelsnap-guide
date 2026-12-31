@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "verifiedAt": "2026-12-30",
+ "verifiedAt": "2026-12-31",
  "archetypes": ["파괴", "버리기", "이동", "지속", "출현 콤보", "버프", "서퍼", "좀비", "탕노스·타노스", "손패·생성", "빅덱·4코", "컨트롤·방해", "오로라", "망치", "갤럭투스", "세레브로", "하이 에볼루셔너리", "아리솀"],
  "sources": [
   {
@@ -981,7 +981,18 @@
    "title": "lilpan 덱",
    "author": "lilpan",
    "date": "2026-12-31"
-  }
+  },
+  {"id": "dc-667623", "title": "디시 덱 글", "author": "익명 이용자", "date": "2026-12-31", "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667623"},
+  {"id": "dc-667525", "title": "디시 덱 글", "author": "익명 이용자", "date": "2026-12-30", "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667525"},
+  {"id": "dc-667513", "title": "디시 덱 글", "author": "익명 이용자", "date": "2026-12-30", "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667513"},
+  {"id": "dc-667502", "title": "디시 덱 글", "author": "익명 이용자", "date": "2026-12-30", "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667502"},
+  {"id": "dc-667500", "title": "디시 덱 글", "author": "익명 이용자", "date": "2026-12-30", "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667500"},
+  {"id": "dc-667369", "title": "디시 덱 글", "author": "연어먹는고등어", "date": "2026-12-30", "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667369"},
+  {"id": "dc-667050", "title": "디시 덱 글", "author": "익명 이용자", "date": "2026-12-28", "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667050"},
+  {"id": "dc-666557", "title": "디시 덱 글", "author": "Evan.", "date": "2026-12-26", "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=666557"},
+  {"id": "dc-666547", "title": "디시 덱 글", "author": "ㅇ♡", "date": "2026-12-26", "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=666547"},
+  {"id": "dc-666536", "title": "디시 덱 글", "author": "쥐승현", "date": "2026-12-25", "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=666536"},
+  {"id": "dc-666501", "title": "디시 덱 글", "author": "익명 이용자", "date": "2026-12-25", "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=666501"}
  ],
  "decks": [
   {
@@ -1090,7 +1101,7 @@
   },
   {
    "id": "dc-666870-1",
-   "name": "인비저블 우먼 온슬로트 리빙 트리뷰널",
+   "name": "온슬 리빙",
    "archetype": "지속",
    "summary": "인비저블 우먼으로 콤보를 숨기고 온슬로트, 아이언맨의 힘을 리빙 트리뷰널로 나눈다.",
    "source": "dc-666870",
@@ -1146,7 +1157,7 @@
   },
   {
    "id": "dc-664929-1",
-   "name": "키티 쇼우 라오 턴종",
+   "name": "이스카 턴종",
    "archetype": "버프",
    "summary": "키티 프라이드를 반복해 내며 이스카와 쇼우 라오의 조건을 맞추고 턴 종료 효과로 강화한다.",
    "source": "dc-664929",
@@ -3037,6 +3048,19 @@
    "summary": "키티 프라이드와 세라로 카드를 여러 장 내며 안젤라와 비숍을 키운다.",
    "source": "lilpan-low2",
    "cards": ["Angela", "Bishop", "Enchantress", "JeffTheBabyDolphin", "Killmonger", "KittyPryde", "Lizard", "Nova", "ScarletWitch", "Sera", "ShangChi", "Wolfsbane"]
-  }
+  },
+  {"id": "dc-667623-1", "name": "짱룡 닥터 둠 둠스데이 (퀸젯)", "archetype": "손패·생성", "summary": "퀸젯과 생성 카드로 손패를 채워 콜렉터와 데빌 다이노소어를 키우고 닥터 둠 둠스데이로 이어 간다.", "source": "dc-667623", "cards": ["Quinjet", "Snowguard", "MariaHill", "MrFantasticAndBeast", "TheCollector", "Valentina", "Cosmo", "InvisibleWomanAndNamor", "AgentCoulson", "Stardust", "DevilDinosaur", "DrDoomDoomsday"]},
+  {"id": "dc-667623-2", "name": "모이라 X 웨폰 X 파괴", "archetype": "파괴", "summary": "엑스-23과 버키 반스를 여러 번 파괴해 웨폰 X 울버린과 뮤즈를 키우고 데스를 싸게 낸다.", "source": "dc-667623", "cards": ["X23", "MoiraX", "NicoMinoru", "SquirrelGirl", "BuckyBarnes", "Carnage", "WeaponXWolverine", "Killmonger", "Muse", "Venom", "ZombieVenom", "Death"]},
+  {"id": "dc-667623-3", "name": "로키 빅토리아 핸드", "archetype": "손패·생성", "summary": "로키로 바꾼 덱과 손패의 생성 카드를 퀸젯으로 싸게, 빅토리아 핸드로 강하게 만든다.", "source": "dc-667623", "cards": ["MajesticWingbeat", "Quinjet", "Loki", "NicoMinoru", "GrandMaster", "LinLie", "VictoriaHand", "Frigga", "ShadowKing", "MotherAskani", "MoonGirl", "GambitHorseman"]},
+  {"id": "dc-667525-1", "name": "짱돌 (모킹버드, 닥터 둠 둠스데이)", "archetype": "컨트롤·방해", "summary": "데브리와 오지만디아스로 돌을 깔고 패트리어트와 미스틱으로 능력 없는 카드의 파워를 올린다.", "source": "dc-667525", "cards": ["KnightsVow", "ZombieMisterFantastic", "Rhino", "Mystique", "Patriot", "MoleMan", "ShadowKing", "Debrii", "SuperSkrull", "Ozymandias", "DrDoomDoomsday", "Mockingbird"]},
+  {"id": "dc-667513-1", "name": "니콜라스 스크래치 스킬 (스콜피온)", "archetype": "컨트롤·방해", "summary": "스킬을 이어 써 니콜라스 스크래치를 키우고, 옵틱 블래스트와 록히드의 파워 감소를 스콜피온 브랜드 뉴 데이로 두 배로 만든다.", "source": "dc-667513", "cards": ["Quinjet", "KingEitri", "MerlinOfAvalon", "NicholasScratch", "VampireKillmonger", "CyclopsDoomsday", "Merlin", "Lockheed", "ScarletWitchQueenOfChaos", "HopeSummers", "Agamotto", "ScorpionBrandNewDay"]},
+  {"id": "dc-667502-1", "name": "안젤라 저비용 (사이클롭스 둠스데이)", "archetype": "버프", "summary": "키티 프라이드와 0비용 스킬을 여러 번 내 안젤라와 콜렉터를 키운다.", "source": "dc-667502", "cards": ["KittyPryde", "JimHammond", "CyclopsDoomsday", "PunisherWarMachine", "Angela", "LadyBullseye", "TheCollector", "Rogue", "ScarletWitchQueenOfChaos", "HopeSummers", "ProfessorXDoomsday", "LunaSnow"]},
+  {"id": "dc-667500-1", "name": "니콜라스 스크래치 정크 (세르시)", "archetype": "컨트롤·방해", "summary": "스킬과 출현 카드로 니콜라스 스크래치와 웨어울프를 키우고, 센트리가 만든 보이드를 바이퍼나 인버전으로 처리한다.", "source": "dc-667500", "cards": ["Hood", "NicholasScratch", "VampireKillmonger", "Merlin", "MasterMold", "ZombieBlade", "TheInversion", "ScarletWitchQueenOfChaos", "WerewolfByNight", "Viper", "Sentry", "Sersi"]},
+  {"id": "dc-667369-1", "name": "아리솀 테크 (퀸젯)", "archetype": "아리솀", "summary": "아리솀으로 섞인 카드를 퀸젯으로 싸게 내고 코스모, 섀도우 킹, 샹치로 상대를 견제한다.", "source": "dc-667369", "cards": ["DeafeningChord", "Quinjet", "MerlinOfAvalon", "IronPatriot", "Valentina", "Cosmo", "ShadowKing", "ShangChi", "Legion", "Enchantress", "Mockingbird", "Arishem"]},
+  {"id": "dc-667050-1", "name": "레이디 불스아이 스콜피온", "archetype": "컨트롤·방해", "summary": "레이디 불스아이와 해즈맷으로 깎는 파워를 스콜피온 브랜드 뉴 데이로 두 배로 만든다.", "source": "dc-667050", "cards": ["AdamWarlock", "LadyBullseye", "Mystique", "Magik", "Hazmat", "HellcowFracturedFrontier", "Prodigy", "SuperiorSpiderMan", "LunaSnow", "Sera", "ScorpionBrandNewDay", "Onslaught"]},
+  {"id": "dc-666557-1", "name": "위니 탕노스 방해", "archetype": "탕노스·타노스", "summary": "싼 방해 카드로 상대 손패와 덱을 흔들고 테크노 오가닉 바이러스와 타노스 부서진 프론티어로 파워를 낸다.", "source": "dc-666557", "cards": ["Quinjet", "SpiderHam", "Iceman", "MariaHill", "Yondu", "TechnoOrganicVirus", "ScarletWitch", "Valentina", "Cable", "ShadowKing", "Stardust", "ThanosFracturedFrontier"]},
+  {"id": "dc-666547-1", "name": "카자르 울트론 (온슬로트)", "archetype": "지속", "summary": "1비용 카드에 카자르와 울트론을 더하거나 아이언맨과 온슬로트로 한 구역을 키운다.", "source": "dc-666547", "cards": ["AntMan", "Hawkeye", "Elektra", "Nightcrawler", "Armor", "Bishop", "Wolfsbane", "JessicaJones", "KaZar", "IronMan", "Ultron", "Onslaught"]},
+  {"id": "dc-666536-1", "name": "쌍노스 테크 (아이스맨)", "archetype": "탕노스·타노스", "summary": "쌍노스를 중심으로 아이스맨, 섀도우 킹, 스타더스트 같은 테크 카드로 상대 계획을 막는다.", "source": "dc-666536", "cards": ["SpiderHam", "Iceman", "SpiderManBrandNewDay", "ScarletWitch", "Cable", "MobiusMMobius", "ScarletWitchQueenOfChaos", "ShadowKing", "Stardust", "CosmicGhostRider", "ThanosFracturedFrontier", "Thanos"]},
+  {"id": "dc-666501-1", "name": "킹핀 매그니토 이동 방해", "archetype": "이동", "summary": "폴라리스와 매그니토로 상대 카드를 킹핀이 있는 구역으로 옮겨 파워를 깎는다.", "source": "dc-666501", "cards": ["Batroc", "Kingpin", "IncursionEvent", "SamWilson", "Kraven", "Cosmo", "Polaris", "Juggernaut", "CaptainMarvel", "MilesMorales", "ThanosFracturedFrontier", "Magneto"]}
  ]
 }
