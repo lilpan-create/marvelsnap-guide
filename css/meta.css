@@ -168,25 +168,6 @@
   overflow-wrap:anywhere;
 }
 .meta-page .tier-part h3 { margin:16px 0 0; }
-.meta-page :is(.tier-list,.tier-cards) { list-style:none; margin:0; padding:0; }
-.meta-page .tier-list > li { border-top:1px solid var(--comic-line); }
-.meta-page .tier-deck > summary { display:flex; align-items:center; gap:4px 10px; min-height:48px; padding:6px 2px; border:0; background:none; }
-.meta-page .tier-deck[open] > summary { background:none; color:var(--comic-ink); }
-.meta-page .tier-deck > summary::after { content:""; flex:none; width:8px; height:8px; margin:0 6px 4px 2px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); }
-.meta-page .tier-deck > summary > strong:last-child { margin-inline-end:auto; }
-.meta-page .tier-deck[open] > summary::after { margin-bottom:-4px; transform:rotate(225deg); }
-.meta-page .tier-deck > summary strong { min-width:0; font-size:16px; font-weight:700; word-break:keep-all; overflow-wrap:anywhere; }
-.meta-page .tier-deck > summary small { flex:none; margin-inline-start:auto; font-size:13px; color:var(--comic-muted); }
-.meta-page .tier-summary { margin:0 0 8px; font-size:14px; line-height:1.5; word-break:keep-all; }
-.meta-page .tier-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(8.6rem,1fr)); gap:6px 10px; }
-.meta-page .tier-cards li { display:flex; align-items:center; gap:6px; min-width:0; font-size:14px; line-height:1.3; word-break:keep-all; }
-.meta-page .tier-cards li > span:last-child { min-width:0; overflow-wrap:anywhere; }
-.meta-page .tier-cost { display:grid; place-items:center; flex:none; width:24px; height:24px; border-radius:3px; background:var(--comic-blue); color:#fff; font:700 15px/1 var(--comic-title); }
-.meta-page .tier-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; max-width:24rem; margin:10px 0; }
-.meta-page .tier-actions :is(a,button) { display:flex; align-items:center; justify-content:center; min-height:44px; margin:0; padding:4px 8px; font-size:15px; font-weight:600; text-decoration:none; color:var(--comic-ink); background:var(--comic-surface); border:2px solid var(--comic-line); border-radius:6px; }
-.meta-page .tier-note { margin:0 0 10px; }
-.meta-page .tier-note:empty { display:none; }
-.meta-page .tier-code { display:block; width:100%; margin-top:6px; }
 .meta-page .weekly-archive { margin-top:16px; }
 .meta-page .weekly-deck-week { min-width:0; }
 .meta-page .weekly-source, .meta-page .weekly-note {
