@@ -48,7 +48,7 @@
 <section class="book-controls" id="book-controls" aria-label="카드 검색 및 필터" hidden>
 <h2 class="screen-reader-heading">검색과 필터</h2>
 <label class="book-search">카드 검색<input id="book-query" type="search" autocomplete="off" placeholder="한글명, 영문명, 약칭, 효과"></label>
-<details class="book-filter-panel" id="book-filter-panel" open><summary>카드 필터<span id="book-filter-count"></span></summary>
+<details class="book-filter-panel" id="book-filter-panel" open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8.5V20l-4-2v-4.5z"/></svg><span class="book-filter-name">카드 필터</span><span id="book-filter-count" class="book-filter-count"></span><span class="book-filter-hint">에너지, 시리즈, 능력</span></summary>
 <div class="book-types" id="book-types" role="group" aria-label="카드 유형" hidden></div>
 <div class="book-facet" id="facet-energy" hidden></div>
 <div class="book-facet" id="facet-acquisition" hidden></div>
@@ -59,7 +59,7 @@
 </details>
 </details>
 <ul class="book-chosen" id="book-chosen" aria-label="적용한 필터" hidden></ul>
-<div class="book-sort-row"><label>정렬<select id="book-sort"><option value="cost">에너지 낮은순</option><option value="cost-high">에너지 높은순</option><option value="power-high">파워 높은순</option><option value="power">파워 낮은순</option><option value="release-new">출시일 최신순</option><option value="release-old">출시일 오래된순</option><option value="name">이름순</option></select></label><div class="book-tools"><button id="book-share" type="button" disabled>링크 복사</button><button id="book-clear" type="button" disabled>필터 초기화</button></div></div>
+<div class="book-sort-row"><div class="book-sort"><h3 id="book-sort-title">정렬</h3><input type="hidden" id="book-sort" value="cost"><div class="book-sorts" id="book-sorts" role="group" aria-labelledby="book-sort-title"></div></div><div class="book-tools"><button id="book-share" type="button" hidden>링크 복사</button><button id="book-clear" type="button" hidden>필터 초기화</button></div></div>
 </section>
 <div id="book-focus" class="book-focus" tabindex="-1" role="group" aria-label="카드 한 장 보기" hidden><button id="book-all" type="button">‹ 목록으로</button><p>카드 한 장만 보고 있습니다.</p></div>
 <div class="book-result-head" id="book-result-head" tabindex="-1" role="group" aria-label="카드 검색 결과"><p id="book-count" role="status" aria-live="polite"></p><span id="book-source" class="book-source"></span></div>

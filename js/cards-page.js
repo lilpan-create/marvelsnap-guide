@@ -40,6 +40,18 @@ function fillTypes(){
     button.setAttribute('aria-label',label+', '+count+'장');button.append(el('small','',String(count)));return button;
   }));
 }
+// Each button sorts by one thing; pressing the active one turns the order around.
+const SORTS=[['에너지',['cost','낮은순'],['cost-high','높은순']],['파워',['power-high','높은순'],['power','낮은순']],['출시일',['release-new','최신순'],['release-old','오래된순']],['이름',['name','가나다순']]];
+$('book-sorts').append(...SORTS.map(([label],i)=>{
+  const button=el('button','book-sort-button',label);button.type='button';button.dataset.sort=i;button.append(el('small'));return button;
+}));
+function showSort(){
+  for(const button of $('book-sorts').children){
+    const [label,...ways]=SORTS[button.dataset.sort],at=ways.findIndex(([v])=>v===$('book-sort').value),now=ways[Math.max(at,0)][1];
+    button.setAttribute('aria-pressed',String(at>=0));button.lastChild.textContent=now;
+    button.setAttribute('aria-label',label+' '+now+(at>=0&&ways.length>1?', 누르면 '+ways[1-at][1]:''));
+  }
+}
 function toggleFacet(k,v){
   const list=chosen[k]??[];
   chosen={...chosen,[k]:list.includes(v)?list.filter(x=>x!==v):[...list,v]};page=1;render();
@@ -118,14 +130,15 @@ function render(){
   const picked=keys.filter(k=>k!=='type').flatMap(k=>(chosen[k]??[]).map(v=>[k,v])),extra=picked.filter(([k])=>k!=='energy'&&k!=='acquisition').length;
   $('book-more-count').textContent=extra?' '+extra+'개 적용':'';
   const filterCount=picked.length+(chosen.type?.length??0);
-  $('book-filter-count').textContent=filterCount?' '+filterCount+'개 적용':'';
+  $('book-filter-count').textContent=filterCount?filterCount+'개 적용':'';
   $('book-chosen').hidden=!picked.length;
   $('book-chosen').replaceChildren(...picked.map(([k,v])=>{
     const li=el('li'),off=el('button','',(numbered(k,v)?FACETS[k]+' ':'')+facetLabel(k,v)+' ×');
     off.type='button';off.dataset.facet=k;off.dataset.value=v;off.setAttribute('aria-label',FACETS[k]+' '+facetLabel(k,v)+' 필터 빼기');li.append(off);return li;
   }));
-  $('book-clear').disabled=!(filters.query||picked.length||chosen.type?.length);
-  $('book-share').disabled=!viewHash(view());
+  $('book-clear').hidden=!(filters.query||picked.length||chosen.type?.length);
+  $('book-share').hidden=!viewHash(view());
+  showSort();
   if(!starting)writeHash();
   for(const suffix of ['', '-top']){
     $('book-pagination'+suffix).hidden=pagination.pages<=1;
@@ -227,7 +240,7 @@ $('book-reset').addEventListener('click',()=>{++requestId;activate(published,fal
 $('book-save').addEventListener('click',toggleSaved);
 $('book-controls').addEventListener('click',event=>{const chip=event.target.closest('[data-facet]');if(chip)toggleFacet(chip.dataset.facet,chip.dataset.value);});
 $('book-types').addEventListener('click',event=>{const button=event.target.closest('[data-type]');if(button){chosen={...chosen,type:button.dataset.type?[button.dataset.type]:[]};page=1;render();}});
-$('book-clear').addEventListener('click',()=>{clearFilters();render();});
+$('book-clear').addEventListener('click',()=>{clearFilters();render();$('book-query').focus({preventScroll:true});});
 $('book-share').addEventListener('click',share);
 $('book-all').addEventListener('click',()=>{
   if(history.state?.depth)return history.go(-history.state.depth);
@@ -239,7 +252,11 @@ $('book-list').addEventListener('click',event=>{
   event.preventDefault();openCard(link.dataset.card);
 });
 $('book-query').addEventListener('input',()=>{page=1;render();});
-$('book-sort').addEventListener('change',()=>{page=1;render();});
+$('book-sorts').addEventListener('click',event=>{
+  const button=event.target.closest('[data-sort]');if(!button)return;
+  const ways=SORTS[button.dataset.sort].slice(1),at=ways.findIndex(([v])=>v===$('book-sort').value);
+  $('book-sort').value=ways[(at+1)%ways.length][0];page=1;render();
+});
 for(const suffix of ['', '-top']){
   $('book-prev'+suffix).addEventListener('click',()=>changePage(-1));
   $('book-next'+suffix).addEventListener('click',()=>changePage(1));

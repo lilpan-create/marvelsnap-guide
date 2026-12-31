@@ -157,3 +157,10 @@ test('every public counter names another catalog card and says how it works',()=
  // A card that only blocks reveal effects cannot counter a card without one.
  for(const [name,word] of [['고스트','턴 종료'],['슈퍼 어댑토이드','활성화']])for(const c of cards)if(c.counter.includes(name+': '))assert.ok(c.effectSummary.includes(word),c.id);
 });
+
+test('the sort buttons offer every order the address can hold',()=>{
+  const app=read('js/cards-page.js'),page=read('cards.html'),line=app.split('\n').find(l=>l.startsWith('const SORTS='));
+  const ways=[...line.matchAll(/\['([a-z-]+)','[^']+'\]/g)].map(m=>m[1]);
+  assert.deepEqual([...ways].sort(),['cost','cost-high','name','power','power-high','release-new','release-old']);
+  assert.match(page,/<input type="hidden" id="book-sort" value="cost">/);assert.doesNotMatch(page,/<select/);
+});
