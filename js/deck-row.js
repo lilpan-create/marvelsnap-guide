@@ -10,11 +10,11 @@ async function copy(deck,code,note){
     note.replaceChildren('복사하지 못했습니다. 아래 코드를 길게 눌러 복사하세요.',field);field.select();
   }
 }
-export function deckRow(deck,cards,open=false,guide=null,replacements=[]){
+export function deckRow(deck,cards,open=false,guide=null,replacements=[],{side,mark}={}){
   const li=el('li'),box=el('details','tier-deck'),sum=el('summary'),list=el('ul','tier-cards'),sorted=sortDeck(deck.cards,cards);
-  box.open=open;sum.append(el('strong','',deck.name));const side=deck.tier?.alternateOf?'대체 덱':deck.archetype;if(side)sum.append(el('small','',side));
+  box.open=open;sum.append(el('strong','',deck.name));const label=side??(deck.tier?.alternateOf?'대체 덱':deck.archetype);if(label)sum.append(el('small','',label));
   list.setAttribute('aria-label',deck.name+' 카드 '+sorted.length+'장');
-  list.append(...sorted.map(c=>{const item=el('li');item.append(el('span','tier-cost',c.cost??''),el('span','',nameOf(c)));return item;}));
+  list.append(...sorted.map(c=>{const item=el('li',c.id===mark?'is-this':'');item.append(el('span','tier-cost',c.cost??''),el('span','',nameOf(c)));return item;}));
   const actions=el('div','tier-actions'),code=deckCode(sorted.map(c=>c.id)),note=el('p','meta-muted tier-note'),b=el('button','','코드 복사'),a=el('a','','덱 열기');
   note.setAttribute('role','status');b.type='button';b.setAttribute('aria-label',deck.name+' 덱 코드 복사');b.addEventListener('click',()=>copy(deck,code,note));
   a.href='./deck.html?v=dev'+deckHash(sorted.map(c=>c.id));a.setAttribute('aria-label',deck.name+' 덱 만들기에서 열기');
