@@ -265,3 +265,21 @@
 .book-page .book-unverified { color:var(--muted); }
 
 .book-page .tool-context-link + .tool-context-link { margin-inline-start:1.1rem; }
+
+/* A small picture beside the text; the picture itself opens its SnapComplete page. */
+.book-page .book-card:has(> .book-art) { grid-template-columns:96px minmax(0,1fr); column-gap:.75rem; }
+.book-card:has(> .book-art) > * { grid-column:2; }
+.book-card:has(> .book-art) > .book-art { grid-column:1; grid-row:1 / span 4; align-self:start; }
+.book-card:has(> .book-art) > .book-detail { grid-column:1 / -1; }
+.book-art { display:grid; justify-items:center; gap:.2rem; color:var(--muted); text-decoration:none; border-radius:6px; }
+.book-art img { display:block; width:96px; height:auto; }
+.book-art span { font-size:.72rem; font-weight:600; line-height:1.4; text-decoration:underline; text-underline-offset:.15em; white-space:nowrap; }
+.book-page .book-art:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+@media(max-width:22.5rem) {
+  .book-page .book-card:has(> .book-art) { grid-template-columns:78px minmax(0,1fr); column-gap:.55rem; }
+  .book-art img { width:78px; }
+  .book-art span { font-size:.68rem; letter-spacing:-.04em; }
+  .book-page .book-card:has(> .book-art) .book-card-title { grid-template-columns:2.4rem minmax(0,1fr) 2.4rem; gap:.3rem; }
+  .book-page .book-card:has(> .book-art) .book-stat small { font-size:.7rem; letter-spacing:-.05em; }
+  .book-page .book-card:has(> .book-art) .book-name h2 { font-size:1.12rem; word-break:keep-all; }
+}
