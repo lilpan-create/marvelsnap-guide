@@ -18,8 +18,8 @@ test('every listed card is known, and its picture is small and present',()=>{
 test('a missing or broken list shows no pictures',()=>{
   for(const bad of [null,{},{cards:{}},{cards:['Nobody']}])assert.equal(parseArt(bad,cards).size,0);
 });
-test('all approved zero- and one-cost cards have pictures',()=>{
-  const approved=cards.filter(c=>c.cost===0||c.cost===1).map(c=>c.id).sort();
+test('all approved zero-, one- and six-plus-cost cards have pictures',()=>{
+  const approved=cards.filter(c=>c.cost===0||c.cost===1||c.cost>=6).map(c=>c.id).sort();
   assert.deepEqual([...data.cards].sort(),approved);
   assert.equal(art.size,new Set(data.cards).size);
 });
