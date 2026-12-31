@@ -166,3 +166,15 @@
   background:var(--comic-surface); text-decoration:none; font-weight:600;
 }
 .guide-shell .visit-basis { font-size:13px; font-weight:400; white-space:normal; }
+/* How to play a deck: numbered because the steps are taken in order. */
+.deck-guide { margin-top:.55rem; }
+:is(.my-decks,.meta-page) .deck-guide > summary, .meta-page .tier-deck .deck-guide[open] > summary { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:44px; margin:0; padding:.35rem .75rem; color:var(--comic-ink); background:var(--comic-surface); border:2px solid var(--comic-line); border-radius:6px; font-size:.95rem; font-weight:600; text-decoration:none; cursor:pointer; list-style:none; }
+.deck-guide > summary::-webkit-details-marker { display:none; }
+.deck-guide > summary::after { content:""; flex:none; width:8px; height:8px; margin:0 4px 4px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); }
+.deck-guide[open] > summary::after { margin-bottom:-4px; transform:rotate(225deg); }
+:is(.my-decks,.meta-page) .deck-guide ol { margin:.6rem 0 0; padding:0 0 0 1.5rem; list-style:decimal; }
+:is(.my-decks,.meta-page) .deck-guide ol > li { display:list-item; margin:0 0 .4rem; padding:0; border:0; font-size:.98rem; line-height:1.55; word-break:keep-all; overflow-wrap:anywhere; }
+.deck-guide ol > li::marker { font-weight:700; }
+.deck-guide .deck-guide-caution { margin:.5rem 0 0; padding:.45rem .65rem; border-inline-start:4px solid var(--comic-red); background:var(--comic-surface); font-size:.95rem; line-height:1.5; word-break:keep-all; }
+.deck-guide .deck-guide-from { margin:.35rem 0 0; font-size:.88rem; line-height:1.5; color:var(--comic-muted); word-break:keep-all; }
+.deck-guide .deck-guide-from a { display:inline-flex; align-items:center; min-height:44px; color:var(--comic-ink); font-weight:600; }
