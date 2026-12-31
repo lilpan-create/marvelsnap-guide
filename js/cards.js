@@ -158,8 +158,12 @@ export function synergyRows(text,cards){
   });
 }
 
-// Small card pictures, each tied to its page on SnapComplete. A card without
-// both a local file and a page link shows no picture.
-export function parseArt(data){
-  return new Map(Object.entries(data?.cards??{}).filter(([,v])=>/^assets\/cards\/[a-z0-9-]+\.webp$/.test(v?.file)&&/^https:\/\/snapcomplete\.com\/cards\/[a-z0-9-]+$/.test(v?.page)));
+// Small card pictures. Both the file name and the SnapComplete page address
+// come from the English card name, so a new picture needs only the card's id.
+export const cardSlug=name=>name.normalize('NFD').replace(/[\u0300-\u036f'’]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+export function parseArt(data,cards){
+  const listed=new Set(Array.isArray(data?.cards)?data.cards:[]);
+  return new Map(cards.filter(c=>listed.has(c.id)&&c.nameEn).map(c=>{
+    const slug=cardSlug(c.nameEn);return [c.id,{file:'assets/cards/'+slug+'.webp',page:'https://snapcomplete.com/cards/'+slug}];
+  }));
 }

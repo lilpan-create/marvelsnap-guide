@@ -250,7 +250,7 @@ try{
   published=parseCatalog(await res.json(),{published:true});
   // Without the series file the rest of the catalog still works.
   try{const extra=await fetch('./data/card-series.json?v=dev');if(extra.ok)published=applySeries(published,await extra.json());}catch{}
-  try{const pics=await fetch('./data/card-art.json?v=dev');if(pics.ok)art=parseArt(await pics.json());}catch{}
+  try{const pics=await fetch('./data/card-art.json?v=dev');if(pics.ok)art=parseArt(await pics.json(),published.cards);}catch{}
   if(!local)activate(published,false);
 }catch(err){if(!local){activate({cards:[]},false);error('기본 카드 자료를 열 수 없습니다. 개인 파일은 불러올 수 있습니다.');}}
 starting=false;if(active.cards.length)writeHash();

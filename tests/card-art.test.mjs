@@ -1,22 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync,statSync} from 'node:fs';
-import {parseArt} from '../js/cards.js';
+import {parseArt,cardSlug} from '../js/cards.js';
 const root=new URL('../',import.meta.url),read=n=>JSON.parse(readFileSync(new URL(n,root),'utf8'));
-const data=read('data/card-art.json'),art=parseArt(data),known=new Set(read('data/cards.json').cards.map(c=>c.id));
-test('only the approved cards have a picture, each linked to its SnapComplete page',()=>{
-  assert.deepEqual([...art.keys()].sort(),['Wasp','Yellowjacket']);
-  assert.equal(art.size,Object.keys(data.cards).length);
-  for(const id of art.keys())assert.ok(known.has(id));
+const data=read('data/card-art.json'),cards=read('data/cards.json').cards,art=parseArt(data,cards);
+test('the page address comes from the English name',()=>{
+  // Addresses seen on SnapComplete on 2026-12-31.
+  for(const [name,slug] of [['Wasp','wasp'],["M'Baku",'mbaku'],['U.S. Agent','u-s-agent'],['Araña','arana'],['Jeff the Baby Dolphin!?','jeff-the-baby-dolphin'],['Gambit & Shang-Chi Doomsday','gambit-shang-chi-doomsday'],['H.E.R.B.I.E.','h-e-r-b-i-e'],['Mobius M. Mobius','mobius-m-mobius'],['X-23','x-23'],['Miles Morales Spider-Man','miles-morales-spider-man']])assert.equal(cardSlug(name),slug);
+  assert.equal(new Set(cards.map(c=>cardSlug(c.nameEn))).size,cards.length);
 });
-test('every picture file is small and listed',()=>{
+test('every listed card is known, and its picture is small and present',()=>{
+  assert.equal(art.size,data.cards.length);
   const files=[...art.values()].map(v=>v.file);
   for(const f of files)assert.ok(statSync(new URL(f,root)).size<30_000,f);
   assert.deepEqual(readdirSync(new URL('assets/cards/',root)).map(f=>'assets/cards/'+f).sort(),files.sort());
 });
-test('a picture without a valid link or local file is dropped',()=>{
-  const ok={file:'assets/cards/a.webp',page:'https://snapcomplete.com/cards/a'};
-  assert.equal(parseArt({cards:{A:ok}}).size,1);
-  assert.equal(parseArt({cards:{A:{...ok,page:''},B:{...ok,file:'https://snapcomplete.com/a.webp'},C:null}}).size,0);
-  assert.equal(parseArt(null).size,0);
+test('a missing or broken list shows no pictures',()=>{
+  for(const bad of [null,{},{cards:{}},{cards:['Nobody']}])assert.equal(parseArt(bad,cards).size,0);
 });
