@@ -174,6 +174,159 @@
       "source": {
         "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667355"
       }
+    },
+    {
+      "name": "키티 쇼우 라오 턴종",
+      "cards": [
+        "AdamWarlock",
+        "Havok",
+        "InvisibleWomanFirstSteps",
+        "Isca",
+        "Jocasta",
+        "KittyPryde",
+        "Prodigy",
+        "ShouLao",
+        "SpiderManBrandNewDay",
+        "Thena",
+        "Venus",
+        "YelenaBelovaDoomsday"
+      ],
+      "out": [
+        "KittyPryde",
+        "ShouLao"
+      ],
+      "in": [
+        "Sunspot",
+        "Cosmo"
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=667271",
+        "title": "요즘 메타 턴종덱 생각보다 좋다!",
+        "author": "익명 이용자",
+        "date": "2026-12-29"
+      }
+    },
+    {
+      "name": "인비저블 우먼 온슬로트 리빙 트리뷰널",
+      "cards": [
+        "LivingTribunal",
+        "IronMan",
+        "Onslaught",
+        "Magik",
+        "Mystique",
+        "Sera",
+        "RavonnaRenslayer",
+        "SuperSkrull",
+        "IronLad",
+        "Jubilee",
+        "Wave",
+        "InvisibleWoman"
+      ],
+      "out": [
+        "InvisibleWoman"
+      ],
+      "in": [
+        "Zabu"
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=666867",
+        "title": "아직 강력한 온슬 리빙덱",
+        "author": "익명 이용자",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "name": "지속 리빙",
+      "cards": [
+        "RavonnaRenslayer",
+        "Mystique",
+        "Magik",
+        "PsylockeFracturedFrontier",
+        "Jubilee",
+        "SuperSkrull",
+        "IronLad",
+        "IronMan",
+        "Sera",
+        "DrDoomDoomsday",
+        "Onslaught",
+        "LivingTribunal"
+      ],
+      "out": [
+        "PsylockeFracturedFrontier",
+        "DrDoomDoomsday"
+      ],
+      "in": [
+        "Zabu",
+        "Wave"
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=666867",
+        "title": "아직 강력한 온슬 리빙덱",
+        "author": "익명 이용자",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "name": "둠둠 램프",
+      "cards": [
+        "CaptainBritain",
+        "PsylockeFracturedFrontier",
+        "Jubilee",
+        "ArthurPendragon",
+        "IronMan",
+        "DragonLord",
+        "CosmicGhostRider",
+        "DrDoomDoomsday",
+        "SirPercyBlackKnight",
+        "GalactusFirstSteps",
+        "FinFangFoom",
+        "MonstroOctopus"
+      ],
+      "out": [
+        "CosmicGhostRider",
+        "FinFangFoom"
+      ],
+      "in": [
+        "Legion",
+        "Skaar"
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=666536",
+        "title": "인피 달성함~",
+        "author": "쥐승현",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "name": "안티매그 4코 (서퍼 변형)",
+      "cards": [
+        "Zabu",
+        "Surge",
+        "CaptainBritain",
+        "Mordred",
+        "JubileeSilverSurfer",
+        "ArthurPendragon",
+        "WolverineHorseman",
+        "EnSabahNur",
+        "Lancelot",
+        "IronLad",
+        "AntiPolarMagneto",
+        "SirPercyBlackKnight"
+      ],
+      "out": [
+        "Surge",
+        "JubileeSilverSurfer"
+      ],
+      "in": [
+        "Jubilee",
+        "CaptainMarvel"
+      ],
+      "source": {
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&no=666536",
+        "title": "인피 달성함~",
+        "author": "쥐승현",
+        "date": "2026-12-25"
+      }
     }
   ]
 }
