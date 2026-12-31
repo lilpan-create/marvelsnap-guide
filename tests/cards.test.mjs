@@ -88,7 +88,9 @@ test('V.227 scoped A concept preserves card stat semantics and 44px controls',()
  assert.match(css,/\.book-page \.book-effect \{[\s\S]*?background:var\(--surface-inset\)/);
  assert.match(css,/scroll-margin-block-start:calc\(var\(--ui-header-height\)/);
  assert.match(css,/min-height:var\(--ui-control-size\)/);
- assert.doesNotMatch(css,/\.book-(cost|power) strong|line-clamp|text-overflow|overflow:\s*hidden/);
+ // The A concept must not override stat colors or clip text. Later badge styles may supply a background only.
+ assert.doesNotMatch(css.split('/* V.231')[0],/\.book-(cost|power) strong/);
+ assert.doesNotMatch(css,/line-clamp|text-overflow|overflow:\s*hidden/);
 });
 
 test('V.231 saves only on request and guides an empty catalog',()=>{

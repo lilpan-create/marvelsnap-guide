@@ -327,3 +327,37 @@
 .book-page .book-card > .book-detail { grid-row:5; align-self:end; margin-bottom:0; }
 .book-page .book-card > .book-detail.card-decks { grid-row:6; }
 .book-page .book-card > :is(.book-tags,.book-series,.book-effect) { align-self:start; }
+
+/* Original comic stat badges. Values stay real text from the catalog. */
+.book-page .book-card .book-stat {
+  gap:.15rem; padding:0; border:0; border-radius:0; background:none; color:inherit;
+}
+.book-page .book-card .book-stat small {
+  color:inherit; font-weight:600; line-height:1.2;
+}
+:root .book-page .book-card .book-stat strong {
+  display:grid; place-items:center; width:100%; max-width:44px; aspect-ratio:1;
+  min-width:0; min-height:0; box-sizing:border-box;
+  color:#fff; font:800 1.55rem/1 var(--comic-num);
+  font-variant-numeric:tabular-nums; white-space:nowrap; letter-spacing:0;
+  -webkit-text-stroke:1px #151922; paint-order:stroke fill;
+  text-shadow:0 1px 2px #151922;
+  background-position:center; background-repeat:no-repeat; background-size:contain;
+}
+.book-page .book-card .book-cost strong {
+  background-image:url("../assets/icons/stat-energy.webp?v=dev");
+}
+.book-page .book-card .book-power strong {
+  background-image:url("../assets/icons/stat-power.webp?v=dev");
+}
+@media(max-width:22.5rem) {
+  :root .book-page .book-card .book-stat strong { font-size:1.35rem; }
+}
+@media(forced-colors:active) {
+  :root .book-page .book-card .book-stat strong {
+    background-image:none; border:1px solid CanvasText; color:CanvasText;
+    text-shadow:none; -webkit-text-stroke:0;
+  }
+  .book-page .book-card .book-cost strong { border-radius:50%; }
+  .book-page .book-card .book-power strong { border-radius:4px; }
+}
