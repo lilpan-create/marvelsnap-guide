@@ -39,12 +39,16 @@ export function watchUrl(id) {
 }
 export function thumbnailUrl(id) {
   if (!VIDEO_ID.test(id)) throw new Error('invalid video ID');
-  return 'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
+  return 'https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg';
+}
+export function thumbnailFallbackUrl(id) {
+  if (!VIDEO_ID.test(id)) throw new Error('invalid video ID');
+  return 'https://i.ytimg.com/vi/'+id+'/mqdefault.jpg';
 }
 export function playerUrl(id) {
   if (!VIDEO_ID.test(id)) throw new Error('invalid video ID');
   // Playback is requested only from an explicit user click.
-  return 'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1';
+  return 'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';
 }
 export function durationLabel(seconds) {
   const h=Math.floor(seconds/3600),m=Math.floor(seconds%3600/60),s=String(seconds%60).padStart(2,'0');

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {CHANNEL_ID, validSnapshot, seasonVideoFor, developerSeason, playerUrl, watchUrl, durationLabel} from '../js/official-video-model.js';
+import {CHANNEL_ID, validSnapshot, seasonVideoFor, developerSeason, playerUrl, watchUrl, durationLabel, thumbnailUrl, thumbnailFallbackUrl} from '../js/official-video-model.js';
 import {selectVideos, fetchOfficialVideos, cachedOfficialVideos, secondsFromDuration,FRESH_MS,RETAIN_SECONDS,CACHE_KEY,RETRY_KEY} from '../lib/official-videos.js';
 import {onRequestGet} from '../functions/api/official-videos.js';
 import {createVideoEntry,createOfficialVideoController} from '../js/official-video.js';
@@ -24,6 +24,7 @@ test('verified static seed and exact active-season identity; rollover never misl
   assert.deepEqual(developerSeason(nextvid.snippet.title),{name:'doomsday: reckoning',key:'2027-01'});
   assert.equal(watchUrl(seed.general.id),'https://www.youtube.com/watch?v=Aka5JkpJ7co');
   assert.match(playerUrl(seed.general.id),/^https:\/\/www\.youtube-nocookie\.com\/embed\/Aka5JkpJ7co\?/);
+  assert.match(playerUrl(seed.general.id),/rel=0/);assert.match(thumbnailUrl(seed.general.id),/maxresdefault\.jpg$/);assert.match(thumbnailFallbackUrl(seed.general.id),/mqdefault\.jpg$/);
   assert.throws(()=>playerUrl('../a?x=evil'));assert.equal(durationLabel(1033),'17:13');
   assert.equal(secondsFromDuration('PT1H2M3S'),3723);
 });
@@ -97,6 +98,7 @@ test('actual video component creates iframe only on click, stops playback, offer
   const original=globalThis.document;globalThis.document={createElement:tag=>new Element(tag)};t.after(()=>{globalThis.document=original;});
   const entry=createVideoEntry(seed.general);
   assert.equal(walk(entry.root,'iframe').length,0);assert.equal(walk(entry.root,'img').length,1);
+  const img=walk(entry.root,'img')[0];assert.equal(img.src,thumbnailUrl(seed.general.id));img.handlers.error();assert.equal(img.src,thumbnailFallbackUrl(seed.general.id));
   assert.equal(walk(entry.root,'a')[0].href,watchUrl(seed.general.id));
   const [play,close]=walk(entry.root,'button');assert.equal(close.hidden,true);play.click();
   const iframe=walk(entry.root,'iframe')[0];assert.equal(iframe.src,playerUrl(seed.general.id));assert.equal(iframe.allowFullscreen,true);
@@ -115,6 +117,21 @@ test('actual controller waits for visible tab, stops media on navigation, and do
   ctl.showPage('tools');assert.equal(walk(sp,'iframe').length,0);assert.equal(walk(gp,'h3')[0].textContent,seed.general.title);
   ctl.setSeason(next,'doomsday');ctl.showPage('season');assert.equal(walk(sp,'iframe').length,0);assert.equal(walk(sp,'h3').length,0);
   assert.match(walk(sp,'p')[0].textContent,/아직 확인되지/);assert.equal(requests,1);
+});
+test('first live response replaces a manual date-only seed even in the first Korean morning; later failure preserves the live data',async t=>{
+  const original=globalThis.document;globalThis.document={createElement:tag=>new Element(tag)};t.after(()=>{globalThis.document=original;});
+  const sp=new Element('section'),gp=new Element('section');sp.append(new Element('div'));gp.append(new Element('div'));
+  let now=Date.parse('2027-01-01T16:00:00Z'),fail=false;
+  const live={...seed,checkedAt:'2027-01-01T16:00:00Z',general:{...seed.general,id:'abcdefghijk',title:'Latest general video',publishedAt:'2027-01-01T15:10:00Z'}};
+  const ctl=createOfficialVideoController({seasonPanel:sp,generalPanel:gp,liveEnabled:true,now:()=>now,fetcher:async url=>{
+    if(String(url).includes('/data/'))return Response.json(seed);
+    if(fail)return new Response('',{status:503});
+    return Response.json({snapshot:live,stale:false});
+  }});
+  ctl.showPage('tools');await tick();assert.equal(walk(gp,'h3')[0].textContent,live.general.title);
+  now+=FRESH_MS+1;fail=true;await ctl.refresh();
+  assert.equal(walk(gp,'h3')[0].textContent,live.general.title);
+  assert.ok(walk(gp,'p').some(x=>x.textContent==='마지막 확인 영상'));
 });
 test('page placement keeps home untouched, and narrow player height meets embed minimum',()=>{
   const html=read('index.html'),home=html.slice(html.indexOf('id="page-home"'),html.indexOf('id="page-season"'));

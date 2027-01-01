@@ -1,4 +1,4 @@
-import {validSnapshot,seasonVideoFor,watchUrl,thumbnailUrl,playerUrl,durationLabel} from './official-video-model.js?v=dev';
+import {validSnapshot,seasonVideoFor,watchUrl,thumbnailUrl,thumbnailFallbackUrl,playerUrl,durationLabel} from './official-video-model.js?v=dev';
 
 const RETRY_MS=15*60*1000;
 const REFRESH_MS=6*60*60*1000;
@@ -46,7 +46,11 @@ export function createVideoEntry(video,{confirmed=false,onClose=()=>{}}={}){
   const image=make('img');
   image.alt='';image.loading='lazy';image.decoding='async';
   image.src=thumbnailUrl(video.id);
-  image.addEventListener('error',()=>{image.classList.add('official-video-image-failed');},{once:true});
+  let usedFallback=false;
+  image.addEventListener('error',()=>{
+    if(!usedFallback){usedFallback=true;image.src=thumbnailFallbackUrl(video.id);}
+    else image.classList.add('official-video-image-failed');
+  });
   const icon=make('span','▶','official-video-icon');
   icon.setAttribute('aria-hidden','true');
   button.append(image,icon);
@@ -80,7 +84,7 @@ export function createVideoEntry(video,{confirmed=false,onClose=()=>{}}={}){
 export function createOfficialVideoController({seasonPanel,generalPanel,fetcher=fetch,liveEnabled=location.hostname===CANONICAL_HOST,now=Date.now}){
   const panels={season:seasonPanel,tools:generalPanel};
   const entries=new Map();
-  let page='',seasonTitle=null,snapshot=null,confirmed=false,ready=false,pending=false,lastAttempt=null,lastSuccess=false;
+  let page='',seasonTitle=null,snapshot=null,hasLiveSnapshot=false,confirmed=false,ready=false,pending=false,lastAttempt=null,lastSuccess=false;
   const seedUrl=new URL('../data/official-videos.json',import.meta.url);
   seedUrl.search=new URL(import.meta.url).search;
   function render(){
@@ -117,7 +121,7 @@ export function createOfficialVideoController({seasonPanel,generalPanel,fetcher=
         const result=await readJson('/api/official-videos',fetcher);
         if(!validSnapshot(result?.snapshot)||typeof result.stale!=='boolean')throw new Error('Invalid video data');
         // Cache refresh failures preserve the last confirmed result, without calling it current.
-        if(!snapshot || Date.parse(result.snapshot.checkedAt)>=Date.parse(snapshot.checkedAt))snapshot=result.snapshot;
+        if(!hasLiveSnapshot || Date.parse(result.snapshot.checkedAt)>=Date.parse(snapshot.checkedAt)){snapshot=result.snapshot;hasLiveSnapshot=true;}
         confirmed=!result.stale;lastSuccess=confirmed;
       }else lastSuccess=true;
     }catch{confirmed=false;lastSuccess=false;}
