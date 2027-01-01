@@ -104,7 +104,7 @@ async function save(body){
 $('unlock').addEventListener('submit',async e=>{
   e.preventDefault();const form=$('unlock'),button=form.querySelector('button');
   if(busy||button.disabled)return;
-  const entered=$('admin-key').value.trim();
+  const entered=$('admin-key').value.trim();$('admin-key').blur();
   if(!entered){note('auth-status','운영자 열쇠를 입력해 주세요.');return;}
   if(!/^[A-Za-z0-9_-]{32,128}$/.test(entered)){note('auth-status','열쇠는 영문·숫자·하이픈(-)·밑줄(_) 32~128자입니다.');return;}
   busy=true;key=entered;$('admin-key').value='';button.disabled=true;form.setAttribute('aria-busy','true');note('auth-status','인증 확인 중입니다…');
