@@ -13,9 +13,11 @@ import { reveal, revealSummaries, createFoldState, bindFold, bindDescription } f
 import { STORAGE_KEY, readPreferences, writePreferences, toggleBookmark, recordRecent } from './preferences.js?v=dev';
 import { isGuideOpen } from './guide-views.js?v=dev';
 import { createOfficialVideoController } from './official-video.js?v=dev';
+import { createHomeNewsController } from './home-news.js?v=dev';
 
 const byId = id => document.getElementById(id);
 const officialVideos = createOfficialVideoController({seasonPanel:byId('official-season-video'),generalPanel:byId('official-general-video')});
+const homeNews = createHomeNewsController({panel:byId('home-highlights')});
 const search = byId('query');
 const result = byId('results');
 const filters = byId('filters');
@@ -516,6 +518,7 @@ function showPage() {
   const page = pageRoute(hash);
   for (const panel of document.querySelectorAll('[data-page]')) panel.hidden = panel.dataset.page !== page;
   officialVideos.showPage(page);
+  homeNews.showPage(page);
   for (const link of document.querySelectorAll('[data-page-link]')) {
     if (link.dataset.pageLink === (hash === '#personal' ? 'personal' : page)) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -933,6 +936,7 @@ function renderSeasonToday(now=Date.now()) {
 }
 function refreshSeasonClock() {
   void officialVideos.refresh();
+  homeNews.refresh();
   if(!seasonData)return;
   if(seasonAt(seasonSource).title!==seasonData.title) {
     byId('hero-week').hidden=true;

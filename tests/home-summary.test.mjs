@@ -37,9 +37,9 @@ test('home layout preserves core controls and five bottom destinations',()=>{
  const html=read('index.html'); const app=read('js/app.js'); const css=read('css/site.css');
  assert.match(html,/id="page-home"[^>]*>\s*<section class="hero season-hero"/);
  for(const id of ['hero-image','hero-season','home-title','home-event','home-news-list','updates','season-content','season-links','query','personal']) assert.equal([...html.matchAll(new RegExp('id="'+id+'"','g'))].length,1,id);
- // Four blocks, each topic once: season, main tools, what ends soon, dated news.
+ // Existing blocks remain in order; the season player and highlights sit before dated news.
  const home=html.slice(html.indexOf('id="page-home"'),html.indexOf('id="page-season"'));
- assert.deepEqual([...home.matchAll(/^<(?:section|nav|details)[^>]*class="([^" ]+)/gm)].map(m=>m[1]),['hero','home-menu','comic-panel','comic-panel']);
+ assert.deepEqual([...home.matchAll(/^<(?:section|nav|details)[^>]*class="([^" ]+)/gm)].map(m=>m[1]),['hero','home-menu','comic-panel','official-video','comic-panel','comic-panel']);
  assert.deepEqual([...home.matchAll(/<li><a href="([^"]+)"/g)].map(m=>m[1]),['./my-decks.html?v=dev','./deck.html?v=dev','./cards.html?v=dev','#guides=beginner']);
  assert.match(html,/class="header-search" href="#guides" aria-label="공략 검색"/);
  assert.match(app,/data-bottom-link/);assert.match(app,/loadData\('weekly-decks'\)/);

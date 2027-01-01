@@ -25,7 +25,8 @@
   #page-home > .home-webshop { grid-column:1 / -1; grid-row:2; }
   #page-home > .home-menu { grid-column:1 / -1; grid-row:3; }
   .home-menu ul { grid-template-columns:repeat(4,minmax(0,1fr)); }
-  #page-home > .home-news { grid-column:1 / -1; grid-row:4; }
+  #page-home > .home-spotlight { grid-column:1 / -1; grid-row:4; }
+  #page-home > .home-news { grid-column:1 / -1; grid-row:5; }
 }
 
 /* Guide list: a title, its date and a star per row until summaries are asked for. */

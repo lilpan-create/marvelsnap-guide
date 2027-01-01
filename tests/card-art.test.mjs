@@ -19,9 +19,8 @@ test('a missing or broken list shows no pictures',()=>{
   for(const bad of [null,{},{cards:{}},{cards:['Nobody']}])assert.equal(parseArt(bad,cards).size,0);
 });
 test('all approved released collectible cards have pictures',()=>{
-  // SnapComplete supplied data still marks CyclopsDoomsday as unreleased.
-  const withheld=new Set(['CyclopsDoomsday']);
-  const approved=cards.filter(c=>!withheld.has(c.id)).map(c=>c.id).sort();
+  // CyclopsDoomsday is now released; all catalog entries have base art.
+  const approved=cards.map(c=>c.id).sort();
   assert.deepEqual([...data.cards].sort(),approved);
   assert.equal(art.size,new Set(data.cards).size);
 });

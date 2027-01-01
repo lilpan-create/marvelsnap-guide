@@ -110,12 +110,12 @@ test('actual controller waits for visible tab, stops media on navigation, and do
   const original=globalThis.document;globalThis.document={createElement:tag=>new Element(tag)};t.after(()=>{globalThis.document=original;});
   const sp=new Element('section'),gp=new Element('section');sp.append(new Element('div'));gp.append(new Element('div'));
   let requests=0;const ctl=createOfficialVideoController({seasonPanel:sp,generalPanel:gp,liveEnabled:false,fetcher:async()=>{requests++;return Response.json(seed);}});
-  ctl.showPage('home');await tick();assert.equal(requests,0);
-  ctl.setSeason(current,'doomsday');ctl.showPage('season');await tick();assert.equal(requests,1);
+  ctl.showPage('season');await tick();assert.equal(requests,0);
+  ctl.setSeason(current,'doomsday');ctl.showPage('home');await tick();assert.equal(requests,1);
   assert.equal(sp.dataset.season,'doomsday');assert.equal(walk(sp,'h3')[0].textContent,seed.seasons['2026-12'].title);
   walk(sp,'button')[0].click();assert.equal(walk(sp,'iframe').length,1);
   ctl.showPage('tools');assert.equal(walk(sp,'iframe').length,0);assert.equal(walk(gp,'h3')[0].textContent,seed.general.title);
-  ctl.setSeason(next,'doomsday');ctl.showPage('season');assert.equal(walk(sp,'iframe').length,0);assert.equal(walk(sp,'h3').length,0);
+  ctl.setSeason(next,'doomsday');ctl.showPage('home');assert.equal(walk(sp,'iframe').length,0);assert.equal(walk(sp,'h3').length,0);
   assert.match(walk(sp,'p')[0].textContent,/아직 확인되지/);assert.equal(requests,1);
 });
 test('first live response replaces a manual date-only seed even in the first Korean morning; later failure preserves the live data',async t=>{
@@ -133,9 +133,9 @@ test('first live response replaces a manual date-only seed even in the first Kor
   assert.equal(walk(gp,'h3')[0].textContent,live.general.title);
   assert.ok(walk(gp,'p').some(x=>x.textContent==='마지막 확인 영상'));
 });
-test('page placement keeps home untouched, and narrow player height meets embed minimum',()=>{
+test('season player is between existing urgent and news panels in home only, and meets embed minimum',()=>{
   const html=read('index.html'),home=html.slice(html.indexOf('id="page-home"'),html.indexOf('id="page-season"'));
-  assert.doesNotMatch(home,/official-video/);assert.match(html,/id="page-season"[\s\S]*id="official-season-video"[\s\S]*id="page-guides"/);
+  assert.match(home,/id="home-urgent"[\s\S]*id="official-season-video"[\s\S]*id="home-highlights"[\s\S]*id="home-news"/);assert.equal((html.match(/id="official-season-video"/g)||[]).length,1);
   assert.match(html,/id="page-tools"[\s\S]*id="external"[\s\S]*id="official-general-video"/);
   assert.match(read('css/official-video.css'),/aspect-ratio:16\/9; min-height:200px/);
 });
