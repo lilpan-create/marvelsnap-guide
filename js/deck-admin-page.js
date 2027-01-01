@@ -4,6 +4,7 @@ const $=id=>document.getElementById(id),el=(tag,text='')=>{const n=document.crea
 if(window.top!==window.self)throw Error('운영자 화면은 독립 탭에서만 열 수 있습니다.');
 let key='',base=null,cards=[],art=new Map(),records=[],id='',revision=0,baseOriginal=null,ids=[],busy=false,uncertain=false,ready=false,cleanForm='';
 const note=(id,value)=>{$(id).textContent=value;};
+const authNote=(value,state='ready')=>{note('auth-status',value);$('auth-status').setAttribute('data-state',state);};
 const koreaDay=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10);
 async function timed(task){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
@@ -105,15 +106,16 @@ $('unlock').addEventListener('submit',async e=>{
   e.preventDefault();const form=$('unlock'),button=form.querySelector('button');
   if(busy||button.disabled)return;
   const entered=$('admin-key').value.trim();$('admin-key').blur();
-  if(!entered){note('auth-status','운영자 열쇠를 입력해 주세요.');return;}
-  if(!/^[A-Za-z0-9_-]{32,128}$/.test(entered)){note('auth-status','열쇠는 영문·숫자·하이픈(-)·밑줄(_) 32~128자입니다.');return;}
-  busy=true;key=entered;$('admin-key').value='';button.disabled=true;form.setAttribute('aria-busy','true');note('auth-status','인증 확인 중입니다…');
+  if(!entered){authNote('운영자 열쇠를 입력해 주세요.','error');$('admin-key').setAttribute('aria-invalid','true');return;}
+  if(!/^[A-Za-z0-9_-]{32,128}$/.test(entered)){authNote('열쇠는 영문·숫자·하이픈(-)·밑줄(_) 32~128자입니다.','error');$('admin-key').setAttribute('aria-invalid','true');return;}
+  busy=true;key=entered;$('admin-key').value='';button.disabled=true;button.textContent='확인 중…';$('admin-key').removeAttribute('aria-invalid');form.setAttribute('aria-busy','true');authNote('인증 확인 중입니다…','loading');
   try{
-    await reload();editDeck();form.hidden=true;$('locked-actions').hidden=false;$('editor').hidden=false;note('auth-status','인증 완료');
-  }catch(err){key='';records=[];ready=false;form.hidden=false;$('locked-actions').hidden=true;$('editor').hidden=true;note('auth-status',err.message||'인증에 실패했습니다.');}
-  finally{busy=false;button.disabled=false;form.removeAttribute('aria-busy');check();}
+    await reload();editDeck();form.hidden=true;$('locked-actions').hidden=false;$('editor').hidden=false;authNote('인증 완료','success');
+  }catch(err){key='';records=[];ready=false;form.hidden=false;$('locked-actions').hidden=true;$('editor').hidden=true;authNote(err.message||'인증에 실패했습니다.','error');if(err.status===401)$('admin-key').setAttribute('aria-invalid','true');}
+  finally{busy=false;button.disabled=false;button.textContent='인증하기';form.removeAttribute('aria-busy');check();}
 });
-$('lock').addEventListener('click',()=>{if(busy||!mayDiscard())return;key='';records=[];ready=false;$('editor').hidden=true;$('locked-actions').hidden=true;$('unlock').hidden=false;$('history-list').replaceChildren();$('deck-form').reset();$('synergies').replaceChildren();$('replacements').replaceChildren();$('cards-preview').replaceChildren();note('auth-status','잠겼습니다.');});
+$('lock').addEventListener('click',()=>{if(busy||!mayDiscard())return;key='';records=[];ready=false;$('editor').hidden=true;$('locked-actions').hidden=true;$('unlock').hidden=false;$('history-list').replaceChildren();$('deck-form').reset();$('synergies').replaceChildren();$('replacements').replaceChildren();$('cards-preview').replaceChildren();$('admin-key').removeAttribute('aria-invalid');authNote('잠겼습니다.');});
+$('admin-key').addEventListener('input',()=>{$('admin-key').removeAttribute('aria-invalid');});
 $('search').addEventListener('input',listExisting);
 $('export').addEventListener('click',()=>{if(!key||busy)return;const link=el('a');link.href=URL.createObjectURL(new Blob([JSON.stringify({schemaVersion:1,exportedAt:new Date().toISOString(),records},null,2)],{type:'application/json'}));link.download='deck-admin-backup-'+koreaDay()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);});
 $('edit').addEventListener('click',()=>{if($('existing').value&&mayDiscard())editDeck($('existing').value);});
@@ -137,5 +139,5 @@ $('load-history').addEventListener('click',async()=>{
 try{
   const [catalog,lists,pics]=await Promise.all([get('cards'),get('deck-lists'),get('card-art').catch(()=>null)]);
   if(!Array.isArray(catalog?.cards)||!Array.isArray(lists?.decks)||!Array.isArray(lists?.sources)||!Array.isArray(lists?.archetypes))throw Error('기준 자료의 형식이 올바르지 않습니다. 새로고침해 주세요.');
-  cards=catalog.cards;base=lists;art=parseArt(pics,cards);$('kind').replaceChildren(option('','선택'),...base.archetypes.map(x=>option(x,x)));$('unlock').querySelector('button').disabled=false;note('auth-status','운영자 열쇠를 입력해 주세요.');
-}catch(e){$('unlock').querySelector('button').disabled=true;note('auth-status',e.message||'기준 자료를 열 수 없습니다. 새로고침해 주세요.');}
+  cards=catalog.cards;base=lists;art=parseArt(pics,cards);$('kind').replaceChildren(option('','선택'),...base.archetypes.map(x=>option(x,x)));$('unlock').querySelector('button').disabled=false;authNote('운영자 열쇠를 입력해 주세요.');
+}catch(e){$('unlock').querySelector('button').disabled=true;authNote(e.message||'기준 자료를 열 수 없습니다. 새로고침해 주세요.','error');}
