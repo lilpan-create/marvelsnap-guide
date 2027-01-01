@@ -21,6 +21,7 @@ export async function onRequestPost({request,env}){
     let size=0;const chunks=[];for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>50000){await reader.cancel();throw new DeckError('등록 자료가 너무 큽니다.',413);}chunks.push(value);}
     const bytes=new Uint8Array(size);let at=0;for(const c of chunks){bytes.set(c,at);at+=c.length;}
     let input;try{input=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}catch{throw new DeckError('등록 자료 형식을 확인해 주세요.');}
+    if(env.DECK_WORKFLOW_ENABLED==='true'&&input?.action==='save'&&!input.id)throw new DeckError('신규 덱은 승인 요청으로 등록해 주세요.',409);
     const {base,cards}=await baseData(env,request);
     return reply({record:await saveDeck(env.DECKS,input,base,cards)});
   }catch(err){return errors(err);}

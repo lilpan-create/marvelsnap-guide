@@ -26,6 +26,7 @@ test('actual page authentication events show progress, reject invalid input, rec
   const key='X'.repeat(40);let hits=0,respond;
   globalThis.fetch=async(url,options)=>{
     if(url.startsWith('./data/')){const name=url.split('/').at(-1).split('?')[0];return new Response(readFileSync(new URL('../data/'+name,import.meta.url),'utf8'));}
+    if(url==='/api/deck-workflow')return Response.json({error:'덱 승인 시스템이 아직 활성화되지 않았습니다.',code:'WORKFLOW_DISABLED'},{status:503});
     hits++;assert.equal(options.headers.Authorization,'Bearer '+key);assert.ok(options.signal);return respond(options);
   };
   try{
@@ -50,7 +51,7 @@ test('actual page authentication events show progress, reject invalid input, rec
     t.mock.timers.reset();
     let complete;respond=()=>new Promise(resolve=>{complete=resolve;});field.value=key;const success=form.fire('submit');
     assert.match(status.textContent,/인증 확인 중/);assert.equal(button.disabled,true);
-    complete(Response.json({records:[]}));await success;
+    await new Promise(setImmediate);complete(Response.json({records:[]}));await success;
     assert.equal(status.textContent,'인증 완료');assert.equal(status.attributes['data-state'],'success');assert.equal(editor.hidden,false);assert.equal(form.hidden,true);assert.equal(field.value,'');assert.equal(node('existing').children.length,267);
     await node('lock').fire('click');assert.equal(editor.hidden,true);assert.equal(form.hidden,false);assert.equal(status.textContent,'잠겼습니다.');assert.equal(status.attributes['data-state'],'ready');
   }finally{

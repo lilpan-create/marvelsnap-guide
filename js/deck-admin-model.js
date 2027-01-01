@@ -35,7 +35,7 @@ export function decodeDeck(value,cards){
   if(ids.some(id=>byShort.get(shortName(id))!==id))fail('해당 카드의 덱 코드가 중복되어 확인이 필요합니다.');
   return ids;
 }
-export function validateDeck(input,cards,archetypes){
+export function validateDeck(input,cards,archetypes,{ownAuthor='lilpan'}={}){
   if(!input||typeof input!=='object'||Array.isArray(input))fail('덱 자료 형식을 확인해 주세요.');
   const ids=decodeDeck(input.code,cards),set=new Set(ids),known=new Set(cards.map(c=>c.id));
   const name=text(input.name,'덱 이름',60,true),archetype=text(input.archetype,'아키타입',80,true);
@@ -55,9 +55,9 @@ export function validateDeck(input,cards,archetypes){
   const caution=text(input.caution??'','주의사항',500);
   const source=input.source??{};
   const author=text(source.author??'','작성자',100,true),sourceDate=date(source.date),sourceUrl=url(source.url??'');
-  if(author!=='lilpan'&&!sourceUrl)fail('다른 작성자의 덱은 원문 주소를 입력해 주세요.');
+  if(author!==ownAuthor&&!sourceUrl)fail('다른 작성자의 덱은 원문 주소를 입력해 주세요.');
   if(typeof input.published!=='boolean')fail('공개 상태를 선택해 주세요.');
-  return {name,archetype,summary,cards:ids,code:encodeDeck(ids),synergies,replacements,steps,caution,source:{author,date:sourceDate,url:sourceUrl},published:input.published};
+  return {name,archetype,summary,cards:ids,code:encodeDeck(ids),synergies,replacements,steps,caution,source:{author,date:sourceDate,url:sourceUrl,...(!sourceUrl&&author!=='lilpan'?{self:true}:{})},published:input.published};
 }
 export const overlap=(a,b)=>a.filter(id=>b.includes(id)).length;
 export function matches(cards,all,self){
@@ -72,7 +72,7 @@ export function mergeLiveDecks(base,records,cards){
     try{
       const d=record.deck;if(!record||!ID.test(record.id)||record.published!==true||!d||!Array.isArray(d.cards)||d.cards.length!==12||new Set(d.cards).size!==12||!d.cards.every(c=>known.has(c)))continue;
       // Revalidate the public payload: no untrusted link or malformed array reaches a renderer.
-      const clean=validateDeck({...d,published:true},cards,base.archetypes);
+      const clean=validateDeck({...d,published:true},cards,base.archetypes,{ownAuthor:d.source?.self===true?d.source.author:'lilpan'});
       if(signature(clean.cards)!==signature(d.cards))continue;
       const original=rows.get(record.id);
       if(original){
