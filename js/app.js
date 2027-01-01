@@ -12,8 +12,10 @@ import { scheduleTone } from './tones.js?v=dev';
 import { reveal, revealSummaries, createFoldState, bindFold, bindDescription } from './disclosures.js?v=dev';
 import { STORAGE_KEY, readPreferences, writePreferences, toggleBookmark, recordRecent } from './preferences.js?v=dev';
 import { isGuideOpen } from './guide-views.js?v=dev';
+import { createOfficialVideoController } from './official-video.js?v=dev';
 
 const byId = id => document.getElementById(id);
+const officialVideos = createOfficialVideoController({seasonPanel:byId('official-season-video'),generalPanel:byId('official-general-video')});
 const search = byId('query');
 const result = byId('results');
 const filters = byId('filters');
@@ -513,6 +515,7 @@ function showPage() {
   const hash = location.hash;
   const page = pageRoute(hash);
   for (const panel of document.querySelectorAll('[data-page]')) panel.hidden = panel.dataset.page !== page;
+  officialVideos.showPage(page);
   for (const link of document.querySelectorAll('[data-page-link]')) {
     if (link.dataset.pageLink === (hash === '#personal' ? 'personal' : page)) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -929,6 +932,7 @@ function renderSeasonToday(now=Date.now()) {
   if(focused)box.querySelector('[data-event-id="'+focused+'"]')?.focus({preventScroll:true});
 }
 function refreshSeasonClock() {
+  void officialVideos.refresh();
   if(!seasonData)return;
   if(seasonAt(seasonSource).title!==seasonData.title) {
     byId('hero-week').hidden=true;
@@ -972,6 +976,7 @@ function showSeason(source) {
   const data=seasonData=seasonAt(source);
   showLinks('season-links',data.links??[]);
   const summary=homeSeason(data);
+  officialVideos.setSeason(data.title,summary.theme);
   byId('hero-season').textContent=summary.label;
   const title=byId('home-title');
   const parts=summary.title.split(/:\s*/);
@@ -1052,6 +1057,7 @@ function showWeeklySummary(data) {
 function supplementaryFailure(file) {
   if(file==='season') {
     byId('hero-season').textContent='시즌 정보 불러오기 실패';
+    officialVideos.setSeason('');
     byId('home-urgent-content').replaceChildren(make('p','진행 일정을 불러오지 못했습니다.'));
     byId('season-content').replaceChildren(make('p','시즌 일정을 불러오지 못했습니다.'));
   }
