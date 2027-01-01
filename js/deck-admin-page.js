@@ -135,7 +135,7 @@ $('unlock').addEventListener('submit',async e=>{
       if(!['admin','reviewer','guest'].includes(result.account?.role)||!Array.isArray(result.submissions)||(result.account.role==='admin'&&(!Array.isArray(result.accounts)||!Array.isArray(result.batches))))throw Error('계정 목록 응답이 올바르지 않습니다.');
       workflowEnabled=true;applyWorkflow(result);ready=false;workflow.start(result);
       $('workspace-title').textContent=result.account.role==='admin'?'덱 등록 관리':result.account.role==='reviewer'?'덱 승인 관리':'내 덱 등록';
-      authNote('인증 완료 · '+({admin:'관리자',reviewer:'검수자',guest:'게스트'}[account.role])+' · '+account.nickname,'success');
+      authNote('인증 완료 · '+({admin:'관리자',reviewer:'승인자',guest:'게스트'}[account.role])+' · '+account.nickname,'success');
     }else{workflowEnabled=false;account=null;$('admin-library').hidden=false;editDeck();$('editor').hidden=false;authNote('인증 완료','success');}
     form.hidden=true;$('locked-actions').hidden=false;
   }catch(err){key='';records=[];ready=false;workflowEnabled=false;account=null;workflow.stop();form.hidden=false;$('locked-actions').hidden=true;$('editor').hidden=true;authNote(err.message||'인증에 실패했습니다.','error');if(err.status===401)$('admin-key').setAttribute('aria-invalid','true');}

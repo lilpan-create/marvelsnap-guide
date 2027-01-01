@@ -2,7 +2,7 @@ const $=id=>document.getElementById(id);
 const el=(tag,text='')=>{const n=document.createElement(tag);n.textContent=text;return n;};
 const cls=(tag,name,text='')=>{const n=el(tag,text);n.className=name;return n;};
 const STATUS={pending:'승인 대기',approved:'배포 대기',rejected:'반려',published:'배포 완료'};
-const roleName={admin:'관리자',reviewer:'검수자',guest:'게스트'};
+const roleName={admin:'관리자',reviewer:'승인자',guest:'게스트'};
 const koTime=value=>value?new Intl.DateTimeFormat('ko-KR',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Seoul'}).format(new Date(value)):'';
 function button(text,fn,primary=false){const b=el('button',text);b.type='button';if(primary)b.className='da-primary';b.addEventListener('click',fn);return b;}
 function field(label,value='',type='text',max=500){const l=el('label',label),i=el(type==='textarea'?'textarea':'input');if(type!=='textarea')i.type=type;else i.rows=2;i.value=value;i.maxLength=max;l.append(i);return [l,i];}
@@ -14,7 +14,7 @@ const random=()=>[...crypto.getRandomValues(new Uint8Array(32))].map(x=>x.toStri
 export function createWorkflow({api,openEditor,cardName,cardTiles,canLeave,onData,onLock,isEditorBusy=()=>false}){
  let data=null,mode='',filter='pending',busy=false,selected=new Set(),draftKey='',generation=0,localChange=false;
  const setStatus=(message,state='ready')=>{const n=$('workflow-status');n.hidden=!message;n.textContent=message;n.setAttribute('data-state',state);};
- const tabs=()=>data?.account.role==='admin'? [['editor','덱 관리'],['review','승인 관리'],['publish','일괄 배포'],['accounts','계정·키']]:data?.account.role==='reviewer'?[['review','승인 관리']]:[['editor','신규 덱'],['mine','내 덱 목록']];
+ const tabs=()=>data?.account.role==='admin'? [['editor','덱 관리'],['review','승인 관리'],['publish','일괄 배포'],['accounts','계정·키'],['history','처리 기록']]:data?.account.role==='reviewer'?[['review','승인 관리'],['publish','일괄 배포'],['keys','게스트 키'],['history','내 기록']]:[['editor','신규 덱'],['mine','내 덱 목록']];
  const clearSecrets=()=>{draftKey='';localChange=false;$('workflow-content').replaceChildren();};
  async function refresh(message='목록을 갱신했습니다.'){
   if(busy)return;const gen=generation;busy=true;setStatus('목록을 확인 중입니다.','loading');
@@ -32,15 +32,15 @@ export function createWorkflow({api,openEditor,cardName,cardTiles,canLeave,onDat
  async function copy(value){try{await navigator.clipboard.writeText(value);setStatus('복사했습니다.','success');}catch{setStatus('복사할 수 없습니다. 열쇠 입력칸에서 직접 복사해 주세요.','error');}}
  function switchTo(next,force=false){
   if(busy||!data||(!force&&isEditorBusy()))return;if(!force&&mode==='editor'&&next!=='editor'&&!canLeave())return;
-  if(!force&&mode==='accounts'&&localChange&&!confirm('저장하지 않은 계정 입력을 버릴까요?'))return;
+  if(!force&&['accounts','keys'].includes(mode)&&localChange&&!confirm('저장하지 않은 계정 입력을 버릴까요?'))return;
   clearSecrets();mode=next;filter=next==='mine'?'all':'pending';selected.clear();setStatus('');render();
  }
  function render(){
   if(!data)return;const nav=$('workflow-tabs');nav.hidden=false;nav.replaceChildren(...tabs().map(([k,t])=>{const b=button(t,()=>switchTo(k));b.setAttribute('aria-pressed',String(k===mode));return b;}));
   $('editor').hidden=mode!=='editor';$('workflow-panel').hidden=mode==='editor';if(mode==='editor'){openEditor();return;}
   const content=$('workflow-content');content.replaceChildren();draftKey='';localChange=false;
-  $('workflow-title').textContent=mode==='review'?'덱 승인 관리':mode==='publish'?'일괄 배포':mode==='accounts'?'계정·키 관리':'내 덱 목록';
-  if(mode==='accounts')renderAccounts(content);else if(mode==='publish')renderPublish(content);else renderList(content);
+  $('workflow-title').textContent=mode==='review'?'덱 승인 관리':mode==='publish'?'일괄 배포':mode==='accounts'?'계정·키 관리':mode==='keys'?'게스트 키 발급':mode==='history'?(data.account.role==='admin'?'처리 기록':'내 발급·처리 기록'):'내 덱 목록';
+  if(mode==='accounts')renderAccounts(content);else if(mode==='keys')renderGuestKeys(content);else if(mode==='history')renderHistory(content);else if(mode==='publish')renderPublish(content);else renderList(content);
  }
  function renderList(root){
   const options=mode==='mine'?['all','pending','approved','published','rejected']:['pending','approved','published','rejected'];
@@ -50,7 +50,7 @@ export function createWorkflow({api,openEditor,cardName,cardTiles,canLeave,onDat
   if(!rows.length)list.append(el('p','해당 상태의 덱이 없습니다.'));
   for(const s of rows){
    const box=item(),top=cls('div','da-between');top.append(el('h3',s.deck.name),statusBadge(s.status));box.append(top,cls('p','da-help',s.ownerName+' · '+koTime(s.createdAt)));
-   if(s.reviewedAt)box.append(cls('p','da-help','검수: '+s.reviewerName+' · '+koTime(s.reviewedAt)));
+   if(s.reviewedAt)box.append(cls('p','da-help','승인 처리: '+s.reviewerName+' · '+koTime(s.reviewedAt)));
    if(s.reason)box.append(el('p','반려 사유: '+s.reason));
    if(s.publishedAt)box.append(cls('p','da-help','배포: '+koTime(s.publishedAt)));
    const detail=cls('details','da-workflow-detail');detail.append(el('summary','덱 상세 정보'));
@@ -77,16 +77,54 @@ export function createWorkflow({api,openEditor,cardName,cardTiles,canLeave,onDat
   function renderPublishInto(){root.replaceChildren();renderPublish(root);}
   const clear=button('선택 해제',()=>{selected.clear();renderPublishInto();});
   root.append(row(selectAll,clear),count);
-  for(const s of approved){const box=item(),label=cls('label','da-check'),check=el('input');check.type='checkbox';check.checked=selected.has(s.id);check.addEventListener('change',()=>{if(check.checked&&selected.size===50){check.checked=false;setStatus('한 번에 최대 50개입니다.','error');return;}check.checked?selected.add(s.id):selected.delete(s.id);update();});label.append(check,el('span',s.deck.name+' · '+s.ownerName));box.append(label,cls('p','da-help','승인: '+koTime(s.reviewedAt)));root.append(box);}
+  for(const s of approved){const box=item(),label=cls('label','da-check'),check=el('input');check.type='checkbox';check.checked=selected.has(s.id);check.addEventListener('change',()=>{if(check.checked&&selected.size===50){check.checked=false;setStatus('한 번에 최대 50개입니다.','error');return;}check.checked?selected.add(s.id):selected.delete(s.id);update();});label.append(check,el('span',s.deck.name+' · '+s.ownerName));box.append(label,cls('p','da-help',s.reviewedAt?'승인: '+koTime(s.reviewedAt):'승인 완료'));root.append(box);}
   if(!approved.length)root.append(el('p','배포 대기 중인 덱이 없습니다.'));
   const publish=button('선택한 덱 일괄 배포',()=>{const items=approved.filter(s=>selected.has(s.id)).map(({id,revision})=>({id,revision}));if(items.length&&confirm(items.length+'개 덱을 공개 사이트에 일괄 배포할까요?'))mutate({action:'publish',items},null,items.length+'개 덱을 공개했습니다.');},true);
   root.append(publish);function update(){count.textContent=selected.size+'개 선택 / '+approved.length+'개 배포 대기';publish.disabled=selected.size===0;}update();
-  root.append(el('h3','배포 이력'));if(!data.batches?.length)root.append(cls('p','da-help','배포 이력이 없습니다.'));
+  root.append(el('h3',data.account.role==='reviewer'?'내 배포 이력 (최근 100건)':'배포 이력 (최근 100건)'));if(!data.batches?.length)root.append(cls('p','da-help','배포 이력이 없습니다.'));
   else for(const b of data.batches)root.append(cls('p','da-help',koTime(b.createdAt)+' · '+b.count+'개'));
+ }
+ function showIssued(root,key){
+  const notice=item();notice.append(el('h3','발급된 게스트 키'),cls('p','da-help','이 화면을 벗어나면 다시 확인할 수 없습니다. 게스트에게 전달할 키를 복사해 주세요.'),keyRow(key,copy),button('숨기기',()=>{notice.replaceChildren();notice.remove();}));root.prepend(notice);
+ }
+ function renderGuestKeys(root){
+  const form=item(),[nl,nick]=field('게스트 닉네임','','text',60);
+  form.append(cls('p','da-help','닉네임으로 게스트 전용 키를 생성하고 등록합니다. 다른 승인자와 관리자 계정은 만들 수 없습니다.'),nl);
+  nick.addEventListener('input',()=>{localChange=true;});
+  form.append(button('게스트 키 생성·등록',async()=>{
+   if(busy)return;
+   if(!nick.value.trim()){setStatus('닉네임을 입력해 주세요.','error');return;}
+   if(!confirm(nick.value.trim()+' 게스트 키를 발급할까요?'))return;
+   const gen=generation;busy=true;setStatus('키 발급 중입니다.','loading');
+   let response;
+   try{
+    response=await api('',{action:'create_account',role:'guest',nickname:nick.value});
+    if(gen!==generation)return;
+    if(!/^[a-f0-9]{64}$/.test(response.key??''))throw Error('발급 응답을 확인할 수 없습니다.');
+    // Display the one-time key before refreshing; a lost snapshot must not lose a successful issuance.
+    nick.value='';localChange=false;render();showIssued(root,response.key);
+    setStatus('게스트 키를 발급했습니다.','success');
+    try{const next=await api();if(gen!==generation)return;data=next;onData(next);}
+    catch(e){if(gen===generation){if(e.status===401)onLock(e.message);else setStatus('키를 발급했습니다. 복사한 뒤 목록을 갱신해 주세요.','error');}}
+   }catch(e){if(gen===generation){setStatus(e.message+' 목록을 갱신해 처리 상태를 확인해 주세요.','error');if(e.status===401)onLock(e.message);}}
+   finally{if(gen===generation)busy=false;}
+  },true));root.append(form);
+ }
+ function renderHistory(root){
+  const labels={create_account:'키 발급',approve:'승인',reject:'반려',publish:'일괄 배포'};
+  const rows=data.history??[];
+  root.append(cls('p','da-help',data.account.role==='admin'?'전체 발급·승인·반려·배포 기록':'본인이 발급하거나 처리한 기록만 표시합니다.'));
+  if(!rows.length)root.append(el('p','처리 기록이 없습니다.'));
+  for(const h of rows){
+   const box=item(),title=labels[h.action]??h.action;
+   box.append(el('h3',title+' · '+(h.action==='publish'?h.count+'개 덱':h.targetName??'')),cls('p','da-help',h.actorName+' · '+koTime(h.occurredAt)));
+   if(h.action==='create_account')box.append(cls('p','da-help',roleName[h.targetRole]??''));
+   if(h.reason)box.append(el('p','반려 사유: '+h.reason));root.append(box);
+  }
  }
  function renderAccounts(root){
   const form=item();form.append(el('h3','사용자 키 발급'));
-  const role=el('select');for(const [v,n] of [['guest','게스트'],['reviewer','검수자']]){const o=el('option',n);o.value=v;role.append(o);}const rl=el('label','계정 권한');rl.append(role);
+  const role=el('select');for(const [v,n] of [['guest','게스트'],['reviewer','승인자']]){const o=el('option',n);o.value=v;role.append(o);}const rl=el('label','계정 권한');rl.append(role);
   const [nl,nick]=field('닉네임','','text',60),[ml,memo]=field('관리자 메모 (비공개)','','textarea',500);
   for(const n of [role,nick,memo])n.addEventListener('input',()=>{localChange=true;});
   const generated=el('div'),generate=button('키 생성',()=>{if(busy)return;draftKey=random();localChange=true;generated.replaceChildren(keyRow(draftKey,copy));register.disabled=false;});
