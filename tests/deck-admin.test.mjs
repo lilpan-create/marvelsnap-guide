@@ -73,3 +73,18 @@ test('concurrent duplicate and revision writes cannot both succeed; failed histo
  db.raw.exec("CREATE TRIGGER test_fail BEFORE INSERT ON deck_live_history BEGIN SELECT RAISE(ABORT,'history unavailable'); END;");
  await assert.rejects(saveDeck(db,input({...d,name:'C'},{id,expectedRevision:2}),base,cards));assert.equal((await rows(db))[0].revision,2);assert.equal(db.raw.prepare('SELECT count(*) AS n FROM deck_live_history').get().n,2);
 });
+
+test('authentication errors are UTF-8 JSON and distinguish configuration, wrong key and database failure',async()=>{
+ const db=dbFactory(),env=envFor(db);
+ const missing=await onRequestGet({request:new Request('https://snapguide-kr.pages.dev/api/deck-admin'),env});
+ assert.equal(missing.status,401);assert.equal(missing.headers.get('Content-Type'),'application/json; charset=utf-8');
+ assert.deepEqual(await missing.json(),{error:'운영자 열쇠가 필요합니다.',code:'UNAUTHORIZED'});
+ const wrong=await onRequestGet({request:request('/api/deck-admin',null,'x'.repeat(32)),env});
+ assert.equal(wrong.status,401);assert.deepEqual(await wrong.json(),{error:'운영자 열쇠가 맞지 않습니다.',code:'UNAUTHORIZED'});
+ const off=await onRequestGet({request:request('/api/deck-admin'),env:{...env,DECK_ADMIN_WRITE_ENABLED:'false'}});
+ assert.equal(off.status,503);assert.equal((await off.json()).code,'NOT_CONFIGURED');
+ const broken=await onRequestGet({request:request('/api/deck-admin'),env:{...env,DECKS:{prepare(){throw Error('private db detail');}}}});
+ assert.equal(broken.status,503);assert.equal((await broken.json()).code,'DATABASE_UNAVAILABLE');
+ const ok=await onRequestGet({request:request('/api/deck-admin'),env});
+ assert.equal(ok.status,200);assert.equal(ok.headers.get('Content-Type'),'application/json; charset=utf-8');assert.deepEqual(await ok.json(),{records:[]});
+});

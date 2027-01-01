@@ -5,15 +5,21 @@ if(window.top!==window.self)throw Error('운영자 화면은 독립 탭에서만
 let key='',base=null,cards=[],art=new Map(),records=[],id='',revision=0,baseOriginal=null,ids=[],busy=false,uncertain=false,ready=false,cleanForm='';
 const note=(id,value)=>{$(id).textContent=value;};
 const koreaDay=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10);
-const get=async name=>{const r=await fetch('./data/'+name+'.json?v=dev');if(!r.ok)throw Error('기준 자료를 열 수 없습니다.');return r.json();};
+async function timed(task){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+  try{return await task(controller.signal);}catch(e){if(controller.signal.aborted)throw Error('서버 응답이 지연되었습니다. 잠시 후 다시 시도해 주세요.');throw e;}finally{clearTimeout(timer);}
+}
+const get=name=>timed(async signal=>{const r=await fetch('./data/'+name+'.json?v=dev',{signal});if(!r.ok)throw Error('기준 자료를 열 수 없습니다. 새로고침해 주세요.');return r.json();});
 const option=(value,label)=>{const n=el('option',label);n.value=value;return n;};
 const label=(name,field)=>{const l=el('label',name);l.append(field);return l;};
 const cardName=id=>{const c=cards.find(c=>c.id===id);return c?.nameKo||c?.nameEn||id;};
 const sourceOf=d=>base.sources.find(s=>s.id===d.source);
-async function api(query='',body){
-  const r=await fetch('/api/deck-admin'+query,{method:body?'POST':'GET',cache:'no-store',headers:{Authorization:'Bearer '+key,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
-  let data;try{data=await r.json();}catch{throw Error('등록 서버가 아직 설정되지 않았습니다.');}
-  if(!r.ok){const e=Error(data.error||'요청에 실패했습니다.');e.status=r.status;throw e;}return data;
+function api(query='',body){
+  return timed(async signal=>{
+    let r;try{r=await fetch('/api/deck-admin'+query,{signal,method:body?'POST':'GET',cache:'no-store',headers:{Authorization:'Bearer '+key,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});}catch{throw Error('서버 연결에 실패했습니다. 네트워크를 확인해 주세요.');}
+    let data;try{data=await r.json();}catch{throw Error('서버 응답 형식이 올바르지 않습니다. (HTTP '+r.status+')');}
+    if(!r.ok){const e=Error((typeof data?.error==='string'?data.error:'요청에 실패했습니다.')+' (HTTP '+r.status+')');e.status=r.status;throw e;}return data;
+  });
 }
 const stale=r=>{if(!r)return false;const original=base.decks.find(x=>x.id===r.id);return r.baseToken?(!original||r.baseToken!==baseToken(original,sourceOf(original))):!!original||base.decks.some(x=>signature(x.cards)===signature(r.deck.cards));};
 const known=()=>[...base.decks.filter(d=>!records.some(r=>r.id===d.id)),...records.map(r=>({id:r.id,...r.deck}))];
@@ -83,7 +89,7 @@ function editDeck(selected=''){
   preview();for(const x of value.synergies??[])addPair('synergies',x);for(const x of value.replacements??[])addPair('replacements',x);ready=true;cleanForm=JSON.stringify(input());check();
 }
 async function reload(){
-  const data=await api();records=data.records;listExisting();uncertain=false;
+  const data=await api();if(!Array.isArray(data?.records))throw Error('등록 목록 응답이 올바르지 않습니다.');records=data.records;listExisting();uncertain=false;
 }
 function setBusy(value){busy=value;for(const n of $('editor').querySelectorAll('button,input,textarea,select'))if(value)n.dataset.wasDisabled=String(n.disabled),n.disabled=true;else if(n.dataset.wasDisabled!==undefined){n.disabled=n.dataset.wasDisabled==='true';delete n.dataset.wasDisabled;}check();}
 async function save(body){
@@ -96,10 +102,16 @@ async function save(body){
   }finally{setBusy(false);}
 }
 $('unlock').addEventListener('submit',async e=>{
-  e.preventDefault();if(busy)return;busy=true;key=$('admin-key').value.trim();$('admin-key').value='';
+  e.preventDefault();const form=$('unlock'),button=form.querySelector('button');
+  if(busy||button.disabled)return;
+  const entered=$('admin-key').value.trim();$('admin-key').blur();
+  if(!entered){note('auth-status','운영자 열쇠를 입력해 주세요.');return;}
+  if(!/^[A-Za-z0-9_-]{32,128}$/.test(entered)){note('auth-status','열쇠는 영문·숫자·하이픈(-)·밑줄(_) 32~128자입니다.');return;}
+  busy=true;key=entered;$('admin-key').value='';button.disabled=true;form.setAttribute('aria-busy','true');note('auth-status','인증 확인 중입니다…');
   try{
-    await reload();$('unlock').hidden=true;$('locked-actions').hidden=false;$('editor').hidden=false;note('auth-status','인증 완료');editDeck();
-  }catch(err){key='';note('auth-status',err.message);}finally{busy=false;check();}
+    await reload();editDeck();form.hidden=true;$('locked-actions').hidden=false;$('editor').hidden=false;note('auth-status','인증 완료');
+  }catch(err){key='';records=[];ready=false;form.hidden=false;$('locked-actions').hidden=true;$('editor').hidden=true;note('auth-status',err.message||'인증에 실패했습니다.');}
+  finally{busy=false;button.disabled=false;form.removeAttribute('aria-busy');check();}
 });
 $('lock').addEventListener('click',()=>{if(busy||!mayDiscard())return;key='';records=[];ready=false;$('editor').hidden=true;$('locked-actions').hidden=true;$('unlock').hidden=false;$('history-list').replaceChildren();$('deck-form').reset();$('synergies').replaceChildren();$('replacements').replaceChildren();$('cards-preview').replaceChildren();note('auth-status','잠겼습니다.');});
 $('search').addEventListener('input',listExisting);
@@ -124,5 +136,6 @@ $('load-history').addEventListener('click',async()=>{
 });
 try{
   const [catalog,lists,pics]=await Promise.all([get('cards'),get('deck-lists'),get('card-art').catch(()=>null)]);
-  cards=catalog.cards;base=lists;art=parseArt(pics,cards);$('unlock').querySelector('button').disabled=false;$('kind').replaceChildren(option('','선택'),...base.archetypes.map(x=>option(x,x)));
-}catch(e){$('unlock').querySelector('button').disabled=true;note('auth-status',e.message);}
+  if(!Array.isArray(catalog?.cards)||!Array.isArray(lists?.decks)||!Array.isArray(lists?.sources)||!Array.isArray(lists?.archetypes))throw Error('기준 자료의 형식이 올바르지 않습니다. 새로고침해 주세요.');
+  cards=catalog.cards;base=lists;art=parseArt(pics,cards);$('kind').replaceChildren(option('','선택'),...base.archetypes.map(x=>option(x,x)));$('unlock').querySelector('button').disabled=false;note('auth-status','운영자 열쇠를 입력해 주세요.');
+}catch(e){$('unlock').querySelector('button').disabled=true;note('auth-status',e.message||'기준 자료를 열 수 없습니다. 새로고침해 주세요.');}
