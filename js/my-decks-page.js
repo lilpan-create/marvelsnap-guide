@@ -1,3 +1,4 @@
+import {currentDeckLists,liveDetails} from './live-decks.js?v=dev';
 import {decksWith} from './card-decks.js?v=dev';
 import {parseCatalog,applySeries,selectCards} from './cards.js?v=dev';
 import {nameOf,sortDeck,synergyLinks,deckCode,deckHash} from './deck.js?v=dev';
@@ -78,6 +79,7 @@ function deckRow({deck,missing,grouped=false},shelf='',level='h4'){
   li.append(head);
   if(deck.warning){const p=el('p','my-deck-warning',deck.warning);p.setAttribute('role','alert');li.append(p);}
   if(deck.summary)li.append(el('p','my-deck-summary',deck.summary));
+  li.append(...liveDetails(deck,cards,'my-deck-summary'));
   li.append(...replacementLines(deck.name,replacements.get(deckKey(deck.cards)),cards,'my-deck-summary'));
   if(deck.source)li.append(el('p','my-help',deck.source.shelf==='week'?deck.source.title+' · '+deck.source.author:(deck.archetype&&!grouped?deck.archetype+' · ':'')+(deck.source.shelf==='champion'?deck.source.title+' · ':'')+deck.source.author.replace(/^루트레코드 \((.+)\)$/,'$1')+' · '+deck.source.date.replaceAll('-','.')+(deck.tier?' · '+Number(deck.tier.week.slice(5,7))+'월 '+Number(deck.tier.week.slice(8))+'일 티어표':'')));
   // A low-collection deck may still hold cards from codes or attendance, so name the rare ones.
@@ -218,7 +220,7 @@ try{
   // The finder still works when the past weeks, write-ups or replacements fail to load.
   const [past,how,swaps]=await Promise.all(['tier-weeks','deck-operations','deck-replacements'].map(n=>fetch('./data/'+n+'.json?v=dev').then(r=>r.ok?r.json():null).catch(()=>null)));
   guides=parseGuides(how);replacements=parseReplacements(swaps,cards);
-  const lists=await c.json();decks=parseDeckLists(lists,cards);decks.push(...weekDecks(past,decks,cards));kinds=deckShelves(decks,lists.archetypes).map(s=>s.key);links=synergyLinks(cards);
+  const lists=await currentDeckLists(await c.json(),cards);decks=parseDeckLists(lists,cards);decks.push(...weekDecks(past,decks,cards));kinds=deckShelves(decks,lists.archetypes).map(s=>s.key);links=synergyLinks(cards);
   let raw=null;try{raw=localStorage.getItem(COLLECTION_KEY);}catch{}
   owned=readCollection(raw,cards);setup();render();$('my-body').hidden=false;showShelf();showCard();addEventListener('hashchange',()=>{showShelf();showCard();});
 }catch{$('deck-error').textContent='덱 자료를 열 수 없습니다. 잠시 뒤 새로고침해 주세요.';$('deck-error').hidden=false;}

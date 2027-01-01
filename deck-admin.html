@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>덱 운영자 등록 · 마블스냅 통합 가이드</title>
+<script>try{if(JSON.parse(localStorage.getItem('marvelsnap-guide:v1:preferences'))?.theme==='light')document.documentElement.dataset.theme='light';}catch{}</script>
+<link rel="stylesheet" href="./css/site.css?v=dev">
+<link rel="stylesheet" href="./css/deck.css?v=dev">
+<link rel="stylesheet" href="./css/deck-admin.css?v=dev">
+<link rel="stylesheet" href="./css/unify.css?v=dev">
+<script type="module" src="./js/deck-admin-page.js?v=dev"></script>
+<script type="module" src="./js/tool-theme.js?v=dev"></script>
+</head>
+<body class="guide-shell tool-shell">
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="bar"><div class="wrap"><a href="./" class="site-brand"><span>마블스냅 <strong>가이드</strong></span></a><div class="header-actions"><button type="button" id="theme-toggle" hidden>밝은 테마</button></div></div></header>
+<main id="main" class="wrap deck-page deck-admin" data-tone="tools">
+<header class="deck-heading"><h1>덱 운영자 등록</h1></header>
+<section class="deck-box">
+<form id="unlock"><h2>운영자 인증</h2><label for="admin-key">전용 열쇠</label><div class="da-inline"><input id="admin-key" type="password" autocomplete="off" required maxlength="128"><button type="submit" disabled>열기</button></div><p class="da-help">열쇠는 현재 화면 메모리에만 보관됩니다.</p></form>
+<p id="auth-status" role="status"></p>
+<div id="locked-actions" hidden><button id="lock" type="button">잠그기</button></div>
+</section>
+<section id="editor" class="deck-box" hidden>
+<div class="da-between"><h2>덱 등록·수정</h2><button id="new" type="button">신규 덱</button></div>
+<div class="da-inline"><label class="da-flex">등록된 덱 검색<input id="search" type="search" placeholder="덱 이름·아키타입"></label><button id="reload" type="button">목록 갱신</button></div>
+<label for="existing">수정할 덱</label><select id="existing"><option value="">덱을 선택하세요</option></select>
+<button id="edit" type="button">선택 덱 열기</button>
+<p id="edit-status" class="da-help"></p><button id="export" type="button">관리 데이터 JSON 백업</button>
+<form id="deck-form" novalidate>
+<label for="code">덱 코드 *</label><textarea id="code" rows="3" required placeholder="게임에서 복사한 덱 코드" maxlength="20000"></textarea>
+<p id="code-status" role="status" class="da-help"></p>
+<ul id="cards-preview" class="da-cards" aria-label="덱 카드 12장"></ul>
+<p id="near" class="da-warning" hidden></p><div id="near-actions" class="da-near-actions"></div>
+<label id="near-label" hidden><input id="ack-near" type="checkbox"> 11장 일치 덱과 별도로 등록할 것을 확인함</label>
+<div class="da-fields"><label>덱 이름 *<input id="name" maxlength="60" required></label><label>아키타입 *<select id="kind" required></select></label></div>
+<label>덱 설명<textarea id="summary" rows="2" maxlength="500" placeholder="핵심 승리 조건 및 채용 이유"></textarea></label>
+<div class="da-between"><h3>핵심 시너지</h3><button id="add-synergy" type="button">조합 추가</button></div>
+<div id="synergies" class="da-notes"></div>
+<div class="da-between"><h3>대체 카드</h3><button id="add-replacement" type="button">대체 추가</button></div>
+<div id="replacements" class="da-notes"></div>
+<label>운영법 (한 줄에 한 단계)<textarea id="steps" rows="4" maxlength="6000"></textarea></label>
+<label>주의사항<textarea id="caution" rows="2" maxlength="500"></textarea></label>
+<h3>출처</h3>
+<div class="da-fields"><label>작성자 *<input id="author" maxlength="100" required></label><label>날짜 *<input id="date" type="date" required></label></div>
+<label>원문 주소 (본인 덱은 생략 가능)<input id="url" type="url" maxlength="1000"></label>
+<label class="da-check"><input id="published" type="checkbox" checked> 공개</label>
+<p class="da-help">공개 등록하면 덱 찾기와 카드 도감 추천 덱에 반영됩니다. GitHub 데이터나 사이트 버전은 수정하지 않습니다.</p>
+<p id="validation" role="alert" class="da-warning"></p>
+<button id="save" type="submit" disabled>검증 후 즉시 공개</button>
+<p id="save-status" role="status"></p>
+</form>
+<section id="history" hidden><div class="da-between"><h3>수정 이력</h3><button id="load-history" type="button">이력 보기</button></div><ol id="history-list"></ol></section>
+</section>
+</main>
+<footer class="wrap"><a href="./">가이드 홈</a><span>V.dev</span></footer>
+</body>
+</html>

@@ -19,7 +19,7 @@ export function parseDeckLists(data,cards){
     const ids=Array.isArray(d.cards)?d.cards:[];
     if(!d.id||seen.has(d.id)||!d.name||!sources.has(d.source)||new Set(ids).size!==DECK_SIZE||ids.length!==DECK_SIZE||!ids.every(id=>known.has(id)))throw Error('덱 자료 오류: '+(d.id||d.name));
     seen.add(d.id);
-    return {id:d.id,name:d.name,summary:typeof d.summary==='string'?d.summary:'',archetype:d.archetype??'',tier:d.tier??null,cards:ids,source:sources.get(d.source)};
+    return {id:d.id,name:d.name,summary:typeof d.summary==='string'?d.summary:'',archetype:d.archetype??'',tier:d.tier??null,cards:ids,source:sources.get(d.source),...(d.liveDetails?{liveDetails:d.liveDetails}:{})};
   });
 }
 export function deckGaps(decks,owned){

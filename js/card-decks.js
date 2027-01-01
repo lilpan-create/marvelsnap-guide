@@ -1,3 +1,4 @@
+import {currentDeckLists} from './live-decks.js?v=dev';
 // The registered decks that hold one card, shown under that card.
 import {parseDeckLists,weekDecks,latestWeek,WEEK_KIND} from './collection.js?v=dev';
 import {deckRow} from './deck-row.js?v=dev';
@@ -18,7 +19,7 @@ export function partners(decks,id,limit=5){
 }
 const get=name=>fetch('./data/'+name+'.json?v=dev').then(r=>{if(!r.ok)throw Error();return r.json();});
 export async function loadDecks(cards){
-  const [lists,past]=await Promise.all([get('deck-lists'),get('tier-weeks').catch(()=>null)]),decks=parseDeckLists(lists,cards);
+  const [lists,past]=await Promise.all([get('deck-lists'),get('tier-weeks').catch(()=>null)]),decks=parseDeckLists(await currentDeckLists(lists,cards),cards);
   return [...decks,...weekDecks(past,decks,cards)];
 }
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=txt;return node;};

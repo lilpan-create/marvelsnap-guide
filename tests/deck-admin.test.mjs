@@ -1,0 +1,75 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {DatabaseSync} from 'node:sqlite';
+import {decodeDeck,encodeDeck,validateDeck,mergeLiveDecks,signature,baseToken} from '../js/deck-admin-model.js';
+import {saveDeck,rows} from '../lib/deck-admin-store.js';
+import {onRequestGet,onRequestPost} from '../functions/api/deck-admin.js';
+import {onRequestGet as publicGet} from '../functions/api/live-decks.js';
+import {parseDeckLists} from '../js/collection.js';
+const read=p=>JSON.parse(readFileSync(new URL('../data/'+p+'.json',import.meta.url),'utf8'));
+const {cards}=read('cards'),base=read('deck-lists'),existing=base.decks[0];
+const fresh=cards.filter(c=>c.cost===2).slice(0,12).map(c=>c.id);
+const own=ids=>({name:'테스트 덱',archetype:base.archetypes[0],summary:'설명',code:encodeDeck(ids),synergies:[{a:ids[0],b:ids[1],reason:'연계'}],steps:['첫 턴'],caution:'주의',replacements:[{out:ids[0],in:cards.find(c=>!ids.includes(c.id)).id,reason:'대체'}],source:{author:'lilpan',date:'2027-01-01',url:''},published:true});
+const input=(deck,extras={})=>({action:'save',id:'',expectedRevision:0,deck,...extras});
+const dbFactory=()=>{const db=new DatabaseSync(':memory:');db.exec(readFileSync(new URL('../migrations/deck-admin.sql',import.meta.url),'utf8'));return {raw:db,prepare(sql){const s=db.prepare(sql);let args=[];return {bind(...v){args=v;return this;},async first(){return s.get(...args)??null;},async all(){return {results:s.all(...args)};},async run(){return {meta:s.run(...args)};}};}};};
+const key='X'.repeat(40),host='https://snapguide-kr.pages.dev';
+const request=(path,body,k=key,origin=host)=>new Request(host+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+k,...(body?{'Content-Type':'application/json',Origin:origin}:{})},...(body?{body:JSON.stringify(body)}:{})});
+const envFor=db=>({DECKS:db,DECK_ADMIN_KEY:key,DECK_ADMIN_WRITE_ENABLED:'true',ASSETS:{fetch:async url=>Response.json(url.pathname.includes('cards.json')?{cards}:base)}});
+test('all 266 baseline decks decode exactly; invalid/unknown/partial/repeated/multiple codes fail',()=>{
+ for(const d of base.decks)assert.equal(signature(decodeDeck(encodeDeck(d.cards),cards)),signature(d.cards));
+ for(const code of [btoa('Unknown1'),encodeDeck(fresh.slice(1)),encodeDeck([...fresh.slice(1),fresh[1]]),encodeDeck(fresh)+'\n'+encodeDeck(fresh),'bad!'])assert.throws(()=>decodeDeck(code,cards));
+ assert.deepEqual(decodeDeck('# Deck\n'+encodeDeck(fresh),cards),fresh);
+ const legacy=btoa(JSON.stringify({Cards:fresh.map(CardDefId=>({CardDefId}))}));assert.deepEqual(decodeDeck(legacy,cards),fresh);
+});
+test('server payload validates required fields, URLs, synergy membership and swaps',()=>{
+ const v=own(fresh);assert.equal(validateDeck(v,cards,base.archetypes).cards.length,12);
+ for(const patch of [{name:''},{archetype:'invalid'},{source:{...v.source,url:'javascript:alert(1)'}},{source:{...v.source,date:'2027-02-30'}},{synergies:[{a:fresh[0],b:fresh[0],reason:'bad'}]},{replacements:[{out:fresh[0],in:fresh[1]}]},{published:'yes'}])assert.throws(()=>validateDeck({...v,...patch},cards,base.archetypes));
+});
+test('atomic history, exact duplicates, 11-card warning, stale revision, unpublish and restore',async()=>{
+ const db=dbFactory(),d=own(fresh),id='live-test';
+ const r=await saveDeck(db,input(d),base,cards,()=>id);assert.equal(r.revision,1);
+ await assert.rejects(saveDeck(db,input(d),base,cards),/이미 등록/);
+ await assert.rejects(saveDeck(db,input(own([...fresh.slice(0,11),cards.find(c=>!fresh.includes(c.id)).id])),base,cards),/11장 일치/);
+ await assert.rejects(saveDeck(db,input({...d,name:''},{id,expectedRevision:1}),base,cards));
+ assert.equal(db.raw.prepare('SELECT count(*) AS n FROM deck_live_history').get().n,1);
+ await saveDeck(db,input({...d,published:false},{id,expectedRevision:1}),base,cards);
+ assert.equal((await rows(db))[0].published,false);
+ assert.deepEqual((await (await publicGet({request:request('/api/live-decks'),env:envFor(db)})).json()).records,[]);
+ await assert.rejects(saveDeck(db,input(d,{id,expectedRevision:1}),base,cards),/다른 변경/);
+ await saveDeck(db,{action:'restore',id,expectedRevision:2,revision:1},base,cards);
+ const hist=db.raw.prepare('SELECT revision,published FROM deck_live_history ORDER BY revision').all();assert.deepEqual(hist.map(x=>[x.revision,x.published]),[[1,1],[2,0],[3,1]]);
+ const merged=mergeLiveDecks(base,await rows(db),cards);assert.equal(merged.decks.length,base.decks.length+1);assert.equal(parseDeckLists(merged,cards).at(-1).liveDetails.caution,'주의');assert.deepEqual(merged.decks.slice(0,base.decks.length),base.decks);
+});
+test('overwrite only permitted base fields; stale base and invalid overlay never replace data',async()=>{
+ const db=dbFactory(),s=base.sources.find(s=>s.id===existing.source),token=baseToken(existing,s);
+ const deck={...own(existing.cards),name:'새 설명 이름',source:s};
+ await assert.rejects(saveDeck(db,input(deck,{id:existing.id}),base,cards),/기준 덱/);
+ await saveDeck(db,input(deck,{id:existing.id,expectedBaseToken:token}),base,cards);
+ const rec=await rows(db),merged=mergeLiveDecks(base,rec,cards);
+ assert.equal(merged.decks[0].name,'새 설명 이름');assert.equal(merged.decks[0].source,existing.source);assert.deepEqual(merged.decks[0].cards,existing.cards);assert.deepEqual(merged.decks[0].tier,existing.tier);
+ const changed={...base,decks:[{...existing,name:'Git 새 기준'},...base.decks.slice(1)]};
+ assert.deepEqual(mergeLiveDecks(changed,rec,cards),changed);
+ assert.deepEqual(mergeLiveDecks(base,[{...rec[0],deck:{...rec[0].deck,code:'bad'}}],cards),base);
+ await assert.rejects(saveDeck(db,input({...deck,published:false},{id:existing.id,expectedRevision:1,expectedBaseToken:token}),base,cards),/공개 상태/);
+ await assert.rejects(saveDeck(db,input(deck,{id:existing.id,expectedRevision:1,expectedBaseToken:token}),changed,cards),/기준 덱/);
+});
+test('auth, production guard, same origin, malformed payload, public read excludes hidden history',async()=>{
+ const db=dbFactory(),env=envFor(db);
+ assert.equal((await onRequestGet({request:request('/api/deck-admin',null,'wrong'),env})).status,401);
+ assert.equal((await onRequestGet({request:new Request('https://preview.pages.dev/api/deck-admin',{headers:{Authorization:'Bearer '+key}}),env})).status,503);
+ assert.equal((await onRequestGet({request:request('/api/deck-admin'),env:{...env,DECK_ADMIN_WRITE_ENABLED:'false'}})).status,503);
+ assert.equal((await onRequestPost({request:request('/api/deck-admin',input(own(fresh)),key,'https://evil.example'),env})).status,403);
+ assert.equal((await onRequestPost({request:request('/api/deck-admin',input({...own(fresh),code:'bad!'})),env})).status,400);
+ assert.equal((await rows(db)).length,0);
+ const response=await onRequestPost({request:request('/api/deck-admin',input(own(fresh))),env});assert.equal(response.status,200);const item=(await response.json()).record;
+ const pub=await publicGet({request:request('/api/live-decks'),env});assert.equal(pub.headers.get('Cache-Control'),'no-store');assert.equal((await pub.json()).records.length,1);
+ assert.equal((await onRequestGet({request:request('/api/deck-admin?history='+item.id),env})).status,200);
+});
+test('concurrent duplicate and revision writes cannot both succeed; failed history trigger rolls back',async()=>{
+ const db=dbFactory(),d=own(fresh);
+ const created=await Promise.allSettled([saveDeck(db,input(d),base,cards,()=> 'live-a'),saveDeck(db,input(d),base,cards,()=> 'live-b')]);assert.equal(created.filter(x=>x.status==='fulfilled').length,1);
+ const id=(await rows(db))[0].id,edits=await Promise.allSettled([saveDeck(db,input({...d,name:'A'},{id,expectedRevision:1}),base,cards),saveDeck(db,input({...d,name:'B'},{id,expectedRevision:1}),base,cards)]);assert.equal(edits.filter(x=>x.status==='fulfilled').length,1);
+ db.raw.exec("CREATE TRIGGER test_fail BEFORE INSERT ON deck_live_history BEGIN SELECT RAISE(ABORT,'history unavailable'); END;");
+ await assert.rejects(saveDeck(db,input({...d,name:'C'},{id,expectedRevision:2}),base,cards));assert.equal((await rows(db))[0].revision,2);assert.equal(db.raw.prepare('SELECT count(*) AS n FROM deck_live_history').get().n,2);
+});
