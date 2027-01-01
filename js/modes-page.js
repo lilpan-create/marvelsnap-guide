@@ -8,7 +8,18 @@ export function orderModes(modes,events,now=Date.now()){
   const rank=id=>active.includes(id)?active.indexOf(id):active.length;
   return [...modes].sort((a,b)=>rank(a.id)-rank(b.id));
 }
-function modeCard(mode,event){
+// Only modes with an operator-supplied original banner are mapped.
+const bannerIds=new Set(['draft','team-clash','arena','sanctum-surge','diner','high-voltage']);
+function modeBanner(mode){
+  if(!bannerIds.has(mode.id))return null;
+  const img=el('img','mode-banner');
+  // The adjacent heading already provides the name; don't announce it twice.
+  img.alt='';img.width=850;img.height=283;img.loading='lazy';img.decoding='async';
+  img.addEventListener('error',()=>img.remove(),{once:true});
+  img.src='./assets/modes/'+mode.id+'.png?v=dev';
+  return img;
+}
+export function modeCard(mode,event){
   const card=el('article','mode-card');card.id=mode.id;card.tabIndex=-1;
   const head=el('header'),title=el('h2','',mode.name);
   title.id=mode.id+'-title';card.setAttribute('aria-labelledby',title.id);
@@ -21,6 +32,7 @@ function modeCard(mode,event){
   const links=el('p','mode-sources');
   for(const s of mode.sources){const a=el('a','',s.label+' ↗');a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',mode.name+' '+s.label+' (새 탭)');links.append(a);}
   foot.append(links);
+  const banner=modeBanner(mode);if(banner)card.append(banner);
   card.append(head,el('p','mode-summary',mode.summary),facts,el('h3','','알아 두기'),tips,foot);
   return card;
 }

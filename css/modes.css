@@ -12,6 +12,7 @@
 .mode-jumps a[data-live] { color:var(--comic-black); background:var(--comic-yellow); border-color:var(--comic-black); }
 .mode-list { display:grid; gap:1.1rem; }
 .mode-card { min-width:0; padding:.9rem; color:var(--comic-ink); background:var(--comic-surface); border:var(--comic-panel-border); border-radius:var(--comic-panel-radius); box-shadow:var(--comic-panel-shadow); scroll-margin-top:calc(var(--ui-header-height) + .75rem + env(safe-area-inset-top)); }
+.mode-card > .mode-banner { display:block; width:100%; height:auto; aspect-ratio:850 / 283; object-fit:contain; margin:0 0 .75rem; border-radius:3px; }
 .mode-card > header { display:flex; flex-wrap:wrap; align-items:center; gap:.2rem .6rem; }
 .mode-card h2 { margin:0; color:var(--comic-ink); font:700 1.55rem/1.15 var(--comic-title); word-break:keep-all; text-wrap:balance; }
 .mode-card h3 { margin:.85rem 0 .3rem; color:var(--comic-ink); font-size:.95rem; font-weight:700; }
