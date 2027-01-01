@@ -21,9 +21,9 @@
 <a class="skip" href="#main">본문으로 이동</a>
 <header class="bar"><div class="wrap"><a href="./" class="site-brand"><span>마블스냅 <strong>가이드</strong></span></a><div class="header-actions"><button type="button" id="theme-toggle" hidden>밝은 테마</button></div></div></header>
 <main id="main" class="wrap deck-page deck-admin" data-tone="tools">
-<header class="deck-heading"><h1>덱 운영자 등록</h1></header>
+<header class="deck-heading"><h1 id="workspace-title">덱 등록</h1></header>
 <section class="deck-box da-auth-panel" aria-labelledby="auth-title">
-<div class="da-between da-auth-head"><h2 id="auth-title">운영자 인증</h2><div id="locked-actions" hidden><button id="lock" type="button">잠그기</button></div></div>
+<div class="da-between da-auth-head"><h2 id="auth-title">전용 인증</h2><div id="locked-actions" hidden><button id="lock" type="button">잠그기</button></div></div>
 <p id="auth-status" class="da-auth-status" role="status" data-state="loading">운영자 화면 준비 중입니다. 오래 표시되면 새로고침해 주세요.</p>
 <noscript><p>운영자 화면을 사용하려면 JavaScript가 필요합니다.</p></noscript>
 <form id="unlock" novalidate>
@@ -32,8 +32,16 @@
 </form>
 </section>
 
+<nav id="workflow-tabs" class="da-tabs" aria-label="덱 등록 메뉴" hidden></nav>
+<section id="workflow-panel" aria-labelledby="workflow-title" hidden>
+<div class="deck-box da-workflow">
+<div class="da-between"><h2 id="workflow-title">제출 현황</h2><button id="workflow-refresh" type="button">목록 갱신</button></div>
+<p id="workflow-status" class="da-auth-status" role="status" hidden></p>
+<div id="workflow-content" class="da-workflow-content"></div>
+</div>
+</section>
 <section id="editor" aria-labelledby="editor-title" hidden>
-<div class="deck-box da-library">
+<div id="admin-library" class="deck-box da-library">
 <div class="da-between da-section-head"><h2 id="editor-title">덱 등록·수정</h2><button id="new" type="button">신규 덱</button></div>
 <div class="da-library-controls">
 <div class="da-field-action"><label for="search">등록된 덱 검색<input id="search" type="search" placeholder="덱 이름·아키타입"></label><button id="reload" type="button">목록 갱신</button></div>
@@ -69,13 +77,14 @@
 <h2 id="source-title">출처 및 공개</h2>
 <div class="da-fields"><label>작성자 *<input id="author" maxlength="100" required></label><label>날짜 *<input id="date" type="date" required></label></div>
 <label>원문 주소 (본인 덱은 생략 가능)<input id="url" type="url" maxlength="1000"></label>
-<label class="da-check"><input id="published" type="checkbox" checked> 공개</label>
-<p class="da-help">공개 등록하면 덱 찾기와 카드 도감 추천 덱에 반영됩니다. GitHub 데이터나 사이트 버전은 수정하지 않습니다.</p>
+<label id="published-label" class="da-check"><input id="published" type="checkbox" checked> 공개</label>
+<p id="public-help" class="da-help">공개 등록하면 덱 찾기와 카드 도감 추천 덱에 반영됩니다. GitHub 데이터나 사이트 버전은 수정하지 않습니다.</p>
 </section>
 <div class="deck-box da-save-panel">
 <p id="validation" role="alert" class="da-warning"></p>
 <button id="save" class="da-primary" type="submit" disabled>검증 후 즉시 공개</button>
 <p id="save-status" role="status"></p>
+<button id="check-submissions" type="button" hidden>제출 상태 확인</button>
 </div>
 </form>
 <section id="history" class="deck-box da-history" hidden><div class="da-between"><h2>수정 이력</h2><button id="load-history" type="button">이력 보기</button></div><ol id="history-list"></ol></section>

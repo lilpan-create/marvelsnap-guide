@@ -69,3 +69,27 @@
   .deck-admin #deck-form{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
   .deck-admin :is(.da-composition,.da-save-panel){grid-column:1/-1}
 }
+/* Role-based registration / review / batch publishing. */
+.deck-admin .da-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,90px),1fr));gap:8px;margin-top:14px}
+.deck-admin .da-tabs button[aria-pressed="true"]{background:var(--comic-yellow);border-color:#111;color:#111}
+.deck-admin #workflow-panel{margin-top:14px}
+.deck-admin :is(.da-workflow,.da-workflow-content,.da-workflow-list,.da-workflow-item){display:grid;gap:12px;min-width:0}
+.deck-admin .da-workflow-item{border:1px solid var(--comic-line);border-radius:4px;padding:12px;background:var(--comic-paper)}
+.deck-admin .da-workflow-item h3{font-size:16px}
+.deck-admin .da-workflow-actions{display:flex;gap:8px;flex-wrap:wrap}
+.deck-admin .da-workflow-actions>button{flex:1 1 105px}
+.deck-admin .da-workflow-filter{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:6px}
+.deck-admin .da-workflow-key{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.deck-admin .da-workflow-key input{font-family:monospace;font-size:13px}
+.deck-admin .da-workflow-item :is(p,span){overflow-wrap:anywhere}
+.deck-admin .da-state{font-size:13px;font-weight:700;border:1px solid var(--comic-line);padding:4px 8px;border-radius:4px;white-space:nowrap}
+.deck-admin .da-state[data-status="pending"]{border-left:4px solid var(--comic-blue)}
+.deck-admin .da-state[data-status="approved"]{border-left:4px solid var(--comic-yellow)}
+.deck-admin .da-state[data-status="published"]{border-left:4px solid #249c52}
+.deck-admin .da-state[data-status="rejected"]{border-left:4px solid var(--comic-red)}
+.deck-admin .da-workflow-danger{border-color:var(--comic-red)}
+.deck-admin .da-workflow-detail{display:grid;gap:10px}
+.deck-admin .da-workflow-detail summary{min-height:44px;display:list-item;padding-block:10px;cursor:pointer;font-weight:700}
+.deck-admin .da-workflow-detail p{white-space:pre-wrap}
+.deck-admin .da-workflow-item a{overflow-wrap:anywhere}
+@media(max-width:430px){.deck-admin .da-workflow-key{grid-template-columns:minmax(0,1fr) auto}.deck-admin .da-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
