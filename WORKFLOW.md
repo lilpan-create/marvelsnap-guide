@@ -4,7 +4,7 @@
 
 ## 현재 상태
 
-- 공개 버전: V.381 (2027-01-01). [사이트](https://snapguide-kr.pages.dev/) · [옛 주소](https://lilpan-create.github.io/marvelsnap-guide/) · [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)
+- 공개 버전: V.382 (2027-01-01). [사이트](https://snapguide-kr.pages.dev/) · [옛 주소](https://lilpan-create.github.io/marvelsnap-guide/) · [배포 기록](https://github.com/lilpan-create/marvelsnap-guide/actions/workflows/pages.yml)
 - 디자인: B 코믹 패널. 규격은 [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md).
 - 공개 카드 자료: 524장(SnapComplete 2026-12-23, 사이클롭스 둠스데이만 2026-12-30, 2026-12-29 사용 허가). 이름·비용·파워·출시일과 직접 정리한 분류만 넣는다. 효과 원문, 덱 티어, 개인 자료는 넣지 않는다. 카드 그림은 운영자가 정한 카드만 조건을 지켜 넣는다. 허락 범위와 조건은 [허락 기록](docs/PERMISSIONS.md)을 먼저 본다.
 
@@ -29,7 +29,8 @@
 
 | 작업 | 진행도 | 상태 | 남은 일 |
 |---|---:|---|---|
-| 덱 운영자 즉시 등록 | 3/6 | 일부 완료 | PR #109: 별도 화면, 덱 전용 D1, 등록 전 차단·이력·충돌 방지, 공개 덱 연결. 로컬 19개 및 전체 CI Python 42·Node 268 통과(763a657), Netlify·Cloudflare PR 미리보기 성공, 운영자 인증 화면 확인. 실제 편집 화면·Cloudflare 전용 DB·인증 설정 및 운영자 검수·승인 남음. |
+| 덱 운영자 즉시 등록 | 3/6 | 일부 완료 | PR #109: 별도 화면·등록 전 차단·이력·충돌 방지·공개 덱 연결. V.382 최신 main 반영, 기존 로컬 19개·CI 310개 통과(763a657); 재검증 진행. 전용 D1 테이블 2개·트리거 2개 확인, 운영자 바인딩·Secret 설정 완료 보고(연동 미검증). 격리 DB 및 편집 화면 PC·모바일 검수, 운영자 승인 남음. |
+| V.382 카드 도감 에너지·파워 아이콘 | 3/6 | 진행 중 | PR #108 운영자 시안 승인. 파란 원형·주홍 육각형 아이콘과 기존 수치 유지. 자동 검증, 미리보기 및 배포 결과는 PR에서 확인. 실제 기기 검증이 남음. |
 | V.381 새해 인사 팝업 | 4/6 | 일부 완료 | 1월 1~3일 KST, 홈 한정, 하루 1회 및 다시 보지 않기. PR #107 전체 자동 검증 및 PC·320px·390px 브라우저 미리보기, 닫기·ESC·새로고침 확인. 병합·배포 및 실제 휴대폰 확인은 PR 기록에서 확인. |
 | V.380 카드 크기 맞춤과 자동 검증 | 4/6 | 일부 완료 | 그림 523장을 같은 틀 크기로 맞추고 칸 높이 정리, 링크 복사 삭제(PR #105). 도르마무 의식 불발 주의(PR #106). PR마다 전체 검증, 옛 주소(GitHub Pages)는 월요일 05:20 KST나 수동 실행 때만 배포(PR #103). 배포 확인은 Cloudflare Pages 체크를 본다. |
 | V.379 카드 도감 추천 덱 | 5/6 | 일부 완료 | PR #104 병합, 배포 완료. |
