@@ -1,0 +1,31 @@
+.deck-admin{max-width:830px;padding-bottom:3rem}
+.deck-admin .deck-box{margin:1rem 0;padding:clamp(12px,3vw,22px)}
+.deck-admin [hidden]{display:none!important}
+.deck-admin form,.deck-admin .da-notes{display:grid;gap:10px}
+.deck-admin label{display:grid;gap:5px;font-weight:600;line-height:1.4}
+.deck-admin :is(input,select,textarea){width:100%;box-sizing:border-box;min-width:0;min-height:44px;background:var(--surface-inset);color:var(--comic-ink);border:2px solid var(--comic-line);border-radius:4px;padding:8px;font:inherit;font-size:16px}
+.deck-admin :is(input,select,textarea):focus-visible,.deck-admin button:focus-visible{outline:3px solid var(--comic-blue);outline-offset:2px}
+.deck-admin input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:#FFD02E;padding:0}
+.deck-admin .da-check,.deck-admin #near-label{display:flex;align-items:center;gap:8px;padding:8px 0;min-height:44px}
+.deck-admin textarea{resize:vertical}
+.deck-admin :is(h2,h3,p){margin:0;overflow-wrap:anywhere}
+.deck-admin h3{font-size:18px}
+.deck-admin button{min-height:44px;padding:7px 12px;border:2px solid var(--comic-line);border-radius:4px;background:var(--panel);color:var(--comic-ink);font:inherit;font-weight:700;cursor:pointer}
+.deck-admin button:disabled{opacity:.5;cursor:not-allowed}
+.deck-admin #save:not(:disabled){background:#FFD02E;color:#111}
+.da-inline,.da-between{display:flex;gap:8px;align-items:end}
+.da-between{justify-content:space-between;align-items:center}
+.da-inline input,.da-flex{flex:1;min-width:0}
+.da-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px}
+.da-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.da-cards li{border:1px solid var(--comic-line);border-radius:4px;padding:3px;text-align:center;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center;font-size:13px;line-height:1.2}
+.da-cards img{width:100%;aspect-ratio:192/252;object-fit:contain}
+.da-cards .da-card-placeholder{width:100%;aspect-ratio:192/252;background:var(--surface-raised)}
+.da-note{padding:10px;border:1px solid var(--comic-line);border-radius:4px;display:grid;gap:8px;min-width:0}
+.da-warning:not(:empty){border:2px solid #BA3030;padding:8px;border-radius:4px;font-weight:600}
+.da-help{font-size:.9rem;color:var(--comic-muted);line-height:1.5}
+#history-list{padding-left:1.5rem;overflow-wrap:anywhere}
+#history-list li{margin:8px 0}
+@media(max-width:430px){.da-cards{grid-template-columns:repeat(4,minmax(0,1fr))}.deck-admin .da-inline{flex-wrap:wrap}.deck-admin .da-inline>button{flex:none}}
+
+.da-near-actions{display:flex;flex-wrap:wrap;gap:6px}.da-near-actions:empty{display:none}

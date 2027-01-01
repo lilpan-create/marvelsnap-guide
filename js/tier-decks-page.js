@@ -1,3 +1,4 @@
+import {currentDeckLists} from './live-decks.js?v=dev';
 // Every week's tier list, with each deck's twelve cards on the page itself.
 import {parseCatalog} from './cards.js?v=dev';
 import {deckRow} from './deck-row.js?v=dev';
@@ -24,7 +25,7 @@ try{
   const [a,b,past,how,swaps]=await Promise.all([get('cards'),get('deck-lists'),get('tier-weeks').catch(()=>({weeks:[]})),get('deck-operations').catch(()=>null),get('deck-replacements').catch(()=>null)]);
   guides=parseGuides(how);
   cards=parseCatalog(a,{published:true}).cards;replacements=parseReplacements(swaps,cards);
-  const decks=parseDeckLists(b,cards),{week,tiers}=tierDecks(decks);
+  const decks=parseDeckLists(await currentDeckLists(b,cards),cards),{week,tiers}=tierDecks(decks);
   if(!week)throw Error();
   const weeks=[...past.weeks].sort((x,y)=>y.week.localeCompare(x.week)),pick=$('tier-week');
   const open=value=>{const entry=weeks.find(w=>w.week===value);show(value,value===week?tiers:weekTiers(entry,decks),entry?.url,value===week);};
