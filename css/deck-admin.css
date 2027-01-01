@@ -5,6 +5,7 @@
 .deck-admin [hidden]{display:none!important}
 .deck-admin :is(form,.da-form-section,.da-library,.da-auth-panel,.da-save-panel,.da-notes,.da-subsection){display:grid;gap:12px;min-width:0}
 .deck-admin #editor{display:grid;gap:14px;margin-top:14px;min-width:0}
+.deck-admin form{margin:0}
 .deck-admin #deck-form{gap:14px}
 .deck-admin .da-auth-panel{max-width:600px;margin-inline:auto}
 .deck-admin .da-auth-panel:has(#unlock[hidden]){max-width:none}
@@ -18,7 +19,7 @@
 .deck-admin .da-backup{justify-self:start;font-size:14px}
 .deck-admin .da-section-head{display:grid;gap:6px;min-width:0}
 .deck-admin .da-between.da-section-head{display:flex}
-.deck-admin label{display:grid;gap:5px;font-weight:600;font-size:14px;line-height:1.4;min-width:0}
+.deck-admin label{display:grid;gap:5px;font-weight:600;font-size:14px;line-height:1.4;min-width:0;margin:0}
 .deck-admin :is(input,select,textarea){width:100%;box-sizing:border-box;min-width:0;min-height:44px;background:var(--comic-paper);color:var(--comic-ink);border:2px solid var(--comic-line);border-radius:4px;padding:9px;font:inherit;font-size:16px;font-weight:500}
 .deck-admin input[aria-invalid="true"]{border-color:var(--comic-red)}
 .deck-admin :is(input,select,textarea):focus-visible,.deck-admin button:focus-visible{outline:3px solid var(--comic-sky);outline-offset:2px}
