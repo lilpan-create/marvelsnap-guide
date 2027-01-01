@@ -340,15 +340,16 @@
   min-width:0; min-height:0; box-sizing:border-box;
   color:#fff; font:800 1.55rem/1 var(--comic-num);
   font-variant-numeric:tabular-nums; white-space:nowrap; letter-spacing:0;
-  -webkit-text-stroke:1px #151922; paint-order:stroke fill;
-  text-shadow:0 1px 2px #151922;
+  -webkit-text-stroke:1px #111; paint-order:stroke fill;
+  text-shadow:none;
   background-position:center; background-repeat:no-repeat; background-size:contain;
 }
 .book-page .book-card .book-cost strong {
   background-image:url("../assets/icons/stat-energy.webp?v=dev");
 }
-.book-page .book-card .book-power strong {
+:root .book-page .book-card .book-power strong {
   background-image:url("../assets/icons/stat-power.webp?v=dev");
+  color:#111; -webkit-text-stroke:0;
 }
 @media(max-width:22.5rem) {
   :root .book-page .book-card .book-stat strong { font-size:1.35rem; }

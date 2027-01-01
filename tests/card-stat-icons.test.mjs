@@ -22,6 +22,9 @@ test('stat icons keep versioned backgrounds and real numerical values',()=>{
   const js=read('js/cards-page.js').toString();
   assert.match(css,/\.book-cost strong\s*\{\s*background-image:url\("\.\.\/assets\/icons\/stat-energy\.webp\?v=dev"\)/);
   assert.match(css,/\.book-power strong\s*\{\s*background-image:url\("\.\.\/assets\/icons\/stat-power\.webp\?v=dev"\)/);
+  assert.match(css,/\.book-card \.book-stat strong\s*\{[\s\S]*?color:#fff;[\s\S]*?-webkit-text-stroke:1px #111/);
+  assert.match(css,/:root \.book-page \.book-card \.book-power strong\s*\{[^}]*color:#111; -webkit-text-stroke:0;/);
+  assert.match(css,/@media\(forced-colors:active\)\s*\{[\s\S]*?background-image:none; border:1px solid CanvasText; color:CanvasText;/);
   assert.match(js,/el\('strong','',displayValue\(value\)\)/);
   assert.match(js,/c\.type==='skill'\?el\('strong','book-skill-mark',TYPE_LABELS\.skill\):stat\('파워',c\.power,'book-power'\)/);
   for(const [value,expected] of [[0,'0'],[-8,'-8'],[22,'22'],[null,'']])assert.equal(displayValue(value),expected);
