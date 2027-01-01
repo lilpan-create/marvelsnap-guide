@@ -82,7 +82,7 @@ export function createVideoEntry(video,{confirmed=false,onClose=()=>{}}={}){
 }
 
 export function createOfficialVideoController({seasonPanel,generalPanel,fetcher=fetch,liveEnabled=location.hostname===CANONICAL_HOST,now=Date.now}){
-  const panels={season:seasonPanel,tools:generalPanel};
+  const panels={home:seasonPanel,tools:generalPanel};
   const entries=new Map();
   let page='',seasonTitle=null,snapshot=null,hasLiveSnapshot=false,confirmed=false,ready=false,pending=false,lastAttempt=null,lastSuccess=false;
   const seedUrl=new URL('../data/official-videos.json',import.meta.url);
@@ -93,13 +93,13 @@ export function createOfficialVideoController({seasonPanel,generalPanel,fetcher=
     const existing=entries.get(page);
     // Do not interrupt a video when a background refresh finishes.
     if(existing?.entry?.playing())return;
-    const video=page==='season'?seasonVideoFor(snapshot,seasonTitle):snapshot?.general;
+    const video=page==='home'?seasonVideoFor(snapshot,seasonTitle):snapshot?.general;
     const key=video?JSON.stringify([video,confirmed]):(ready?'empty':'loading')+seasonTitle;
     if(existing?.key===key)return;
     existing?.entry?.stop();
     if(!video){
-      const message=!ready || (page==='season'&&seasonTitle===null)?'공식 영상을 확인하는 중입니다.':
-        page==='season'?'현재 시즌의 공식 영상이 아직 확인되지 않았습니다.':'최신 일반 영상이 아직 확인되지 않았습니다.';
+      const message=!ready || (page==='home'&&seasonTitle===null)?'공식 영상을 확인하는 중입니다.':
+        page==='home'?'현재 시즌의 공식 영상이 아직 확인되지 않았습니다.':'최신 일반 영상이 아직 확인되지 않았습니다.';
       const status=make('p',message);status.setAttribute('role','status');
       body.replaceChildren(status);entries.set(page,{key});return;
     }
@@ -144,8 +144,8 @@ export function createOfficialVideoController({seasonPanel,generalPanel,fetcher=
     if(seasonTitle!==title){
       seasonTitle=title;
       // A real season rollover should not continue playing a previous season.
-      const old=entries.get('season');old?.entry?.stop();
-      if(page==='season'){entries.delete('season');render();}
+      const old=entries.get('home');old?.entry?.stop();
+      if(page==='home'){entries.delete('home');render();}
     }
   }
   return {showPage,setSeason,refresh};
