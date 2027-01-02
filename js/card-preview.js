@@ -48,7 +48,8 @@ function imageLink(record,cls){
   const {card,art}=record,a=el('a',cls),img=el('img');
   a.href=art.page;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',nameOf(card)+' 카드 이미지, SnapComplete 새 창');
   img.width=192;img.height=252;img.alt=nameOf(card)+' 카드 이미지';img.loading='lazy';img.decoding='async';img.src=sourceUrl(art.file);
-  a.append(img,el('small','','SnapComplete ↗'));
+  const credit=el('small');credit.append('Snap',el('wbr'),'Complete');
+  a.append(img,credit);
   img.addEventListener('error',()=>{a.remove();});
   return a;
 }
@@ -85,7 +86,7 @@ function details(record,historical=false,compact=false){
   text.append(stats(card));
   if(historical)text.append(el('p','cp-basis','현재 도감 기준 · 과거 변경 수치와 다를 수 있음'));
   text.append(el('p','cp-effect',card.effectSummary||'효과 요약 미등록'));
-  const link=el('a','cp-catalog-link','카드 도감에서 보기 ›');
+  const link=el('a','cp-catalog-link','도감에서 보기 ›');
   link.href='./cards.html?v=dev#card='+encodeURIComponent(card.id);
   text.append(link);body.append(text);
   if(!compact){
