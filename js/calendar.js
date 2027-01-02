@@ -104,6 +104,22 @@ export function eventShades(events, mainIds) {
   return shades;
 }
 
+// Presentation only: these wordmarks replace the generic updates diamond.
+export const CALENDAR_TYPE_MARKERS = Object.freeze([
+  Object.freeze({type:'card',kind:'신규 카드',label:'신카',legend:'신규 카드'}),
+  Object.freeze({type:'location',kind:'구역',label:'구역',legend:'신규 구역'}),
+  Object.freeze({type:'ota',kind:'밸런스 조정 (OTA)',label:'OTA',legend:'밸런스 조정'})
+]);
+export function calendarMarkers(items, mainIds = []) {
+  const ordinary = items.filter(item => !mainIds.includes(item.id));
+  const special = CALENDAR_TYPE_MARKERS
+    .filter(marker => ordinary.some(item => item.kind === marker.kind));
+  const tones = ['updates','modes','economy'].filter(tone =>
+    ordinary.some(item => scheduleTone(item.kind) === tone) && (tone !== 'updates' || !special.length));
+  return [...special.map(marker => ({tone:'updates',type:marker.type,label:marker.kind})),
+    ...tones.map(tone => ({tone}))];
+}
+
 // KST civil-day arithmetic uses UTC only to number civil dates, never to
 // infer missing event instants or use the device's local timezone.
 export function dateNumber(day) {

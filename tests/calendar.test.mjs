@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {scheduleTone} from '../js/tones.js';
-import {calendarRange,calendarMonths,monthDays,eventsOnDay,calendarDay,monthWeeks,weekBands,eventShades,koreaDate} from '../js/calendar.js';
+import {calendarRange,calendarMonths,monthDays,eventsOnDay,calendarDay,calendarMarkers,CALENDAR_TYPE_MARKERS,monthWeeks,weekBands,eventShades,koreaDate} from '../js/calendar.js';
 const season=JSON.parse(readFileSync(new URL('../data/season.json',import.meta.url)));
 const events=season.events;
 const item=id=>events.find(e=>e.id===id);
@@ -117,7 +117,7 @@ test('V.202 calendar keeps the timing disclosure and 44px mobile day controls',(
  assert.match(app,/KST · 점선: 시각 미확인/);
  assert.match(app,/일정 표시 및 시각 기준/);
  assert.match(app,/등록 일정은 실제 운영 상태가 아닙니다/);
- assert.match(app,/calendarGrid\.append\(header, typeFilters, calendarHint, weekdays, grid, calendarHelp\)/);
+ assert.match(app,/calendarGrid\.append\(header, typeFilters, calendarHint, weekdays, grid, markerLegend, calendarHelp\)/);
  assert.match(css,/\.calendar-day \{ min-height: 44px/);
  assert.match(css,/\.calendar-filter \{ min-height: 44px/);
  assert.doesNotMatch(css,/line-clamp|text-overflow|overflow:\s*hidden/);
@@ -172,4 +172,42 @@ test('main events of one type never share a shade in any week, and labels stay r
   assert.ok((Math.max(l,text)+.05)/(Math.min(l,text)+.05)>=4.5,tone+(shade??0)+' '+band);count++;
  }
  assert.equal(count,18);
+});
+
+
+test('calendar wordmarks select exactly three kinds, preserve other tones and do not repeat band events',()=>{
+ const e=[{id:'1',kind:'신규 카드'},{id:'2',kind:'신규 카드'},{id:'3',kind:'구역'},{id:'4',kind:'밸런스 조정 (OTA)'},{id:'5',kind:'클라이언트 패치'},{id:'6',kind:'미니 이벤트'},{id:'7',kind:'상점'},{id:'8',kind:'게임 모드'}];
+ const before=JSON.stringify(e);
+ assert.deepEqual(calendarMarkers(e,['8']),[
+  {tone:'updates',type:'card',label:'신규 카드'},
+  {tone:'updates',type:'location',label:'구역'},
+  {tone:'updates',type:'ota',label:'밸런스 조정 (OTA)'},
+  {tone:'modes'},{tone:'economy'}
+ ]);
+ assert.deepEqual(calendarMarkers(e.slice(4),['8']),[{tone:'updates'},{tone:'modes'},{tone:'economy'}]);
+ assert.deepEqual(calendarMarkers(e.slice(0,4),['1','2','3','4']),[]);
+ assert.equal(JSON.stringify(e),before);
+ assert.deepEqual(CALENDAR_TYPE_MARKERS.map(m=>m.label),['신카','구역','OTA']);
+});
+
+test('calendar markers use the filtered KST date, preserve empty days and the original three image assets',()=>{
+ const all=[...events,...season.next.events], main=[...season.mainEventIds,...season.next.mainEventIds];
+ const get=(date,tone)=>calendarMarkers(calendarDay(all,date,tone).items,main);
+ assert.ok(get('2027-01-13').some(m=>m.type==='card'));
+ assert.ok(get('2027-01-15').some(m=>m.type==='ota'));
+ assert.ok(!get('2027-01-14').some(m=>m.type==='ota'));
+ assert.deepEqual(get('2027-01-13','modes'),[]);
+ assert.deepEqual(get('2027-01-31'),[]);
+ assert.ok(events.filter(e=>e.kind==='구역').every(e=>get(calendarRange(e)[0]).some(m=>m.type==='location')));
+ for(const {type} of CALENDAR_TYPE_MARKERS){
+  const png=readFileSync(new URL('../assets/calendar-markers/'+type+'.png',import.meta.url));
+  assert.deepEqual([...png.subarray(0,8)],[137,80,78,71,13,10,26,10]);
+  assert.ok(png.readUInt32BE(16)<=160 && png.readUInt32BE(20)<=100);
+ }
+ const app=readFileSync(new URL('../js/app.js',import.meta.url),'utf8');
+ assert.match(app,/calendarMarkers\(items,mainIds\)/);
+ assert.match(app,/calendarWordmark\(marker.type\)/);
+ assert.match(app,/markers.setAttribute\('aria-hidden','true'\)/);
+ const css=readFileSync(new URL('../css/site.css',import.meta.url),'utf8');
+ assert.match(css,/\.calendar-markers \{ flex-wrap:wrap; max-width:100%/);
 });
