@@ -1,0 +1,124 @@
+/* Shared card pictures and previews; existing action buttons remain separate. */
+.cp-control { display:inline-flex; align-items:center; gap:4px; flex:none; vertical-align:middle; max-width:100%; }
+.cp-control .cp-open { display:inline-grid; place-items:center; flex:none; width:44px; min-width:44px; height:44px; min-height:44px; padding:0; margin:0; border:1px solid var(--comic-line,var(--ui-border)); border-radius:5px; background:var(--comic-surface,var(--ui-card)); color:var(--comic-ink,var(--foreground)); box-shadow:none; }
+.cp-open::before { content:''; width:17px; height:15px; border:1.5px solid currentColor; border-radius:2px; background:linear-gradient(145deg,transparent 50%,currentColor 51% 57%,transparent 58%) 0 5px/11px 10px no-repeat,radial-gradient(circle,currentColor 0 2px,transparent 2.5px) 9px 1px/6px 6px no-repeat; }
+.cp-open:focus-visible,.cp-close:focus-visible,.cp-art-link:focus-visible,.cp-detail-art:focus-visible,.cp-catalog-link:focus-visible { outline:3px solid var(--comic-sky,#5bc8f5); outline-offset:2px; }
+.cp-control .cp-thumb { display:block; width:clamp(48px,8vw,80px); min-width:0; }
+.cp-thumb:empty { aspect-ratio:192/252; }
+.cp-thumb[hidden],:root[data-card-thumbnails-off] .cp-thumb { display:none!important; }
+.cp-art-link,.cp-detail-art { display:block; text-decoration:none; color:inherit; min-width:0; line-height:1.3; text-align:center; }
+.cp-art-link img,.cp-detail-art img { display:block; width:100%; height:auto; aspect-ratio:192/252; object-fit:contain; }
+.cp-art-link small,.cp-detail-art small { display:block; font-size:11px; line-height:1.2; overflow-wrap:anywhere; color:inherit; text-decoration:underline; background:none; }
+.cp-with-thumb { justify-content:flex-start; }
+:is(.tier-cards,.my-list-cards) li:has(>.cp-control) { flex-wrap:wrap; }
+:is(.tier-cards,.my-list-cards) li>.cp-control { flex-basis:100%; order:-1; }
+:root[data-card-thumbnails-off] :is(.tier-cards,.my-list-cards) li>.cp-control { flex-basis:auto; order:initial; }
+.my-decks .my-missing li:has(.cp-control) { flex-wrap:wrap; }
+.meta-page .card-tier-cards li:has(.cp-control) { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px; }
+.meta-page .card-tier-cards li>.cp-control { align-self:center; }
+.change-name-wrap { display:flex; flex-wrap:wrap; align-items:center; gap:4px; min-width:0; }
+.change-name-wrap .change-name { min-width:0; overflow-wrap:anywhere; }
+.schedule-more .cp-control,.season-cards .cp-control { margin-inline-start:4px; }
+.book-page :is(.book-synergy,.book-counter) .cp-control { margin-inline:3px; }
+.saved-deck-cards .cp-control { display:flex; width:100%; height:auto; background:none; border:0; gap:4px; flex-wrap:wrap; color:inherit; }
+.saved-deck-cards .cp-thumb { display:block; width:100%; height:auto; border:0; background:none; }
+:root[data-card-thumbnails-off] .saved-deck-cards .cp-thumb { display:none!important; }
+/* Same original energy/power artwork as the catalog, with live text values. */
+.cp-stat { display:inline-grid; justify-items:center; gap:2px; }
+.cp-stat small { font-size:12px; line-height:1.2; }
+.cp-stat strong { display:grid; place-items:center; width:44px; aspect-ratio:1; color:#fff; font:800 1.55rem/1 var(--comic-num,system-ui); font-variant-numeric:tabular-nums; background-position:center; background-repeat:no-repeat; background-size:contain; -webkit-text-stroke:1px #111; paint-order:stroke fill; }
+.cp-stat .cp-energy { background-image:url('../assets/icons/stat-energy.webp?v=dev'); }
+.cp-stat .cp-power { background-image:url('../assets/icons/stat-power.webp?v=dev'); color:#111; -webkit-text-stroke:0; }
+.cp-stats { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:8px 0; }
+.cp-skill { font-weight:700; }
+.cp-dialog { box-sizing:border-box; width:min(500px,calc(100% - 18px)); max-width:none; max-height:85dvh; overflow:auto; margin:auto; padding:0; color:var(--comic-ink,var(--foreground)); background:var(--comic-surface,var(--ui-card)); border:2px solid var(--comic-line,var(--ui-border)); border-radius:6px; box-shadow:4px 4px 0 var(--comic-shadow,#050609); }
+.cp-dialog::backdrop { background:rgba(0,0,0,.65); }
+:root:has(.cp-dialog[open]) { overflow-y:hidden; scrollbar-gutter:stable; }
+.cp-panel { color:inherit; min-width:0; }
+.book-modal>.cp-panel { width:min(500px,100%); margin:auto; }
+.book-modal>.cp-panel~* { min-width:0; }
+.cp-bar { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid var(--comic-line,var(--ui-border)); }
+.cp-close { min-height:44px; padding:6px 12px; }
+.cp-body { padding:14px; min-width:0; display:grid; gap:12px; }
+.cp-body.cp-has-art { grid-template-columns:minmax(78px,132px) minmax(0,1fr); align-items:start; }
+.cp-body .cp-detail-art { max-width:132px; }
+.cp-info { min-width:0; overflow-wrap:anywhere; }
+.cp-info .cp-name { font-size:21px; line-height:1.25; margin:0; }
+.cp-en,.cp-basis { font-size:12px; margin:4px 0; color:var(--comic-muted,var(--muted)); }
+.cp-effect { margin:8px 0 12px; border-top:1px solid var(--comic-line,var(--ui-border)); padding-top:8px; line-height:1.55; }
+.cp-catalog-link { display:inline-flex; align-items:center; min-height:44px; padding:6px 10px; border:1px solid var(--comic-line,var(--ui-border)); border-radius:5px; }
+.cp-setting { display:flex; grid-column:1/-1; align-items:center; gap:8px; font-size:13px; min-height:44px; border-top:1px solid var(--comic-line,var(--ui-border)); padding-top:8px; }
+.cp-setting input { width:20px; height:20px; flex:none; }
+.cp-hover { position:fixed; z-index:100; width:min(350px,calc(100vw - 16px)); max-height:calc(100dvh - 16px); overflow:auto; box-sizing:border-box; color:var(--comic-ink,var(--foreground)); background:var(--comic-surface,var(--ui-card)); border:2px solid var(--comic-line,var(--ui-border)); border-radius:6px; box-shadow:3px 3px 0 var(--comic-shadow,#050609); }
+.cp-hover[hidden] { display:none!important; }
+.cp-hover .cp-body.cp-has-art { grid-template-columns:minmax(64px,90px) minmax(0,1fr); }
+.cp-hover .cp-stat strong { width:35px; font-size:1.3rem; }
+@media(max-width:390px) { .cp-body { padding:10px; gap:9px; }.cp-body.cp-has-art { grid-template-columns:minmax(72px,90px) minmax(0,1fr); }.cp-info .cp-name { font-size:18px; }.cp-stat strong { width:38px; font-size:1.35rem; }.cp-stats { gap:8px; }.cp-control .cp-thumb { width:52px; } }
+@media(forced-colors:active) {.cp-stat strong { background-image:none;color:CanvasText;border:1px solid CanvasText;-webkit-text-stroke:0; }.cp-stat .cp-energy { border-radius:50%; }.cp-stat .cp-power { border-radius:4px; }}
+.cp-error { font-size:13px; color:inherit; max-width:100%; overflow-wrap:anywhere; }
+.cp-detail-art small { font-size:13px; }
+.cp-dialog[open] { display:block; }
+.book-page .book-modal[open]:has(>.cp-panel) { display:block; width:min(500px,calc(100% - 18px)); overflow:auto; }
+.cp-info .cp-catalog-link { color:inherit; background:var(--comic-surface,var(--ui-card)); text-decoration:underline; }
+
+/* Page-specific anchor rules must not turn art credit into a flex item. */
+.guide-shell .cp-control .cp-art-link,.guide-shell .cp-panel .cp-detail-art,.guide-shell .cp-hover .cp-detail-art { display:block; width:100%; height:auto; padding:0; margin:0; min-height:0; max-width:100%; border:0; background:transparent; }
+.guide-shell .cp-art-link small,.guide-shell .cp-detail-art small { display:block; width:100%; padding:0; margin:2px 0 0; line-height:1.2; min-width:0; min-height:0; overflow-wrap:normal; word-break:normal; font-size:11px; white-space:normal; text-decoration:underline; }
+.guide-shell .cp-detail-art small { font-size:12px; }
+@media(max-width:600px) {
+  :root:not([data-card-thumbnails-off]) :is(.meta-page,.card-decks) .tier-cards,
+  :root:not([data-card-thumbnails-off]) .my-list-cards { grid-template-columns:repeat(auto-fill,minmax(min(100%,7.25rem),1fr)); }
+  .cp-control .cp-thumb { width:52px; }
+  :is(.tier-cards,.my-list-cards) li>.cp-control { justify-content:center; flex-wrap:wrap; }
+}
+
+/* Deck picker: thumbnail left; one name/info action and one add/remove action.
+   The picture itself remains the required per-card SnapComplete link. */
+.deck-page .deck-rows li.deck-card-row {
+  grid-template-columns:76px minmax(0,1fr) auto;
+  grid-template-areas:"art title action" "art body body";
+  grid-template-rows:auto 1fr; align-items:start; gap:2px 10px; padding:.65rem 0;
+}
+.deck-card-row > .cp-control { display:contents; }
+.deck-card-row > .cp-control .cp-thumb { grid-area:art; width:76px; align-self:start; }
+.deck-page .deck-card-row > .cp-control .cp-title-open {
+  grid-area:title; display:block; min-width:0; width:100%; height:auto; min-height:44px;
+  text-align:start; padding:3px 0; border:0; background:transparent; box-shadow:none;
+  font:700 1rem/1.3 var(--ui-font,system-ui); word-break:keep-all; overflow-wrap:anywhere;
+  text-decoration:underline; text-underline-offset:3px;
+}
+.deck-card-row .cp-title-open::before { content:none; }
+.deck-card-row .deck-row-body { grid-area:body; min-width:0; }
+.deck-card-row .deck-toggle { grid-area:action; align-self:start; min-width:52px; padding-inline:.5rem; }
+.deck-page .deck-card-row .cp-art-link small { font-size:10px; line-height:1.2; }
+.deck-card-row .cp-stats-compact { margin:0 0 3px; gap:5px; }
+.deck-card-row .cp-stats-compact .cp-stat { display:block; position:relative; }
+.deck-card-row .cp-stats-compact .cp-stat small { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.deck-card-row .cp-stats-compact .cp-stat strong { display:grid; place-items:center; width:25px; font-size:1rem; line-height:1; }
+.deck-card-row .cp-stats-compact .cp-skill { font-size:.8rem; }
+.deck-card-row .deck-row-body p { margin:.15rem 0 0; }
+:root[data-card-thumbnails-off] .deck-page .deck-rows li.deck-card-row,
+.deck-page .deck-rows li.deck-card-row:has(.cp-thumb[hidden]) {
+  grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"title action" "body body";
+}
+@media(max-width:360px) {
+  .deck-page .deck-rows li.deck-card-row { column-gap:7px; }
+  .deck-card-row .deck-toggle { min-width:48px; padding-inline:.35rem; }
+}
+
+/* Selected deck: only the original artwork and an independent attribution
+   arrow. All identification remains accessible even when the image fails. */
+.deck-page .deck-slots { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.deck-page .deck-slots .deck-picture-cell { display:flex; flex-direction:column; align-items:stretch; gap:0; min-width:0; }
+.deck-page .deck-slots .is-empty { aspect-ratio:192/252; min-height:0; align-self:start; }
+.deck-page .deck-slots .deck-slot-picture { display:grid; grid-template-columns:minmax(0,1fr); place-items:center; gap:0; width:100%; height:auto; min-height:44px; padding:0; border:0; background:transparent; box-shadow:none; }
+.deck-slot-picture .cp-slot-image { display:block; width:100%; min-width:0; grid-area:1/1; }
+.cp-slot-image img { display:block; width:100%; aspect-ratio:192/252; object-fit:contain; height:auto; }
+.cp-slot-image:not([data-cp-ready]) img { visibility:hidden; }
+.deck-slot-picture .cp-slot-fallback { grid-area:1/1; display:flex; flex-direction:column; align-items:flex-start; gap:4px; width:100%; padding:5px; border:1px solid var(--comic-line); border-radius:4px; background:var(--comic-paper); text-align:start; overflow-wrap:anywhere; min-height:44px; }
+:root:not([data-card-thumbnails-off]) .deck-slot-picture:has(.cp-slot-image[data-cp-ready]:not([hidden])) .cp-slot-fallback { display:none; }
+.deck-page .deck-slots .cp-slot-source { display:grid; place-items:center; min-height:32px; width:100%; color:var(--comic-muted); background:transparent; font-size:16px; line-height:1; text-decoration:none; }
+.deck-page .deck-slots .cp-slot-source:hover { color:var(--comic-ink); text-decoration:underline; }
+.deck-page .deck-slots .cp-slot-source:focus-visible { outline:3px solid var(--comic-sky); outline-offset:1px; }
+.deck-page .deck-slot-credit { margin:.35rem 0 0; color:var(--comic-muted); font-size:.75rem; text-align:center; }
+:root[data-card-thumbnails-off] .deck-slots .cp-slot-source,:root[data-card-thumbnails-off] .deck-slot-credit { display:none!important; }

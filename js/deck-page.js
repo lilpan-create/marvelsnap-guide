@@ -1,3 +1,4 @@
+import {previewControl,previewStats,selectedDeckCard} from './card-preview.js?v=dev';
 import {parseCatalog,applySeries,selectCards,facetOptions,TYPE_LABELS} from './cards.js?v=dev';
 import {DECK_SIZE,DECK_LIMIT,DECK_KEY,nameOf,sortDeck,deckStats,synergyLinks,recommend,deckHash,readDeckHash,deckCode,longDeckCode,readDecks,cleanName} from './deck.js?v=dev';
 import {setupPaste} from './deck-paste.js?v=dev';
@@ -37,18 +38,17 @@ function toggle(id){
   else if(deck.length>=DECK_SIZE)status('덱이 가득 찼습니다. 한 장을 빼고 넣어 주세요.');
   else{change([...deck,id]);status('');}
 }
-function cost(card){const node=el('span','deck-cost',card.cost??'');node.setAttribute('aria-hidden','true');return node;}
 function row(card,note){
-  const li=el('li'),inDeck=deck.includes(card.id),body=el('div','deck-row-body');
-  const title=el('strong','',nameOf(card)),stats='에너지 '+card.cost+(card.type==='skill'?' · '+TYPE_LABELS.skill:' · 파워 '+card.power);
-  body.append(title,el('small','',stats));
+  const li=el('li','deck-card-row'),inDeck=deck.includes(card.id),body=el('div','deck-row-body');
+  const preview=previewControl(card.id,nameOf(card),{thumbnail:true,textButton:true});
+  body.append(previewStats(card,{compact:true}));
   if(note)body.append(el('p','deck-note',note));
   if(card.effectSummary)body.append(el('p','',card.effectSummary));
   const button=el('button','deck-toggle',inDeck?'빼기':'넣기');button.type='button';button.dataset.card=card.id;
   button.setAttribute('aria-label',nameOf(card)+(inDeck?' 덱에서 빼기':' 덱에 넣기'));
-  if(inDeck)li.className='is-in';
+  if(inDeck)li.classList.add('is-in');
   else if(deck.length>=DECK_SIZE){button.disabled=true;button.setAttribute('aria-describedby','deck-full-note');}
-  li.append(cost(card),body,button);return li;
+  li.append(preview,body,button);return li;
 }
 function renderDeck(){
   const sorted=sortDeck(deck,cards),stats=deckStats(sorted),average=stats.average===null?'':stats.average.toFixed(1);
@@ -57,10 +57,10 @@ function renderDeck(){
   $('deck-slots').replaceChildren(...Array.from({length:DECK_SIZE},(_,i)=>{
     const card=sorted[i],li=el('li');
     if(!card){li.className='is-empty';li.setAttribute('aria-hidden','true');return li;}
-    const button=el('button','deck-slot');button.type='button';button.dataset.card=card.id;
-    button.setAttribute('aria-label',nameOf(card)+', 에너지 '+card.cost+', 덱에서 빼기');
-    button.append(cost(card),el('span','deck-slot-name',nameOf(card)));li.append(button);return li;
+    li.className='deck-picture-cell';
+    const {button,arrow}=selectedDeckCard(card);li.append(button,arrow);return li;
   }));
+  $('deck-slot-credit').hidden=!stats.count;
   $('deck-analysis').hidden=!stats.count;
   $('deck-average').textContent=average;
   $('deck-skills').textContent=stats.skills?'스킬 '+stats.skills+'장':'';

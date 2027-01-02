@@ -22,6 +22,7 @@
 <script>try { if (JSON.parse(localStorage.getItem('marvelsnap-guide:v1:preferences'))?.theme === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
 <link rel="stylesheet" href="./css/site.css?v=dev">
 <link rel="stylesheet" href="./css/deck.css?v=dev">
+<link rel="stylesheet" href="./css/card-preview.css?v=dev">
 <link rel="stylesheet" href="./css/unify.css?v=dev">
 <script type="module" src="./js/deck-page.js?v=dev"></script>
 <script type="module" src="./js/tool-theme.js?v=dev"></script>
@@ -41,6 +42,7 @@
 <div class="deck-panel-head"><h2 id="deck-title">내 덱 <span id="deck-count"></span></h2><button type="button" id="deck-clear">비우기</button></div>
 <div class="deck-paste"><button type="button" id="deck-paste" aria-expanded="false" aria-controls="deck-paste-box">덱 코드 붙여넣기</button><div id="deck-paste-box" hidden><label for="deck-code-input">게임, 언탭, 디시 글에서 복사한 내용</label><textarea id="deck-code-input" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="덱 코드나 공유 링크"></textarea><button type="button" id="deck-code-load">불러오기</button></div></div>
 <ul id="deck-slots" class="deck-slots" aria-label="덱에 넣은 카드"></ul>
+<p id="deck-slot-credit" class="deck-slot-credit" hidden>카드 그림 출처: SnapComplete · 그림을 누르면 빼기</p>
 <div id="deck-analysis" class="deck-analysis" hidden>
 <div class="deck-numbers"><p>평균 에너지 <strong id="deck-average"></strong></p><p id="deck-skills"></p></div>
 <ol id="deck-curve" class="deck-curve" aria-label="에너지별 카드 수"></ol>

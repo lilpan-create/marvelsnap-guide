@@ -1,3 +1,4 @@
+import {previewControl} from './card-preview.js?v=dev';
 import { siteMatches, SITE_SEARCH_LIMIT } from './site-search.js?v=dev';
 import { sortDeck, deckHash, deckCode, readDecks, nameOf, deckStats, DECK_KEY, DECK_LIMIT, DECK_SIZE } from './deck.js?v=dev';
 import { tierDecks, weekDecks } from './collection.js?v=dev';
@@ -361,7 +362,7 @@ function savedDeckRow(deck, index, cards, isLatest) {
   info.append(facts, curve);
   for (const card of sorted) {
     const item = make('li', ''), cost = make('span', String(card.cost ?? ''));
-    item.append(cost, make('b', nameOf(card))); names.append(item);
+    const title=make('b',nameOf(card));item.append(cost,title,previewControl(card.id,nameOf(card),{thumbnail:true,anchor:title})); names.append(item);
   }
   names.id = 'saved-deck-' + index; names.hidden = !isLatest;
   const open = make('a', '덱 열기'), view = make('button', '카드 보기'), code = make('button', '코드 복사'), note = make('p', '', 'saved-deck-note');
@@ -612,6 +613,7 @@ function eventLinks(item) {
     const link=make('a',text); link.href=href;
     link.setAttribute('aria-label',item.title+' '+text.replace(' ›',''));
     box.append(link);
+    if(item.card&&href.startsWith('./cards.html'))box.append(previewControl(item.card,item.title,{anchor:link}));
   }
   return box;
 }
@@ -1014,8 +1016,8 @@ function showSeason(source) {
     make('p', '일정 확인일 ' + (data.verifiedAt?sourceDate(data.verifiedAt):'미확인') + (data.timingVerifiedAt ? ' · 시각 근거 확인일 '+sourceDate(data.timingVerifiedAt) : '') + ' · KST', 'schedule-meta'));
   if (data.upcoming) target.append(make('p', '다음 시즌: ' + data.upcoming.title.replace(/^[^·]*·\s*/,'') + ' · ' + koreaTime(data.upcoming.startsAt).slice(5) + ' 시작 예상', 'schedule-meta'));
   const cards = make('ul', '', 'season-cards');
-  for (const item of data.passCards ?? []) cards.append(withTitleIcon(make('li', item.kind + ': ' + item.title),'cards'));
-  for (const item of data.otherCards ?? []) cards.append(withTitleIcon(make('li', item.title + ' · ' + item.note),'cards'));
+  for (const item of data.passCards ?? []) {const row=withTitleIcon(make('li', item.kind + ': ' + item.title),'cards');if(item.card)row.append(previewControl(item.card,item.title));cards.append(row);}
+  for (const item of data.otherCards ?? []) {const row=withTitleIcon(make('li', item.title + ' · ' + item.note),'cards');if(item.card)row.append(previewControl(item.card,item.title));cards.append(row);}
   const sorted = [...(data.events??[])].sort((a, b) => kstStart(a).localeCompare(kstStart(b)));
   const today=make('section','','season-today');
   today.id='season-today';

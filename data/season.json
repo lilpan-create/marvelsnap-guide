@@ -6,6 +6,7 @@
       "id": "release-duo",
       "kind": "신규 카드",
       "title": "인비저블 우먼 & 네이머 둠스데이",
+      "card": "InvisibleWomanAndNamor",
       "titleEn": "Invisible Woman & Namor Doomsday",
       "startDate": "2026-12-01",
       "note": "5풀",
@@ -255,6 +256,7 @@
       "id": "release-fantastic",
       "kind": "신규 카드",
       "title": "미스터 판타스틱 & 비스트 둠스데이",
+      "card": "MrFantasticAndBeast",
       "titleEn": "Mister Fantastic & Beast Doomsday",
       "startDate": "2026-12-22",
       "note": "5풀",
@@ -452,16 +454,19 @@
   "passCards": [
     {
       "title": "닥터 둠 둠스데이",
+      "card": "DrDoomDoomsday",
       "kind": "프리미엄 패스"
     },
     {
       "title": "갬빗 & 샹치 둠스데이",
+      "card": "GambitAndShangChi",
       "kind": "슈퍼 프리미엄 패스"
     }
   ],
   "otherCards": [
     {
       "title": "둠 가드",
+      "card": "DoomGuard",
       "note": "공식 웹상점 무료 카드로 발표 (기간 미표기)"
     }
   ],

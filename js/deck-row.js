@@ -1,3 +1,4 @@
+import {previewControl} from './card-preview.js?v=dev';
 import {liveDetails} from './live-decks.js?v=dev';
 // One deck as a line that opens to its twelve cards.
 import {nameOf,sortDeck,deckCode,deckHash} from './deck.js?v=dev';
@@ -15,7 +16,7 @@ export function deckRow(deck,cards,open=false,guide=null,replacements=[],{side,m
   const li=el('li'),box=el('details','tier-deck'),sum=el('summary'),list=el('ul','tier-cards'),sorted=sortDeck(deck.cards,cards);
   box.open=open;sum.append(el('strong','',deck.name));const label=side??(deck.tier?.alternateOf?'대체 덱':deck.archetype);if(label)sum.append(el('small','',label));
   list.setAttribute('aria-label',deck.name+' 카드 '+sorted.length+'장');
-  list.append(...sorted.map(c=>{const item=el('li',c.id===mark?'is-this':'');item.append(el('span','tier-cost',c.cost??''),el('span','',nameOf(c)));return item;}));
+  list.append(...sorted.map(c=>{const item=el('li',c.id===mark?'is-this':'');const title=el('span','',nameOf(c));item.append(el('span','tier-cost',c.cost??''),title,previewControl(c.id,nameOf(c),{thumbnail:true,anchor:title}));return item;}));
   const actions=el('div','tier-actions'),code=deckCode(sorted.map(c=>c.id)),note=el('p','meta-muted tier-note'),b=el('button','','코드 복사'),a=el('a','','덱 열기');
   note.setAttribute('role','status');b.type='button';b.setAttribute('aria-label',deck.name+' 덱 코드 복사');b.addEventListener('click',()=>copy(deck,code,note));
   a.href='./deck.html?v=dev'+deckHash(sorted.map(c=>c.id));a.setAttribute('aria-label',deck.name+' 덱 만들기에서 열기');

@@ -1,3 +1,4 @@
+import {previewControl} from './card-preview.js?v=dev';
 import {parseCatalog,applySeries,viewHash,readView,synergyRows,parseLocal,selectCards,facetOptions,TYPE_LABELS,displayValue,roleTitle,paginateCards,parseArt} from './cards.js?v=dev';
 import {loadDecks,deckFold} from './card-decks.js?v=dev';
 import {revealSummaries} from './disclosures.js?v=dev';
@@ -73,7 +74,7 @@ function synergyText(value){
     const list=el('ul');
     for(const {name,id} of names){
       const li=el('li');
-      if(id){const a=el('a','',name);a.href=viewHash({card:id});a.dataset.card=id;li.append(a);}else li.textContent=name;
+      if(id){const a=el('a','',name);a.href=viewHash({card:id});a.dataset.card=id;li.append(a);if(!local)li.append(previewControl(id,name,{anchor:a}));}else li.textContent=name;
       list.append(li);
     }
     row.append(list);dd.append(row);
@@ -85,7 +86,7 @@ function counterText(value){
   const ids=new Map(active.cards.map(c=>[c.nameKo||c.nameEn,c.id])),dd=el('dd','book-counter');
   for(const line of value.split('\n').filter(Boolean)){
     const at=line.indexOf(': '),id=at>0?ids.get(line.slice(0,at)):'',row=el('p');
-    if(id){const a=el('a','',line.slice(0,at));a.href=viewHash({card:id});a.dataset.card=id;row.append(a,' '+line.slice(at+2));}else row.textContent=line;
+    if(id){const a=el('a','',line.slice(0,at));a.href=viewHash({card:id});a.dataset.card=id;row.append(a);if(!local)row.append(previewControl(id,line.slice(0,at),{anchor:a}));row.append(' '+line.slice(at+2));}else row.textContent=line;
     dd.append(row);
   }
   return dd;
