@@ -23,7 +23,7 @@ function sourceLabel(d){
 }
 function options(key){
   const select=$(key+'-select'),query=$(key+'-search').value.trim().toLocaleLowerCase('ko');
-  select.replaceChildren(el('option','','덱 선택'));
+  const empty=el('option','','덱 선택');empty.value='';select.replaceChildren(empty);
   const groups=new Map();
   sources.forEach((d,i)=>{
     if(query&&!sourceLabel(d).toLocaleLowerCase('ko').includes(query)&&!(d.archetype??'').toLocaleLowerCase('ko').includes(query))return;

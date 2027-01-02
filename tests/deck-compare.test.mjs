@@ -46,4 +46,5 @@ test('all five entry points use the existing shared preview and version conventi
  const page=read('js/deck-compare-page.js');assert.match(page,/selectedDeckCard\(card,\{comparison:true\}\)/);
  assert.doesNotMatch(page,/localStorage\.setItem|fetch\([^)]*method:/);
  assert.match(read('deck-compare.html'),/card-preview\.css\?v=dev/);
+ assert.match(read('css/deck-compare.css'),/\.compare-page \.deck-panel \{ position:static;max-height:none;overflow:visible;/);
 });

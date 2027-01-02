@@ -5,6 +5,9 @@
 .compare-page .side-b { --side-color:var(--compare-b); }
 .compare-page :is(.compare-input-grid,.compare-columns) { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem; }
 .compare-page :is(.compare-side,.compare-columns>div) { min-width:0; }
+/* Unlike the editable deck, comparison uses one continuous page scroll. */
+.compare-page .deck-panel { position:static;max-height:none;overflow:visible; }
+.compare-page .deck-slot-credit { word-break:keep-all; }
 .compare-page .compare-side { border-top:5px solid var(--side-color); }
 .compare-page .compare-side h2,.compare-page .compare-columns h3 { color:var(--side-color); }
 .compare-page .compare-side label { margin-top:.65rem; }
@@ -50,6 +53,10 @@
 .compare-page :is(#a-guide,#b-guide) { overflow-wrap:anywhere; }
 .compare-page .deck-guide ol { padding-inline-start:1.25rem; }
 .compare-page .compare-section :is(#a-copy,#b-copy) { width:100%;margin-top:.65rem; }
+@media(min-width:960px) {
+  .compare-page .compare-cards { grid-template-columns:repeat(8,minmax(0,1fr)); }
+  .compare-page .compare-columns .compare-cards { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
 @media(max-width:600px) {
   .compare-page .compare-input-grid { grid-template-columns:minmax(0,1fr); }
   .compare-page .compare-cards { grid-template-columns:repeat(4,minmax(0,1fr)); }
