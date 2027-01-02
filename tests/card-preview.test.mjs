@@ -80,3 +80,12 @@ test('editable deck slot uses the removal image and independent attribution arro
   assert.match(css,/\.deck-page \.deck-slots \{ grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
   assert.match(read('deck.html'),/카드 그림 출처: SnapComplete/);
 });
+
+test('per-card source links show arrows only and retain destination and accessible attribution',()=>{
+ const shared=read('js/card-preview.js'),book=read('js/cards-page.js'),news=read('js/home-news.js');
+ assert.match(shared,/credit=el\('small','cp-source-arrow','↗'\)/);assert.match(shared,/a\.href=art\.page/);
+ assert.match(book,/arrow=el\('span','','↗'\)/);assert.match(book,/a\.href=page/);
+ assert.match(news,/arrow=el\('small','↗'\)/);assert.match(news,/link\('',item\.art\.page,'highlights-art'\)/);
+ for(const p of ['index','meta','ota','patch-notes','cards','deck','deck-compare','my-decks'])assert.match(read(p+'.html'),/SnapComplete/);
+ assert.doesNotMatch(shared,/credit\.append\('Snap'/);
+});

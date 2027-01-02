@@ -65,7 +65,8 @@ function makeSlide(item,copy){
     const a=link('',item.art.page,'highlights-art'),img=el('img');
     a.setAttribute('aria-label',item.card.nameKo+' 이미지 출처 SnapComplete');
     img.src='./'+item.art.file;img.alt=item.card.nameKo+' 카드 이미지';img.width=192;img.height=252;img.decoding='async';img.draggable=false;
-    a.append(img,el('small','출처: SnapComplete'));slide.append(a);
+    a.title=item.card.nameKo+' · SnapComplete';
+    const arrow=el('small','↗');arrow.setAttribute('aria-hidden','true');a.append(img,arrow);slide.append(a);
   }
   return slide;
 }

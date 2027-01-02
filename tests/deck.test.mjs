@@ -58,7 +58,7 @@ test('damaged saved decks never stop the page',()=>{
 });
 test('the page credits its source and is linked from tools and the catalog',()=>{
  const page=read('deck.html');
- assert.match(page,/class="deck-credit">[^\n]*<a href="https:\/\/snapcomplete\.com">SnapComplete<\/a>/);
+ assert.match(page,/class="deck-credit">[^\n]*SnapComplete의 허락을 받아 사용합니다\. <a href="https:\/\/snapcomplete\.com" aria-label="SnapComplete 출처 사이트" title="SnapComplete">↗<\/a>/);
  assert.match(page,/승률이 아닙니다/);assert.match(read('cards.html'),/href="\.\/deck\.html\?v=dev"/);
  assert.doesNotMatch(read('js/deck-page.js'),/innerHTML/);
 });

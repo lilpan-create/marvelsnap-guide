@@ -8,7 +8,7 @@
 .cp-thumb[hidden],:root[data-card-thumbnails-off] .cp-thumb { display:none!important; }
 .cp-art-link,.cp-detail-art { display:block; text-decoration:none; color:inherit; min-width:0; line-height:1.3; text-align:center; }
 .cp-art-link img,.cp-detail-art img { display:block; width:100%; height:auto; aspect-ratio:192/252; object-fit:contain; }
-.cp-art-link small,.cp-detail-art small { display:block; font-size:11px; line-height:1.2; overflow-wrap:anywhere; color:inherit; text-decoration:underline; background:none; }
+.cp-art-link small,.cp-detail-art small { display:block; font-size:16px; line-height:1; color:inherit; text-decoration:none; background:none; }
 .cp-with-thumb { justify-content:flex-start; }
 :is(.tier-cards,.my-list-cards) li:has(>.cp-control) { flex-wrap:wrap; }
 :is(.tier-cards,.my-list-cards) li>.cp-control { flex-basis:100%; order:-1; }
@@ -56,15 +56,15 @@
 @media(max-width:390px) { .cp-body { padding:10px; gap:9px; }.cp-body.cp-has-art { grid-template-columns:minmax(72px,90px) minmax(0,1fr); }.cp-info .cp-name { font-size:18px; }.cp-stat strong { width:38px; font-size:1.35rem; }.cp-stats { gap:8px; }.cp-control .cp-thumb { width:52px; } }
 @media(forced-colors:active) {.cp-stat strong { background-image:none;color:CanvasText;border:1px solid CanvasText;-webkit-text-stroke:0; }.cp-stat .cp-energy { border-radius:50%; }.cp-stat .cp-power { border-radius:4px; }}
 .cp-error { font-size:13px; color:inherit; max-width:100%; overflow-wrap:anywhere; }
-.cp-detail-art small { font-size:13px; }
+.cp-detail-art small { font-size:16px; }
 .cp-dialog[open] { display:block; }
 .book-page .book-modal[open]:has(>.cp-panel) { display:block; width:min(500px,calc(100% - 18px)); overflow:auto; }
 .cp-info .cp-catalog-link { color:inherit; background:var(--comic-surface,var(--ui-card)); text-decoration:underline; }
 
 /* Page-specific anchor rules must not turn art credit into a flex item. */
 .guide-shell .cp-control .cp-art-link,.guide-shell .cp-panel .cp-detail-art,.guide-shell .cp-hover .cp-detail-art { display:block; width:100%; height:auto; padding:0; margin:0; min-height:0; max-width:100%; border:0; background:transparent; }
-.guide-shell .cp-art-link small,.guide-shell .cp-detail-art small { display:block; width:100%; padding:0; margin:2px 0 0; line-height:1.2; min-width:0; min-height:0; overflow-wrap:normal; word-break:normal; font-size:11px; white-space:normal; text-decoration:underline; }
-.guide-shell .cp-detail-art small { font-size:12px; }
+.guide-shell .cp-art-link small,.guide-shell .cp-detail-art small { display:block; width:100%; padding:0; margin:2px 0 0; line-height:1.2; min-width:0; min-height:0; overflow-wrap:normal; word-break:normal; font-size:16px; white-space:nowrap; text-decoration:none; }
+.guide-shell .cp-detail-art small { font-size:16px; }
 @media(max-width:600px) {
   :root:not([data-card-thumbnails-off]) :is(.meta-page,.card-decks) .tier-cards,
   :root:not([data-card-thumbnails-off]) .my-list-cards { grid-template-columns:repeat(auto-fill,minmax(min(100%,7.25rem),1fr)); }
@@ -90,7 +90,7 @@
 .deck-card-row .cp-title-open::before { content:none; }
 .deck-card-row .deck-row-body { grid-area:body; min-width:0; }
 .deck-card-row .deck-toggle { grid-area:action; align-self:start; min-width:52px; padding-inline:.5rem; }
-.deck-page .deck-card-row .cp-art-link small { font-size:10px; line-height:1.2; }
+.deck-page .deck-card-row .cp-art-link small { font-size:16px; line-height:1; }
 .deck-card-row .cp-stats-compact { margin:0 0 3px; gap:5px; }
 .deck-card-row .cp-stats-compact .cp-stat { display:block; position:relative; }
 .deck-card-row .cp-stats-compact .cp-stat small { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
