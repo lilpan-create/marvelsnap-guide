@@ -20,7 +20,7 @@ function catalog(){
   return pending??=Promise.all([get('cards'),get('card-art').catch(()=>null)]).then(([raw,index])=>previewCatalog(raw,index)).catch(()=>{pending=null;return null;});
 }
 let images=true,initialized=false,dialog,hover,hoverTimer,hoverRequest=0,modalRequest=0,active=null,backdrop=false,observer;
-const slots=new WeakMap();
+const slots=new WeakMap(), slotArrows=new WeakMap();
 function init(){
   if(initialized||!document.documentElement)return;
   initialized=true;
@@ -59,6 +59,15 @@ async function fillThumb(slot){
   const info=previewRecord(await catalog(),slots.get(slot));
   if(!slot.isConnected)return;
   if(!info?.art){slot.hidden=true;return;}
+  const arrow=slotArrows.get(slot);
+  if(arrow){
+    // Selected card: the picture removes the card; the sibling arrow is the
+    // per-card attribution link. Keep fallback text until the image loads.
+    const img=el('img');img.width=192;img.height=252;img.alt=nameOf(info.card)+' 카드 이미지';img.loading='lazy';img.decoding='async';
+    img.addEventListener('load',()=>{slot.setAttribute('data-cp-ready','');arrow.hidden=false;});
+    img.addEventListener('error',()=>{slot.hidden=true;slot.removeAttribute('data-cp-ready');arrow.hidden=true;});
+    arrow.href=info.art.page;img.src=sourceUrl(info.art.file);slot.append(img);return;
+  }
   const a=imageLink(info,'cp-art-link');
   // No space or broken icon remains if a registered file cannot load.
   a.querySelector('img').addEventListener('error',()=>{slot.hidden=true;});
@@ -185,4 +194,18 @@ export function previewControl(id,label,{thumbnail=false,historical=false,anchor
     if(document.documentElement){init();observeThumb(slot);}
   }else if(document.documentElement)init();
   wrap.append(button);return wrap;
+}
+
+// Only the editable deck's selected slots use this control. The arrow is not
+// inside the remove button, so following attribution never changes the deck.
+export function selectedDeckCard(card){
+  const name=nameOf(card),button=el('button','deck-slot deck-slot-picture'),slot=el('span','cp-thumb cp-slot-image'),fallback=el('span','cp-slot-fallback');
+  button.type='button';button.dataset.card=card.id;
+  button.setAttribute('aria-label',name+', 에너지 '+card.cost+', 덱에서 빼기');
+  const cost=el('span','deck-cost',card.cost??'');cost.setAttribute('aria-hidden','true');
+  fallback.append(cost,el('span','deck-slot-name',name));button.append(slot,fallback);
+  const arrow=el('a','cp-slot-source','↗');arrow.hidden=true;arrow.target='_blank';arrow.rel='noopener noreferrer';arrow.setAttribute('aria-label',name+' SnapComplete 출처, 새 창');arrow.title=name+' · SnapComplete';
+  slots.set(slot,card.id);slotArrows.set(slot,arrow);
+  if(document.documentElement){init();observeThumb(slot);}
+  return {button,arrow};
 }

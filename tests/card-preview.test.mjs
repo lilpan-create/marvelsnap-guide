@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {previewCatalog,previewRecord,previewControl,previewStats,IMAGE_PREF} from '../js/card-preview.js';
+import {previewCatalog,previewRecord,previewControl,previewStats,selectedDeckCard,IMAGE_PREF} from '../js/card-preview.js';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const raw=JSON.parse(read('data/cards.json')), index=JSON.parse(read('data/card-art.json'));
 test('preview uses exact published IDs, existing artwork and per-card source',()=>{
@@ -18,7 +18,7 @@ test('preview uses exact published IDs, existing artwork and per-card source',()
   assert.throws(()=>previewCatalog({...raw,kind:'private-card-catalog'},index));
 });
 test('separate control never uses old selection data attribute and has accessible label',()=>{
-  class Element{constructor(tag){this.tag=tag;this.children=[];this.attrs={};this.events={};this.textContent='';}
+  class Element{constructor(tag){this.tag=tag;this.children=[];this.attrs={};this.events={};this.textContent='';this.dataset={};}
     append(...nodes){this.children.push(...nodes);}setAttribute(k,v){this.attrs[k]=v;}addEventListener(k,v){this.events[k]=v;}}
   const before=globalThis.document;globalThis.document={createElement:t=>new Element(t)};
   try{
@@ -38,6 +38,18 @@ test('separate control never uses old selection data attribute and has accessibl
     assert.equal(values.className,'cp-stats cp-stats-compact');
     assert.deepEqual(values.children.map(n=>n.children.map(c=>c.textContent)),[['에너지','0'],['파워','2']]);
     assert.equal(previewStats({cost:1,type:'skill'},{compact:true}).children[1].textContent,'스킬');
+    const selected=selectedDeckCard({id:'Deadpool',nameKo:'데드풀',cost:1});
+    assert.equal(selected.button.tag,'button');
+    assert.equal(selected.button.dataset.card,'Deadpool');
+    assert.equal(selected.button.children[0].className,'cp-thumb cp-slot-image');
+    assert.match(selected.button.attrs['aria-label'],/덱에서 빼기$/);
+    assert.equal(selected.arrow.tag,'a');
+    assert.equal(selected.arrow.textContent,'↗');
+    assert.equal(selected.arrow.dataset.card,undefined);
+    assert.equal(selected.arrow.hidden,true);
+    assert.ok(!selected.button.children.includes(selected.arrow));
+    assert.equal(selected.button.children[1].className,'cp-slot-fallback');
+
   }finally{if(before===undefined)delete globalThis.document;else globalThis.document=before;}
 });
 test('season image IDs are valid and the seven intended pages load the shared styles',()=>{
@@ -57,4 +69,14 @@ test('compact deck search and recommendations keep card info separate from selec
   assert.match(page,/button.dataset.card=card.id/);
   assert.match(page,/li.append\(preview,body,button\)/);
   assert.match(read('css/card-preview.css'),/grid-template-areas:"art title action" "art body body"/);
+});
+
+test('editable deck slot uses the removal image and independent attribution arrow',()=>{
+  const page=read('js/deck-page.js'),css=read('css/card-preview.css'),shared=read('js/card-preview.js');
+  assert.match(page,/const \{button,arrow\}=selectedDeckCard\(card\);li.append\(button,arrow\)/);
+  assert.match(page,/const button=event.target.closest\('\[data-card\]'\)/);
+  assert.match(shared,/arrow.href=info.art.page/);
+  assert.match(css,/data-cp-ready[^\n]*\.cp-slot-fallback \{ display:none/);
+  assert.match(css,/\.deck-page \.deck-slots \{ grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(read('deck.html'),/카드 그림 출처: SnapComplete/);
 });
