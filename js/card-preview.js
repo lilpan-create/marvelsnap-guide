@@ -48,7 +48,8 @@ function imageLink(record,cls){
   const {card,art}=record,a=el('a',cls),img=el('img');
   a.href=art.page;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',nameOf(card)+' 카드 이미지, SnapComplete 새 창');
   img.width=192;img.height=252;img.alt=nameOf(card)+' 카드 이미지';img.loading='lazy';img.decoding='async';img.src=sourceUrl(art.file);
-  const credit=el('small');credit.append('Snap',el('wbr'),'Complete');
+  a.title=nameOf(card)+' · SnapComplete';
+  const credit=el('small','cp-source-arrow','↗');credit.setAttribute('aria-hidden','true');
   a.append(img,credit);
   img.addEventListener('error',()=>{a.remove();});
   return a;

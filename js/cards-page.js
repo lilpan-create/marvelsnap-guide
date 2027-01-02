@@ -95,7 +95,8 @@ function artLink(c,{file,page}){
   const a=el('a','book-art'),img=el('img');
   a.href=page;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',(c.nameKo||c.nameEn)+' 카드 페이지, SnapComplete 새 창');
   img.src='./'+file+'?v=dev';img.alt='';img.width=192;img.height=252;img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>a.remove());
-  a.append(img,el('span','','SnapComplete ↗'));return a;
+  a.title=(c.nameKo||c.nameEn)+' · SnapComplete';
+  const arrow=el('span','','↗');arrow.setAttribute('aria-hidden','true');a.append(img,arrow);return a;
 }
 function renderCard(c){
   const card=el('article','book-card');card.dataset.cardId=c.id;if(c.type)card.dataset.type=c.type;
