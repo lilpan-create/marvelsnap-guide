@@ -70,8 +70,8 @@ function observeThumb(slot){
   observer??=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){observer.unobserve(e.target);void fillThumb(e.target);}},{rootMargin:'150px'});
   observer.observe(slot);
 }
-function stats(card){
-  const box=el('div','cp-stats');
+export function previewStats(card,{compact=false}={}){
+  const box=el('div','cp-stats'+(compact?' cp-stats-compact':''));
   for(const [label,value,cls] of [['에너지',card.cost,'cp-energy'],['파워',card.power,'cp-power']]){
     if(cls==='cp-power'&&card.type==='skill'){box.append(el('span','cp-skill','스킬'));continue;}
     const item=el('span','cp-stat');item.append(el('small','',label),el('strong',cls,displayValue(value)||'–'));box.append(item);
@@ -83,7 +83,7 @@ function details(record,historical=false,compact=false){
   if(image){body.append(image);body.classList.add('cp-has-art');image.querySelector('img').addEventListener('error',()=>body.classList.remove('cp-has-art'));}
   text.append(el('h2','cp-name',nameOf(card)));
   if(card.nameEn&&card.nameKo)text.append(el('p','cp-en',card.nameEn));
-  text.append(stats(card));
+  text.append(previewStats(card));
   if(historical)text.append(el('p','cp-basis','현재 도감 기준 · 과거 변경 수치와 다를 수 있음'));
   text.append(el('p','cp-effect',card.effectSummary||'효과 요약 미등록'));
   const link=el('a','cp-catalog-link','도감에서 보기 ›');
@@ -173,10 +173,10 @@ async function openPreview(trigger,id,historical){
 }
 // The ID is supplied by the existing structured renderer; never match text
 // fragments or infer cards from a name in patch/calendar prose.
-export function previewControl(id,label,{thumbnail=false,historical=false,anchor=null}={}){
+export function previewControl(id,label,{thumbnail=false,historical=false,anchor=null,textButton=false}={}){
   const wrap=el('span','cp-control'+(thumbnail?' cp-with-thumb':''));
   if(!id)return wrap;
-  const button=el('button','cp-open');button.type='button';button.setAttribute('aria-label',(label||id)+' 카드 미리보기');button.setAttribute('aria-haspopup','dialog');
+  const button=el('button','cp-open'+(textButton?' cp-title-open':''),textButton?(label||id):null);button.type='button';button.setAttribute('aria-label',(label||id)+' 카드 미리보기');button.setAttribute('aria-haspopup','dialog');
   button.setAttribute('data-cp-id',id);
   button.addEventListener('click',e=>{e.stopPropagation();void openPreview(button,id,historical);});
   attachHover(button,id,historical);attachHover(anchor,id,historical);

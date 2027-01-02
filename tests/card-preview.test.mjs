@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {previewCatalog,previewRecord,previewControl,IMAGE_PREF} from '../js/card-preview.js';
+import {previewCatalog,previewRecord,previewControl,previewStats,IMAGE_PREF} from '../js/card-preview.js';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const raw=JSON.parse(read('data/cards.json')), index=JSON.parse(read('data/card-art.json'));
 test('preview uses exact published IDs, existing artwork and per-card source',()=>{
@@ -18,7 +18,7 @@ test('preview uses exact published IDs, existing artwork and per-card source',()
   assert.throws(()=>previewCatalog({...raw,kind:'private-card-catalog'},index));
 });
 test('separate control never uses old selection data attribute and has accessible label',()=>{
-  class Element{constructor(tag){this.tag=tag;this.children=[];this.attrs={};this.events={};}
+  class Element{constructor(tag){this.tag=tag;this.children=[];this.attrs={};this.events={};this.textContent='';}
     append(...nodes){this.children.push(...nodes);}setAttribute(k,v){this.attrs[k]=v;}addEventListener(k,v){this.events[k]=v;}}
   const before=globalThis.document;globalThis.document={createElement:t=>new Element(t)};
   try{
@@ -29,6 +29,15 @@ test('separate control never uses old selection data attribute and has accessibl
     assert.equal(button.attrs['aria-haspopup'],'dialog');assert.ok(title.events.pointerenter);
     assert.equal(wrap.children[0].className,'cp-thumb');
     assert.equal(previewControl('Deadpool','데드풀').children.length,1);
+    const compact=previewControl('Deadpool','데드풀',{thumbnail:true,textButton:true});
+    assert.equal(compact.children[0].className,'cp-thumb');
+    assert.equal(compact.children[1].className,'cp-open cp-title-open');
+    assert.equal(compact.children[1].textContent,'데드풀');
+    assert.equal(compact.children[1].attrs['data-card'],undefined);
+    const values=previewStats({cost:0,power:2,type:'character'},{compact:true});
+    assert.equal(values.className,'cp-stats cp-stats-compact');
+    assert.deepEqual(values.children.map(n=>n.children.map(c=>c.textContent)),[['에너지','0'],['파워','2']]);
+    assert.equal(previewStats({cost:1,type:'skill'},{compact:true}).children[1].textContent,'스킬');
   }finally{if(before===undefined)delete globalThis.document;else globalThis.document=before;}
 });
 test('season image IDs are valid and the seven intended pages load the shared styles',()=>{
@@ -39,4 +48,13 @@ test('season image IDs are valid and the seven intended pages load the shared st
   assert.match(css,/stat-energy\.webp\?v=dev/);assert.match(css,/stat-power\.webp\?v=dev/);
   assert.match(css,/data-card-thumbnails-off/);assert.equal(IMAGE_PREF,'marvelsnap-guide:v1:card-thumbnails');
   assert.match(read('js/updates-page.js'),/historical:true/);
+});
+
+test('compact deck search and recommendations keep card info separate from selection',()=>{
+  const page=read('js/deck-page.js');
+  assert.match(page,/previewControl\(card.id,nameOf\(card\),\{thumbnail:true,textButton:true\}\)/);
+  assert.match(page,/previewStats\(card,\{compact:true\}\)/);
+  assert.match(page,/button.dataset.card=card.id/);
+  assert.match(page,/li.append\(preview,body,button\)/);
+  assert.match(read('css/card-preview.css'),/grid-template-areas:"art title action" "art body body"/);
 });
