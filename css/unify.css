@@ -165,6 +165,14 @@
   border:2px solid var(--comic-line); border-radius:4px; color:var(--comic-ink);
   background:var(--comic-surface); text-decoration:none; font-weight:600;
 }
+/* Tool directory only: semantic colors stay the same in both themes. */
+.guide-shell #page-tools .tool-update-links a[href^="./ota.html"] {
+  background:#F4A340; color:#111111; border-color:#111111; box-shadow:3px 3px 0 var(--comic-shadow,#050609);
+}
+.guide-shell #page-tools .tool-update-links a[href^="./patch-notes.html"] {
+  background:#3567B8; color:#FFFFFF; border-color:#111111; box-shadow:3px 3px 0 var(--comic-shadow,#050609);
+}
+
 .guide-shell .visit-basis { font-size:13px; font-weight:400; white-space:normal; }
 /* How to play a deck: numbered because the steps are taken in order. */
 .deck-guide { margin-top:.55rem; }
