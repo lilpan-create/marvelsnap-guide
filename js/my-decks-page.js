@@ -1,3 +1,4 @@
+import {previewControl} from './card-preview.js?v=dev';
 import {currentDeckLists,liveDetails} from './live-decks.js?v=dev';
 import {decksWith} from './card-decks.js?v=dev';
 import {parseCatalog,applySeries,selectCards} from './cards.js?v=dev';
@@ -86,16 +87,16 @@ function deckRow({deck,missing,grouped=false},shelf='',level='h4'){
   if(deck.source?.shelf?.startsWith('low')){const rare=sortDeck(deck.cards,cards).filter(c=>seriesOf(c)>3);if(rare.length)li.append(el('p','my-help','4·5풀 카드 '+rare.length+'장: '+rare.map(nameOf).join(', ')));}
   if(missing.length&&missing.length<=4){
     const gone=el('ul','my-missing');gone.setAttribute('aria-label','없는 카드');
-    gone.append(...sortDeck(missing,cards).map(c=>{const item=el('li');item.append(el('span','my-cost',c.cost??''),el('span','',nameOf(c)));return item;}));
+    gone.append(...sortDeck(missing,cards).map(c=>{const item=el('li');const title=el('span','',nameOf(c));item.append(el('span','my-cost',c.cost??''),title,previewControl(c.id,nameOf(c),{anchor:title}));return item;}));
     li.append(el('p','my-help','없는 카드'),gone);
     const other=standIns(deck,owned,cards,links,Math.max(3,missing.length));
-    if(other.length)li.append(el('p','my-help','대신 넣어 볼 카드: '+other.map(nameOf).join(', ')));
+    if(other.length){const p=el('p','my-help','대신 넣어 볼 카드: ');other.forEach((c,i)=>{if(i)p.append(', ');const title=el('span','',nameOf(c));p.append(title,previewControl(c.id,nameOf(c),{anchor:title}));});li.append(p);}
   }
   const box=el('div','my-deck-cards'),list=el('ul','my-list-cards');
   const key=shelf+deck.id;box.id='cards-'+key;box.hidden=!shown.has(key);
   for(const c of sortDeck(deck.cards,cards)){
     const has=!owned.size||owned.has(c.id),item=el('li',has?'':'is-missing'),cost=el('span','my-cost',c.cost??'');
-    item.append(cost,el('span','',nameOf(c)));if(!has)item.append(el('small','','없음'));list.append(item);
+    const title=el('span','',nameOf(c));item.append(cost,title);if(!has)item.append(el('small','','없음'));item.append(previewControl(c.id,nameOf(c),{thumbnail:true,anchor:title}));list.append(item);
   }
   box.append(list);
   // The operator's own decks have no post to open.
@@ -124,7 +125,7 @@ function renderDecks(){
   $('my-next-list').replaceChildren(...next.map(({id,decks:list})=>{
     const c=byId.get(id),li=el('li'),body=el('div','deck-row-body'),cost=el('span','deck-cost',c.cost??''),add=button('deck-toggle','보유 추가',()=>toggle(id));
     cost.setAttribute('aria-hidden','true');add.setAttribute('aria-label',nameOf(c)+' 보유 카드로 추가');
-    body.append(el('strong','',nameOf(c)),el('small','','시리즈 '+seriesOf(c)),el('p','',list.map(d=>d.name).join(', ')+' 완성'));li.append(cost,body,add);return li;
+    const title=el('strong','',nameOf(c));body.append(previewControl(c.id,nameOf(c),{anchor:title}),title,el('small','','시리즈 '+seriesOf(c)),el('p','',list.map(d=>d.name).join(', ')+' 완성'));li.append(cost,body,add);return li;
   }));
   if(!owned.size&&asked){
     const rows=only?hits():searchDecks(deckShelves(decks,kinds).flatMap(s=>s.decks),asked,cards),list=el('ul','my-decks-list');

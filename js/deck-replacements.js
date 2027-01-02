@@ -1,3 +1,4 @@
+import {previewControl} from './card-preview.js?v=dev';
 // Observed card swaps, matched to the existing deck by its exact twelve cards.
 import {deckKey} from './deck-guide.js?v=dev';
 import {nameOf} from './deck.js?v=dev';
@@ -22,11 +23,12 @@ export function parseReplacements(data,cards){
 }
 export function replacementLines(name,notes,cards,cls){
   if(!notes?.length)return [];
-  const names=new Map(cards.map(c=>[c.id,nameOf(c)])),label=ids=>ids.map(id=>names.get(id)).join(' · ');
+  const names=new Map(cards.map(c=>[c.id,nameOf(c)]));
+  const appendCards=(node,ids)=>ids.forEach((id,i)=>{if(i)node.append(' · ');const name=document.createElement('span');name.textContent=names.get(id);node.append(name,previewControl(id,names.get(id),{anchor:name}));});
   return notes.map(item=>{
     const p=document.createElement('p'),a=document.createElement('a'),head=document.createElement('strong');
     p.className=cls+' deck-swap';head.textContent='대체 카드'+(item.out.length>1?' (2장 함께)':'')+': ';
-    p.append(head,label(item.out)+' → '+label(item.in)+' ');
+    p.append(head);appendCards(p,item.out);p.append(' → ');appendCards(p,item.in);p.append(' ');
     a.textContent='원문 ↗';a.href=item.source.url;a.target='_blank';a.rel='noopener noreferrer';
     a.setAttribute('aria-label',name+' 대체 카드 원문, 새 창');
     p.append(a);

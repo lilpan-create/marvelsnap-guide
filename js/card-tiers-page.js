@@ -1,3 +1,4 @@
+import {previewControl} from './card-preview.js?v=dev';
 // One player's tier list for the year's new cards. Names and costs come from
 // the catalog; the order inside a tier is the order in the original post.
 import {parseCatalog} from './cards.js?v=dev';
@@ -13,7 +14,7 @@ function tierBox({tier,cards:ids},byId){
   sum.append(mark,el('span','card-tier-name',tier+' 티어'),el('small','',ids.length+'장'));
   list.append(...ids.map(id=>{
     const card=byId.get(id),li=el('li'),a=el('a'),cost=el('span','tier-cost',card.cost??'');
-    a.href='./cards.html?v=dev#card='+encodeURIComponent(id);cost.setAttribute('aria-hidden','true');a.append(cost,el('span','',nameOf(card)));li.append(a);return li;
+    a.href='./cards.html?v=dev#card='+encodeURIComponent(id);cost.setAttribute('aria-hidden','true');a.append(cost,el('span','',nameOf(card)));li.append(a,previewControl(id,nameOf(card),{anchor:a}));return li;
   }));
   box.append(sum,list);return box;
 }

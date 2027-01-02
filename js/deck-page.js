@@ -1,3 +1,4 @@
+import {previewControl} from './card-preview.js?v=dev';
 import {parseCatalog,applySeries,selectCards,facetOptions,TYPE_LABELS} from './cards.js?v=dev';
 import {DECK_SIZE,DECK_LIMIT,DECK_KEY,nameOf,sortDeck,deckStats,synergyLinks,recommend,deckHash,readDeckHash,deckCode,longDeckCode,readDecks,cleanName} from './deck.js?v=dev';
 import {setupPaste} from './deck-paste.js?v=dev';
@@ -41,7 +42,7 @@ function cost(card){const node=el('span','deck-cost',card.cost??'');node.setAttr
 function row(card,note){
   const li=el('li'),inDeck=deck.includes(card.id),body=el('div','deck-row-body');
   const title=el('strong','',nameOf(card)),stats='에너지 '+card.cost+(card.type==='skill'?' · '+TYPE_LABELS.skill:' · 파워 '+card.power);
-  body.append(title,el('small','',stats));
+  body.append(previewControl(card.id,nameOf(card),{thumbnail:true,anchor:title}),title,el('small','',stats));
   if(note)body.append(el('p','deck-note',note));
   if(card.effectSummary)body.append(el('p','',card.effectSummary));
   const button=el('button','deck-toggle',inDeck?'빼기':'넣기');button.type='button';button.dataset.card=card.id;
@@ -59,7 +60,7 @@ function renderDeck(){
     if(!card){li.className='is-empty';li.setAttribute('aria-hidden','true');return li;}
     const button=el('button','deck-slot');button.type='button';button.dataset.card=card.id;
     button.setAttribute('aria-label',nameOf(card)+', 에너지 '+card.cost+', 덱에서 빼기');
-    button.append(cost(card),el('span','deck-slot-name',nameOf(card)));li.append(button);return li;
+    button.append(cost(card),el('span','deck-slot-name',nameOf(card)));li.append(previewControl(card.id,nameOf(card),{thumbnail:true}),button);return li;
   }));
   $('deck-analysis').hidden=!stats.count;
   $('deck-average').textContent=average;

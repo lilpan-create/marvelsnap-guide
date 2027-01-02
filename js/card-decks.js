@@ -1,3 +1,4 @@
+import {previewControl} from './card-preview.js?v=dev';
 import {currentDeckLists} from './live-decks.js?v=dev';
 // The registered decks that hold one card, shown under that card.
 import {parseDeckLists,weekDecks,latestWeek,WEEK_KIND} from './collection.js?v=dev';
@@ -41,7 +42,7 @@ export function deckFold(card,decks,cards){
     const mates=partners(decks,card.id);
     if(mates.length){
       const part=el('div','book-synergy'),chips=el('ul');part.append(el('strong','','같이 많이 쓰는 카드'));
-      chips.append(...mates.map(({id,count})=>{const li=el('li'),a=el('a','',nameOf(cards.find(c=>c.id===id))+' ');a.href=viewHash({card:id});a.dataset.card=id;a.append(el('small','',count+'개'));a.setAttribute('aria-label',a.textContent+' 덱에서 함께 씀');li.append(a);return li;}));
+      chips.append(...mates.map(({id,count})=>{const li=el('li'),a=el('a','',nameOf(cards.find(c=>c.id===id))+' ');a.href=viewHash({card:id});a.dataset.card=id;a.append(el('small','',count+'개'));a.setAttribute('aria-label',a.textContent+' 덱에서 함께 씀');li.append(a,previewControl(id,nameOf(cards.find(c=>c.id===id)),{anchor:a}));return li;}));
       part.append(chips);body.append(part);
     }
     box.append(body);
