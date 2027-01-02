@@ -177,8 +177,8 @@ test('data tools separate local tool destinations from external service links wi
   const local = html.match(/<ul class="shortcuts tool-destinations">([\s\S]*?)<\/ul>/)?.[1];
   assert.ok(local);
   assert.deepEqual([...local.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
-    ['./my-decks.html?v=dev', './deck.html?v=dev', './cards.html?v=dev', './modes.html?v=dev', './meta.html?v=dev', './currency.html?v=dev']);
-  assert.equal([...local.matchAll(/<small>[^<]+<\/small>/g)].length, 6);
+    ['./my-decks.html?v=dev', './deck.html?v=dev', './deck-compare.html?v=dev', './cards.html?v=dev', './modes.html?v=dev', './meta.html?v=dev', './currency.html?v=dev']);
+  assert.equal([...local.matchAll(/<small>[^<]+<\/small>/g)].length, 7);
   assert.match(html, /id="external-sites"/);
   assert.match(html, /id="external-links"/);
   assert.match(html, /aria-controls="external-body"/);
@@ -273,12 +273,12 @@ test('recovery action is conditional and neither category recovery nor query edi
   assert.doesNotMatch(action,/search.value\s*=/);
 });
 
-test('V.223 directory uses nine unified cards with icons and explicit destination arrows', () => {
+test('directory uses seven local tool cards with icons and explicit destination arrows', () => {
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
   const directory=html.slice(html.indexOf('<div id="page-tools"'),html.indexOf('<section id="feedback"'));
-  assert.equal([...directory.matchAll(/class="ui-card directory-card"/g)].length,6);
-  assert.equal([...directory.matchAll(/class="directory-icon"/g)].length,6);
-  assert.equal([...directory.matchAll(/class="directory-arrow" aria-hidden="true">›/g)].length,6);
+  assert.equal([...directory.matchAll(/class="ui-card directory-card"/g)].length,7);
+  assert.equal([...directory.matchAll(/class="directory-icon"/g)].length,7);
+  assert.equal([...directory.matchAll(/class="directory-arrow" aria-hidden="true">›/g)].length,7);
   assert.match(directory,/data-fold-key="external"[^>]*aria-controls="external-body"/);
   assert.match(directory,/id="external-links"/);
 });
@@ -323,7 +323,7 @@ test('B comic guide library preserves scoped panels, semantic category colors an
 
 test('every page has an icon, a description and a share preview that exists',()=>{
  const site='https://snapguide-kr.pages.dev/';
- for(const file of ['index.html','cards.html','deck.html','currency.html','meta.html','ota.html','patch-notes.html','modes.html','my-decks.html','move.html']){
+ for(const file of ['index.html','cards.html','deck.html','deck-compare.html','currency.html','meta.html','ota.html','patch-notes.html','modes.html','my-decks.html','move.html']){
   const page=readFileSync(new URL('../'+file,import.meta.url),'utf8');
   assert.match(page,/<meta name="description" content="[^"]{10,}">/,file);
   assert.ok(page.includes('property="og:url" content="'+site+(file==='index.html'?'':file)+'"'),file);

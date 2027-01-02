@@ -1,3 +1,4 @@
+import {compareHref} from './deck-compare.js?v=dev';
 import {previewControl} from './card-preview.js?v=dev';
 import {currentDeckLists,liveDetails} from './live-decks.js?v=dev';
 import {decksWith} from './card-decks.js?v=dev';
@@ -112,7 +113,7 @@ function deckRow({deck,missing,grouped=false},shelf='',level='h4'){
   const actions=el('div','my-actions'),open=el('a','my-open','덱 열기');
   open.href='./deck.html?v=dev'+deckHash(sortDeck(deck.cards,cards).map(c=>c.id));open.setAttribute('aria-label',deck.name+' 덱 만들기에서 열기');
   const code=button('','코드 복사',()=>copyCode(deck));code.setAttribute('aria-label',deck.name+' 덱 코드 복사');
-  actions.append(view,open);if(deck.cards.length===12)actions.append(code);li.append(actions,box);
+  actions.append(view,open);if(deck.cards.length===12){const c=el('a','my-open','비교하기');c.href=compareHref(deck.cards,deck.name,deck.id);c.setAttribute('aria-label',deck.name+' 덱 비교');actions.append(code,c);}li.append(actions,box);
   const guide=guides.get(deckKey(deck.cards));if(guide)actions.before(guideBox(deck.name,guide));
   return li;
 }

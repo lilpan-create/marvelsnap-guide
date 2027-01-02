@@ -1,3 +1,4 @@
+import {compareHref} from './deck-compare.js?v=dev';
 import {previewControl,previewStats,selectedDeckCard} from './card-preview.js?v=dev';
 import {parseCatalog,applySeries,selectCards,facetOptions,TYPE_LABELS} from './cards.js?v=dev';
 import {DECK_SIZE,DECK_LIMIT,DECK_KEY,nameOf,sortDeck,deckStats,synergyLinks,recommend,deckHash,readDeckHash,deckCode,longDeckCode,readDecks,cleanName} from './deck.js?v=dev';
@@ -75,6 +76,8 @@ function renderDeck(){
   $('deck-words').hidden=!stats.words.length;
   $('deck-clear').disabled=$('deck-link').disabled=!stats.count;
   $('deck-code').disabled=$('deck-long').disabled=stats.count!==DECK_SIZE;
+  const compare=$('deck-compare-link');compare.hidden=stats.count!==DECK_SIZE;
+  if(!compare.hidden)compare.href=compareHref(deck,$('deck-name').value||'현재 덱');
   $('deck-save').querySelector('button').disabled=!stats.count;
   $('deck-bar').hidden=panelSeen||!stats.count;
   $('deck-bar-count').textContent=stats.count+' / '+DECK_SIZE;
@@ -102,7 +105,7 @@ function renderSaved(){
     open.type=off.type='button';open.dataset.open=off.dataset.remove=i;
     open.append(el('strong','',d.name),el('small','',d.cards.length+'장'));
     open.setAttribute('aria-label',d.name+', '+d.cards.length+'장 열기');off.setAttribute('aria-label',d.name+' 삭제');
-    li.append(open,off);return li;
+    li.append(open,off);if(d.cards.length===DECK_SIZE){const c=el('a','deck-saved-compare','비교하기');c.href=compareHref(d.cards,d.name);c.setAttribute('aria-label',d.name+' 덱 비교');li.append(c);}return li;
   }));
 }
 function render(){renderDeck();renderTips();renderList();renderSaved();}
@@ -139,6 +142,7 @@ function setup(){
   $('deck-clear').addEventListener('click',()=>{const before=deck;change([]);status('덱을 비웠습니다.','되돌리기',()=>{change(before);status('');});});
   $('deck-link').addEventListener('click',()=>copy(new URL(location.pathname+deckHash(sortDeck(deck,cards).map(c=>c.id)),location.href).href,'공유 링크를 복사했습니다.'));
   $('deck-code').addEventListener('click',()=>copy(deckCode(sortDeck(deck,cards).map(c=>c.id)),'덱 코드를 복사했습니다. 게임의 덱 편집 화면에서 붙여넣으세요.'));
+  $('deck-name').addEventListener('input',()=>{if(deck.length===DECK_SIZE)$('deck-compare-link').href=compareHref(deck,$('deck-name').value||'현재 덱');});
   $('deck-long').addEventListener('click',()=>copy(longDeckCode(sortDeck(deck,cards).map(c=>c.id),$('deck-name').value),'언탭용 덱 코드를 복사했습니다.'));
   $('deck-save').addEventListener('submit',event=>{
     event.preventDefault();if(!deck.length)return;
