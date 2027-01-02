@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,readdirSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {eventStatus,upcomingEvents} from '../js/calendar.js';
-import {orderModes} from '../js/modes-page.js';
+import {orderModes,modeCard} from '../js/modes-page.js';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const {modes,verifiedAt}=JSON.parse(read('data/modes.json')),{events}=JSON.parse(read('data/season.json'));
 const cards=new Set(JSON.parse(read('data/cards.json')).cards.map(c=>c.id));
@@ -46,4 +47,58 @@ test('releases are not called unconfirmed or ended',()=>{
 });
 test('next events are the nearest ones not started yet',()=>{
  assert.deepEqual(upcomingEvents(events,at('2026-12-30T07:00:00')).map(e=>e.id),['draft-xp-1230','new-year','rush-0103']);
+});
+
+// Original user-supplied PNGs, identified by logo and byte-for-byte source digest.
+const bannerHashes={
+ 'arena':'dbb8581e655f369a3cb8961e9a73355f81989d7aa199c780d1592149ecb8a50f',
+ 'diner':'39c9f6bdc5db4e6700737f0e95ff39d959564e6fac89d702e1f85f894f85afd5',
+ 'draft':'30d0d6eef4a2601fd1e05db457cccbe55347ef7ec6a030b835f02e145eff084c',
+ 'high-voltage':'5f4f6366cd0e23a51b5316df7c5fb47272477edb6b9351ea0b2ba434a1d90d90',
+ 'sanctum-surge':'04a2cf337c2455d63348062084c707b707abe9f6870bed15239497a04a0357d6',
+ 'team-clash':'b7f9b32d7d1d08e93b1c9d769dfefa8d132ad4bcc3cca8c0743e7269a832ac5c'
+};
+test('six supplied mode PNGs retain exact bytes and 850 by 283 dimensions',()=>{
+ const dir=new URL('../assets/modes/',import.meta.url);
+ assert.deepEqual(readdirSync(dir).sort(),Object.keys(bannerHashes).sort().map(id=>id+'.png'));
+ for(const [id,digest] of Object.entries(bannerHashes)){
+  const bytes=readFileSync(new URL(id+'.png',dir));
+  assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  assert.equal(bytes.readUInt32BE(16),850);assert.equal(bytes.readUInt32BE(20),283);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),digest,id);
+ }
+});
+test('mode cards attach the correct optional image before existing content and recover from image failure',()=>{
+ class Element{
+  constructor(tag){this.tag=tag;this.children=[];this.attributes={};this.listeners={};}
+  append(...nodes){for(const n of nodes){n.parent=this;this.children.push(n);}}
+  setAttribute(k,v){this.attributes[k]=v;}
+  addEventListener(k,v){this.listeners[k]=v;}
+  remove(){this.parent.children=this.parent.children.filter(child=>child!==this);}
+ }
+ const original=globalThis.document;
+ globalThis.document={createElement:tag=>new Element(tag)};
+ try{
+  for(const mode of modes){
+   const card=modeCard(mode);
+   const expected=Object.hasOwn(bannerHashes,mode.id);
+   assert.equal(card.id,mode.id);
+   assert.equal(card.attributes['aria-labelledby'],mode.id+'-title');
+   const imgs=card.children.filter(n=>n.tag==='img');
+   assert.equal(imgs.length,Number(expected),mode.id);
+   if(expected){
+    const [img]=imgs;assert.equal(card.children[0],img);
+    assert.equal(img.src,'./assets/modes/'+mode.id+'.png?v=dev');
+    assert.equal(img.alt,'');assert.equal(img.loading,'lazy');assert.equal(img.width,850);assert.equal(img.height,283);
+    img.listeners.error();assert.equal(card.children.some(n=>n.tag==='img'),false);
+   }
+   const [head,summary,facts,tipTitle,tips,foot]=card.children;
+   assert.equal(head.children[0].textContent,mode.name);
+   assert.equal(summary.textContent,mode.summary);
+   assert.deepEqual(facts.children.map(r=>r.children.map(n=>n.textContent)),mode.facts.map(f=>[f.label,f.value]));
+   assert.equal(tipTitle.textContent,'알아 두기');
+   assert.deepEqual(tips.children.map(n=>n.textContent),mode.tips);
+   assert.deepEqual(foot.children[1].children.map(a=>a.href),mode.sources.map(s=>s.url));
+  }
+ }finally{if(original===undefined)delete globalThis.document;else globalThis.document=original;}
 });
