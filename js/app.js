@@ -6,7 +6,7 @@ import { homeSeason, newsRows, latestWeekly, latestNotice, activeMainEvent, shor
 import { categoryTitleIcon, guideTitleIcon, scheduleTitleIcon, serviceTitleIcon, withTitleIcon } from './title-icons.js?v=dev';
 import { pageRoute, seasonDateFromHash, tabRoute, turnDirection } from './navigation.js?v=dev';
 import { filterGuideResults, searchContext, searchRecovery } from './search.js?v=dev';
-import { kstStart, kstEnd, monthWeeks, calendarDay, calendarRange, weekBands, eventShades, koreaDate, monthShift, knownInstant, eventState, ddayLabel, timeLeft, activeEvents, sortByEventState, dayCount, eventStatus, upcomingEvents, seasonAt } from './calendar.js?v=dev';
+import { kstStart, kstEnd, monthWeeks, calendarDay, calendarMarkers, CALENDAR_TYPE_MARKERS, calendarRange, weekBands, eventShades, koreaDate, monthShift, knownInstant, eventState, ddayLabel, timeLeft, activeEvents, sortByEventState, dayCount, eventStatus, upcomingEvents, seasonAt } from './calendar.js?v=dev';
 import { guideDisplay } from './presentation.js?v=dev';
 import { scheduleTone } from './tones.js?v=dev';
 import { reveal, revealSummaries, createFoldState, bindFold, bindDescription } from './disclosures.js?v=dev';
@@ -760,6 +760,14 @@ function seasonCalendar(events, verifiedAt, mainIds=[]) {
     if (moveFocus) {detailHeading.focus({preventScroll:true}); detailHeading.scrollIntoView({block:'nearest'});}
   }
 
+  function calendarWordmark(type) {
+    const image = make('img','','calendar-type-marker');
+    image.src = 'assets/calendar-markers/' + type + '.png?v=dev';
+    image.alt = '';
+    image.dataset.markerType = type;
+    return image;
+  }
+
   function showMonth() {
     today=koreaDate();
     const weeks = monthWeeks(month);
@@ -779,7 +787,7 @@ function seasonCalendar(events, verifiedAt, mainIds=[]) {
         }
         const { items } = calendarDay(events, day, activeTone);
         // Long main events appear as lanes, not duplicated category dots.
-        const tones=['updates','modes','economy'].filter(tone=>items.some(item=>!mainIds.includes(item.id)&&scheduleTone(item.kind)===tone));
+        const dayMarkers=calendarMarkers(items,mainIds);
         const total = dayCount(items,day), count = total.count;
         const button = make('button', '', 'calendar-day');
         button.type = 'button';
@@ -787,15 +795,19 @@ function seasonCalendar(events, verifiedAt, mainIds=[]) {
         button.style.gridColumn=String(col+1);
         button.style.gridRow='1';
         if(day===today)button.setAttribute('aria-current','date');
-        const labels = [...new Set(items.map(item=>toneLabels.get(scheduleTone(item.kind))))].join(', ');
+        const labels = [...new Set([...items.map(item=>toneLabels.get(scheduleTone(item.kind))), ...dayMarkers.filter(marker=>marker.type).map(marker=>marker.label)])].join(', ');
         button.setAttribute('aria-label', sourceDate(day) + ' 일정 ' + total.label + (labels ? ' (' + labels + ')' : ''));
         button.setAttribute('aria-controls', detail.id);
         const markers = make('span', '', 'calendar-markers');
         markers.setAttribute('aria-hidden','true');
-        for (const tone of tones) {
-          const dot = make('span', '', 'calendar-marker');
-          dot.dataset.tone = tone;
-          markers.append(dot);
+        for (const marker of dayMarkers) {
+          if (marker.type) {
+            markers.append(calendarWordmark(marker.type));
+          } else {
+            const dot = make('span', '', 'calendar-marker');
+            dot.dataset.tone = marker.tone;
+            markers.append(dot);
+          }
         }
         button.append(make('span', String(Number(day.slice(8)))),make('span', count ? String(count) : '—', 'calendar-count'),markers);
         button.addEventListener('click', () => showDate(day));
@@ -858,7 +870,15 @@ function seasonCalendar(events, verifiedAt, mainIds=[]) {
   const calendarHelp = make('details', '', 'calendar-help');
   calendarHelp.append(make('summary', '일정 표시 및 시각 기준'),
     make('p', '날짜 또는 이벤트 띠를 선택하세요. 한국 표준시(KST). 모든 날짜는 한국 날짜이고, 시각을 모르는 메인 이벤트는 점선 띠로 표시합니다. 등록 일정은 실제 운영 상태가 아닙니다. 리셋/주간 교체 환산 및 시각 미확인 일정은 구분합니다.', 'schedule-meta'));
-  calendarGrid.append(header, typeFilters, calendarHint, weekdays, grid, calendarHelp);
+  const markerLegend = make('div','','calendar-marker-legend');
+  markerLegend.setAttribute('role','group');
+  markerLegend.setAttribute('aria-label','일정 글자형 표시 안내');
+  for (const marker of CALENDAR_TYPE_MARKERS) {
+    const entry = make('span','','calendar-marker-legend-item');
+    entry.append(calendarWordmark(marker.type), make('span',marker.legend));
+    markerLegend.append(entry);
+  }
+  calendarGrid.append(header, typeFilters, calendarHint, weekdays, grid, markerLegend, calendarHelp);
   const detailPanel = make('div', '', 'calendar-day-panel');
   detailPanel.append(detailHeading, detail);
   panel.append(calendarGrid, detailPanel);

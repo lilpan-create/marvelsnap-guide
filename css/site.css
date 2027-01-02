@@ -2103,6 +2103,32 @@ body { line-height: 1.6; }
   #page-season .calendar-markers { gap:2px; }
 }
 
+/* Approved calendar lettering marks; other schedule marks and bands stay intact. */
+#page-season .calendar-markers { flex-wrap:wrap; max-width:100%; row-gap:2px; }
+#page-season .calendar-type-marker {
+  display:block; width:34px; max-width:100%; height:22px;
+  object-fit:contain; flex:0 0 auto;
+}
+#page-season .calendar-marker-legend {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:6px 10px; border-top:1px solid var(--comic-line); margin-top:10px; padding-top:8px;
+}
+#page-season .calendar-marker-legend-item {
+  display:inline-flex; align-items:center; gap:3px; min-width:0;
+  color:var(--comic-ink); font-size:12px; font-weight:600; white-space:nowrap;
+}
+#page-season .calendar-marker-legend .calendar-type-marker { width:38px; height:25px; }
+@media(max-width:390px) {
+  #page-season .calendar-markers { column-gap:2px; }
+  #page-season .calendar-type-marker { width:30px; height:20px; }
+  #page-season .calendar-marker-legend { gap:4px 6px; }
+  #page-season .calendar-marker-legend-item { font-size:11px; }
+  #page-season .calendar-marker-legend .calendar-type-marker { width:32px; height:22px; }
+}
+@media(max-width:359px) {
+  #page-season .calendar-type-marker { width:26px; height:19px; }
+}
+
 /* Old address: where the site moved. */
 .move-notice { width:min(100% - 2rem,72rem); box-sizing:border-box; margin:12px auto 0; padding:10px 12px; display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; color:var(--comic-black); background:var(--comic-yellow); border:3px solid var(--comic-black); border-radius:6px; }
 .move-notice p { flex:1 1 15rem; margin:0; font-size:15px; font-weight:750; line-height:1.45; overflow-wrap:anywhere; word-break:keep-all; }
