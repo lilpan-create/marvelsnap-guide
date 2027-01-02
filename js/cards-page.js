@@ -1,6 +1,7 @@
 import {parseCatalog,applySeries,viewHash,readView,synergyRows,parseLocal,selectCards,facetOptions,TYPE_LABELS,displayValue,roleTitle,paginateCards,parseArt} from './cards.js?v=dev';
 import {loadDecks,deckFold} from './card-decks.js?v=dev';
 import {revealSummaries} from './disclosures.js?v=dev';
+import {createCardDetailModal} from './card-detail-modal.js?v=dev';
 revealSummaries();
 const $=id=>document.getElementById(id);
 const FACETS={energy:'에너지',powerGroup:'파워',type:'카드 유형',keywords:'키워드',abilities:'능력',acquisition:'시리즈'};
@@ -120,11 +121,16 @@ function addDecks(node,c){
   if(local||!decks.length||node.querySelector('.card-decks'))return;
   const fold=deckFold(c,decks,published.cards);if(fold)node.append(fold);
 }
+const detailModal=createCardDetailModal({
+  list:$('book-list'),findCard:id=>active.cards.find(c=>c.id===id),renderCard,el
+});
 function render(){
+  detailModal.close();
   const filters={query:$('book-query').value,sort:$('book-sort').value,facets:chosen};
   const found=focusId?active.cards.filter(c=>c.id===focusId):selectCards(active.cards,filters);
   const pagination=paginateCards(found,page);page=pagination.page;
   $('book-list').replaceChildren(...pagination.items.map(renderCard));
+  detailModal.sync();
   $('book-count').textContent=active.cards.length?found.length.toLocaleString('ko-KR')+'장':'';
   const empty=!active.cards.length;
   $('book-start').hidden=!empty;$('book-load').hidden=empty;$('book-controls').hidden=empty||!!focusId;$('book-focus').hidden=!focusId;$('book-result-head').hidden=empty;
@@ -170,14 +176,16 @@ function openCard(id){
   focusId=id;render();showFocus();
 }
 function showFocus(){
-  const details=$('book-list').querySelector('details');if(details)details.open=true;
+  const details=$('book-list').querySelector('details');
+  if(details&&!detailModal.enabled())details.open=true;
   $('book-focus').focus({preventScroll:true});$('book-focus').scrollIntoView({block:'start',behavior:'auto'});
+  if(details&&detailModal.enabled())detailModal.show(details.closest('.book-card'),details.querySelector('summary'));
 }
 addEventListener('popstate',event=>{
   const next=readView(location.hash,active.cards);if(!next&&location.hash)return;
   applyView(next);page=event.state?.page??1;render();
   if(focusId){showFocus();if(event.state?.y!=null)scrollTo(0,event.state.y);return;}
-  for(const [id,isDecks] of event.state?.opened??[]){
+  for(const [id,isDecks] of detailModal.enabled()?[]:(event.state?.opened??[])){
     const box=$('book-list').querySelector('[data-card-id="'+CSS.escape(id)+'"] > .book-detail'+(isDecks?'.card-decks':':not(.card-decks)'));
     if(box){box.fill?.();box.open=true;}
   }
@@ -244,11 +252,13 @@ $('book-all').addEventListener('click',()=>{
   if(history.state?.depth)return history.go(-history.state.depth);
   focusId='';clearFilters();render();$('book-result-head').focus({preventScroll:true});scrollTo(0,0);
 });
-$('book-list').addEventListener('click',event=>{
+function followCardLink(event){
   const link=event.target.closest('a[data-card]');
   if(!link||event.metaKey||event.ctrlKey||event.shiftKey)return;
-  event.preventDefault();openCard(link.dataset.card);
-});
+  event.preventDefault();detailModal.close();openCard(link.dataset.card);
+}
+$('book-list').addEventListener('click',followCardLink);
+detailModal.dialog.addEventListener('click',followCardLink);
 $('book-query').addEventListener('input',()=>{page=1;render();});
 $('book-sorts').addEventListener('click',event=>{
   const button=event.target.closest('[data-sort]');if(!button)return;
@@ -274,4 +284,7 @@ try{
   decks=await loadDecks(published.cards);
   const byId=new Map(published.cards.map(c=>[c.id,c]));
   for(const node of $('book-list').children)if(byId.has(node.dataset.cardId))addDecks(node,byId.get(node.dataset.cardId));
+  const shown=detailModal.body.querySelector('.book-card');
+  if(shown&&byId.has(shown.dataset.cardId))addDecks(shown,byId.get(shown.dataset.cardId));
+  detailModal.sync();
 }catch{}
