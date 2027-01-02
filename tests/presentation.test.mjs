@@ -346,7 +346,7 @@ test('webshop is one native link immediately after the season and before the hom
  assert.match(css,/#page-home > \.home-urgent \{ grid-column:2; grid-row:1; \}/);
  assert.match(css,/#page-home > \.home-webshop \{ grid-column:1 \/ -1; grid-row:2; \}/);
  assert.match(css,/#page-home > \.home-menu \{ grid-column:1 \/ -1; grid-row:3; \}/);
- assert.match(css,/#page-home > \.home-news \{ grid-column:1 \/ -1; grid-row:4; \}/);
+ assert.match(css,/#page-home > \.home-news \{ grid-column:1 \/ -1; grid-row:5; \}/);
  assert.match(css,/\.home-webshop:focus-visible \{ outline:3px solid/);
  assert.match(css,/min-height:76px/);
  assert.match(css,/@media\(max-width:340px\)/);

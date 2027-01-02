@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "cyclops-doomsday-release",
+      "kind": "card",
+      "enabled": true,
+      "startsAt": "2026-12-30T04:00:00+09:00",
+      "endsAt": null,
+      "cardId": "CyclopsDoomsday",
+      "title": "사이클롭스 둠스데이 출시",
+      "skillTitle": "옵틱 블래스트",
+      "source": "https://snapcomplete.com/cards/cyclops-doomsday"
+    },
+    {
+      "id": "doom-guard-webshop",
+      "kind": "reward",
+      "enabled": true,
+      "startsAt": null,
+      "endsAt": null,
+      "cardId": "DoomGuard",
+      "title": "둠가드를 웹상점에서 받아가세요!",
+      "code": "DOOMGUARD2026",
+      "note": "코드 유효 여부는 웹상점에서 확인해 주세요.",
+      "source": "https://marvelsnap.com/new-season-doomsday-unleashed/"
+    }
+  ]
+}

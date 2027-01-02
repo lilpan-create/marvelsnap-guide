@@ -25,6 +25,8 @@
 <link rel="stylesheet" href="./css/board.css?v=dev">
 <link rel="stylesheet" href="./css/unify.css?v=dev">
 <link rel="stylesheet" href="./css/newyear-popup.css?v=dev">
+<link rel="stylesheet" href="./css/official-video.css?v=dev">
+<link rel="stylesheet" href="./css/home-news.css?v=dev">
 <script type="module" src="./js/app.js?v=dev"></script>
 <script type="module" src="./js/views.js?v=dev"></script>
 <script type="module" src="./js/move-notice.js?v=dev"></script>
@@ -61,6 +63,22 @@
 <div class="comic-heading"><h2 id="urgent-title"><svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>지금 챙길 것</h2><a href="#season" class="comic-text-link">캘린더 <svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
 <div id="home-urgent-content" role="status">일정을 불러오는 중입니다.</div>
 </section>
+<div class="home-spotlight">
+<section id="official-season-video" class="official-video" aria-labelledby="official-season-video-title">
+<div class="official-video-heading"><h2 id="official-season-video-title">공식 시즌 영상</h2><a href="https://www.youtube.com/@MarvelSnap">공식 채널 ↗</a></div>
+<div class="official-video-body" data-video-body><p role="status">시즌 영상을 확인하는 중입니다.</p></div>
+</section>
+<section id="home-highlights" class="comic-panel home-highlights" aria-labelledby="home-highlights-title" hidden>
+<div class="comic-heading"><h2 id="home-highlights-title">주요 소식</h2><span class="highlights-position" data-highlights-position></span></div>
+<div class="highlights-viewport" data-highlights-viewport tabindex="0" role="group" aria-label="주요 소식, 좌우 방향키 또는 드래그로 이동"></div>
+<div class="highlights-controls" data-highlights-controls hidden>
+<button type="button" data-highlights-prev aria-label="이전 소식">‹</button>
+<div class="highlights-dots" data-highlights-dots role="group" aria-label="소식 선택"></div>
+<button type="button" data-highlights-next aria-label="다음 소식">›</button>
+</div>
+<p class="highlights-status" data-highlights-status role="status"></p>
+</section>
+</div>
 <section id="home-news" class="comic-panel home-news" data-tone="updates" aria-labelledby="updates">
 <div class="comic-heading"><h2 id="updates">새 소식</h2><a href="#guides" class="comic-text-link">공략 전체 <svg class="comic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
 <ul id="home-news-list" class="board-list"></ul><p id="home-news-status" role="status">소식을 불러오는 중입니다.</p>
@@ -110,6 +128,10 @@
 <div id="external-body">
 <ul class="shortcuts" id="external-links"></ul>
 </div></section>
+<section id="official-general-video" class="official-video" aria-labelledby="official-general-video-title">
+<div class="official-video-heading"><h2 id="official-general-video-title">공식 유튜브</h2><a href="https://www.youtube.com/@MarvelSnap">공식 채널 ↗</a></div>
+<div class="official-video-body" data-video-body><p role="status">최신 영상을 확인하는 중입니다.</p></div>
+</section>
 </div>
 <section id="feedback" hidden><div class="section-heading"><h2 data-title-icon="tools">링크 추가 및 수정 제보</h2><button class="section-toggle" type="button" data-fold-key="feedback" data-fold-title="링크 추가 및 수정 제보" aria-controls="feedback-body" aria-expanded="true" hidden>접기</button></div><div id="feedback-body"><a href="https://gall.dcinside.com/mgallery/board/view/?id=marvelsnap&amp;no=666672"><span data-title-icon="tools">갤러리 제보 글 ↗</span></a></div></section>
 <noscript><p>검색과 목록을 표시하려면 JavaScript가 필요합니다. <a href="https://m.dcinside.com/board/marvelsnap/666675">디시 가이드 모음 보기</a></p></noscript>
