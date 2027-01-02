@@ -1,3 +1,4 @@
+import {compareHref} from './deck-compare.js?v=dev';
 import {previewControl} from './card-preview.js?v=dev';
 import { siteMatches, SITE_SEARCH_LIMIT } from './site-search.js?v=dev';
 import { sortDeck, deckHash, deckCode, readDecks, nameOf, deckStats, DECK_KEY, DECK_LIMIT, DECK_SIZE } from './deck.js?v=dev';
@@ -383,6 +384,7 @@ function savedDeckRow(deck, index, cards, isLatest) {
     catch { note.textContent = '복사하지 못했습니다. 길게 눌러 복사하세요: ' + text; }
   });
   actions.append(open, view, code);
+  if(sorted.length===DECK_SIZE){const c=make('a','비교하기');c.href=compareHref(sorted.map(v=>v.id),deck.name);c.setAttribute('aria-label',deck.name+' 덱 비교');actions.append(c);}
   body.append(info, names, actions, note);
   row.append(head, body);
   return row;

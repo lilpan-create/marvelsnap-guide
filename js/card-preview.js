@@ -61,8 +61,8 @@ async function fillThumb(slot){
   if(!info?.art){slot.hidden=true;return;}
   const arrow=slotArrows.get(slot);
   if(arrow){
-    // Selected card: the picture removes the card; the sibling arrow is the
-    // per-card attribution link. Keep fallback text until the image loads.
+    // Selected or compared card: the sibling arrow is the per-card
+    // attribution link. Keep fallback text until the image loads.
     const img=el('img');img.width=192;img.height=252;img.alt=nameOf(info.card)+' 카드 이미지';img.loading='lazy';img.decoding='async';
     img.addEventListener('load',()=>{slot.setAttribute('data-cp-ready','');arrow.hidden=false;});
     img.addEventListener('error',()=>{slot.hidden=true;slot.removeAttribute('data-cp-ready');arrow.hidden=true;});
@@ -100,8 +100,8 @@ function details(record,historical=false,compact=false){
   text.append(link);body.append(text);
   if(!compact){
     const label=el('label','cp-setting'),input=el('input');
-    input.type='checkbox';input.checked=images;input.addEventListener('change',()=>{images=input.checked;try{localStorage.setItem(IMAGE_PREF,images?'on':'off');}catch{}applyPreference();});
-    label.append(input,'덱 목록에 카드 이미지 표시');body.append(label);
+    input.type='checkbox';input.checked=images;input.addEventListener('change',()=>{images=input.checked;try{if(!document.querySelector('.compare-page'))localStorage.setItem(IMAGE_PREF,images?'on':'off');}catch{}applyPreference();});
+    label.append(input,document.querySelector('.compare-page')?'이 화면에 카드 이미지 표시':'덱 목록에 카드 이미지 표시');body.append(label);
   }
   return body;
 }
@@ -196,12 +196,17 @@ export function previewControl(id,label,{thumbnail=false,historical=false,anchor
   wrap.append(button);return wrap;
 }
 
-// Only the editable deck's selected slots use this control. The arrow is not
-// inside the remove button, so following attribution never changes the deck.
-export function selectedDeckCard(card){
+// The builder removes a selected card; read-only comparison opens its preview.
+// The sibling attribution arrow never changes the deck.
+export function selectedDeckCard(card,{comparison=false}={}){
   const name=nameOf(card),button=el('button','deck-slot deck-slot-picture'),slot=el('span','cp-thumb cp-slot-image'),fallback=el('span','cp-slot-fallback');
-  button.type='button';button.dataset.card=card.id;
-  button.setAttribute('aria-label',name+', 에너지 '+card.cost+', 덱에서 빼기');
+  button.type='button';
+  if(comparison){
+    button.setAttribute('aria-label',name+' 카드 미리보기');button.setAttribute('aria-haspopup','dialog');
+    button.addEventListener('click',()=>void openPreview(button,card.id,false));
+  }else{
+    button.dataset.card=card.id;button.setAttribute('aria-label',name+', 에너지 '+card.cost+', 덱에서 빼기');
+  }
   const cost=el('span','deck-cost',card.cost??'');cost.setAttribute('aria-hidden','true');
   fallback.append(cost,el('span','deck-slot-name',name));button.append(slot,fallback);
   const arrow=el('a','cp-slot-source','↗');arrow.hidden=true;arrow.target='_blank';arrow.rel='noopener noreferrer';arrow.setAttribute('aria-label',name+' SnapComplete 출처, 새 창');arrow.title=name+' · SnapComplete';

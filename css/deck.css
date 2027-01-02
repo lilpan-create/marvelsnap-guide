@@ -117,3 +117,6 @@
 
 .deck-page #deck-full-note { color:var(--comic-ink); border-inline-start:4px solid var(--comic-red); padding-inline-start:.5rem; }
 @media(max-width:600px) { .deck-page .deck-energy { grid-template-columns:repeat(5,minmax(0,1fr)); } }
+
+.deck-page :is(#deck-compare-link,.deck-saved-compare) { display:flex;align-items:center;justify-content:center;min-height:44px;padding:.35rem .5rem;border:2px solid var(--comic-line);border-radius:6px;background:var(--comic-surface);color:var(--comic-ink);font-weight:600;text-decoration:none; }
+.deck-page .deck-saved-compare { grid-column:1/-1; }
