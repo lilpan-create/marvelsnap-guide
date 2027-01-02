@@ -165,11 +165,12 @@
   border:2px solid var(--comic-line); border-radius:4px; color:var(--comic-ink);
   background:var(--comic-surface); text-decoration:none; font-weight:600;
 }
-/* Tool directory only: semantic colors stay the same in both themes. */
-.guide-shell #page-tools .tool-update-links a[href^="./ota.html"] {
+/* Tool directory: the first link is OTA, the second is patch notes (order covered by test).
+   Use the stable two-link order, not hrefs rewritten by the preview/production router. */
+.guide-shell #page-tools .tool-update-links a:first-of-type {
   background:#F4A340; color:#111111; border-color:#111111; box-shadow:3px 3px 0 var(--comic-shadow,#050609);
 }
-.guide-shell #page-tools .tool-update-links a[href^="./patch-notes.html"] {
+.guide-shell #page-tools .tool-update-links a:last-of-type {
   background:#3567B8; color:#FFFFFF; border-color:#111111; box-shadow:3px 3px 0 var(--comic-shadow,#050609);
 }
 
