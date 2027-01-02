@@ -47,4 +47,5 @@ test('all five entry points use the existing shared preview and version conventi
  assert.doesNotMatch(page,/localStorage\.setItem|fetch\([^)]*method:/);
  assert.match(read('deck-compare.html'),/card-preview\.css\?v=dev/);
  assert.match(read('css/deck-compare.css'),/\.compare-page \.deck-panel \{ position:static;max-height:none;overflow:visible;/);
+ assert.match(read('css/deck-compare.css'),/:root\[data-theme="light"\] \.compare-page \.compare-check input\[type="checkbox"\]/);
 });
