@@ -92,7 +92,6 @@
   text-decoration:underline; text-underline-offset:3px;
 }
 .deck-card-row .cp-title-open::before { content:none; }
-.deck-card-row .cp-title-open::after { content:' ⓘ'; font-size:.8em; white-space:nowrap; }
 .deck-card-row .deck-row-body { grid-area:body; min-width:0; }
 .deck-card-row .deck-toggle { grid-area:action; align-self:start; min-width:52px; padding-inline:.5rem; }
 .deck-page .deck-card-row .cp-art-link small { font-size:10px; line-height:1.2; }
