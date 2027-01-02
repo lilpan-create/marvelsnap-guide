@@ -362,3 +362,39 @@
   .book-page .book-card .book-cost strong { border-radius:50%; }
   .book-page .book-card .book-power strong { border-radius:4px; }
 }
+
+
+/* PC-only detail dialog. The list keeps all strategy/deck disclosures closed. */
+@media (width > 50rem) {
+  :root:has(.book-page) { scrollbar-gutter:stable; }
+  :root:has(.book-modal[open]) { overflow-y:hidden; }
+  .book-page .book-list > .book-card > .book-detail > summary[aria-haspopup="dialog"] {
+    list-style:none; display:flex; align-items:center; justify-content:space-between; gap:.5rem;
+  }
+  .book-page .book-list > .book-card > .book-detail > summary[aria-haspopup="dialog"]::-webkit-details-marker { display:none; }
+  .book-page .book-list > .book-card > .book-detail > summary[aria-haspopup="dialog"]::after {
+    content:"＋"; font-size:1.05rem; line-height:1;
+  }
+  .book-page .book-modal {
+    box-sizing:border-box; width:min(960px, calc(100% - 3rem)); max-width:none;
+    max-height:85vh; max-height:85dvh; margin:auto; padding:0;
+    border:3px solid var(--book-line); border-radius:6px; box-shadow:4px 4px 0 var(--book-shadow);
+    background:var(--ui-card); color:inherit; overflow:clip;
+  }
+  .book-page .book-modal[open] { display:grid; grid-template-rows:auto minmax(0,1fr); }
+  .book-modal::backdrop { background:rgba(0,0,0,.64); }
+  .book-modal-bar { display:flex; justify-content:flex-end; align-items:center; padding:.45rem .85rem; border-bottom:1px solid var(--book-line); }
+  .book-page .book-modal-close { min-height:44px; background:var(--ui-card); color:inherit; padding:.25rem .8rem; }
+  .book-modal-body { min-height:0; min-width:0; overflow:auto; overscroll-behavior:contain; }
+  .book-page .book-modal .book-card {
+    padding:1rem; border:0; box-shadow:none; border-radius:0;
+    grid-template-rows:none; grid-auto-rows:auto; align-content:start; row-gap:.75rem;
+  }
+  .book-page .book-modal .book-card:has(> .book-art) { grid-template-columns:144px minmax(0,1fr); column-gap:1rem; }
+  .book-page .book-modal .book-card:has(> .book-art) > .book-art { grid-column:1; grid-row:1 / span 6; }
+  .book-page .book-modal .book-card:has(> .book-art) > :not(.book-art) { grid-column:2; }
+  .book-page .book-modal .book-art img { width:144px; }
+  .book-page .book-modal .book-card > .book-detail { grid-row:auto; align-self:start; }
+  .book-page .book-modal .book-card[data-type="skill"] .book-card-title { margin-inline:0; }
+  .book-page .book-modal .book-detail dd { font-size:.95rem; }
+}
