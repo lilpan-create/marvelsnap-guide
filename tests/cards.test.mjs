@@ -41,7 +41,7 @@ test('public data is credited, holds only permitted fields; page and home link e
   assert.deepEqual(Object.keys(r).filter(k=>!allowed.has(k)),[],r.id);
   assert.equal(r.source,'https://snapcomplete.com');assert.doesNotMatch(r.synergies??'',/[1-3]티어|덱에서 자주/);
  }
- assert.match(read('cards.html'),/class="book-credit">[^\n]*<a href="https:\/\/snapcomplete\.com">SnapComplete<\/a>/);
+ assert.match(read('cards.html'),/class="book-credit">[^\n]*SnapComplete의 허락을 받아 사용합니다\. <a href="https:\/\/snapcomplete\.com" aria-label="SnapComplete 출처 사이트" title="SnapComplete">↗<\/a>/);
  const page=read('cards.html');assert.match(page,/V\.dev/);assert.doesNotMatch(page,/미완성|진척도/);
  assert.match(read('index.html'),/href="\.\/cards\.html\?v=dev" data-tone="tools"/);
  assert.match(read('tests/cards-viewport.html'),/width="320"/);assert.match(read('tests/cards-viewport.html'),/width="390"/);
